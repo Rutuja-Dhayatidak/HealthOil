@@ -3,6 +3,7 @@ const Razorpay = require('razorpay');
 const Order = require('../models/Order');
 const Cart = require('../models/Cart');
 const Vendor = require('../models/Vendor');
+const { createNotificationHelper } = require('./notificationController');
 
 const razorpayInstance = new Razorpay({
   key_id: process.env.RAZORPAY_KEY_ID,
@@ -193,6 +194,16 @@ exports.verifyPaymentAndCreateOrders = async (req, res) => {
 
       await newOrder.save();
       createdOrders.push(newOrder);
+
+      // Create Admin Notification
+      createNotificationHelper({
+        recipient: 'admin',
+        type: 'orders',
+        title: 'New Order Received',
+        message: `Order #${newOrder.orderId} received for ₹${newOrder.totalAmount}.`,
+        link: '/admin/orders',
+        data: { orderId: newOrder.orderId, orderDbId: newOrder._id }
+      });
 
       // Emit socket event to the specific vendor
       const io = req.app.get('io');

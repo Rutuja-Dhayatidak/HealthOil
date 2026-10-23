@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { 
   Store, 
   Search, 
@@ -15,25 +15,38 @@ import {
   Clock,
   UserCheck,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  FileSpreadsheet,
+  ChevronDown,
+  MapPin,
+  Check
 } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { 
   getVendorsAdminApi, 
+  exportVendorsExcelApi,
   toggleVendorSuspendApi, 
   approveVendor, 
   rejectVendor 
 } from '../ApiServices/adminService'
+import { getCitiesApi } from '../ApiServices/cityService'
 import VendorEditDrawer from './VendorEditDrawer'
 import SendVendorLinkModal from './SendVendorLinkModal'
 
 function Shops() {
   const [statusFilter, setStatusFilter] = useState('ALL')
+  const [selectedCity, setSelectedCity] = useState('ALL')
+  const [citiesList, setCitiesList] = useState([])
   const [vendorsList, setVendorsList] = useState([])
   const [counts, setCounts] = useState({ all: 0, active: 0, pending: 0, suspended: 0 })
   const [loading, setLoading] = useState(true)
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedVendor, setSelectedVendor] = useState(null)
+
+  // Export states
+  const [isExporting, setIsExporting] = useState(false)
+  const [isExportMenuOpen, setIsExportMenuOpen] = useState(false)
+  const exportDropdownRef = useRef(null)
 
   // Pagination states (15 per page backend driven)
   const [page, setPage] = useState(1)
@@ -54,13 +67,39 @@ function Shops() {
   const [sendLinkVendor, setSendLinkVendor] = useState(null)
 
   useEffect(() => {
-    fetchVendors(page, statusFilter, searchQuery)
-  }, [page, statusFilter])
+    fetchVendors(page, statusFilter, searchQuery, selectedCity)
+  }, [page, statusFilter, selectedCity])
 
-  const fetchVendors = async (p = page, st = statusFilter, q = searchQuery) => {
+  useEffect(() => {
+    loadCities()
+  }, [])
+
+  // Close export dropdown on outside click
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (exportDropdownRef.current && !exportDropdownRef.current.contains(event.target)) {
+        setIsExportMenuOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
+
+  const loadCities = async () => {
+    try {
+      const res = await getCitiesApi()
+      if (res.success && Array.isArray(res.cities)) {
+        setCitiesList(res.cities)
+      }
+    } catch (err) {
+      console.error('Failed to load cities for filter:', err)
+    }
+  }
+
+  const fetchVendors = async (p = page, st = statusFilter, q = searchQuery, c = selectedCity) => {
     try {
       setLoading(true)
-      const res = await getVendorsAdminApi({ page: p, limit: 15, status: st, search: q })
+      const res = await getVendorsAdminApi({ page: p, limit: 15, status: st, search: q, city: c })
       if (res.success) {
         setVendorsList(res.vendors || [])
         if (res.counts) setCounts(res.counts)
@@ -70,6 +109,45 @@ function Shops() {
       toast.error('Failed to load vendor applications')
     } finally {
       setLoading(false)
+    }
+  }
+
+  const handleExportExcel = async (cityParam = selectedCity) => {
+    try {
+      setIsExporting(true)
+      setIsExportMenuOpen(false)
+      const targetLabel = (cityParam && cityParam !== 'ALL') ? cityParam : 'All Cities'
+      const toastId = toast.loading(`Generating Excel file for ${targetLabel}...`)
+
+      const res = await exportVendorsExcelApi({
+        status: statusFilter,
+        city: cityParam,
+        search: searchQuery
+      })
+
+      const blob = new Blob([res.data], {
+        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+      })
+      const url = window.URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = url
+      const safeCity = (cityParam && cityParam !== 'ALL') ? cityParam.replace(/[^a-zA-Z0-9_-]/g, '_') : 'All_Cities'
+      const dateStr = new Date().toISOString().slice(0, 10)
+      link.download = `HealthOil_Shops_${safeCity}_${dateStr}.xlsx`
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+      window.URL.revokeObjectURL(url)
+
+      toast.success(
+        `Excel downloaded: ${cityParam === 'ALL' ? 'All Vendors (All Cities)' : `${cityParam} Vendors`}`,
+        { id: toastId }
+      )
+    } catch (err) {
+      console.error('Export error:', err)
+      toast.error('Failed to generate Excel sheet')
+    } finally {
+      setIsExporting(false)
     }
   }
 
@@ -95,12 +173,19 @@ function Shops() {
     const val = e.target.value
     setSearchQuery(val)
     setPage(1)
-    fetchVendors(1, statusFilter, val)
+    fetchVendors(1, statusFilter, val, selectedCity)
   }
 
   const handleStatusFilterChange = (st) => {
     setStatusFilter(st)
     setPage(1)
+    fetchVendors(1, st, searchQuery, selectedCity)
+  }
+
+  const handleCityFilterChange = (city) => {
+    setSelectedCity(city)
+    setPage(1)
+    fetchVendors(1, statusFilter, searchQuery, city)
   }
 
   const handleToggleSuspend = async (vendorId) => {
@@ -166,22 +251,144 @@ function Shops() {
           </p>
         </div>
 
-        <button 
-          onClick={() => fetchVendors(page, statusFilter, searchQuery)}
-          className="p-2 bg-white border border-gray-200 hover:bg-gray-50 text-gray-600 rounded-xl transition-all cursor-pointer shadow-xs self-start sm:self-auto"
-          title="Refresh Vendors"
-        >
-          <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
-        </button>
+        <div className="flex items-center gap-2.5 self-start sm:self-auto">
+          {/* Download Excel Dropdown Button */}
+          <div className="relative" ref={exportDropdownRef}>
+            <div className="inline-flex items-stretch rounded-xl shadow-xs overflow-hidden border border-emerald-600">
+              {/* Primary button click */}
+              <button 
+                onClick={() => handleExportExcel(selectedCity)}
+                disabled={isExporting}
+                className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold text-xs flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
+                title={selectedCity === 'ALL' ? 'Download All Vendors Excel' : `Download ${selectedCity} Vendors Excel`}
+              >
+                {isExporting ? (
+                  <Loader2 className="w-4 h-4 animate-spin text-white" />
+                ) : (
+                  <FileSpreadsheet className="w-4 h-4 text-white" />
+                )}
+                <span>
+                  {isExporting ? 'Exporting...' : (selectedCity === 'ALL' ? 'Download Excel' : `Download ${selectedCity} Excel`)}
+                </span>
+              </button>
+
+              {/* Dropdown toggle */}
+              <button
+                onClick={() => setIsExportMenuOpen(prev => !prev)}
+                disabled={isExporting}
+                className="px-2.5 bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white border-l border-emerald-500/40 flex items-center justify-center transition-colors cursor-pointer disabled:opacity-60"
+                title="City-wise & Export Options"
+              >
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isExportMenuOpen ? 'rotate-180' : ''}`} />
+              </button>
+            </div>
+
+            {/* Dropdown Menu */}
+            {isExportMenuOpen && (
+              <div className="absolute right-0 mt-2 w-72 bg-white rounded-2xl shadow-xl border border-gray-100 py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                <div className="px-3 py-1.5 border-b border-gray-100 flex items-center justify-between">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400">Excel Export Options</span>
+                  <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">.xlsx</span>
+                </div>
+
+                {/* Option 1: All Vendors */}
+                <button
+                  onClick={() => handleExportExcel('ALL')}
+                  className="w-full text-left px-3.5 py-2.5 hover:bg-emerald-50/70 text-gray-800 flex items-center justify-between text-xs font-semibold cursor-pointer transition-colors"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                      <FileSpreadsheet className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <p className="font-bold text-[#031d13]">Download All Vendors</p>
+                      <p className="text-[10px] text-gray-400 font-normal">All cities complete database ({counts.all || 'All'})</p>
+                    </div>
+                  </div>
+                  <Download className="w-3.5 h-3.5 text-emerald-600" />
+                </button>
+
+                {/* Option 2: Active Selected City if not ALL */}
+                {selectedCity !== 'ALL' && (
+                  <button
+                    onClick={() => handleExportExcel(selectedCity)}
+                    className="w-full text-left px-3.5 py-2.5 hover:bg-emerald-50/70 text-gray-800 flex items-center justify-between text-xs font-semibold cursor-pointer transition-colors"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+                        <MapPin className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <p className="font-bold text-[#031d13]">Download {selectedCity} Vendors</p>
+                        <p className="text-[10px] text-gray-400 font-normal">Currently filtered city only</p>
+                      </div>
+                    </div>
+                    <Download className="w-3.5 h-3.5 text-blue-600" />
+                  </button>
+                )}
+
+                {/* City Wise Section */}
+                <div className="px-3 pt-2.5 pb-1 border-t border-gray-100 mt-1">
+                  <p className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400">Download By City</p>
+                </div>
+
+                <div className="max-h-48 overflow-y-auto divide-y divide-gray-50">
+                  {citiesList.length === 0 ? (
+                    ['Pune', 'Mumbai', 'Nagpur', 'Nashik'].map(cName => (
+                      <button
+                        key={cName}
+                        onClick={() => handleExportExcel(cName)}
+                        className="w-full text-left px-3.5 py-2 hover:bg-gray-50 text-gray-700 flex items-center justify-between text-xs font-medium cursor-pointer transition-colors"
+                      >
+                        <span className="flex items-center gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                          {cName}
+                        </span>
+                        <span className="text-[10px] text-emerald-700 font-bold flex items-center gap-1">
+                          Export <Download className="w-3 h-3" />
+                        </span>
+                      </button>
+                    ))
+                  ) : (
+                    citiesList.map(city => (
+                      <button
+                        key={city._id || city.name}
+                        onClick={() => handleExportExcel(city.name)}
+                        className="w-full text-left px-3.5 py-2 hover:bg-emerald-50/50 text-gray-700 hover:text-emerald-900 flex items-center justify-between text-xs font-medium cursor-pointer transition-colors"
+                      >
+                        <span className="flex items-center gap-2 font-semibold">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                          {city.name}
+                        </span>
+                        <span className="text-[10px] text-emerald-700 font-bold flex items-center gap-1.5 bg-emerald-50 px-2 py-0.5 rounded-md">
+                          {city.vendorCount ? `${city.vendorCount} shops` : 'Download'} <Download className="w-3 h-3" />
+                        </span>
+                      </button>
+                    ))
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Refresh Button */}
+          <button 
+            onClick={() => fetchVendors(page, statusFilter, searchQuery, selectedCity)}
+            className="p-2 bg-white border border-gray-200 hover:bg-gray-50 text-gray-600 rounded-xl transition-all cursor-pointer shadow-xs"
+            title="Refresh Vendors"
+          >
+            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
+          </button>
+        </div>
       </div>
 
       <div className="bg-white border border-[#b89547]/20 rounded-2xl p-6 shadow-sm space-y-6">
         
-        {/* Top Controls: Status Filters + Search */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 border-b border-gray-100 pb-5">
+        {/* Top Controls: Status Filters + City Filter + Search */}
+        <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 border-b border-gray-100 pb-5">
           
           {/* Status Filter Tabs */}
-          <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
+          <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
             <button
               onClick={() => handleStatusFilterChange('ALL')}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
@@ -230,19 +437,55 @@ function Shops() {
             </button>
           </div>
 
-          {/* Search Box */}
-          <div className="flex items-center gap-2 bg-white border border-[#b89547]/25 rounded-xl px-3.5 py-2 w-full md:w-72 shadow-xs focus-within:border-[#031d13]">
-            <Search className="w-4 h-4 text-gray-400" />
-            <input 
-              type="text"
-              value={searchQuery}
-              onChange={handleSearchChange}
-              placeholder="Search store, owner, email..." 
-              className="bg-transparent text-xs outline-none w-full text-[#031d13] placeholder-gray-400 font-medium"
-            />
+          {/* Right Controls: City Filter + Search Box */}
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 w-full lg:w-auto">
+            {/* City Filter Dropdown */}
+            <div className="flex items-center gap-2 bg-white border border-[#b89547]/30 rounded-xl px-3 py-2 shadow-xs text-xs w-full sm:w-auto">
+              <MapPin className="w-3.5 h-3.5 text-[#b89547] shrink-0" />
+              <select
+                value={selectedCity}
+                onChange={(e) => handleCityFilterChange(e.target.value)}
+                className="bg-transparent text-xs font-bold text-[#031d13] outline-none cursor-pointer pr-1"
+              >
+                <option value="ALL">All Cities</option>
+                {citiesList.length === 0 ? (
+                  ['Pune', 'Mumbai', 'Nagpur', 'Nashik'].map(cName => (
+                    <option key={cName} value={cName}>{cName}</option>
+                  ))
+                ) : (
+                  citiesList.map(city => (
+                    <option key={city._id || city.name} value={city.name}>
+                      {city.name} {city.vendorCount ? `(${city.vendorCount})` : ''}
+                    </option>
+                  ))
+                )}
+              </select>
+              {selectedCity !== 'ALL' && (
+                <button 
+                  onClick={() => handleCityFilterChange('ALL')} 
+                  className="text-xs text-gray-400 hover:text-rose-600 font-bold ml-1 cursor-pointer"
+                  title="Clear City Filter"
+                >
+                  ✕
+                </button>
+              )}
+            </div>
+
+            {/* Search Box */}
+            <div className="flex items-center gap-2 bg-white border border-[#b89547]/25 rounded-xl px-3.5 py-2 w-full sm:w-64 shadow-xs focus-within:border-[#031d13]">
+              <Search className="w-4 h-4 text-gray-400 shrink-0" />
+              <input 
+                type="text"
+                value={searchQuery}
+                onChange={handleSearchChange}
+                placeholder="Search store, owner, email..." 
+                className="bg-transparent text-xs outline-none w-full text-[#031d13] placeholder-gray-400 font-medium"
+              />
+            </div>
           </div>
 
         </div>
+
         
         {/* Table Content */}
         {loading ? (

@@ -89,6 +89,21 @@ const submitApplication = async (req, res) => {
     vendor.submittedAt = new Date();
     await vendor.save();
     
+    // Notify admin
+    try {
+      const { createNotificationHelper } = require('./notificationController');
+      await createNotificationHelper({
+        recipient: 'admin',
+        type: 'verification',
+        title: 'Pending Vendor Verification',
+        message: `${vendor.business?.storeName || vendor.fullName || 'New Vendor'} submitted profile for document verification.`,
+        link: '/admin/verification',
+        data: { vendorId: vendor._id }
+      });
+    } catch (notifErr) {
+      console.error('Failed to create vendor verification notification:', notifErr);
+    }
+    
     res.json({ success: true, message: 'Application submitted for review' });
   } catch (error) {
     console.error('Submit application error:', error);

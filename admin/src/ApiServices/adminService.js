@@ -160,7 +160,8 @@ export const getVendorsAdminApi = async (params = {}) => {
     if (typeof params === 'string') {
       query.append('status', params);
     } else {
-      if (params.status) query.append('status', params.status);
+      if (params.status && params.status !== 'ALL') query.append('status', params.status);
+      if (params.city && params.city !== 'ALL') query.append('city', params.city);
       if (params.page) query.append('page', params.page);
       if (params.limit) query.append('limit', params.limit);
       if (params.search) query.append('search', params.search);
@@ -169,6 +170,23 @@ export const getVendorsAdminApi = async (params = {}) => {
     const queryString = query.toString() ? `?${query.toString()}` : '';
     const response = await api.get(`/admin/vendors${queryString}`);
     return response.data;
+  } catch (error) {
+    throw error.response?.data || error.message;
+  }
+};
+
+export const exportVendorsExcelApi = async (params = {}) => {
+  try {
+    const query = new URLSearchParams();
+    if (params.status && params.status !== 'ALL') query.append('status', params.status);
+    if (params.city && params.city !== 'ALL') query.append('city', params.city);
+    if (params.search) query.append('search', params.search);
+
+    const queryString = query.toString() ? `?${query.toString()}` : '';
+    const response = await api.get(`/admin/vendors/export-excel${queryString}`, {
+      responseType: 'blob'
+    });
+    return response;
   } catch (error) {
     throw error.response?.data || error.message;
   }
@@ -205,6 +223,51 @@ export const getAllOrders = async () => {
 export const updateOrderStatusAdminApi = async (orderId, status) => {
   try {
     const response = await api.put(`/admin/orders/${orderId}/status`, { status });
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || error.message;
+  }
+};
+
+export const getNotificationsApi = async () => {
+  try {
+    const response = await api.get('/admin/notifications');
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || error.message;
+  }
+};
+
+export const markNotificationReadApi = async (id) => {
+  try {
+    const response = await api.patch(`/admin/notifications/${id}/read`);
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || error.message;
+  }
+};
+
+export const markAllNotificationsReadApi = async () => {
+  try {
+    const response = await api.patch('/admin/notifications/mark-all-read');
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || error.message;
+  }
+};
+
+export const deleteNotificationApi = async (id) => {
+  try {
+    const response = await api.delete(`/admin/notifications/${id}`);
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || error.message;
+  }
+};
+
+export const clearAllNotificationsApi = async () => {
+  try {
+    const response = await api.delete('/admin/notifications');
     return response.data;
   } catch (error) {
     throw error.response?.data || error.message;

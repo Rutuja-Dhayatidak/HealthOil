@@ -4,8 +4,10 @@ const Admin = require('../models/Admin');
 const Vendor = require('../models/Vendor');
 const VendorProduct = require('../models/VendorProduct');
 const Order = require('../models/Order');
+const Notification = require('../models/Notification');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const XLSX = require('xlsx');
 
 const getAdminStats = async (req, res) => {
   try {
@@ -318,6 +320,16 @@ const approveVendor = async (req, res) => {
     vendor.vendorStatus = 'ACTIVE';
     await vendor.save();
     
+    // Auto-resolve pending notification
+    try {
+      await Notification.updateMany(
+        { recipient: 'admin', type: 'verification', 'data.vendorId': vendor._id },
+        { unread: false }
+      );
+    } catch (e) {
+      console.error('Notification update error:', e);
+    }
+    
     res.json({ success: true, message: 'Vendor approved successfully', vendor });
   } catch (error) {
     console.error('Admin approve vendor error:', error);
@@ -337,6 +349,16 @@ const rejectVendor = async (req, res) => {
     // Ideally save the reason somewhere in vendor model
     await vendor.save();
     
+    // Auto-resolve pending notification
+    try {
+      await Notification.updateMany(
+        { recipient: 'admin', type: 'verification', 'data.vendorId': vendor._id },
+        { unread: false }
+      );
+    } catch (e) {
+      console.error('Notification update error:', e);
+    }
+    
     res.json({ success: true, message: 'Vendor rejected successfully', vendor });
   } catch (error) {
     console.error('Admin reject vendor error:', error);
@@ -346,36 +368,70 @@ const rejectVendor = async (req, res) => {
 
 const getVendorsAdmin = async (req, res) => {
   try {
-    const { status = 'ALL', page = 1, limit = 15, search = '' } = req.query;
+    const { status = 'ALL', page = 1, limit = 15, search = '', city = 'ALL' } = req.query;
     
-    let query = {};
+    const conditions = [];
+
     if (status === 'ACTIVE') {
-      query.vendorStatus = 'ACTIVE';
+      conditions.push({ vendorStatus: 'ACTIVE' });
     } else if (status === 'SUSPENDED') {
-      query.vendorStatus = 'SUSPENDED';
+      conditions.push({ vendorStatus: 'SUSPENDED' });
     } else if (status === 'PENDING') {
-      query.onboardingStatus = { $nin: ['APPROVED', 'REJECTED'] };
+      conditions.push({ onboardingStatus: { $nin: ['APPROVED', 'REJECTED'] } });
+    }
+
+    if (city && city.trim() && city.trim().toUpperCase() !== 'ALL') {
+      const cityRegex = new RegExp(city.trim(), 'i');
+      conditions.push({
+        $or: [
+          { 'business.address.city': cityRegex },
+          { 'pickupAddress.city': cityRegex },
+          { 'business.address.subCity': cityRegex },
+          { 'business.address.addressLine1': cityRegex },
+          { 'business.address.addressLine2': cityRegex }
+        ]
+      });
     }
 
     if (search && search.trim()) {
       const searchRegex = { $regex: search.trim(), $options: 'i' };
-      query.$or = [
-        { fullName: searchRegex },
-        { email: searchRegex },
-        { mobile: searchRegex },
-        { 'business.storeName': searchRegex },
-        { 'business.legalBusinessName': searchRegex }
-      ];
+      conditions.push({
+        $or: [
+          { fullName: searchRegex },
+          { email: searchRegex },
+          { mobile: searchRegex },
+          { 'business.storeName': searchRegex },
+          { 'business.legalBusinessName': searchRegex }
+        ]
+      });
     }
+
+    const query = conditions.length > 0 ? { $and: conditions } : {};
 
     const pageNum = Math.max(1, parseInt(page) || 1);
     const limitNum = Math.max(1, parseInt(limit) || 15);
     const skip = (pageNum - 1) * limitNum;
 
+    // For counts, respect the city filter if selected
+    let countBaseConditions = [];
+    if (city && city.trim() && city.trim().toUpperCase() !== 'ALL') {
+      const cityRegex = new RegExp(city.trim(), 'i');
+      countBaseConditions.push({
+        $or: [
+          { 'business.address.city': cityRegex },
+          { 'pickupAddress.city': cityRegex },
+          { 'business.address.subCity': cityRegex },
+          { 'business.address.addressLine1': cityRegex },
+          { 'business.address.addressLine2': cityRegex }
+        ]
+      });
+    }
+    const countQuery = countBaseConditions.length > 0 ? { $and: countBaseConditions } : {};
+
     const [vendors, totalCount, allVendors] = await Promise.all([
       Vendor.find(query).sort({ createdAt: -1 }).skip(skip).limit(limitNum),
       Vendor.countDocuments(query),
-      Vendor.find({}, 'vendorStatus onboardingStatus')
+      Vendor.find(countQuery, 'vendorStatus onboardingStatus')
     ]);
 
     const totalPages = Math.ceil(totalCount / limitNum) || 1;
@@ -407,6 +463,215 @@ const getVendorsAdmin = async (req, res) => {
     res.status(500).json({ success: false, message: 'Server error' });
   }
 };
+
+const exportVendorsExcel = async (req, res) => {
+  try {
+    const { status = 'ALL', search = '', city = 'ALL' } = req.query;
+
+    const conditions = [];
+
+    if (status === 'ACTIVE') {
+      conditions.push({ vendorStatus: 'ACTIVE' });
+    } else if (status === 'SUSPENDED') {
+      conditions.push({ vendorStatus: 'SUSPENDED' });
+    } else if (status === 'PENDING') {
+      conditions.push({ onboardingStatus: { $nin: ['APPROVED', 'REJECTED'] } });
+    }
+
+    if (city && city.trim() && city.trim().toUpperCase() !== 'ALL') {
+      const cityRegex = new RegExp(city.trim(), 'i');
+      conditions.push({
+        $or: [
+          { 'business.address.city': cityRegex },
+          { 'pickupAddress.city': cityRegex },
+          { 'business.address.subCity': cityRegex },
+          { 'business.address.addressLine1': cityRegex },
+          { 'business.address.addressLine2': cityRegex }
+        ]
+      });
+    }
+
+    if (search && search.trim()) {
+      const searchRegex = { $regex: search.trim(), $options: 'i' };
+      conditions.push({
+        $or: [
+          { fullName: searchRegex },
+          { email: searchRegex },
+          { mobile: searchRegex },
+          { 'business.storeName': searchRegex },
+          { 'business.legalBusinessName': searchRegex }
+        ]
+      });
+    }
+
+    const query = conditions.length > 0 ? { $and: conditions } : {};
+
+    const [vendors, allVendorsList] = await Promise.all([
+      Vendor.find(query).sort({ createdAt: -1 }).lean(),
+      Vendor.find({}).lean()
+    ]);
+
+    const formatDate = (d) => {
+      if (!d) return 'N/A';
+      const date = new Date(d);
+      if (isNaN(date.getTime())) return 'N/A';
+      return date.toLocaleDateString('en-IN', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+      });
+    };
+
+    // Sheet 1: Vendors & Shops
+    const vendorRows = vendors.map((v, index) => {
+      const addr = v.business?.address || {};
+      const pAddr = v.pickupAddress || {};
+      const fullAddress = [
+        addr.addressLine1,
+        addr.addressLine2,
+        addr.landmark,
+        addr.subCity,
+        addr.city || pAddr.city,
+        addr.state || pAddr.state,
+        addr.pincode || pAddr.pincode
+      ].filter(Boolean).join(', ') || 'N/A';
+
+      const operatingDays = Array.isArray(v.storeProfile?.operatingDays) && v.storeProfile.operatingDays.length > 0
+        ? v.storeProfile.operatingDays.join(', ')
+        : 'All Days';
+
+      const hours = (v.storeProfile?.openTime && v.storeProfile?.closeTime)
+        ? `${v.storeProfile.openTime} - ${v.storeProfile.closeTime}`
+        : 'N/A';
+
+      return {
+        'S.No': index + 1,
+        'Store Name': v.business?.storeName || 'Shop Name Pending',
+        'Legal Business Name': v.business?.legalBusinessName || 'N/A',
+        'Owner Full Name': v.fullName || 'N/A',
+        'Mobile Number': v.mobile || 'N/A',
+        'Email Address': v.email || 'N/A',
+        'City': addr.city || pAddr.city || 'N/A',
+        'Area / Sub-City': addr.subCity || pAddr.subCity || 'N/A',
+        'Complete Address': fullAddress,
+        'State': addr.state || pAddr.state || 'N/A',
+        'Pincode': addr.pincode || pAddr.pincode || 'N/A',
+        'Vendor Status': v.vendorStatus || 'INACTIVE',
+        'Onboarding Status': v.onboardingStatus || 'PENDING',
+        'Business Type': v.business?.businessType || 'N/A',
+        'GST Number': v.business?.gstNumber || 'N/A',
+        'PAN Number': v.business?.panNumber || 'N/A',
+        'Business Phone': v.business?.businessPhone || v.mobile || 'N/A',
+        'Business Email': v.business?.businessEmail || v.email || 'N/A',
+        'Bank Name': v.bank?.bankName || 'N/A',
+        'Account Holder Name': v.bank?.accountHolderName || 'N/A',
+        'Account Number': v.bank?.accountNumber ? `="${v.bank.accountNumber}"` : 'N/A',
+        'IFSC Code': v.bank?.ifscCode || 'N/A',
+        'Account Type': v.bank?.accountType || 'N/A',
+        'Business Category': v.storeProfile?.businessCategory || 'N/A',
+        'Operating Hours': hours,
+        'Operating Days': operatingDays,
+        'Applied Date': formatDate(v.submittedAt || v.createdAt),
+        'Approved Date': formatDate(v.approvedAt),
+        'Suspended Date': formatDate(v.suspendedAt)
+      };
+    });
+
+    // Sheet 2: City Summary
+    const citySummaryMap = {};
+    for (const v of allVendorsList) {
+      let c = (v.business?.address?.city || v.pickupAddress?.city || 'Unspecified').trim();
+      const normalizedCity = c ? (c.charAt(0).toUpperCase() + c.slice(1).toLowerCase()) : 'Unspecified';
+      if (!citySummaryMap[normalizedCity]) {
+        citySummaryMap[normalizedCity] = {
+          city: normalizedCity,
+          state: v.business?.address?.state || v.pickupAddress?.state || 'Maharashtra',
+          total: 0,
+          active: 0,
+          pending: 0,
+          suspended: 0
+        };
+      }
+      citySummaryMap[normalizedCity].total += 1;
+      if (v.vendorStatus === 'ACTIVE') citySummaryMap[normalizedCity].active += 1;
+      else if (v.vendorStatus === 'SUSPENDED') citySummaryMap[normalizedCity].suspended += 1;
+      else citySummaryMap[normalizedCity].pending += 1;
+    }
+
+    const citySummaryRows = Object.values(citySummaryMap).sort((a, b) => b.total - a.total).map((cs, idx) => ({
+      'S.No': idx + 1,
+      'City Name': cs.city,
+      'State': cs.state,
+      'Total Shops': cs.total,
+      'Active Shops': cs.active,
+      'Pending Verification': cs.pending,
+      'Suspended Shops': cs.suspended
+    }));
+
+    const wb = XLSX.utils.book_new();
+
+    const wsVendors = XLSX.utils.json_to_sheet(vendorRows);
+    wsVendors['!cols'] = [
+      { wch: 6 },
+      { wch: 30 },
+      { wch: 28 },
+      { wch: 24 },
+      { wch: 16 },
+      { wch: 28 },
+      { wch: 18 },
+      { wch: 20 },
+      { wch: 50 },
+      { wch: 18 },
+      { wch: 12 },
+      { wch: 15 },
+      { wch: 24 },
+      { wch: 18 },
+      { wch: 18 },
+      { wch: 15 },
+      { wch: 18 },
+      { wch: 28 },
+      { wch: 22 },
+      { wch: 24 },
+      { wch: 22 },
+      { wch: 15 },
+      { wch: 15 },
+      { wch: 20 },
+      { wch: 20 },
+      { wch: 22 },
+      { wch: 16 },
+      { wch: 16 },
+      { wch: 16 }
+    ];
+    XLSX.utils.book_append_sheet(wb, wsVendors, 'Vendors & Shops');
+
+    const wsSummary = XLSX.utils.json_to_sheet(citySummaryRows);
+    wsSummary['!cols'] = [
+      { wch: 6 },
+      { wch: 22 },
+      { wch: 18 },
+      { wch: 14 },
+      { wch: 14 },
+      { wch: 22 },
+      { wch: 18 }
+    ];
+    XLSX.utils.book_append_sheet(wb, wsSummary, 'City Summary');
+
+    const excelBuffer = XLSX.write(wb, { bookType: 'xlsx', type: 'buffer' });
+
+    const safeCity = (city && city.trim().toUpperCase() !== 'ALL') ? city.trim().replace(/[^a-zA-Z0-9_-]/g, '_') : 'All_Cities';
+    const dateStr = new Date().toISOString().slice(0, 10);
+    const fileName = `HealthOil_Shops_${safeCity}_${dateStr}.xlsx`;
+
+    res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    res.setHeader('Content-Disposition', `attachment; filename="${fileName}"`);
+    res.setHeader('Content-Length', excelBuffer.length);
+    return res.send(excelBuffer);
+  } catch (error) {
+    console.error('Error exporting vendors excel:', error);
+    res.status(500).json({ success: false, message: 'Failed to generate Excel file', error: error.message });
+  }
+};
+
 
 
 const toggleVendorSuspendStatus = async (req, res) => {
@@ -871,6 +1136,7 @@ module.exports = {
   updateOrderStatusAdmin,
   getAdminPayments,
   getVendorsAdmin,
+  exportVendorsExcel,
   toggleVendorSuspendStatus,
   sendVendorCommunication
 };

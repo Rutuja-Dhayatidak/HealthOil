@@ -61,8 +61,9 @@ export default function RightSidebarNewsWidget({ onOpenCart }) {
       {/* Floating Right Sidebar Widget Container */}
       <aside
         aria-label="Latest News & Promotions"
-        className={`fixed right-2 sm:right-4 top-1/2 -translate-y-1/2 z-40 transition-all duration-300 ease-out ${isMinimized ? 'translate-x-[calc(100%-18px)]' : 'translate-x-0'
-          }`}
+        className={`fixed right-0 top-1/2 -translate-y-1/2 z-40 transition-all duration-300 ease-out ${
+          isMinimized ? 'translate-x-[calc(100%-20px)]' : '-translate-x-2 sm:-translate-x-4'
+        }`}
       >
         <div className="relative flex items-center">
 

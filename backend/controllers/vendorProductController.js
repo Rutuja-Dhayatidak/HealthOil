@@ -1,4 +1,5 @@
 const VendorProduct = require('../models/VendorProduct');
+const { createNotificationHelper } = require('./notificationController');
 
 // Predefined configuration for the frontend Add Product wizard
 const getOilConfig = (req, res) => {
@@ -123,6 +124,16 @@ const createProduct = async (req, res) => {
     });
 
     await newProduct.save();
+
+    // Trigger Admin Notification for Product Approval
+    createNotificationHelper({
+      recipient: 'admin',
+      type: 'approval',
+      title: 'Product Approval Required',
+      message: `Product "${newProduct.basicDetails?.name || 'New Product'}" submitted for catalog verification.`,
+      link: '/admin/approval',
+      data: { productId: newProduct._id }
+    });
 
     res.status(201).json({
       success: true,

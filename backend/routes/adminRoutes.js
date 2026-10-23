@@ -20,10 +20,19 @@ const {
   updateOrderStatusAdmin,
   getAdminPayments,
   getVendorsAdmin,
+  exportVendorsExcel,
   toggleVendorSuspendStatus,
   sendVendorCommunication
 } = require('../controllers/adminController');
 
+
+const { 
+  getNotifications,
+  markNotificationAsRead,
+  markAllNotificationsAsRead,
+  deleteNotification,
+  clearAllNotifications
+} = require('../controllers/notificationController');
 
 router.post('/login', loginAdmin);
 router.get('/stats', getAdminStats);
@@ -32,6 +41,7 @@ router.delete('/users/:id', deleteUser);
 router.put('/users/:id/suspend', toggleUserStatus);
 
 router.get('/vendors', getVendorsAdmin);
+router.get('/vendors/export-excel', exportVendorsExcel);
 router.get('/vendors/pending', getPendingVendors);
 router.get('/vendors/approved', getApprovedVendors);
 router.patch('/vendors/:id/approve', approveVendor);
@@ -49,6 +59,13 @@ router.delete('/products/:id', deleteProduct);
 router.get('/orders', getAllOrders);
 router.put('/orders/:id/status', updateOrderStatusAdmin);
 router.get('/payments', getAdminPayments);
+
+// Notifications routes
+router.get('/notifications', getNotifications);
+router.patch('/notifications/mark-all-read', markAllNotificationsAsRead);
+router.patch('/notifications/:id/read', markNotificationAsRead);
+router.delete('/notifications/:id', deleteNotification);
+router.delete('/notifications', clearAllNotifications);
 
 module.exports = router;
 

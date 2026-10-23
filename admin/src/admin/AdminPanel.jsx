@@ -24,13 +24,14 @@ import {
   Droplet,
   MapPin,
   Menu,
+  ChevronLeft,
   X
 } from 'lucide-react'
 
 // Import subpages
 import Dashboard from './Dashboard'
 import Orders from './Orders'
-import { getAdminStats } from '../ApiServices/adminService'
+import { getAdminStats, getNotificationsApi } from '../ApiServices/adminService'
 import Shops from './Shops'
 import Products from './Products'
 import Users from './Users'
@@ -53,9 +54,15 @@ function AdminPanel() {
   const adminData = JSON.parse(localStorage.getItem('adminData') || '{}')
   const [profileOpen, setProfileOpen] = useState(false)
   const [notifOpen, setNotifOpen] = useState(false)
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [sidebarOpen, setSidebarOpen] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return window.innerWidth >= 1024
+    }
+    return true
+  })
   const [salesRange, setSalesRange] = useState('this_week')
   const [loadingSales, setLoadingSales] = useState(false)
+  const [unreadNotifCount, setUnreadNotifCount] = useState(0)
   
   const [stats, setStats] = useState({
     customers: 0,
@@ -66,6 +73,22 @@ function AdminPanel() {
     orders: 0,
     returns: 0
   })
+
+  // Poll and fetch live unread notification count
+  useEffect(() => {
+    const fetchUnread = () => {
+      getNotificationsApi()
+        .then(res => {
+          if (res?.success && typeof res.unreadCount === 'number') {
+            setUnreadNotifCount(res.unreadCount)
+          }
+        })
+        .catch(err => console.error('Failed to load live notification count:', err))
+    }
+    fetchUnread()
+    const interval = setInterval(fetchUnread, 20000)
+    return () => clearInterval(interval)
+  }, [])
 
   const fetchStats = (range = salesRange) => {
     setLoadingSales(true)
@@ -89,19 +112,17 @@ function AdminPanel() {
     navigate('/admin/login', { replace: true })
   }
 
-  const notifBadgeCount = (stats.vendorVerification || 0) + (stats.productApproval || 0) + (stats.returns || 0)
-
   const navItems = [
     { id: 'dashboard', name: 'Dashboard', icon: LayoutDashboard },
-    { id: 'products', name: 'Products', icon: Package, badge: stats.products > 0 ? String(stats.products) : undefined },
-    { id: 'orders', name: 'Orders', icon: ShoppingBag, badge: stats.orders > 0 ? String(stats.orders) : undefined, badgeColor: 'bg-emerald-600' },
-    { id: 'users', name: 'Customers', icon: UsersIcon, badge: stats.customers > 0 ? String(stats.customers) : undefined },
-    { id: 'shops', name: 'Vendors', icon: Store, badge: stats.vendors > 0 ? String(stats.vendors) : undefined },
+    { id: 'products', name: 'Products', icon: Package, badge: stats.products > 0 ? String(stats.products) : undefined, badgeColor: 'bg-blue-600' },
+    { id: 'orders', name: 'Orders', icon: ShoppingBag, badge: stats.orders > 0 ? String(stats.orders) : undefined, badgeColor: 'bg-blue-600' },
+    { id: 'users', name: 'Customers', icon: UsersIcon, badge: stats.customers > 0 ? String(stats.customers) : undefined, badgeColor: 'bg-blue-600' },
+    { id: 'shops', name: 'Vendors', icon: Store, badge: stats.vendors > 0 ? String(stats.vendors) : undefined, badgeColor: 'bg-blue-600' },
     { id: 'right-sidebar-news', name: 'Right Sidebar News', icon: Megaphone, badge: 'New', badgeColor: 'bg-amber-400 text-amber-950 font-black' },
     { id: 'cities', name: 'Manage Cities', icon: MapPin },
-    { id: 'verification', name: 'Vendor Verification', icon: FileCheck, badge: stats.vendorVerification > 0 ? String(stats.vendorVerification) : undefined, badgeColor: 'bg-emerald-600' },
-    { id: 'approval', name: 'Product Approval', icon: CheckSquare, badge: stats.productApproval > 0 ? String(stats.productApproval) : undefined, badgeColor: 'bg-emerald-600' },
-    { id: 'returns', name: 'Returns & Refunds', icon: RotateCcw, badge: stats.returns > 0 ? String(stats.returns) : undefined, badgeColor: 'bg-emerald-600' },
+    { id: 'verification', name: 'Vendor Verification', icon: FileCheck, badge: stats.vendorVerification > 0 ? String(stats.vendorVerification) : undefined, badgeColor: 'bg-blue-600' },
+    { id: 'approval', name: 'Product Approval', icon: CheckSquare, badge: stats.productApproval > 0 ? String(stats.productApproval) : undefined, badgeColor: 'bg-blue-600' },
+    { id: 'returns', name: 'Returns & Refunds', icon: RotateCcw, badge: stats.returns > 0 ? String(stats.returns) : undefined, badgeColor: 'bg-blue-600' },
     { id: 'payments', name: 'Payments', icon: CreditCard },
     { id: 'support', name: 'Help & Support', icon: HelpCircle },
     { id: 'settings', name: 'Settings', icon: SettingsIcon },
@@ -110,65 +131,100 @@ function AdminPanel() {
   return (
     <div className="h-screen overflow-hidden bg-[#F4F7F6] text-gray-800 font-sans flex w-full relative">
 
-      {/* Mobile Sidebar Backdrop Overlay */}
-      {mobileMenuOpen && (
-        <div 
-          onClick={() => setMobileMenuOpen(false)}
-          className="fixed inset-0 bg-black/50 z-40 lg:hidden backdrop-blur-xs transition-opacity"
-        />
-      )}
-
       {/* Sidebar */}
       <aside
-        className={`bg-[#06231a] flex flex-col shrink-0 transition-all duration-300 z-50 text-white fixed lg:sticky top-0 h-screen inset-y-0 left-0 border-r border-emerald-950 ${
-          mobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
+        className={`bg-[#0A1931] flex flex-col shrink-0 transition-all duration-300 ease-in-out z-40 text-white sticky top-0 h-screen border-r border-[#152e52] select-none ${
+          sidebarOpen ? 'w-[260px] min-w-[260px]' : 'w-[74px] min-w-[74px]'
         }`}
-        style={{ width: '260px', minWidth: '260px' }}
       >
         {/* Brand logo header */}
-        <div className="h-20 flex items-center justify-between px-6 border-b border-emerald-800/30 shrink-0">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-emerald-500 flex items-center justify-center text-white shadow-md shrink-0">
+        <div className={`h-20 flex items-center border-b border-blue-900/40 shrink-0 transition-all duration-300 ${
+          sidebarOpen ? 'justify-between px-5' : 'justify-center px-2'
+        }`}>
+          <div 
+            onClick={() => !sidebarOpen && setSidebarOpen(true)}
+            className={`flex items-center gap-3 min-w-0 ${!sidebarOpen ? 'cursor-pointer hover:opacity-90' : ''}`}
+            title={!sidebarOpen ? "Click to expand sidebar" : undefined}
+          >
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-blue-600 flex items-center justify-center text-white shadow-md shrink-0">
               <Droplet className="w-5 h-5 fill-white" />
             </div>
-            <div>
-              <h1 className="text-base font-extrabold tracking-tight text-white leading-tight">HealthyFood<span className="text-amber-400">.cafe</span></h1>
-              <span className="text-[10px] text-emerald-300/80 font-semibold tracking-wider block">Admin Panel</span>
-            </div>
+            {sidebarOpen && (
+              <div className="min-w-0 overflow-hidden whitespace-nowrap">
+                <h1 className="text-base font-extrabold tracking-tight text-white leading-tight truncate">
+                  HealthyFood<span className="text-amber-400">.cafe</span>
+                </h1>
+                <span className="text-[10px] text-blue-200/80 font-semibold tracking-wider block">Admin Panel</span>
+              </div>
+            )}
           </div>
 
-          <button 
-            onClick={() => setMobileMenuOpen(false)}
-            className="lg:hidden text-emerald-200 hover:text-white"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          {sidebarOpen && (
+            <button 
+              onClick={() => setSidebarOpen(false)}
+              className="p-1.5 rounded-lg text-blue-200 hover:text-white hover:bg-blue-800/40 transition-colors cursor-pointer shrink-0 ml-1"
+              title="Collapse to icons"
+              aria-label="Collapse to icons"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+          )}
         </div>
 
         {/* Navigation list */}
-        <nav className="flex-1 px-3 space-y-1 overflow-y-auto py-5 custom-scrollbar">
+        <nav className={`flex-1 overflow-y-auto py-4 custom-scrollbar transition-all duration-300 ${
+          sidebarOpen ? 'px-3 space-y-1' : 'px-2 space-y-2'
+        }`}>
           {navItems.map((item) => {
             const isActive = activeTab === item.id
             return (
               <button
                 key={item.id}
-                onClick={() => {
-                  navigate(`/admin/${item.id}`)
-                  setMobileMenuOpen(false)
-                }}
-                className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] font-semibold transition-all duration-200 cursor-pointer ${
-                  isActive 
-                    ? 'bg-[#0f3d2f] text-emerald-300 shadow-xs border border-emerald-700/50 font-bold' 
-                    : 'text-emerald-100/80 hover:bg-[#0c3326] hover:text-white'
+                onClick={() => navigate(`/admin/${item.id}`)}
+                title={!sidebarOpen ? item.name : undefined}
+                className={`transition-all duration-200 cursor-pointer relative group flex items-center ${
+                  sidebarOpen 
+                    ? `w-full gap-3 px-3.5 py-2.5 rounded-xl text-[13px] font-semibold ${
+                        isActive 
+                          ? 'bg-[#183B6B] text-white shadow-sm border border-blue-400/40 font-bold' 
+                          : 'text-blue-100/75 hover:bg-[#112644] hover:text-white'
+                      }`
+                    : `w-11 h-11 mx-auto justify-center rounded-xl ${
+                        isActive 
+                          ? 'bg-[#183B6B] text-amber-400 shadow-sm border border-blue-400/40' 
+                          : 'text-blue-100/75 hover:bg-[#112644] hover:text-white'
+                      }`
                 }`}
               >
-                <item.icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-amber-400' : 'text-emerald-300/70'}`} />
-                <span className="flex-1 text-left truncate">{item.name}</span>
-                {item.badge && (
-                  <span className={`min-w-[22px] h-[22px] flex items-center justify-center px-1.5 rounded-full text-[10px] font-bold ${
-                    item.badgeColor || (isActive ? 'bg-amber-400 text-amber-950' : 'bg-emerald-700 text-white')
+                <item.icon 
+                  className={`shrink-0 transition-transform duration-200 ${
+                    sidebarOpen 
+                      ? `w-4 h-4 ${isActive ? 'text-amber-400' : 'text-blue-300/70 group-hover:text-blue-200'}` 
+                      : `w-5 h-5 ${isActive ? 'text-amber-400' : 'text-blue-300/80 group-hover:text-white group-hover:scale-110'}`
+                  }`} 
+                />
+
+                {sidebarOpen && (
+                  <>
+                    <span className="flex-1 text-left truncate">{item.name}</span>
+                    {item.badge && (
+                      <span className={`min-w-[22px] h-[22px] flex items-center justify-center px-1.5 rounded-full text-[10px] font-bold ${
+                        item.badgeColor || (isActive ? 'bg-amber-400 text-amber-950' : 'bg-blue-600 text-white')
+                      }`}>
+                        {item.badge}
+                      </span>
+                    )}
+                  </>
+                )}
+
+                {/* Collapsed mini indicator dot / badge */}
+                {!sidebarOpen && item.badge && (
+                  <span className={`absolute -top-1 -right-1 flex items-center justify-center rounded-full border-2 border-[#0A1931] ${
+                    item.badge === 'New' 
+                      ? 'w-2.5 h-2.5 bg-amber-400' 
+                      : 'min-w-[18px] h-[18px] px-1 text-[9px] font-bold bg-blue-600 text-white'
                   }`}>
-                    {item.badge}
+                    {item.badge === 'New' ? null : item.badge}
                   </span>
                 )}
               </button>
@@ -177,14 +233,21 @@ function AdminPanel() {
         </nav>
 
         {/* Footer Area (Logout) */}
-        <div className="p-4 border-t border-blue-400/20 relative shrink-0">
-          <div className="absolute bottom-16 right-4 text-5xl opacity-40">🫒</div>
+        <div className={`border-t border-blue-900/40 relative shrink-0 transition-all duration-300 ${
+          sidebarOpen ? 'p-4' : 'p-2 flex justify-center'
+        }`}>
+          {sidebarOpen && <div className="absolute bottom-16 right-4 text-5xl opacity-20 pointer-events-none">🫒</div>}
           <button 
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-[13px] font-semibold text-white hover:bg-blue-800/50 transition-all duration-200 cursor-pointer relative z-10"
+            title={!sidebarOpen ? "Logout" : undefined}
+            className={`transition-all duration-200 cursor-pointer relative z-10 flex items-center text-blue-100 hover:bg-blue-800/40 hover:text-white ${
+              sidebarOpen 
+                ? 'w-full gap-3 px-4 py-3 rounded-lg text-[13px] font-semibold' 
+                : 'w-11 h-11 mx-auto justify-center rounded-xl'
+            }`}
           >
-            <LogOut className="w-4 h-4 shrink-0" />
-            <span>Logout</span>
+            <LogOut className={`shrink-0 ${sidebarOpen ? 'w-4 h-4' : 'w-5 h-5'}`} />
+            {sidebarOpen && <span>Logout</span>}
           </button>
         </div>
       </aside>
@@ -195,11 +258,13 @@ function AdminPanel() {
         {/* Top Navbar */}
         <header className="h-20 border-b border-gray-200 px-4 sm:px-8 flex items-center justify-between bg-white sticky top-0 z-40 shrink-0">
           
-          {/* Mobile Menu Toggle Button */}
-          <div className="lg:hidden flex items-center mr-2">
+          {/* Menu Toggle Button */}
+          <div className="flex items-center mr-2">
             <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-gray-600 hover:text-gray-900 rounded-lg hover:bg-gray-100 cursor-pointer"
+              onClick={() => setSidebarOpen(!sidebarOpen)}
+              className="p-2 text-gray-600 hover:text-gray-900 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer flex items-center justify-center"
+              title={sidebarOpen ? "Collapse Sidebar" : "Expand Sidebar"}
+              aria-label={sidebarOpen ? "Collapse Sidebar" : "Expand Sidebar"}
             >
               <Menu className="w-6 h-6" />
             </button>
@@ -229,9 +294,9 @@ function AdminPanel() {
                 title="Notifications"
               >
                 <Bell className="w-5 h-5" />
-                {notifBadgeCount > 0 && (
+                {unreadNotifCount > 0 && (
                   <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-red-500 text-[10px] font-bold text-white flex items-center justify-center border border-white">
-                    {notifBadgeCount > 9 ? '9+' : notifBadgeCount}
+                    {unreadNotifCount > 9 ? '9+' : unreadNotifCount}
                   </span>
                 )}
               </button>
@@ -240,7 +305,7 @@ function AdminPanel() {
                 isOpen={notifOpen} 
                 onClose={() => setNotifOpen(false)} 
                 onNavigate={(path) => navigate(path)}
-                stats={stats}
+                onUnreadCountChange={setUnreadNotifCount}
               />
             </div>
 

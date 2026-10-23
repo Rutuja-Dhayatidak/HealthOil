@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { BrowserRouter, Routes, Route, useNavigate, Navigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, useNavigate, useLocation, Navigate } from 'react-router-dom'
 import Homepage from './components/Homepage'
 import Cart from './pages/Cart'
 import NearbyShops from './pages/NearbyShops'
@@ -12,11 +12,14 @@ import RightSidebarNewsWidget from './components/RightSidebarNewsWidget'
 
 function AppContent({ cartItems, setCartItems, handleAddToCart, cartCount, userLocation, setUserLocation }) {
   const navigate = useNavigate()
+  const location = useLocation()
   const [selectedShop, setSelectedShop] = useState(null)
 
   return (
-    <>
-      <RightSidebarNewsWidget onOpenCart={() => navigate('/cart')} />
+    <div className="w-full max-w-full overflow-x-hidden min-h-screen relative">
+      {location.pathname === '/' && (
+        <RightSidebarNewsWidget onOpenCart={() => navigate('/cart')} />
+      )}
       <Routes>
       <Route 
         path="/" 
@@ -94,7 +97,7 @@ function AppContent({ cartItems, setCartItems, handleAddToCart, cartCount, userL
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
-    </>
+    </div>
   )
 }
 
