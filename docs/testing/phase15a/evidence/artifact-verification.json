@@ -1,0 +1,20 @@
+{
+  "required_reports": 5,
+  "unique_test_ids": true,
+  "scoped_defects": 12,
+  "all_defect_fields_present": true,
+  "all_linked_tests_exist": true,
+  "test_counts_match": true,
+  "commands_passed": true,
+  "backend_syntax_passed": true,
+  "original_audit_preserved": true,
+  "unrelated_logic_preserved": true,
+  "real_environment_preserved": true,
+  "broken_links": [],
+  "secret_value_matches": [],
+  "concurrent_external_changes_left_intact": [
+    "OilFrontend/package-lock.json",
+    "OilFrontend/package.json"
+  ],
+  "pass": true
+}

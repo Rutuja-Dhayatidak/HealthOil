@@ -1,0 +1,5 @@
+{
+  "baseline": "inventory.json source_hashes before audit commands",
+  "changed_existing_files": [],
+  "application_code_preserved": true
+}

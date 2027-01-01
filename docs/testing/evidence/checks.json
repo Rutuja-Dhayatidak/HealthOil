@@ -1,0 +1,100 @@
+[
+  {
+    "application": "backend",
+    "action": "dependencies",
+    "exit_code": 0,
+    "seconds": 3.295,
+    "evidence": "evidence/backend-dependencies.log"
+  },
+  {
+    "application": "backend",
+    "action": "audit",
+    "exit_code": 1,
+    "seconds": 7.857,
+    "evidence": "evidence/backend-audit.log"
+  },
+  {
+    "application": "frontend",
+    "action": "dependencies",
+    "exit_code": 0,
+    "seconds": 3.301,
+    "evidence": "evidence/frontend-dependencies.log"
+  },
+  {
+    "application": "frontend",
+    "action": "audit",
+    "exit_code": 1,
+    "seconds": 6.111,
+    "evidence": "evidence/frontend-audit.log"
+  },
+  {
+    "application": "admin",
+    "action": "dependencies",
+    "exit_code": 0,
+    "seconds": 4.235,
+    "evidence": "evidence/admin-dependencies.log"
+  },
+  {
+    "application": "admin",
+    "action": "audit",
+    "exit_code": 1,
+    "seconds": 5.325,
+    "evidence": "evidence/admin-audit.log"
+  },
+  {
+    "application": "vendor",
+    "action": "dependencies",
+    "exit_code": 0,
+    "seconds": 5.25,
+    "evidence": "evidence/vendor-dependencies.log"
+  },
+  {
+    "application": "vendor",
+    "action": "audit",
+    "exit_code": 1,
+    "seconds": 8.032,
+    "evidence": "evidence/vendor-audit.log"
+  },
+  {
+    "application": "frontend",
+    "action": "build",
+    "exit_code": 0,
+    "seconds": 7.333,
+    "evidence": "evidence/frontend-build.log"
+  },
+  {
+    "application": "frontend",
+    "action": "lint",
+    "exit_code": 2,
+    "seconds": 8.013,
+    "evidence": "evidence/frontend-lint.log"
+  },
+  {
+    "application": "admin",
+    "action": "build",
+    "exit_code": 0,
+    "seconds": 7.774,
+    "evidence": "evidence/admin-build.log"
+  },
+  {
+    "application": "admin",
+    "action": "lint",
+    "exit_code": 1,
+    "seconds": 3.337,
+    "evidence": "evidence/admin-lint.log"
+  },
+  {
+    "application": "vendor",
+    "action": "build",
+    "exit_code": 0,
+    "seconds": 7.324,
+    "evidence": "evidence/vendor-build.log"
+  },
+  {
+    "application": "vendor",
+    "action": "lint",
+    "exit_code": 0,
+    "seconds": 2.605,
+    "evidence": "evidence/vendor-lint.log"
+  }
+]

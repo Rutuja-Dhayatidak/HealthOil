@@ -1,14 +1,17 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ShieldCheck, Upload, AlertCircle, MapPin, Building, ChevronDown, Loader2, Eye, EyeOff } from 'lucide-react'
 import { registerVendor, loginVendor, saveBusinessDetails, uploadVendorDocument, saveBankDetails, submitApplication, getActiveCitiesApi } from '../../ApiServices/vendorAuthService'
 import toast from 'react-hot-toast'
+import { registrationLabels, normalizeVendorRegistration, validateVendorRegistrationStep, validateRegistrationFile } from '../../lib/schemas/registrationValidation'
 
 export default function Register() {
   const navigate = useNavigate()
   const [step, setStep] = useState(1)
   const [agreed, setAgreed] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [fieldErrors, setFieldErrors] = useState({})
+  const requestInFlight = useRef(false)
   const [mobileTouched, setMobileTouched] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
@@ -52,15 +55,50 @@ export default function Register() {
     fetchCities()
   }, [])
 
+  const focusField = (field) => requestAnimationFrame(() => document.getElementById(`vendor-register-${field}`)?.focus())
+  const showErrors = (errors) => {
+    setFieldErrors(errors)
+    const first = Object.keys(errors)[0]
+    if (first) focusField(first)
+    return !first
+  }
+  const validationProps = (name) => ({
+    id: `vendor-register-${name}`,
+    'aria-label': registrationLabels[name] || name,
+    'aria-invalid': Boolean(fieldErrors[name]),
+    'aria-describedby': fieldErrors[name] ? `vendor-register-${name}-error` : undefined,
+    disabled: loading,
+    onBlur: () => {
+      const clean = normalizeVendorRegistration(formData)
+      setFormData(current => ({ ...current, [name]: clean[name] }))
+      setFieldErrors(current => {
+        const next = { ...current }
+        const error = validateVendorRegistrationStep(step, clean)[name]
+        if (error) next[name] = error
+        else delete next[name]
+        return next
+      })
+    },
+  })
   const handleTextChange = (e) => {
-    const { name, value } = e.target
+    const { name } = e.target
+    let { value } = e.target
     if (name === 'mobile') {
       setMobileTouched(true)
-      const cleanVal = value.replace(/\D/g, '').slice(0, 10)
-      setFormData(prev => ({ ...prev, [name]: cleanVal }))
-      return
+      value = value.replace(/\D/g, '').slice(0, 10)
     }
-    setFormData(prev => ({ ...prev, [name]: value }))
+    if (['gstNumber', 'panNumber', 'ifscCode'].includes(name)) value = value.toUpperCase()
+    const updated = { ...formData, [name]: value }
+    setFormData(updated)
+    setFieldErrors(current => {
+      const errors = validateVendorRegistrationStep(step, updated)
+      const next = { ...current }
+      for (const field of Object.keys(current)) {
+        if (errors[field]) next[field] = errors[field]
+        else delete next[field]
+      }
+      return next
+    })
   }
 
   const isMobileValid = /^\d{10}$/.test(formData.mobile)
@@ -139,87 +177,100 @@ export default function Register() {
   }
 
   const handleFileChange = (e, fieldName) => {
-    const file = e.target.files[0]
-    setFormData(prev => ({ ...prev, [fieldName]: file }))
+    const file = e.target.files[0] || null
+    const error = validateRegistrationFile(file)
+    setFormData(prev => ({ ...prev, [fieldName]: error ? null : file }))
+    setFieldErrors(current => {
+      const next = { ...current }
+      if (error) next[fieldName] = error
+      else delete next[fieldName]
+      return next
+    })
+    if (error) e.target.value = ''
   }
 
   const handleNext = () => {
-    if (step === 1) {
-      setMobileTouched(true)
-      if (!isMobileValid) {
-        toast.error("Please enter a valid 10-digit mobile number.")
-        return
-      }
-    }
-    if (step === 5) {
-      if (formData.accountNumber || formData.confirmAccount) {
-        if (formData.accountNumber !== formData.confirmAccount) {
-          toast.error("Account Number and Confirm Account Number do not match.")
-          return
-        }
-      }
-    }
+    if (loading || requestInFlight.current) return
+    if (step === 1) setMobileTouched(true)
+    const clean = normalizeVendorRegistration(formData)
+    setFormData(clean)
+    if (!showErrors(validateVendorRegistrationStep(step, clean))) return
     if (step < 6) setStep(prev => prev + 1)
   }
 
   const handleBack = () => {
+    if (loading) return
+    setFieldErrors({})
     if (step > 1) setStep(prev => prev - 1)
   }
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!isMobileValid) {
-      toast.error("Please enter a valid 10-digit mobile number.");
+    if (requestInFlight.current) return;
+    const data = normalizeVendorRegistration(formData);
+    setFormData(data);
+    for (let section = 1; section <= 5; section++) {
+      const errors = validateVendorRegistrationStep(section, data);
+      if (Object.keys(errors).length) {
+        setStep(section);
+        showErrors(errors);
+        return;
+      }
+    }
+    if (!agreed) {
+      toast.error('Please confirm the declaration before submitting.');
       return;
     }
-    if (formData.accountNumber !== formData.confirmAccount) {
-      toast.error("Account Number and Confirm Account Number do not match.");
-      return;
-    }
+    const cleanEmail = data.email.trim().toLowerCase();
+    const cleanOwner = data.ownerName.trim().replace(/\s+/g, ' ');
+    const cleanMobile = data.mobile.trim();
+    const cleanAcc = data.accountNumber.trim();
+    const cleanConfAcc = data.confirmAccount.trim();
+    requestInFlight.current = true;
     setLoading(true);
     
     try {
       // 1. Register
       await registerVendor({
-        fullName: formData.ownerName,
-        email: formData.email,
-        mobile: formData.mobile,
-        password: formData.password
+        fullName: cleanOwner,
+        email: cleanEmail,
+        mobile: cleanMobile,
+        password: data.password
       });
 
       // 2. Login to get token
-      await loginVendor(formData.email, formData.password);
+      await loginVendor(cleanEmail, data.password);
 
       // 3. Save Business Details
       await saveBusinessDetails({
-        storeName: formData.shopName,
-        businessType: formData.businessType,
-        gstNumber: formData.gstNumber,
-        panNumber: formData.panNumber,
+        storeName: (data.shopName || '').trim(),
+        businessType: data.businessType,
+        gstNumber: (data.gstNumber || '').trim().toUpperCase(),
+        panNumber: (data.panNumber || '').trim().toUpperCase(),
         address: {
-          addressLine1: formData.address,
-          subCity: formData.subCity,
-          city: formData.city,
-          state: formData.state,
-          pincode: formData.pincode
+          addressLine1: (data.address || '').trim(),
+          subCity: (data.subCity || '').trim(),
+          city: (data.city || '').trim(),
+          state: (data.state || '').trim(),
+          pincode: (data.pincode || '').trim()
         }
       });
 
       // 4. Upload Documents
-      if (formData.panDoc) await uploadVendorDocument('PAN_CARD', formData.panDoc);
-      if (formData.gstDoc) await uploadVendorDocument('GST_CERTIFICATE', formData.gstDoc);
-      if (formData.fssaiDoc) await uploadVendorDocument('BUSINESS_PROOF', formData.fssaiDoc);
-      if (formData.aadhaarDoc) await uploadVendorDocument('OWNER_ID', formData.aadhaarDoc);
+      if (data.panDoc) await uploadVendorDocument('PAN_CARD', data.panDoc);
+      if (data.gstDoc) await uploadVendorDocument('GST_CERTIFICATE', data.gstDoc);
+      if (data.fssaiDoc) await uploadVendorDocument('BUSINESS_PROOF', data.fssaiDoc);
+      if (data.aadhaarDoc) await uploadVendorDocument('OWNER_ID', data.aadhaarDoc);
 
       // 5. Save Bank Details
       await saveBankDetails({
-        accountHolderName: formData.holderName,
-        bankName: formData.bankName,
-        accountNumber: formData.accountNumber,
-        confirmAccount: formData.confirmAccount,
-        accountNumberLast4: formData.accountNumber ? formData.accountNumber.slice(-4) : '',
-        ifscCode: formData.ifscCode,
-        accountType: formData.accountType
+        accountHolderName: (data.holderName || '').trim(),
+        bankName: (data.bankName || '').trim(),
+        accountNumber: cleanAcc,
+        confirmAccount: cleanConfAcc,
+        accountNumberLast4: cleanAcc ? cleanAcc.slice(-4) : '',
+        ifscCode: (data.ifscCode || '').trim().toUpperCase(),
+        accountType: data.accountType
       });
 
       // 6. Submit Application
@@ -232,6 +283,7 @@ export default function Register() {
       console.error(error);
       toast.error(error.message || "Something went wrong during registration");
     } finally {
+      requestInFlight.current = false;
       setLoading(false);
     }
   }
@@ -270,6 +322,16 @@ export default function Register() {
           </div>
         </div>
 
+        {Object.keys(fieldErrors).length > 0 && (
+          <div role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-700">
+            <ul className="space-y-1">
+              {Object.entries(fieldErrors).map(([field, message]) => (
+                <li key={field} id={`vendor-register-${field}-error`}>{registrationLabels[field]}: {message}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         {/* Step 1: Owner Details */}
         {step === 1 && (
           <div className="space-y-4">
@@ -277,7 +339,7 @@ export default function Register() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-[9px] font-bold text-gray-500 uppercase mb-1">Owner Full Name</label>
-                <input type="text" name="ownerName" value={formData.ownerName} onChange={handleTextChange} placeholder="Gopal Das" className="w-full bg-[#F8F2E7]/40 border border-[#D4AF37]/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#002F24]" />
+                <input type="text" name="ownerName" {...validationProps('ownerName')} value={formData.ownerName} onChange={handleTextChange} placeholder="Gopal Das" className="w-full bg-[#F8F2E7]/40 border border-[#D4AF37]/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#002F24]" />
               </div>
               <div>
                 <label className="block text-[9px] font-bold text-gray-500 uppercase mb-1">
@@ -285,7 +347,7 @@ export default function Register() {
                 </label>
                 <input
                   type="text"
-                  name="mobile"
+                  name="mobile" {...validationProps('mobile')}
                   value={formData.mobile}
                   onChange={handleTextChange}
                   onBlur={() => setMobileTouched(true)}
@@ -307,7 +369,7 @@ export default function Register() {
             </div>
             <div>
               <label className="block text-[9px] font-bold text-gray-500 uppercase mb-1">Email Address</label>
-              <input type="email" name="email" value={formData.email} onChange={handleTextChange} placeholder="gopal@krishnaoils.com" className="w-full bg-[#F8F2E7]/40 border border-[#D4AF37]/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#002F24]" />
+              <input type="email" name="email" {...validationProps('email')} value={formData.email} onChange={handleTextChange} placeholder="gopal@krishnaoils.com" className="w-full bg-[#F8F2E7]/40 border border-[#D4AF37]/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#002F24]" />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
@@ -315,7 +377,7 @@ export default function Register() {
                 <div className="relative">
                   <input
                     type={showPassword ? 'text' : 'password'}
-                    name="password"
+                    name="password" {...validationProps('password')}
                     value={formData.password}
                     onChange={handleTextChange}
                     placeholder="••••••••"
@@ -336,7 +398,7 @@ export default function Register() {
                 <div className="relative">
                   <input
                     type={showConfirmPassword ? 'text' : 'password'}
-                    name="confirmPassword"
+                    name="confirmPassword" {...validationProps('confirmPassword')}
                     value={formData.confirmPassword}
                     onChange={handleTextChange}
                     placeholder="••••••••"
@@ -365,11 +427,11 @@ export default function Register() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-[9px] font-bold text-gray-500 uppercase mb-1">Shop Name</label>
-                <input type="text" name="shopName" value={formData.shopName} onChange={handleTextChange} placeholder="Krishna Organic Oils" className="w-full bg-[#F8F2E7]/40 border border-[#D4AF37]/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#002F24]" />
+                <input type="text" name="shopName" {...validationProps('shopName')} value={formData.shopName} onChange={handleTextChange} placeholder="Krishna Organic Oils" className="w-full bg-[#F8F2E7]/40 border border-[#D4AF37]/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#002F24]" />
               </div>
               <div>
                 <label className="block text-[9px] font-bold text-gray-500 uppercase mb-1">Business Type</label>
-                <select name="businessType" value={formData.businessType} onChange={handleTextChange} className="w-full bg-[#F8F2E7]/40 border border-[#D4AF37]/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#002F24]">
+                <select name="businessType" {...validationProps('businessType')} value={formData.businessType} onChange={handleTextChange} className="w-full bg-[#F8F2E7]/40 border border-[#D4AF37]/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#002F24]">
                   <option>Proprietorship</option>
                   <option>Partnership</option>
                   <option>Private Limited</option>
@@ -380,7 +442,7 @@ export default function Register() {
             {/* Full Shop Address */}
             <div>
               <label className="block text-[9px] font-bold text-gray-500 uppercase mb-1">Full Shop Address</label>
-              <input type="text" name="address" value={formData.address} onChange={handleTextChange} placeholder="Shop 12, Link Road, Block C" className="w-full bg-[#F8F2E7]/40 border border-[#D4AF37]/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#002F24]" />
+              <input type="text" name="address" {...validationProps('address')} value={formData.address} onChange={handleTextChange} placeholder="Shop 12, Link Road, Block C" className="w-full bg-[#F8F2E7]/40 border border-[#D4AF37]/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#002F24]" />
             </div>
 
             {/* City & Sub-City Selection Row */}
@@ -425,7 +487,7 @@ export default function Register() {
                   <div className="relative">
                     <input
                       type="text"
-                      name="city"
+                      name="city" {...validationProps('city')}
                       value={formData.city}
                       onChange={handleTextChange}
                       placeholder="Enter City Name (e.g. Pune, Mumbai)"
@@ -435,7 +497,7 @@ export default function Register() {
                   </div>
                 ) : (
                   <select
-                    name="city"
+                    name="city" {...validationProps('city')}
                     value={formData.city}
                     onChange={handleCityChange}
                     className="w-full bg-[#F8F2E7]/40 border border-[#D4AF37]/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#002F24] font-medium"
@@ -494,7 +556,7 @@ export default function Register() {
                   <div className="relative">
                     <input
                       type="text"
-                      name="subCity"
+                      name="subCity" {...validationProps('subCity')}
                       value={formData.subCity}
                       onChange={handleTextChange}
                       placeholder="Enter Sub-City / Area (e.g. Baner, Wakad)"
@@ -504,7 +566,7 @@ export default function Register() {
                   </div>
                 ) : (
                   <select
-                    name="subCity"
+                    name="subCity" {...validationProps('subCity')}
                     value={formData.subCity}
                     onChange={handleSubCityChange}
                     disabled={!formData.city}
@@ -538,7 +600,7 @@ export default function Register() {
                 </label>
                 <input
                   type="text"
-                  name="state"
+                  name="state" {...validationProps('state')}
                   value={formData.state}
                   onChange={handleTextChange}
                   placeholder="e.g. Maharashtra"
@@ -558,7 +620,7 @@ export default function Register() {
                 </label>
                 <input
                   type="text"
-                  name="pincode"
+                  name="pincode" {...validationProps('pincode')}
                   value={formData.pincode}
                   onChange={handleTextChange}
                   placeholder="e.g. 411045"
@@ -571,15 +633,15 @@ export default function Register() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-gray-50 pt-3">
               <div>
                 <label className="block text-[9px] font-bold text-gray-500 uppercase mb-1">Maps Location URL</label>
-                <input type="text" name="mapsLocation" value={formData.mapsLocation} onChange={handleTextChange} placeholder="https://maps.google.com/?q=..." className="w-full bg-[#F8F2E7]/40 border border-[#D4AF37]/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#002F24]" />
+                <input type="text" name="mapsLocation" {...validationProps('mapsLocation')} value={formData.mapsLocation} onChange={handleTextChange} placeholder="https://maps.google.com/?q=..." className="w-full bg-[#F8F2E7]/40 border border-[#D4AF37]/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#002F24]" />
               </div>
               <div>
                 <label className="block text-[9px] font-bold text-gray-500 uppercase mb-1">Latitude</label>
-                <input type="text" name="latitude" value={formData.latitude} onChange={handleTextChange} className="w-full bg-[#F8F2E7]/40 border border-[#D4AF37]/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#002F24]" />
+                <input type="text" name="latitude" {...validationProps('latitude')} value={formData.latitude} onChange={handleTextChange} className="w-full bg-[#F8F2E7]/40 border border-[#D4AF37]/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#002F24]" />
               </div>
               <div>
                 <label className="block text-[9px] font-bold text-gray-500 uppercase mb-1">Longitude</label>
-                <input type="text" name="longitude" value={formData.longitude} onChange={handleTextChange} className="w-full bg-[#F8F2E7]/40 border border-[#D4AF37]/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#002F24]" />
+                <input type="text" name="longitude" {...validationProps('longitude')} value={formData.longitude} onChange={handleTextChange} className="w-full bg-[#F8F2E7]/40 border border-[#D4AF37]/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#002F24]" />
               </div>
             </div>
           </div>
@@ -592,21 +654,21 @@ export default function Register() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-[9px] font-bold text-gray-500 uppercase mb-1">GST Identification Number <span className="font-normal lowercase text-gray-400">(optional)</span></label>
-                <input type="text" name="gstNumber" value={formData.gstNumber} onChange={handleTextChange} placeholder="07AAAAA1111A1Z1" className="w-full bg-[#F8F2E7]/40 border border-[#D4AF37]/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#002F24]" />
+                <input type="text" name="gstNumber" {...validationProps('gstNumber')} value={formData.gstNumber} onChange={handleTextChange} placeholder="07AAAAA1111A1Z1" className="w-full bg-[#F8F2E7]/40 border border-[#D4AF37]/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#002F24]" />
               </div>
               <div>
                 <label className="block text-[9px] font-bold text-gray-500 uppercase mb-1">FSSAI Licence Number <span className="font-normal lowercase text-gray-400">(optional)</span></label>
-                <input type="text" name="fssaiNumber" value={formData.fssaiNumber} onChange={handleTextChange} placeholder="10012011000123" className="w-full bg-[#F8F2E7]/40 border border-[#D4AF37]/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#002F24]" />
+                <input type="text" name="fssaiNumber" {...validationProps('fssaiNumber')} value={formData.fssaiNumber} onChange={handleTextChange} placeholder="10012011000123" className="w-full bg-[#F8F2E7]/40 border border-[#D4AF37]/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#002F24]" />
               </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-[9px] font-bold text-gray-500 uppercase mb-1">Shop & Establishment Reg Number <span className="font-normal lowercase text-gray-400">(optional)</span></label>
-                <input type="text" name="shopRegNumber" value={formData.shopRegNumber} onChange={handleTextChange} placeholder="REG/DEL/2023/1234" className="w-full bg-[#F8F2E7]/40 border border-[#D4AF37]/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#002F24]" />
+                <input type="text" name="shopRegNumber" {...validationProps('shopRegNumber')} value={formData.shopRegNumber} onChange={handleTextChange} placeholder="REG/DEL/2023/1234" className="w-full bg-[#F8F2E7]/40 border border-[#D4AF37]/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#002F24]" />
               </div>
               <div>
                 <label className="block text-[9px] font-bold text-gray-500 uppercase mb-1">Business PAN Number <span className="font-normal lowercase text-gray-400">(optional)</span></label>
-                <input type="text" name="panNumber" value={formData.panNumber} onChange={handleTextChange} placeholder="ABCDE1234F" className="w-full bg-[#F8F2E7]/40 border border-[#D4AF37]/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#002F24]" />
+                <input type="text" name="panNumber" {...validationProps('panNumber')} value={formData.panNumber} onChange={handleTextChange} placeholder="ABCDE1234F" className="w-full bg-[#F8F2E7]/40 border border-[#D4AF37]/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#002F24]" />
               </div>
             </div>
           </div>
@@ -619,13 +681,13 @@ export default function Register() {
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="border border-dashed border-[#D4AF37]/40 rounded-2xl p-4 bg-[#F8F2E7]/20 text-center relative group">
-                <input type="file" onChange={(e) => handleFileChange(e, 'panDoc')} className="absolute inset-0 opacity-0 cursor-pointer w-full h-full" />
+                <input type="file" accept=".pdf,.jpg,.jpeg,.png" {...validationProps('panDoc')} onChange={(e) => handleFileChange(e, 'panDoc')} className="absolute inset-0 opacity-0 cursor-pointer w-full h-full" />
                 <Upload className="w-5 h-5 mx-auto text-[#002F24] mb-1" />
                 <p className="text-[10px] font-bold text-[#002F24]">Business PAN Card</p>
                 <span className="text-[8px] text-gray-400">{formData.panDoc ? formData.panDoc.name : 'Upload PDF or JPG (Max 5MB)'}</span>
               </div>
               <div className="border border-dashed border-[#D4AF37]/40 rounded-2xl p-4 bg-[#F8F2E7]/20 text-center relative group">
-                <input type="file" onChange={(e) => handleFileChange(e, 'gstDoc')} className="absolute inset-0 opacity-0 cursor-pointer w-full h-full" />
+                <input type="file" accept=".pdf,.jpg,.jpeg,.png" {...validationProps('gstDoc')} onChange={(e) => handleFileChange(e, 'gstDoc')} className="absolute inset-0 opacity-0 cursor-pointer w-full h-full" />
                 <Upload className="w-5 h-5 mx-auto text-[#002F24] mb-1" />
                 <p className="text-[10px] font-bold text-[#002F24]">GST Certificate</p>
                 <span className="text-[8px] text-gray-400">{formData.gstDoc ? formData.gstDoc.name : 'Upload PDF or JPG (Max 5MB)'}</span>
@@ -634,13 +696,13 @@ export default function Register() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="border border-dashed border-[#D4AF37]/40 rounded-2xl p-4 bg-[#F8F2E7]/20 text-center relative group">
-                <input type="file" onChange={(e) => handleFileChange(e, 'fssaiDoc')} className="absolute inset-0 opacity-0 cursor-pointer w-full h-full" />
+                <input type="file" accept=".pdf,.jpg,.jpeg,.png" {...validationProps('fssaiDoc')} onChange={(e) => handleFileChange(e, 'fssaiDoc')} className="absolute inset-0 opacity-0 cursor-pointer w-full h-full" />
                 <Upload className="w-5 h-5 mx-auto text-[#002F24] mb-1" />
                 <p className="text-[10px] font-bold text-[#002F24]">FSSAI Certificate</p>
                 <span className="text-[8px] text-gray-400">{formData.fssaiDoc ? formData.fssaiDoc.name : 'Upload PDF or JPG (Max 5MB)'}</span>
               </div>
               <div className="border border-dashed border-[#D4AF37]/40 rounded-2xl p-4 bg-[#F8F2E7]/20 text-center relative group">
-                <input type="file" onChange={(e) => handleFileChange(e, 'aadhaarDoc')} className="absolute inset-0 opacity-0 cursor-pointer w-full h-full" />
+                <input type="file" accept=".pdf,.jpg,.jpeg,.png" {...validationProps('aadhaarDoc')} onChange={(e) => handleFileChange(e, 'aadhaarDoc')} className="absolute inset-0 opacity-0 cursor-pointer w-full h-full" />
                 <Upload className="w-5 h-5 mx-auto text-[#002F24] mb-1" />
                 <p className="text-[10px] font-bold text-[#002F24]">Owner Aadhaar / ID</p>
                 <span className="text-[8px] text-gray-400">{formData.aadhaarDoc ? formData.aadhaarDoc.name : 'Upload PDF or JPG (Max 5MB)'}</span>
@@ -656,11 +718,11 @@ export default function Register() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-[9px] font-bold text-gray-500 mb-1">Account Holder Name <span className="font-normal lowercase text-gray-400">(optional)</span></label>
-                <input type="text" name="holderName" value={formData.holderName} onChange={handleTextChange} placeholder="Gopal Das" className="w-full bg-[#F8F2E7]/40 border border-[#D4AF37]/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#002F24]" />
+                <input type="text" name="holderName" {...validationProps('holderName')} value={formData.holderName} onChange={handleTextChange} placeholder="Gopal Das" className="w-full bg-[#F8F2E7]/40 border border-[#D4AF37]/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#002F24]" />
               </div>
               <div>
                 <label className="block text-[9px] font-bold text-gray-500 mb-1">Bank Name <span className="font-normal lowercase text-gray-400">(optional)</span></label>
-                <input type="text" name="bankName" value={formData.bankName} onChange={handleTextChange} placeholder="State Bank of India" className="w-full bg-[#F8F2E7]/40 border border-[#D4AF37]/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#002F24]" />
+                <input type="text" name="bankName" {...validationProps('bankName')} value={formData.bankName} onChange={handleTextChange} placeholder="State Bank of India" className="w-full bg-[#F8F2E7]/40 border border-[#D4AF37]/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#002F24]" />
               </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -669,7 +731,7 @@ export default function Register() {
                 <div className="relative">
                   <input
                     type={showAccNumber ? 'text' : 'password'}
-                    name="accountNumber"
+                    name="accountNumber" {...validationProps('accountNumber')}
                     value={formData.accountNumber}
                     onChange={handleTextChange}
                     placeholder="••••••••••••"
@@ -689,7 +751,7 @@ export default function Register() {
                 <div className="relative">
                   <input
                     type={showConfirmAccNumber ? 'text' : 'password'}
-                    name="confirmAccount"
+                    name="confirmAccount" {...validationProps('confirmAccount')}
                     value={formData.confirmAccount}
                     onChange={handleTextChange}
                     placeholder="••••••••••••"
@@ -724,11 +786,11 @@ export default function Register() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-[9px] font-bold text-gray-500 mb-1">IFSC Code <span className="font-normal lowercase text-gray-400">(optional)</span></label>
-                <input type="text" name="ifscCode" value={formData.ifscCode} onChange={handleTextChange} placeholder="SBIN0001234" className="w-full bg-[#F8F2E7]/40 border border-[#D4AF37]/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#002F24]" />
+                <input type="text" name="ifscCode" {...validationProps('ifscCode')} value={formData.ifscCode} onChange={handleTextChange} placeholder="SBIN0001234" className="w-full bg-[#F8F2E7]/40 border border-[#D4AF37]/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#002F24]" />
               </div>
               <div>
                 <label className="block text-[9px] font-bold text-gray-500 mb-1">Account Type <span className="font-normal lowercase text-gray-400">(optional)</span></label>
-                <select name="accountType" value={formData.accountType} onChange={handleTextChange} className="w-full bg-[#F8F2E7]/40 border border-[#D4AF37]/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#002F24]">
+                <select name="accountType" {...validationProps('accountType')} value={formData.accountType} onChange={handleTextChange} className="w-full bg-[#F8F2E7]/40 border border-[#D4AF37]/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#002F24]">
                   <option>Current</option>
                   <option>Savings</option>
                 </select>
@@ -768,7 +830,7 @@ export default function Register() {
         <div className="flex justify-between items-center mt-8 pt-4 border-t border-[#D4AF37]/10">
           <button
             type="button"
-            disabled={step === 1}
+            disabled={step === 1 || loading}
             onClick={handleBack}
             className="px-4 py-2.5 border border-[#D4AF37]/35 rounded-xl text-xs font-bold text-[#002F24] hover:bg-[#F8F2E7]/60 cursor-pointer disabled:opacity-30"
           >
@@ -778,7 +840,7 @@ export default function Register() {
           {step < 6 ? (
             <button
               type="button"
-              disabled={step === 1 && !isMobileValid}
+              disabled={loading}
               onClick={handleNext}
               className="px-4 py-2.5 bg-[#002F24] hover:bg-[#014D3A] text-white rounded-xl text-xs font-bold flex items-center gap-1 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
             >

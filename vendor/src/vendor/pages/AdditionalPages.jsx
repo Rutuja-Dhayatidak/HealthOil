@@ -1,5 +1,8 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
+import axios from 'axios'
+import { io } from 'socket.io-client'
+import { API_URL, API_ORIGIN } from '../../ApiServices/vendorAuthService'
 import toast from 'react-hot-toast'
 import { 
   Tag, 
@@ -150,15 +153,18 @@ export function Returns() {
   const fetchReturns = async () => {
     try {
       setLoading(true)
-      const res = await getVendorOrders({ status: 'Returned' })
+      const res = await getVendorOrders()
       if (res?.success && Array.isArray(res.orders)) {
-        const formatted = res.orders.map((o, idx) => ({
+        const returnOrders = res.orders.filter(o => o.status === 'Return Requested' || o.status === 'Returned')
+        const formatted = returnOrders.map((o) => ({
           id: `#RET-${String(o.orderId || o._id).slice(-4)}`,
           orderId: o.orderId || `#ORD-${String(o._id).slice(-6)}`,
           product: o.items?.map(i => `${i.productName} (${i.qty})`).join(', ') || 'Cold Pressed Oil',
-          reason: o.rejectionReason || o.notes || 'Customer Return Request',
+          reason: o.returnRequest?.reason || o.rejectionReason || o.notes || 'Customer Return Request',
           amount: `₹${o.totalAmount || 0}`,
-          date: o.createdAt ? new Date(o.createdAt).toLocaleDateString() : 'N/A',
+          date: o.returnRequest?.requestedAt
+            ? new Date(o.returnRequest.requestedAt).toLocaleDateString()
+            : (o.createdAt ? new Date(o.createdAt).toLocaleDateString() : 'N/A'),
           status: o.status || 'Returned'
         }))
         setReturnsList(formatted)
@@ -306,7 +312,7 @@ export function Reviews() {
       const vendorData = JSON.parse(vendorDataStr)
       const vendorId = vendorData.id || vendorData._id
       
-      const res = await fetch(`http://localhost:5006/api/reviews/vendor/${vendorId}`)
+      const res = await fetch(`${API_URL}/reviews/vendor/${vendorId}`)
       const data = await res.json()
       if (data.success) {
         setReviews(data.reviews)
@@ -320,10 +326,12 @@ export function Reviews() {
 
   const toggleFeature = async (reviewId, currentStatus) => {
     try {
-      const res = await fetch(`http://localhost:5006/api/reviews/${reviewId}/feature`, {
+      const token = localStorage.getItem('vendorToken')
+      const res = await fetch(`${API_URL}/reviews/${reviewId}/feature`, {
         method: 'PUT',
         headers: {
-          'Content-Type': 'application/json'
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {})
         },
         body: JSON.stringify({ isFeatured: !currentStatus })
       })
@@ -1086,75 +1094,124 @@ export function Reports() {
 export function Notifications() {
   const navigate = useNavigate()
   const [activeFilter, setActiveFilter] = useState('ALL')
-  const [notifications, setNotifications] = useState([
-    {
-      id: 'notif-1',
-      title: 'New Order Received',
-      desc: 'Order #PO-9840 was placed by Amit Sharma for Cold Pressed Groundnut Oil (5L). Please review and pack.',
-      time: '10 mins ago',
-      category: 'ORDERS',
-      isRead: false,
-      link: '/vendor/orders'
-    },
-    {
-      id: 'notif-2',
-      title: 'Low Stock Alert',
-      desc: 'Cold Pressed Sesame Oil (1L) has dropped below threshold limit (4 units remaining). Restock soon.',
-      time: '1 hr ago',
-      category: 'STOCK',
-      isRead: false,
-      link: '/vendor/inventory'
-    },
-    {
-      id: 'notif-3',
-      title: 'KYC Document Approved',
-      desc: 'Your business GST and FSSAI credentials have been verified by HealthOil compliance team.',
-      time: 'Yesterday',
-      category: 'KYC',
-      isRead: true,
-      link: '/vendor/kyc'
-    },
-    {
-      id: 'notif-4',
-      title: 'Payout Processed',
-      desc: 'Settlement #SET-4821 of ₹14,280 has been successfully credited to your bank account.',
-      time: '2 days ago',
-      category: 'FINANCE',
-      isRead: true,
-      link: '/vendor/settlements'
-    },
-    {
-      id: 'notif-5',
-      title: 'Customer Review Submitted',
-      desc: 'Priya Patel left a 5★ rating on Cold Pressed Coconut Oil: "Excellent quality and authentic aroma!"',
-      time: '3 days ago',
-      category: 'REVIEWS',
-      isRead: true,
-      link: '/vendor/reviews'
+  const [notifications, setNotifications] = useState([])
+  const [loading, setLoading] = useState(true)
+
+  const mapNotificationType = (type) => {
+    switch ((type || '').toLowerCase()) {
+      case 'orders':
+      case 'returns':
+        return 'ORDERS'
+      case 'approval':
+      case 'verification':
+        return 'KYC'
+      case 'stock':
+        return 'STOCK'
+      case 'finance':
+        return 'FINANCE'
+      case 'reviews':
+        return 'REVIEWS'
+      default:
+        return 'SYSTEM'
     }
-  ])
+  }
+
+  const fetchNotifications = useCallback(async () => {
+    try {
+      const token = localStorage.getItem('vendorToken')
+      if (!token) return
+      const res = await axios.get(`${API_URL}/vendors/notifications`, {
+        headers: { Authorization: `Bearer ${token}` }
+      })
+      if (res.data?.success && Array.isArray(res.data.notifications)) {
+        const mapped = res.data.notifications.map((n) => ({
+          id: n._id,
+          title: n.title,
+          desc: n.message,
+          time: n.createdAt ? new Date(n.createdAt).toLocaleString() : 'Just now',
+          category: mapNotificationType(n.type),
+          isRead: !n.unread,
+          link: n.link || '/vendor/orders'
+        }))
+        setNotifications(mapped)
+      }
+    } catch (err) {
+      console.error('Failed to load vendor notifications', err)
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    fetchNotifications()
+    const token = localStorage.getItem('vendorToken')
+    if (!token) return
+    try {
+      const payload = JSON.parse(atob(token.split('.')[1]))
+      const socket = io(API_ORIGIN || undefined, { auth: { token } })
+      socket.emit('joinVendorRoom', payload.id)
+      socket.on('new-order', () => {
+        fetchNotifications()
+      })
+      return () => socket.disconnect()
+    } catch {
+      return undefined
+    }
+  }, [fetchNotifications])
 
   const unreadCount = notifications.filter(n => !n.isRead).length
 
-  const markAllAsRead = () => {
-    setNotifications(prev => prev.map(n => ({ ...n, isRead: true })))
-    toast.success('All notifications marked as read')
+  const markAllAsRead = async () => {
+    try {
+      const token = localStorage.getItem('vendorToken')
+      await axios.patch(`${API_URL}/vendors/notifications/mark-all-read`, {}, {
+        headers: { Authorization: `Bearer ${token}` }
+      })
+      setNotifications(prev => prev.map(n => ({ ...n, isRead: true })))
+      toast.success('All notifications marked as read')
+    } catch {
+      toast.error('Failed to mark all as read')
+    }
   }
 
-  const markAsRead = (id) => {
+  const markAsRead = async (id) => {
     setNotifications(prev => prev.map(n => n.id === id ? { ...n, isRead: true } : n))
+    try {
+      const token = localStorage.getItem('vendorToken')
+      await axios.patch(`${API_URL}/vendors/notifications/${id}/read`, {}, {
+        headers: { Authorization: `Bearer ${token}` }
+      })
+    } catch {
+      // ignore background error
+    }
   }
 
-  const deleteNotification = (id, e) => {
+  const deleteNotification = async (id, e) => {
     e.stopPropagation()
-    setNotifications(prev => prev.filter(n => n.id !== id))
-    toast.success('Notification removed')
+    try {
+      const token = localStorage.getItem('vendorToken')
+      await axios.delete(`${API_URL}/vendors/notifications/${id}`, {
+        headers: { Authorization: `Bearer ${token}` }
+      })
+      setNotifications(prev => prev.filter(n => n.id !== id))
+      toast.success('Notification removed')
+    } catch {
+      toast.error('Failed to remove notification')
+    }
   }
 
-  const clearAll = () => {
+  const clearAll = async () => {
     if (notifications.length === 0) return
-    setNotifications([])
-    toast.success('Notification list cleared')
+    try {
+      const token = localStorage.getItem('vendorToken')
+      await axios.delete(`${API_URL}/vendors/notifications/clear-all`, {
+        headers: { Authorization: `Bearer ${token}` }
+      })
+      setNotifications([])
+      toast.success('Notification list cleared')
+    } catch {
+      toast.error('Failed to clear notifications')
+    }
   }
 
   const filteredNotifications = notifications.filter(n => {
@@ -1459,22 +1516,30 @@ export function Support() {
 
   const handleCreateTicket = (e) => {
     e.preventDefault()
-    if (!ticketForm.subject.trim()) {
+    const cleanSubject = ticketForm.subject.trim()
+    const cleanDescription = ticketForm.description.trim()
+    if (!cleanSubject) {
       return toast.error('Please enter a ticket subject.')
     }
-    if (!ticketForm.description.trim()) {
+    if (cleanSubject.length > 150) {
+      return toast.error('Ticket subject cannot exceed 150 characters.')
+    }
+    if (!cleanDescription) {
       return toast.error('Please describe your issue.')
+    }
+    if (cleanDescription.length > 2000) {
+      return toast.error('Description cannot exceed 2000 characters.')
     }
 
     const newTicket = {
       id: `#TKT-${Math.floor(1000 + Math.random() * 9000)}`,
-      subject: ticketForm.subject,
+      subject: cleanSubject,
       category: ticketForm.category,
       priority: ticketForm.priority,
       status: 'Open',
       createdAt: 'Just now',
       lastUpdate: 'Just now',
-      description: ticketForm.description
+      description: cleanDescription
     }
 
     setTickets([newTicket, ...tickets])

@@ -53,6 +53,10 @@ const vendorSchema = new mongoose.Schema({
       enum: ['PAN_CARD', 'GST_CERTIFICATE', 'BUSINESS_PROOF', 'OWNER_ID']
     },
     fileLocation: String,
+    cloudinaryPublicId: String,
+    cloudinaryResourceType: String,
+    cloudinaryFormat: String,
+    deliveryType: String,
     verificationStatus: {
       type: String,
       enum: ['PENDING', 'VERIFIED', 'REJECTED'],
@@ -99,6 +103,7 @@ const vendorSchema = new mongoose.Schema({
 
   submittedAt: Date,
   approvedAt: Date,
+  rejectionReason: String,
   suspendedAt: Date,
   lastLoginAt: Date,
 

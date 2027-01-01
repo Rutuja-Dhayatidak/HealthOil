@@ -1,0 +1,22 @@
+{
+  "original_audit_files_changed": [],
+  "unrelated_core_files_unchanged": {
+    "backend/controllers/orderController.js": true,
+    "backend/controllers/vendorProductController.js": true,
+    "backend/controllers/vendorOrderController.js": true,
+    "backend/controllers/vendorOfferController.js": true,
+    "backend/models/Order.js": true,
+    "backend/models/InventoryLedger.js": true,
+    "backend/models/Offer.js": true,
+    "vendor/src/vendor/pages/AdditionalPages.jsx": true
+  },
+  "real_env_files_unchanged": {
+    "admin/.env": true,
+    "backend/.env": true
+  },
+  "original_baseline_reports_preserved": true,
+  "external_concurrent_changes_preserved": [
+    "OilFrontend/package-lock.json",
+    "OilFrontend/package.json"
+  ]
+}

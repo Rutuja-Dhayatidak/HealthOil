@@ -1,0 +1,22 @@
+{
+    "applicationPorts":  [
+                             5006,
+                             5173,
+                             5174,
+                             5175
+                         ],
+    "remainingListeners":  [
+                               {
+                                   "LocalAddress":  "::1",
+                                   "LocalPort":  5173,
+                                   "OwningProcess":  11704
+                               },
+                               {
+                                   "LocalAddress":  "::",
+                                   "LocalPort":  5006,
+                                   "OwningProcess":  15924
+                               }
+                           ],
+    "auditServicesStopped":  false,
+    "checkedAtUtc":  "2026-12-31T04:49:54.3865343+00:00"
+}

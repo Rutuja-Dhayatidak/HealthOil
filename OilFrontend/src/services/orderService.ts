@@ -1,8 +1,25 @@
 import api from './api';
 
-export const createRazorpayOrderAPI = async (amount: number) => {
+export interface CreateRazorpayOrderPayload {
+  cartItems: Array<{
+    id?: string;
+    productId?: string;
+    _id?: string;
+    name?: string;
+    variant?: string;
+    qty: number;
+    price?: number;
+  }>;
+  deliveryAddress?: string;
+  couponCode?: string;
+  useCoins?: boolean;
+  useWallet?: boolean;
+}
+
+export const createRazorpayOrderAPI = async (payload: CreateRazorpayOrderPayload | number) => {
   try {
-    const response = await api.post('/orders/create-razorpay-order', { amount });
+    const body = typeof payload === 'number' ? { amount: payload } : payload;
+    const response = await api.post('/orders/create-razorpay-order', body);
     return response.data;
   } catch (error: any) {
     console.error('Error creating razorpay order:', error);

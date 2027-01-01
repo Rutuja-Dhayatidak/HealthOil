@@ -20,11 +20,14 @@ import {
   deleteAreaApi, 
   toggleAreaStatusApi 
 } from '../ApiServices/cityService'
+import ConfirmDeleteModal from './ConfirmDeleteModal'
 
 function AreaManagementModal({ isOpen, onClose, city, onCityUpdated }) {
   const [areas, setAreas] = useState([])
   const [searchQuery, setSearchQuery] = useState('')
   const [editingArea, setEditingArea] = useState(null)
+  const [deleteTarget, setDeleteTarget] = useState(null)
+  const [deleteLoading, setDeleteLoading] = useState(false)
   
   // Form states
   const [areaName, setAreaName] = useState('')
@@ -133,24 +136,29 @@ function AreaManagementModal({ isOpen, onClose, city, onCityUpdated }) {
     }
   }
 
-  const handleDeleteArea = async (area) => {
-    if (!window.confirm(`Are you sure you want to delete "${area.name}" from ${city.name}?`)) {
-      return
-    }
+  const handleDeleteArea = (area) => {
+    setDeleteTarget(area)
+  }
 
+  const handleConfirmDeleteArea = async () => {
+    if (!deleteTarget) return
+    setDeleteLoading(true)
     try {
-      const res = await deleteAreaApi(city._id, area._id)
+      const res = await deleteAreaApi(city._id, deleteTarget._id)
       if (res?.success) {
-        toast.success(`Area "${area.name}" deleted`)
+        toast.success(`Area "${deleteTarget.name}" deleted`)
         setAreas(res.city.areas || [])
         onCityUpdated && onCityUpdated(res.city)
-        if (editingArea && editingArea._id === area._id) {
+        if (editingArea && editingArea._id === deleteTarget._id) {
           resetForm()
         }
+        setDeleteTarget(null)
       }
     } catch (err) {
       console.error('Error deleting area:', err)
       toast.error(err.message || 'Failed to delete area')
+    } finally {
+      setDeleteLoading(false)
     }
   }
 
@@ -484,6 +492,16 @@ function AreaManagementModal({ isOpen, onClose, city, onCityUpdated }) {
         </div>
 
       </div>
+
+      <ConfirmDeleteModal
+        isOpen={Boolean(deleteTarget)}
+        title="Delete Area"
+        itemName={deleteTarget?.name}
+        message={`Are you sure you want to delete "${deleteTarget?.name || 'this area'}" from ${city?.name || 'this city'}?`}
+        loading={deleteLoading}
+        onCancel={() => setDeleteTarget(null)}
+        onConfirm={handleConfirmDeleteArea}
+      />
     </div>
   )
 }

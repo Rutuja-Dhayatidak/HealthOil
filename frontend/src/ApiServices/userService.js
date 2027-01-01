@@ -18,5 +18,14 @@ export const userService = {
   },
   getUserProfile: async () => {
     return await api.get('/auth/me');
+  },
+  updateUserProfile: async (profileData) => {
+    return await api.put('/auth/me', profileData);
+  },
+  saveUserAddress: async (addressData) => {
+    return await api.post('/auth/addresses', addressData);
+  },
+  deleteUserAddress: async (addressId) => {
+    return await api.delete(`/auth/addresses/${encodeURIComponent(addressId)}`);
   }
 };

@@ -1,4 +1,27 @@
 const Cart = require('../models/Cart');
+const { validateNumber, validatePlainText } = require('../utils/validators');
+
+function normalizeCartItem(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const id = String(raw.id || raw.productId || raw._id || '').trim();
+  if (!id) return null;
+  const qtyRes = validateNumber(raw.qty ?? raw.quantity ?? 1, 'Quantity', { required: true, integer: true, min: 1, max: 100 });
+  if (!qtyRes.ok) return null;
+  const priceRes = validateNumber(raw.price ?? 0, 'Price', { required: false, min: 0, max: 1000000 });
+  if (!priceRes.ok) return null;
+  const nameRes = validatePlainText(String(raw.name || raw.productName || 'Pure Oil'), 'Product name', { required: false, max: 150 });
+  const brandRes = validatePlainText(String(raw.brand || raw.brandName || raw.storeName || 'HealthOil'), 'Brand', { required: false, max: 100 });
+  const variantRes = validatePlainText(String(raw.variant || raw.size || 'Standard'), 'Variant', { required: false, max: 60 });
+  return {
+    id,
+    name: nameRes.ok && nameRes.value ? nameRes.value : 'Pure Oil',
+    brand: brandRes.ok && brandRes.value ? brandRes.value : 'HealthOil',
+    variant: variantRes.ok && variantRes.value ? variantRes.value : 'Standard',
+    price: priceRes.value ?? 0,
+    qty: qtyRes.value,
+    image: typeof raw.image === 'string' ? raw.image : ''
+  };
+}
 
 // Get current user's cart
 exports.getCart = async (req, res) => {
@@ -21,7 +44,10 @@ exports.getCart = async (req, res) => {
 exports.addToCart = async (req, res) => {
   try {
     const userId = req.user.id;
-    const newItem = req.body; // { id, name, brand, variant, price, qty, image }
+    const newItem = normalizeCartItem(req.body);
+    if (!newItem) {
+      return res.status(400).json({ success: false, message: 'Invalid cart item' });
+    }
     
     let cart = await Cart.findOne({ user: userId });
     if (!cart) {
@@ -33,7 +59,7 @@ exports.addToCart = async (req, res) => {
     );
     
     if (existingItemIndex > -1) {
-      cart.items[existingItemIndex].qty += (newItem.qty || 1);
+      cart.items[existingItemIndex].qty = Math.max(1, (Number(cart.items[existingItemIndex].qty) || 0) + newItem.qty);
     } else {
       cart.items.push(newItem);
     }
@@ -51,6 +77,10 @@ exports.updateCartItem = async (req, res) => {
   try {
     const userId = req.user.id;
     const { id, variant, amount } = req.body;
+    const amountRes = validateNumber(amount, 'Amount', { required: true, integer: true, min: -100, max: 100 });
+    if (!amountRes.ok || typeof id !== 'string' || !id.trim()) {
+      return res.status(400).json({ success: false, message: 'Valid item id and integer quantity delta are required' });
+    }
     
     const cart = await Cart.findOne({ user: userId });
     if (!cart) {
@@ -58,17 +88,12 @@ exports.updateCartItem = async (req, res) => {
     }
     
     const itemIndex = cart.items.findIndex(
-      item => item.id === id && item.variant === variant
+      item => item.id === id.trim() && item.variant === (typeof variant === 'string' ? variant : '')
     );
     
     if (itemIndex > -1) {
-      const newQty = cart.items[itemIndex].qty + amount;
-      if (newQty > 0) {
-        cart.items[itemIndex].qty = newQty;
-      } else {
-        // If qty goes to 0 or below, we can either keep it at 1 or remove it. We'll keep it at 1 to match frontend Math.max(1, ...)
-        cart.items[itemIndex].qty = 1;
-      }
+      const newQty = Math.min(100, cart.items[itemIndex].qty + amountRes.value);
+      cart.items[itemIndex].qty = newQty > 0 ? newQty : 1;
       await cart.save();
     }
     
@@ -112,13 +137,15 @@ exports.mergeCart = async (req, res) => {
     }
     
     if (guestItems && Array.isArray(guestItems) && guestItems.length > 0) {
-      for (const guestItem of guestItems) {
+      for (const rawGuestItem of guestItems) {
+        const guestItem = normalizeCartItem(rawGuestItem);
+        if (!guestItem) continue;
         const existingItemIndex = cart.items.findIndex(
           item => item.id === guestItem.id && item.variant === guestItem.variant
         );
         
         if (existingItemIndex > -1) {
-          cart.items[existingItemIndex].qty += (guestItem.qty || 1);
+          cart.items[existingItemIndex].qty = Math.max(1, (Number(cart.items[existingItemIndex].qty) || 0) + guestItem.qty);
         } else {
           cart.items.push(guestItem);
         }

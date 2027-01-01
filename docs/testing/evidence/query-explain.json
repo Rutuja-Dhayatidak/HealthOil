@@ -1,0 +1,366 @@
+{
+  "VendorProduct": {
+    "explainVersion": "1",
+    "queryPlanner": {
+      "namespace": "healthoil_audit_1798691757627.vendorproducts",
+      "indexFilterSet": false,
+      "parsedQuery": {
+        "status": {
+          "$eq": "ACTIVE"
+        }
+      },
+      "queryHash": "BD7E3118",
+      "planCacheKey": "BD7E3118",
+      "maxIndexedOrSolutionsReached": false,
+      "maxIndexedAndSolutionsReached": false,
+      "maxScansToExplodeReached": false,
+      "winningPlan": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "status": {
+            "$eq": "ACTIVE"
+          }
+        },
+        "direction": "forward"
+      },
+      "rejectedPlans": []
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 2,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 3,
+      "executionStages": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "status": {
+            "$eq": "ACTIVE"
+          }
+        },
+        "nReturned": 2,
+        "executionTimeMillisEstimate": 0,
+        "works": 4,
+        "advanced": 2,
+        "needTime": 1,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "direction": "forward",
+        "docsExamined": 3
+      },
+      "allPlansExecution": []
+    },
+    "command": {
+      "find": "vendorproducts",
+      "filter": {
+        "status": "ACTIVE"
+      },
+      "$db": "healthoil_audit_1798691757627"
+    },
+    "serverInfo": {
+      "host": "Dadu",
+      "port": 63039,
+      "version": "7.0.14",
+      "gitVersion": "ce59cfc6a3c5e5c067dca0d30697edd68d4f5188"
+    },
+    "serverParameters": {
+      "internalQueryFacetBufferSizeBytes": 104857600,
+      "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+      "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+      "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+      "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+      "internalQueryProhibitBlockingMergeOnMongoS": 0,
+      "internalQueryMaxAddToSetBytes": 104857600,
+      "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+      "internalQueryFrameworkControl": "trySbeRestricted"
+    },
+    "ok": 1,
+    "$clusterTime": {
+      "clusterTime": {
+        "$timestamp": "7725323053583826953"
+      },
+      "signature": {
+        "hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+        "keyId": 0
+      }
+    },
+    "operationTime": {
+      "$timestamp": "7725323053583826953"
+    }
+  },
+  "Order": {
+    "explainVersion": "1",
+    "queryPlanner": {
+      "namespace": "healthoil_audit_1798691757627.orders",
+      "indexFilterSet": false,
+      "parsedQuery": {
+        "user": {
+          "$eq": "6b35dbae5f6c41429380cc92"
+        }
+      },
+      "queryHash": "83D02BB6",
+      "planCacheKey": "83D02BB6",
+      "maxIndexedOrSolutionsReached": false,
+      "maxIndexedAndSolutionsReached": false,
+      "maxScansToExplodeReached": false,
+      "winningPlan": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "user": {
+            "$eq": "6b35dbae5f6c41429380cc92"
+          }
+        },
+        "direction": "forward"
+      },
+      "rejectedPlans": []
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 9,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 9,
+      "executionStages": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "user": {
+            "$eq": "6b35dbae5f6c41429380cc92"
+          }
+        },
+        "nReturned": 9,
+        "executionTimeMillisEstimate": 0,
+        "works": 10,
+        "advanced": 9,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "direction": "forward",
+        "docsExamined": 9
+      },
+      "allPlansExecution": []
+    },
+    "command": {
+      "find": "orders",
+      "filter": {
+        "user": "6b35dbae5f6c41429380cc92"
+      },
+      "$db": "healthoil_audit_1798691757627"
+    },
+    "serverInfo": {
+      "host": "Dadu",
+      "port": 63039,
+      "version": "7.0.14",
+      "gitVersion": "ce59cfc6a3c5e5c067dca0d30697edd68d4f5188"
+    },
+    "serverParameters": {
+      "internalQueryFacetBufferSizeBytes": 104857600,
+      "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+      "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+      "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+      "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+      "internalQueryProhibitBlockingMergeOnMongoS": 0,
+      "internalQueryMaxAddToSetBytes": 104857600,
+      "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+      "internalQueryFrameworkControl": "trySbeRestricted"
+    },
+    "ok": 1,
+    "$clusterTime": {
+      "clusterTime": {
+        "$timestamp": "7725323053583826953"
+      },
+      "signature": {
+        "hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+        "keyId": 0
+      }
+    },
+    "operationTime": {
+      "$timestamp": "7725323053583826953"
+    }
+  },
+  "Review": {
+    "explainVersion": "1",
+    "queryPlanner": {
+      "namespace": "healthoil_audit_1798691757627.reviews",
+      "indexFilterSet": false,
+      "parsedQuery": {
+        "vendor": {
+          "$eq": "6b35dbae5f6c41429380cc94"
+        }
+      },
+      "queryHash": "3EF1EB0D",
+      "planCacheKey": "3EF1EB0D",
+      "maxIndexedOrSolutionsReached": false,
+      "maxIndexedAndSolutionsReached": false,
+      "maxScansToExplodeReached": false,
+      "winningPlan": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "vendor": {
+            "$eq": "6b35dbae5f6c41429380cc94"
+          }
+        },
+        "direction": "forward"
+      },
+      "rejectedPlans": []
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 1,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 1,
+      "executionStages": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "vendor": {
+            "$eq": "6b35dbae5f6c41429380cc94"
+          }
+        },
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 0,
+        "works": 2,
+        "advanced": 1,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "direction": "forward",
+        "docsExamined": 1
+      },
+      "allPlansExecution": []
+    },
+    "command": {
+      "find": "reviews",
+      "filter": {
+        "vendor": "6b35dbae5f6c41429380cc94"
+      },
+      "$db": "healthoil_audit_1798691757627"
+    },
+    "serverInfo": {
+      "host": "Dadu",
+      "port": 63039,
+      "version": "7.0.14",
+      "gitVersion": "ce59cfc6a3c5e5c067dca0d30697edd68d4f5188"
+    },
+    "serverParameters": {
+      "internalQueryFacetBufferSizeBytes": 104857600,
+      "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+      "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+      "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+      "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+      "internalQueryProhibitBlockingMergeOnMongoS": 0,
+      "internalQueryMaxAddToSetBytes": 104857600,
+      "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+      "internalQueryFrameworkControl": "trySbeRestricted"
+    },
+    "ok": 1,
+    "$clusterTime": {
+      "clusterTime": {
+        "$timestamp": "7725323053583826953"
+      },
+      "signature": {
+        "hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+        "keyId": 0
+      }
+    },
+    "operationTime": {
+      "$timestamp": "7725323053583826953"
+    }
+  },
+  "InventoryLedger": {
+    "explainVersion": "1",
+    "queryPlanner": {
+      "namespace": "healthoil_audit_1798691757627.inventoryledgers",
+      "indexFilterSet": false,
+      "parsedQuery": {
+        "vendorId": {
+          "$eq": "6b35dbae5f6c41429380cc94"
+        }
+      },
+      "queryHash": "033F395E",
+      "planCacheKey": "033F395E",
+      "maxIndexedOrSolutionsReached": false,
+      "maxIndexedAndSolutionsReached": false,
+      "maxScansToExplodeReached": false,
+      "winningPlan": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "vendorId": {
+            "$eq": "6b35dbae5f6c41429380cc94"
+          }
+        },
+        "direction": "forward"
+      },
+      "rejectedPlans": []
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 18,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 18,
+      "executionStages": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "vendorId": {
+            "$eq": "6b35dbae5f6c41429380cc94"
+          }
+        },
+        "nReturned": 18,
+        "executionTimeMillisEstimate": 0,
+        "works": 19,
+        "advanced": 18,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "direction": "forward",
+        "docsExamined": 18
+      },
+      "allPlansExecution": []
+    },
+    "command": {
+      "find": "inventoryledgers",
+      "filter": {
+        "vendorId": "6b35dbae5f6c41429380cc94"
+      },
+      "$db": "healthoil_audit_1798691757627"
+    },
+    "serverInfo": {
+      "host": "Dadu",
+      "port": 63039,
+      "version": "7.0.14",
+      "gitVersion": "ce59cfc6a3c5e5c067dca0d30697edd68d4f5188"
+    },
+    "serverParameters": {
+      "internalQueryFacetBufferSizeBytes": 104857600,
+      "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+      "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+      "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+      "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+      "internalQueryProhibitBlockingMergeOnMongoS": 0,
+      "internalQueryMaxAddToSetBytes": 104857600,
+      "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+      "internalQueryFrameworkControl": "trySbeRestricted"
+    },
+    "ok": 1,
+    "$clusterTime": {
+      "clusterTime": {
+        "$timestamp": "7725323053583826953"
+      },
+      "signature": {
+        "hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+        "keyId": 0
+      }
+    },
+    "operationTime": {
+      "$timestamp": "7725323053583826953"
+    }
+  }
+}

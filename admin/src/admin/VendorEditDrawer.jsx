@@ -92,7 +92,7 @@ export default function VendorEditDrawer({ isOpen, onClose, vendor }) {
 
       <div
         ref={drawerRef}
-        className="fixed top-0 right-0 h-full w-[520px] bg-white shadow-[-8px_0_40px_rgba(0,0,0,0.12)] z-[120] flex flex-col translate-x-full"
+        className="fixed top-0 right-0 h-full w-full max-w-[520px] bg-white shadow-[-8px_0_40px_rgba(0,0,0,0.12)] z-[120] flex flex-col translate-x-full"
         style={{ borderLeft: '1px solid #e5e7eb' }}
       >
         {/* Header */}

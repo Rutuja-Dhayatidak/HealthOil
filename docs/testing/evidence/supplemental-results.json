@@ -1,0 +1,3452 @@
+[
+  {
+    "id": "SUP-ADMIN-ROLE-0",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied GET /api/admin/stats",
+    "source": "backend/routes/adminRoutes.js:53",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "GET",
+        "url": "/api/admin/stats",
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "/api/admin/stats",
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-1",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied GET /api/admin/users",
+    "source": "backend/routes/adminRoutes.js:54",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "GET",
+        "url": "/api/admin/users",
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "/api/admin/users",
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-2",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied POST /api/admin/users",
+    "source": "backend/routes/adminRoutes.js:55",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "POST",
+        "url": "/api/admin/users",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/admin/users",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-3",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied PUT /api/admin/users/:id",
+    "source": "backend/routes/adminRoutes.js:56",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "PUT",
+        "url": "/api/admin/users/000000000000000000000001",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "PUT",
+          "url": "/api/admin/users/000000000000000000000001",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-4",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied DELETE /api/admin/users/:id",
+    "source": "backend/routes/adminRoutes.js:57",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "DELETE",
+        "url": "/api/admin/users/000000000000000000000001",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "DELETE",
+          "url": "/api/admin/users/000000000000000000000001",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-5",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied PUT /api/admin/users/:id/suspend",
+    "source": "backend/routes/adminRoutes.js:58",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "PUT",
+        "url": "/api/admin/users/000000000000000000000001/suspend",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "PUT",
+          "url": "/api/admin/users/000000000000000000000001/suspend",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-6",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied GET /api/admin/vendors",
+    "source": "backend/routes/adminRoutes.js:60",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "GET",
+        "url": "/api/admin/vendors",
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "/api/admin/vendors",
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-7",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied GET /api/admin/vendors/export-excel",
+    "source": "backend/routes/adminRoutes.js:61",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "GET",
+        "url": "/api/admin/vendors/export-excel",
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "/api/admin/vendors/export-excel",
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-8",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied GET /api/admin/vendors/pending",
+    "source": "backend/routes/adminRoutes.js:62",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "GET",
+        "url": "/api/admin/vendors/pending",
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "/api/admin/vendors/pending",
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-9",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied GET /api/admin/vendors/approved",
+    "source": "backend/routes/adminRoutes.js:63",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "GET",
+        "url": "/api/admin/vendors/approved",
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "/api/admin/vendors/approved",
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-10",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied PATCH /api/admin/vendors/:id/approve",
+    "source": "backend/routes/adminRoutes.js:64",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "PATCH",
+        "url": "/api/admin/vendors/000000000000000000000001/approve",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "PATCH",
+          "url": "/api/admin/vendors/000000000000000000000001/approve",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-11",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied PATCH /api/admin/vendors/:id/reject",
+    "source": "backend/routes/adminRoutes.js:65",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "PATCH",
+        "url": "/api/admin/vendors/000000000000000000000001/reject",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "PATCH",
+          "url": "/api/admin/vendors/000000000000000000000001/reject",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-12",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied PUT /api/admin/vendors/:id/suspend",
+    "source": "backend/routes/adminRoutes.js:66",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "PUT",
+        "url": "/api/admin/vendors/000000000000000000000001/suspend",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "PUT",
+          "url": "/api/admin/vendors/000000000000000000000001/suspend",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-13",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied POST /api/admin/vendors/:id/communication",
+    "source": "backend/routes/adminRoutes.js:67",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "POST",
+        "url": "/api/admin/vendors/000000000000000000000001/communication",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/admin/vendors/000000000000000000000001/communication",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-14",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied PUT /api/admin/vendors/:id",
+    "source": "backend/routes/adminRoutes.js:68",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "PUT",
+        "url": "/api/admin/vendors/000000000000000000000001",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "PUT",
+          "url": "/api/admin/vendors/000000000000000000000001",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-15",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied DELETE /api/admin/vendors/:id",
+    "source": "backend/routes/adminRoutes.js:69",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "DELETE",
+        "url": "/api/admin/vendors/000000000000000000000001",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "DELETE",
+          "url": "/api/admin/vendors/000000000000000000000001",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-16",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied GET /api/admin/products",
+    "source": "backend/routes/adminRoutes.js:71",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "GET",
+        "url": "/api/admin/products",
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "/api/admin/products",
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-17",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied PATCH /api/admin/products/:id/approve",
+    "source": "backend/routes/adminRoutes.js:72",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "PATCH",
+        "url": "/api/admin/products/000000000000000000000001/approve",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "PATCH",
+          "url": "/api/admin/products/000000000000000000000001/approve",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-18",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied PATCH /api/admin/products/:id/reject",
+    "source": "backend/routes/adminRoutes.js:73",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "PATCH",
+        "url": "/api/admin/products/000000000000000000000001/reject",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "PATCH",
+          "url": "/api/admin/products/000000000000000000000001/reject",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-19",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied PUT /api/admin/products/:id",
+    "source": "backend/routes/adminRoutes.js:74",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "PUT",
+        "url": "/api/admin/products/000000000000000000000001",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "PUT",
+          "url": "/api/admin/products/000000000000000000000001",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-20",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied DELETE /api/admin/products/:id",
+    "source": "backend/routes/adminRoutes.js:75",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "DELETE",
+        "url": "/api/admin/products/000000000000000000000001",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "DELETE",
+          "url": "/api/admin/products/000000000000000000000001",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-21",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied GET /api/admin/orders",
+    "source": "backend/routes/adminRoutes.js:77",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "GET",
+        "url": "/api/admin/orders",
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "/api/admin/orders",
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-22",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied PUT /api/admin/orders/:id/status",
+    "source": "backend/routes/adminRoutes.js:78",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "PUT",
+        "url": "/api/admin/orders/000000000000000000000001/status",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "PUT",
+          "url": "/api/admin/orders/000000000000000000000001/status",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-23",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied PUT /api/admin/orders/:id/return",
+    "source": "backend/routes/adminRoutes.js:79",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "PUT",
+        "url": "/api/admin/orders/000000000000000000000001/return",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "PUT",
+          "url": "/api/admin/orders/000000000000000000000001/return",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-24",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied DELETE /api/admin/orders/:id",
+    "source": "backend/routes/adminRoutes.js:80",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "DELETE",
+        "url": "/api/admin/orders/000000000000000000000001",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "DELETE",
+          "url": "/api/admin/orders/000000000000000000000001",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-25",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied GET /api/admin/payments",
+    "source": "backend/routes/adminRoutes.js:81",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "GET",
+        "url": "/api/admin/payments",
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "/api/admin/payments",
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-26",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied GET /api/admin/notifications",
+    "source": "backend/routes/adminRoutes.js:84",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "GET",
+        "url": "/api/admin/notifications",
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "/api/admin/notifications",
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-27",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied PATCH /api/admin/notifications/mark-all-read",
+    "source": "backend/routes/adminRoutes.js:85",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "PATCH",
+        "url": "/api/admin/notifications/mark-all-read",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "PATCH",
+          "url": "/api/admin/notifications/mark-all-read",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-28",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied PATCH /api/admin/notifications/:id/read",
+    "source": "backend/routes/adminRoutes.js:86",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "PATCH",
+        "url": "/api/admin/notifications/000000000000000000000001/read",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "PATCH",
+          "url": "/api/admin/notifications/000000000000000000000001/read",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-29",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied DELETE /api/admin/notifications/:id",
+    "source": "backend/routes/adminRoutes.js:87",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "DELETE",
+        "url": "/api/admin/notifications/000000000000000000000001",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "DELETE",
+          "url": "/api/admin/notifications/000000000000000000000001",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-30",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied DELETE /api/admin/notifications",
+    "source": "backend/routes/adminRoutes.js:88",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "DELETE",
+        "url": "/api/admin/notifications",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "DELETE",
+          "url": "/api/admin/notifications",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-31",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied GET /api/admin/contacts",
+    "source": "backend/routes/adminRoutes.js:91",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "GET",
+        "url": "/api/admin/contacts",
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "/api/admin/contacts",
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-32",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied PATCH /api/admin/contacts/:id",
+    "source": "backend/routes/adminRoutes.js:92",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "PATCH",
+        "url": "/api/admin/contacts/000000000000000000000001",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "PATCH",
+          "url": "/api/admin/contacts/000000000000000000000001",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-33",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied DELETE /api/admin/contacts/:id",
+    "source": "backend/routes/adminRoutes.js:93",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "DELETE",
+        "url": "/api/admin/contacts/000000000000000000000001",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "DELETE",
+          "url": "/api/admin/contacts/000000000000000000000001",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-34",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied GET /api/admin/cities",
+    "source": "backend/routes/cityRoutes.js:48",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "GET",
+        "url": "/api/admin/cities",
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "/api/admin/cities",
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-35",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied GET /api/admin/cities/vendor-distribution",
+    "source": "backend/routes/cityRoutes.js:49",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "GET",
+        "url": "/api/admin/cities/vendor-distribution",
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "/api/admin/cities/vendor-distribution",
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-36",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied POST /api/admin/cities",
+    "source": "backend/routes/cityRoutes.js:50",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "POST",
+        "url": "/api/admin/cities",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/admin/cities",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-37",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied PUT /api/admin/cities/:id",
+    "source": "backend/routes/cityRoutes.js:51",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "PUT",
+        "url": "/api/admin/cities/000000000000000000000001",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "PUT",
+          "url": "/api/admin/cities/000000000000000000000001",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-38",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied DELETE /api/admin/cities/:id",
+    "source": "backend/routes/cityRoutes.js:52",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "DELETE",
+        "url": "/api/admin/cities/000000000000000000000001",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "DELETE",
+          "url": "/api/admin/cities/000000000000000000000001",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-39",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied PATCH /api/admin/cities/:id/toggle",
+    "source": "backend/routes/cityRoutes.js:53",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "PATCH",
+        "url": "/api/admin/cities/000000000000000000000001/toggle",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "PATCH",
+          "url": "/api/admin/cities/000000000000000000000001/toggle",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-40",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied POST /api/admin/cities/:cityId/areas",
+    "source": "backend/routes/cityRoutes.js:56",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "POST",
+        "url": "/api/admin/cities/000000000000000000000001/areas",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/admin/cities/000000000000000000000001/areas",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-41",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied PUT /api/admin/cities/:cityId/areas/:areaId",
+    "source": "backend/routes/cityRoutes.js:57",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "PUT",
+        "url": "/api/admin/cities/000000000000000000000001/areas/000000000000000000000001",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "PUT",
+          "url": "/api/admin/cities/000000000000000000000001/areas/000000000000000000000001",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-42",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied DELETE /api/admin/cities/:cityId/areas/:areaId",
+    "source": "backend/routes/cityRoutes.js:58",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "DELETE",
+        "url": "/api/admin/cities/000000000000000000000001/areas/000000000000000000000001",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "DELETE",
+          "url": "/api/admin/cities/000000000000000000000001/areas/000000000000000000000001",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-43",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied PATCH /api/admin/cities/:cityId/areas/:areaId/toggle",
+    "source": "backend/routes/cityRoutes.js:59",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "PATCH",
+        "url": "/api/admin/cities/000000000000000000000001/areas/000000000000000000000001/toggle",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "PATCH",
+          "url": "/api/admin/cities/000000000000000000000001/areas/000000000000000000000001/toggle",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-44",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied GET /api/admin/right-sidebar-news/resources",
+    "source": "backend/routes/rightSidebarNewsRoutes.js:21",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "GET",
+        "url": "/api/admin/right-sidebar-news/resources",
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "/api/admin/right-sidebar-news/resources",
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-45",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied PUT /api/admin/right-sidebar-news/settings",
+    "source": "backend/routes/rightSidebarNewsRoutes.js:24",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "PUT",
+        "url": "/api/admin/right-sidebar-news/settings",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "PUT",
+          "url": "/api/admin/right-sidebar-news/settings",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-46",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied PUT /api/admin/right-sidebar-news/reorder",
+    "source": "backend/routes/rightSidebarNewsRoutes.js:27",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "PUT",
+        "url": "/api/admin/right-sidebar-news/reorder",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "PUT",
+          "url": "/api/admin/right-sidebar-news/reorder",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-47",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied GET /api/admin/right-sidebar-news",
+    "source": "backend/routes/rightSidebarNewsRoutes.js:30",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "GET",
+        "url": "/api/admin/right-sidebar-news",
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "/api/admin/right-sidebar-news",
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-48",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied POST /api/admin/right-sidebar-news",
+    "source": "backend/routes/rightSidebarNewsRoutes.js:33",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "POST",
+        "url": "/api/admin/right-sidebar-news",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/admin/right-sidebar-news",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-49",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied GET /api/admin/right-sidebar-news/:id",
+    "source": "backend/routes/rightSidebarNewsRoutes.js:36",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "GET",
+        "url": "/api/admin/right-sidebar-news/000000000000000000000001",
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "/api/admin/right-sidebar-news/000000000000000000000001",
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-50",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied PUT /api/admin/right-sidebar-news/:id",
+    "source": "backend/routes/rightSidebarNewsRoutes.js:39",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "PUT",
+        "url": "/api/admin/right-sidebar-news/000000000000000000000001",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "PUT",
+          "url": "/api/admin/right-sidebar-news/000000000000000000000001",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-51",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied PATCH /api/admin/right-sidebar-news/:id/status",
+    "source": "backend/routes/rightSidebarNewsRoutes.js:42",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "PATCH",
+        "url": "/api/admin/right-sidebar-news/000000000000000000000001/status",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "PATCH",
+          "url": "/api/admin/right-sidebar-news/000000000000000000000001/status",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-52",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied DELETE /api/admin/right-sidebar-news/:id",
+    "source": "backend/routes/rightSidebarNewsRoutes.js:45",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "DELETE",
+        "url": "/api/admin/right-sidebar-news/000000000000000000000001",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "DELETE",
+          "url": "/api/admin/right-sidebar-news/000000000000000000000001",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-53",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied GET /api/cities",
+    "source": "backend/routes/cityRoutes.js:48",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "GET",
+        "url": "/api/cities",
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "/api/cities",
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-54",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied GET /api/cities/vendor-distribution",
+    "source": "backend/routes/cityRoutes.js:49",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "GET",
+        "url": "/api/cities/vendor-distribution",
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "/api/cities/vendor-distribution",
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-55",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied POST /api/cities",
+    "source": "backend/routes/cityRoutes.js:50",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "POST",
+        "url": "/api/cities",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/cities",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-56",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied PUT /api/cities/:id",
+    "source": "backend/routes/cityRoutes.js:51",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "PUT",
+        "url": "/api/cities/000000000000000000000001",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "PUT",
+          "url": "/api/cities/000000000000000000000001",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-57",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied DELETE /api/cities/:id",
+    "source": "backend/routes/cityRoutes.js:52",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "DELETE",
+        "url": "/api/cities/000000000000000000000001",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "DELETE",
+          "url": "/api/cities/000000000000000000000001",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-58",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied PATCH /api/cities/:id/toggle",
+    "source": "backend/routes/cityRoutes.js:53",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "PATCH",
+        "url": "/api/cities/000000000000000000000001/toggle",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "PATCH",
+          "url": "/api/cities/000000000000000000000001/toggle",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-59",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied POST /api/cities/:cityId/areas",
+    "source": "backend/routes/cityRoutes.js:56",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "POST",
+        "url": "/api/cities/000000000000000000000001/areas",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/cities/000000000000000000000001/areas",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-60",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied PUT /api/cities/:cityId/areas/:areaId",
+    "source": "backend/routes/cityRoutes.js:57",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "PUT",
+        "url": "/api/cities/000000000000000000000001/areas/000000000000000000000001",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "PUT",
+          "url": "/api/cities/000000000000000000000001/areas/000000000000000000000001",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-61",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied DELETE /api/cities/:cityId/areas/:areaId",
+    "source": "backend/routes/cityRoutes.js:58",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "DELETE",
+        "url": "/api/cities/000000000000000000000001/areas/000000000000000000000001",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "DELETE",
+          "url": "/api/cities/000000000000000000000001/areas/000000000000000000000001",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADMIN-ROLE-62",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Customer denied PATCH /api/cities/:cityId/areas/:areaId/toggle",
+    "source": "backend/routes/cityRoutes.js:59",
+    "expected": "401 or 403",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "PATCH",
+        "url": "/api/cities/000000000000000000000001/areas/000000000000000000000001/toggle",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 401
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "PATCH",
+          "url": "/api/cities/000000000000000000000001/areas/000000000000000000000001/toggle",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 401,
+        "response": {
+          "success": false,
+          "message": "Admin account not found"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-ADDRESS",
+    "application": "frontend",
+    "module": "supplemental",
+    "feature": "Address add update and persistence",
+    "source": "backend/controllers/authController.js",
+    "expected": "Saved address survives profile read",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "POST",
+        "url": "/api/auth/addresses",
+        "body": {
+          "id": "audit-address",
+          "name": "Audit Customer",
+          "phone": "9000000001",
+          "addressText": "Synthetic Test Address, Pune 411001",
+          "pincode": "411001",
+          "isPrimary": true,
+          "lat": 18.52,
+          "lng": 73.85
+        },
+        "authenticated": true
+      },
+      {
+        "method": "GET",
+        "url": "/api/auth/me",
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 200
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/auth/addresses",
+          "body": {
+            "id": "audit-address",
+            "name": "Audit Customer",
+            "phone": "9000000001",
+            "addressText": "Synthetic Test Address, Pune 411001",
+            "pincode": "411001",
+            "isPrimary": true,
+            "lat": 18.52,
+            "lng": 73.85
+          },
+          "authenticated": true
+        },
+        "status": 200,
+        "response": {
+          "success": true,
+          "address": {
+            "id": "audit-address",
+            "label": "Home",
+            "name": "Audit Customer",
+            "phone": "9000000001",
+            "alternatePhone": "",
+            "houseNo": "",
+            "roadArea": "",
+            "landmark": "",
+            "city": "",
+            "state": "",
+            "pincode": "411001",
+            "addressText": "Synthetic Test Address, Pune 411001",
+            "line1": "Synthetic Test Address, Pune 411001",
+            "line2": "411001",
+            "lat": 18.52,
+            "lng": 73.85,
+            "isPrimary": true
+          },
+          "savedAddresses": [
+            {
+              "id": "audit-address",
+              "label": "Home",
+              "name": "Audit Customer",
+              "phone": "9000000001",
+              "alternatePhone": "",
+              "houseNo": "",
+              "roadArea": "",
+              "landmark": "",
+              "city": "",
+              "state": "",
+              "pincode": "411001",
+              "addressText": "Synthetic Test Address, Pune 411001",
+              "line1": "Synthetic Test Address, Pune 411001",
+              "line2": "411001",
+              "lat": 18.52,
+              "lng": 73.85,
+              "isPrimary": true
+            }
+          ]
+        }
+      },
+      {
+        "request": {
+          "method": "GET",
+          "url": "/api/auth/me",
+          "authenticated": true
+        },
+        "status": 200,
+        "response": {
+          "success": true,
+          "user": {
+            "_id": "6b35dbae5f6c41429380cc92",
+            "name": "Audit Customer",
+            "email": "customer@audit.invalid",
+            "phone": "9000000001",
+            "walletBalance": 800,
+            "coins": 0,
+            "status": "active",
+            "walletTransactions": [
+              {
+                "type": "CREDIT",
+                "amount": 200,
+                "coinsDelta": 0,
+                "description": "Refund for returned order AUDIT-1798691774854-218",
+                "orderId": "AUDIT-1798691774854-218",
+                "createdAt": "2026-12-31T04:36:14.935Z"
+              },
+              {
+                "type": "CREDIT",
+                "amount": 200,
+                "coinsDelta": 0,
+                "description": "Refund for cancelled order AUDIT-1798691774728-217",
+                "orderId": "AUDIT-1798691774728-217",
+                "createdAt": "2026-12-31T04:36:14.806Z"
+              },
+              {
+                "type": "CREDIT",
+                "amount": 200,
+                "coinsDelta": 0,
+                "description": "Refund for cancelled order AUDIT-1798691774728-217",
+                "orderId": "AUDIT-1798691774728-217",
+                "createdAt": "2026-12-31T04:36:14.797Z"
+              },
+              {
+                "type": "CREDIT",
+                "amount": 200,
+                "coinsDelta": 0,
+                "description": "Refund for cancelled order AUDIT-1798691774638-216",
+                "orderId": "AUDIT-1798691774638-216",
+                "createdAt": "2026-12-31T04:36:14.679Z"
+              }
+            ],
+            "savedAddresses": [
+              {
+                "id": "audit-address",
+                "label": "Home",
+                "name": "Audit Customer",
+                "phone": "9000000001",
+                "alternatePhone": "",
+                "houseNo": "",
+                "roadArea": "",
+                "landmark": "",
+                "city": "",
+                "state": "",
+                "pincode": "411001",
+                "addressText": "Synthetic Test Address, Pune 411001",
+                "line1": "Synthetic Test Address, Pune 411001",
+                "line2": "411001",
+                "lat": 18.52,
+                "lng": 73.85,
+                "isPrimary": true
+              }
+            ],
+            "createdAt": "2026-12-31T04:35:58.832Z",
+            "updatedAt": "2026-12-31T04:38:59.308Z",
+            "__v": 5
+          }
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-WISHLIST",
+    "application": "frontend",
+    "module": "supplemental",
+    "feature": "Wishlist adds and persists product",
+    "source": "backend/controllers/wishlistController.js",
+    "expected": "Wishlist item persists",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "POST",
+        "url": "/api/wishlist/add",
+        "body": {
+          "id": "6b35dbae5f6c41429380cc96",
+          "name": "Audit Mustard Oil",
+          "price": 200,
+          "variant": "1 Litre"
+        },
+        "authenticated": true
+      },
+      {
+        "method": "GET",
+        "url": "/api/wishlist",
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "status": 200
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/wishlist/add",
+          "body": {
+            "id": "6b35dbae5f6c41429380cc96",
+            "name": "Audit Mustard Oil",
+            "price": 200,
+            "variant": "1 Litre"
+          },
+          "authenticated": true
+        },
+        "status": 200,
+        "response": {
+          "success": true,
+          "items": [
+            {
+              "id": "6b35dbae5f6c41429380cc96",
+              "name": "Audit Mustard Oil",
+              "variant": "1 Litre",
+              "price": 200,
+              "_id": "6b35dc636ffe8747c291544b"
+            }
+          ]
+        }
+      },
+      {
+        "request": {
+          "method": "GET",
+          "url": "/api/wishlist",
+          "authenticated": true
+        },
+        "status": 200,
+        "response": {
+          "success": true,
+          "items": [
+            {
+              "id": "6b35dbae5f6c41429380cc96",
+              "name": "Audit Mustard Oil",
+              "variant": "1 Litre",
+              "price": 200,
+              "_id": "6b35dc636ffe8747c291544b"
+            }
+          ]
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-NEGATIVE-PRODUCT-EDIT",
+    "application": "vendor",
+    "module": "supplemental",
+    "feature": "Product editing rejects negative prices and stock",
+    "source": "backend/controllers/vendorProductController.js",
+    "expected": "400; existing values unchanged",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "PATCH",
+        "url": "/api/v1/vendor/products/6b35dbae5f6c41429380cc96",
+        "body": {
+          "variants": [
+            {
+              "size": "1",
+              "unit": "Litre",
+              "sku": "AUDIT-INVALID",
+              "price": -5,
+              "mrp": 10,
+              "initialStock": 0,
+              "currentStock": -3,
+              "lowStockThreshold": 0
+            }
+          ]
+        },
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": false,
+      "status": 200,
+      "persisted": {
+        "size": "1",
+        "unit": "Litre",
+        "sku": "AUDIT-INVALID",
+        "price": -5,
+        "mrp": 10,
+        "initialStock": 0,
+        "currentStock": -3,
+        "lowStockThreshold": 0,
+        "_id": {
+          "buffer": {
+            "0": 107,
+            "1": 53,
+            "2": 220,
+            "3": 99,
+            "4": 111,
+            "5": 254,
+            "6": 135,
+            "7": 71,
+            "8": 194,
+            "9": 145,
+            "10": 84,
+            "11": 78
+          }
+        }
+      }
+    },
+    "status": "FAIL",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "PATCH",
+          "url": "/api/v1/vendor/products/6b35dbae5f6c41429380cc96",
+          "body": {
+            "variants": [
+              {
+                "size": "1",
+                "unit": "Litre",
+                "sku": "AUDIT-INVALID",
+                "price": -5,
+                "mrp": 10,
+                "initialStock": 0,
+                "currentStock": -3,
+                "lowStockThreshold": 0
+              }
+            ]
+          },
+          "authenticated": true
+        },
+        "status": 200,
+        "response": {
+          "success": true,
+          "message": "Product updated successfully",
+          "data": {
+            "basicDetails": {
+              "name": "Audit Mustard Oil",
+              "brandName": "Audit",
+              "description": "",
+              "highlights": []
+            },
+            "compliance": {
+              "oilType": "Mustard",
+              "refiningType": "",
+              "extractionMethod": "",
+              "packagingType": "",
+              "hexCode": "",
+              "isOrganic": false,
+              "fssaiLicenseNo": "",
+              "hsnCode": "",
+              "shelfLifeDays": 180
+            },
+            "nutrition": {
+              "energy": 0,
+              "totalFat": 0,
+              "saturatedFat": 0,
+              "transFat": 0,
+              "mufa": 0,
+              "pufa": 0,
+              "cholesterol": 0
+            },
+            "images": {
+              "mainImage": "http://127.0.0.1:5173/favicon.svg",
+              "gallery": []
+            },
+            "_id": "6b35dbae5f6c41429380cc96",
+            "vendor": "6b35dbae5f6c41429380cc94",
+            "variants": [
+              {
+                "size": "1",
+                "unit": "Litre",
+                "sku": "AUDIT-INVALID",
+                "price": -5,
+                "mrp": 10,
+                "initialStock": 0,
+                "currentStock": -3,
+                "lowStockThreshold": 0,
+                "_id": "6b35dc636ffe8747c291544e"
+              }
+            ],
+            "status": "ACTIVE",
+            "rejectionReason": "",
+            "createdAt": "2026-12-31T04:35:58.882Z",
+            "updatedAt": "2026-12-31T04:38:59.387Z",
+            "__v": 1
+          }
+        }
+      }
+    ],
+    "recommended_fix": "See bug register"
+  },
+  {
+    "id": "SUP-INVENTORY-CSV",
+    "application": "vendor",
+    "module": "supplemental",
+    "feature": "CSV export uses persisted product name and SKU",
+    "source": "backend/controllers/vendorProductController.js",
+    "expected": "CSV contains Audit Mustard Oil and AUDIT-001",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "GET",
+        "url": "/api/v1/vendor/inventory/export",
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": false,
+      "status": 200,
+      "csv": "Product Name,Category,SKU,Size/Variant,Physical Stock,Reserved,Available,Status\n\"undefined\",\"undefined\",\"undefined\",\"1\",\"18\",\"0\",\"18\",\"IN_STOCK\"\n\"undefined\",\"undefined\",\"undefined\",\"1\",\"5\",\"0\",\"5\",\"IN_STOCK\"\n\"undefined\",\"undefined\",\"undefined\",\"1\",\"0\",\"0\",\"0\",\"OUT_OF_STOCK\"\n"
+    },
+    "status": "FAIL",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "/api/v1/vendor/inventory/export",
+          "authenticated": true
+        },
+        "status": 200,
+        "response": {},
+        "text": "Product Name,Category,SKU,Size/Variant,Physical Stock,Reserved,Available,Status\n\"undefined\",\"undefined\",\"undefined\",\"1\",\"18\",\"0\",\"18\",\"IN_STOCK\"\n\"undefined\",\"undefined\",\"undefined\",\"1\",\"5\",\"0\",\"5\",\"IN_STOCK\"\n\"undefined\",\"undefined\",\"undefined\",\"1\",\"0\",\"0\",\"0\",\"OUT_OF_STOCK\"\n"
+      }
+    ],
+    "recommended_fix": "See bug register"
+  },
+  {
+    "id": "SUP-OFFER",
+    "application": "vendor",
+    "module": "supplemental",
+    "feature": "Offer creation and coupon validation",
+    "source": "backend/controllers/vendorOfferController.js",
+    "expected": "Created active offer accepted for matching items",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "POST",
+        "url": "/api/vendors/offers",
+        "body": {
+          "title": "Audit Offer",
+          "code": "AUDIT10",
+          "discountType": "PERCENTAGE",
+          "discountValue": 10,
+          "applicableTo": "ALL_PRODUCTS",
+          "minOrderValue": 0,
+          "endDate": "2027-01-01T04:38:59.449Z"
+        },
+        "authenticated": true
+      },
+      {
+        "method": "POST",
+        "url": "/api/public/validate-coupon",
+        "body": {
+          "code": "AUDIT10",
+          "items": [
+            {
+              "id": "6b35dbae5f6c41429380cc96",
+              "vendorId": "6b35dbae5f6c41429380cc94",
+              "price": 200,
+              "qty": 1
+            }
+          ],
+          "subtotal": 200
+        },
+        "authenticated": false
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "create": 201,
+      "validate": 200,
+      "response": {
+        "success": true,
+        "valid": true,
+        "code": "AUDIT10",
+        "discount": 20,
+        "message": "Coupon AUDIT10 applied!"
+      }
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/vendors/offers",
+          "body": {
+            "title": "Audit Offer",
+            "code": "AUDIT10",
+            "discountType": "PERCENTAGE",
+            "discountValue": 10,
+            "applicableTo": "ALL_PRODUCTS",
+            "minOrderValue": 0,
+            "endDate": "2027-01-01T04:38:59.449Z"
+          },
+          "authenticated": true
+        },
+        "status": 201,
+        "response": {
+          "success": true,
+          "message": "Offer created successfully",
+          "offer": {
+            "vendor": "6b35dbae5f6c41429380cc94",
+            "title": "Audit Offer",
+            "code": "AUDIT10",
+            "discountType": "PERCENTAGE",
+            "discountValue": 10,
+            "applicableTo": "ALL_PRODUCTS",
+            "applicableProducts": [],
+            "minOrderValue": 0,
+            "maxDiscountAmount": null,
+            "startDate": "2026-12-31T04:38:59.456Z",
+            "endDate": "2027-01-01T04:38:59.449Z",
+            "usageLimit": null,
+            "usedCount": 0,
+            "status": "ACTIVE",
+            "description": "",
+            "_id": "6b35dc636ffe8747c2915452",
+            "createdAt": "2026-12-31T04:38:59.462Z",
+            "updatedAt": "2026-12-31T04:38:59.462Z",
+            "__v": 0
+          }
+        }
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/public/validate-coupon",
+          "body": {
+            "code": "AUDIT10",
+            "items": [
+              {
+                "id": "6b35dbae5f6c41429380cc96",
+                "vendorId": "6b35dbae5f6c41429380cc94",
+                "price": 200,
+                "qty": 1
+              }
+            ],
+            "subtotal": 200
+          },
+          "authenticated": false
+        },
+        "status": 200,
+        "response": {
+          "success": true,
+          "valid": true,
+          "code": "AUDIT10",
+          "discount": 20,
+          "message": "Coupon AUDIT10 applied!"
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-COUPON-LIMIT",
+    "application": "backend",
+    "module": "supplemental",
+    "feature": "Offer usage limit enforced",
+    "source": "backend/controllers/publicShopController.js",
+    "expected": "400 when usedCount equals usageLimit",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "POST",
+        "url": "/api/public/validate-coupon",
+        "body": {
+          "code": "AUDIT10",
+          "items": [
+            {
+              "id": "6b35dbae5f6c41429380cc96",
+              "vendorId": "6b35dbae5f6c41429380cc94",
+              "price": 200,
+              "qty": 1
+            }
+          ],
+          "subtotal": 200
+        },
+        "authenticated": false
+      }
+    ],
+    "actual": {
+      "ok": false,
+      "status": 200,
+      "response": {
+        "success": true,
+        "valid": true,
+        "code": "AUDIT10",
+        "discount": 20,
+        "message": "Coupon AUDIT10 applied!"
+      }
+    },
+    "status": "FAIL",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/public/validate-coupon",
+          "body": {
+            "code": "AUDIT10",
+            "items": [
+              {
+                "id": "6b35dbae5f6c41429380cc96",
+                "vendorId": "6b35dbae5f6c41429380cc94",
+                "price": 200,
+                "qty": 1
+              }
+            ],
+            "subtotal": 200
+          },
+          "authenticated": false
+        },
+        "status": 200,
+        "response": {
+          "success": true,
+          "valid": true,
+          "code": "AUDIT10",
+          "discount": 20,
+          "message": "Coupon AUDIT10 applied!"
+        }
+      }
+    ],
+    "recommended_fix": "See bug register"
+  },
+  {
+    "id": "SUP-CITY",
+    "application": "admin",
+    "module": "supplemental",
+    "feature": "City area and pincode management",
+    "source": "backend/controllers/cityController.js",
+    "expected": "Created city/area visible and pincode serviceable",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "POST",
+        "url": "/api/admin/cities",
+        "body": {
+          "name": "Audit City",
+          "state": "Audit State"
+        },
+        "authenticated": true
+      },
+      {
+        "method": "POST",
+        "url": "/api/admin/cities/6b35dc636ffe8747c2915453/areas",
+        "body": {
+          "name": "Audit Area",
+          "pincode": "411999"
+        },
+        "authenticated": true
+      },
+      {
+        "method": "GET",
+        "url": "/api/public/check-pincode?pincode=411999",
+        "authenticated": false
+      }
+    ],
+    "actual": {
+      "ok": true,
+      "create": 201,
+      "area": 201,
+      "service": {
+        "success": true,
+        "serviceable": true,
+        "pincode": "411999",
+        "city": "Audit City",
+        "area": "Audit Area",
+        "message": "Delivery available to Audit Area, Audit City (411999)."
+      }
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/admin/cities",
+          "body": {
+            "name": "Audit City",
+            "state": "Audit State"
+          },
+          "authenticated": true
+        },
+        "status": 201,
+        "response": {
+          "success": true,
+          "message": "City created successfully",
+          "city": {
+            "name": "Audit City",
+            "state": "Audit State",
+            "image": "",
+            "displayOrder": 0,
+            "isActive": true,
+            "areas": [],
+            "_id": "6b35dc636ffe8747c2915453",
+            "createdAt": "2026-12-31T04:38:59.521Z",
+            "updatedAt": "2026-12-31T04:38:59.521Z",
+            "__v": 0
+          }
+        }
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/admin/cities/6b35dc636ffe8747c2915453/areas",
+          "body": {
+            "name": "Audit Area",
+            "pincode": "411999"
+          },
+          "authenticated": true
+        },
+        "status": 201,
+        "response": {
+          "success": true,
+          "message": "Area \"Audit Area\" added to Audit City",
+          "city": {
+            "_id": "6b35dc636ffe8747c2915453",
+            "name": "Audit City",
+            "state": "Audit State",
+            "image": "",
+            "displayOrder": 0,
+            "isActive": true,
+            "areas": [
+              {
+                "name": "Audit Area",
+                "pincode": "411999",
+                "displayOrder": 1,
+                "isActive": true,
+                "_id": "6b35dc636ffe8747c2915454",
+                "createdAt": "2026-12-31T04:38:59.552Z",
+                "updatedAt": "2026-12-31T04:38:59.552Z"
+              }
+            ],
+            "createdAt": "2026-12-31T04:38:59.521Z",
+            "updatedAt": "2026-12-31T04:38:59.553Z",
+            "__v": 1
+          }
+        }
+      },
+      {
+        "request": {
+          "method": "GET",
+          "url": "/api/public/check-pincode?pincode=411999",
+          "authenticated": false
+        },
+        "status": 200,
+        "response": {
+          "success": true,
+          "serviceable": true,
+          "pincode": "411999",
+          "city": "Audit City",
+          "area": "Audit Area",
+          "message": "Delivery available to Audit Area, Audit City (411999)."
+        }
+      }
+    ],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-PAYMENT-STATUS",
+    "application": "admin",
+    "module": "supplemental",
+    "feature": "Payment view reflects successful paid orders",
+    "source": "backend/controllers/adminController.js",
+    "expected": "New order with paymentStatus Success displayed PAID",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [
+      {
+        "method": "GET",
+        "url": "/api/admin/payments",
+        "authenticated": true
+      }
+    ],
+    "actual": {
+      "ok": false,
+      "displayed": "PENDING",
+      "storedPaymentStatus": "Success"
+    },
+    "status": "FAIL",
+    "severity": "High",
+    "evidence": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "/api/admin/payments",
+          "authenticated": true
+        },
+        "status": 200,
+        "response": {
+          "success": true,
+          "summary": {
+            "totalRevenue": 400,
+            "paidCount": 2,
+            "pendingAmount": 600,
+            "refundedAmount": 800,
+            "totalTransactions": 9
+          },
+          "payments": [
+            {
+              "id": "PAY-9169CE4D",
+              "orderId": "AUDIT-PAYMENT-STATUS",
+              "rawOrderId": "6b35dc63f19c73739169ce4d",
+              "date": "31 Dec 2026, 10:08 am",
+              "createdAt": "2026-12-31T04:38:59.589Z",
+              "customer": "Audit Customer",
+              "customerEmail": "customer@audit.invalid",
+              "store": "Audit Oil Store",
+              "method": "Online",
+              "amount": 200,
+              "platformFee": 10,
+              "netPayout": 190,
+              "status": "PENDING",
+              "orderStatus": "New",
+              "itemsCount": 0
+            },
+            {
+              "id": "PAY-9380CCB4",
+              "orderId": "AUDIT-1798691775032-220",
+              "rawOrderId": "6b35dbbf5f6c41429380ccb4",
+              "date": "31 Dec 2026, 10:06 am",
+              "createdAt": "2026-12-31T04:36:15.033Z",
+              "customer": "Audit Customer",
+              "customerEmail": "customer@audit.invalid",
+              "store": "Audit Oil Store",
+              "method": "Online",
+              "amount": 200,
+              "platformFee": 10,
+              "netPayout": 190,
+              "status": "PENDING",
+              "orderStatus": "Accepted",
+              "itemsCount": 1
+            },
+            {
+              "id": "PAY-9380CCB1",
+              "orderId": "AUDIT-1798691774999-219",
+              "rawOrderId": "6b35dbbe5f6c41429380ccb1",
+              "date": "31 Dec 2026, 10:06 am",
+              "createdAt": "2026-12-31T04:36:15.000Z",
+              "customer": "Audit Customer",
+              "customerEmail": "customer@audit.invalid",
+              "store": "Audit Oil Store",
+              "method": "Online",
+              "amount": 200,
+              "platformFee": 10,
+              "netPayout": 190,
+              "status": "PAID",
+              "orderStatus": "Delivered",
+              "itemsCount": 1
+            },
+            {
+              "id": "PAY-9380CCAD",
+              "orderId": "AUDIT-1798691774854-218",
+              "rawOrderId": "6b35dbbe5f6c41429380ccad",
+              "date": "31 Dec 2026, 10:06 am",
+              "createdAt": "2026-12-31T04:36:14.857Z",
+              "customer": "Audit Customer",
+              "customerEmail": "customer@audit.invalid",
+              "store": "Audit Oil Store",
+              "method": "Online",
+              "amount": 200,
+              "platformFee": 10,
+              "netPayout": 190,
+              "status": "REFUNDED",
+              "orderStatus": "Returned",
+              "itemsCount": 1
+            },
+            {
+              "id": "PAY-9380CCAB",
+              "orderId": "AUDIT-1798691774728-217",
+              "rawOrderId": "6b35dbbe5f6c41429380ccab",
+              "date": "31 Dec 2026, 10:06 am",
+              "createdAt": "2026-12-31T04:36:14.730Z",
+              "customer": "Audit Customer",
+              "customerEmail": "customer@audit.invalid",
+              "store": "Audit Oil Store",
+              "method": "Online",
+              "amount": 200,
+              "platformFee": 10,
+              "netPayout": 190,
+              "status": "REFUNDED",
+              "orderStatus": "Cancelled",
+              "itemsCount": 1
+            },
+            {
+              "id": "PAY-9380CCA7",
+              "orderId": "AUDIT-1798691774638-216",
+              "rawOrderId": "6b35dbbe5f6c41429380cca7",
+              "date": "31 Dec 2026, 10:06 am",
+              "createdAt": "2026-12-31T04:36:14.640Z",
+              "customer": "Audit Customer",
+              "customerEmail": "customer@audit.invalid",
+              "store": "Audit Oil Store",
+              "method": "Online",
+              "amount": 200,
+              "platformFee": 10,
+              "netPayout": 190,
+              "status": "REFUNDED",
+              "orderStatus": "Cancelled",
+              "itemsCount": 1
+            },
+            {
+              "id": "PAY-9380CCA3",
+              "orderId": "AUDIT-1798691774584-215",
+              "rawOrderId": "6b35dbbe5f6c41429380cca3",
+              "date": "31 Dec 2026, 10:06 am",
+              "createdAt": "2026-12-31T04:36:14.585Z",
+              "customer": "Audit Customer",
+              "customerEmail": "customer@audit.invalid",
+              "store": "Audit Oil Store",
+              "method": "Online",
+              "amount": 200,
+              "platformFee": 10,
+              "netPayout": 190,
+              "status": "REFUNDED",
+              "orderStatus": "Cancelled",
+              "itemsCount": 1
+            },
+            {
+              "id": "PAY-9380CCA1",
+              "orderId": "AUDIT-1798691774455-214",
+              "rawOrderId": "6b35dbbe5f6c41429380cca1",
+              "date": "31 Dec 2026, 10:06 am",
+              "createdAt": "2026-12-31T04:36:14.457Z",
+              "customer": "Audit Customer",
+              "customerEmail": "customer@audit.invalid",
+              "store": "Audit Oil Store",
+              "method": "Online",
+              "amount": 200,
+              "platformFee": 10,
+              "netPayout": 190,
+              "status": "PAID",
+              "orderStatus": "Delivered",
+              "itemsCount": 1
+            },
+            {
+              "id": "PAY-9380CC9F",
+              "orderId": "AUDIT-1798691774410-213",
+              "rawOrderId": "6b35dbbe5f6c41429380cc9f",
+              "date": "31 Dec 2026, 10:06 am",
+              "createdAt": "2026-12-31T04:36:14.416Z",
+              "customer": "Audit Customer",
+              "customerEmail": "customer@audit.invalid",
+              "store": "Audit Oil Store",
+              "method": "Online",
+              "amount": 200,
+              "platformFee": 10,
+              "netPayout": 190,
+              "status": "PENDING",
+              "orderStatus": "New",
+              "itemsCount": 1
+            }
+          ]
+        }
+      }
+    ],
+    "recommended_fix": "See bug register"
+  },
+  {
+    "id": "SUP-UI-admin-_admin_products",
+    "application": "admin",
+    "module": "supplemental",
+    "feature": "Retest resource loading after audit image fixture correction /admin/products",
+    "source": "admin/src/App.jsx",
+    "expected": "No local 404 resources",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [],
+    "actual": {
+      "ok": true,
+      "localHTTPErrors": [],
+      "screenshot": "evidence/screenshots/supplemental-admin-_admin_products.png"
+    },
+    "status": "PASS",
+    "severity": "Medium",
+    "evidence": [],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-UI-admin-_admin_right_sidebar_news",
+    "application": "admin",
+    "module": "supplemental",
+    "feature": "Retest resource loading after audit image fixture correction /admin/right-sidebar-news",
+    "source": "admin/src/App.jsx",
+    "expected": "No local 404 resources",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [],
+    "actual": {
+      "ok": true,
+      "localHTTPErrors": [],
+      "screenshot": "evidence/screenshots/supplemental-admin-_admin_right_sidebar_news.png"
+    },
+    "status": "PASS",
+    "severity": "Medium",
+    "evidence": [],
+    "recommended_fix": "None"
+  },
+  {
+    "id": "SUP-UI-vendor-_vendor_products",
+    "application": "vendor",
+    "module": "supplemental",
+    "feature": "Retest resource loading after audit image fixture correction /vendor/products",
+    "source": "vendor/src/App.jsx",
+    "expected": "No local 404 resources",
+    "preconditions": "Live isolated healthoil_audit database; synthetic fixtures only",
+    "steps": [],
+    "actual": {
+      "ok": true,
+      "localHTTPErrors": [],
+      "screenshot": "evidence/screenshots/supplemental-vendor-_vendor_products.png"
+    },
+    "status": "PASS",
+    "severity": "Medium",
+    "evidence": [],
+    "recommended_fix": "None"
+  }
+]

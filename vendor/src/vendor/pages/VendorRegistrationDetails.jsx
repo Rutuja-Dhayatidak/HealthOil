@@ -234,24 +234,70 @@ export default function VendorRegistrationDetails() {
 
   const handleSave = async (e) => {
     e?.preventDefault()
-    if (!formData.fullName.trim()) return toast.error('Owner Name is required')
-    if (!formData.email.trim()) return toast.error('Email is required')
-    if (!formData.mobile.trim() || !/^\d{10}$/.test(formData.mobile.trim())) {
+    const cleanName = formData.fullName.trim()
+    const cleanEmail = formData.email.trim().toLowerCase()
+    const cleanMobile = formData.mobile.trim()
+    if (cleanName.length < 2) return toast.error('Owner Name must be at least 2 characters')
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) return toast.error('Please enter a valid email address')
+    if (!/^\d{10}$/.test(cleanMobile)) {
       return toast.error('Please enter a valid 10-digit mobile number.')
     }
-    if (formData.bank.accountNumber && formData.bank.confirmAccount && formData.bank.accountNumber !== formData.bank.confirmAccount) {
+    const gst = (formData.business.gstNumber || '').trim().toUpperCase()
+    if (gst && !/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/.test(gst)) {
+      return toast.error('Invalid 15-character GSTIN format.')
+    }
+    const pan = (formData.business.panNumber || '').trim().toUpperCase()
+    if (pan && !/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(pan)) {
+      return toast.error('Invalid 10-character PAN format.')
+    }
+    const bizPin = (formData.business.address?.pincode || '').trim()
+    if (bizPin && !/^\d{6}$/.test(bizPin)) {
+      return toast.error('Business pincode must be 6 digits.')
+    }
+    const accNo = (formData.bank.accountNumber || '').trim()
+    const confAcc = (formData.bank.confirmAccount || '').trim()
+    if (accNo && !/^\d{9,18}$/.test(accNo)) {
+      return toast.error('Bank account number must be 9 to 18 digits.')
+    }
+    if (accNo && confAcc && accNo !== confAcc) {
       return toast.error('Account Number and Confirm Account Number do not match.')
     }
+    const ifsc = (formData.bank.ifscCode || '').trim().toUpperCase()
+    if (ifsc && !/^[A-Z]{4}0[A-Z0-9]{6}$/.test(ifsc)) {
+      return toast.error('Invalid IFSC code format (e.g. SBIN0001234).')
+    }
+    const pickupPin = (formData.pickupAddress?.pincode || '').trim()
+    if (pickupPin && !/^\d{6}$/.test(pickupPin)) {
+      return toast.error('Pickup pincode must be 6 digits.')
+    }
+    const pickupMob = (formData.pickupAddress?.mobile || '').trim()
+    if (pickupMob && !/^\d{10}$/.test(pickupMob)) {
+      return toast.error('Pickup mobile number must be 10 digits.')
+    }
+
+    const trimObj = (obj = {}) => Object.fromEntries(
+      Object.entries(obj).map(([k, v]) => [k, typeof v === 'string' ? v.trim() : v])
+    )
 
     try {
       setSaving(true)
       const res = await updateVendorRegistrationDetails({
-        fullName: formData.fullName,
-        email: formData.email,
-        mobile: formData.mobile,
-        business: formData.business,
-        bank: formData.bank,
-        pickupAddress: formData.pickupAddress
+        fullName: cleanName,
+        email: cleanEmail,
+        mobile: cleanMobile,
+        business: {
+          ...trimObj(formData.business),
+          gstNumber: gst,
+          panNumber: pan,
+          address: trimObj(formData.business.address)
+        },
+        bank: {
+          ...trimObj(formData.bank),
+          accountNumber: accNo,
+          confirmAccount: confAcc,
+          ifscCode: ifsc
+        },
+        pickupAddress: trimObj(formData.pickupAddress)
       })
 
       if (res.success) {

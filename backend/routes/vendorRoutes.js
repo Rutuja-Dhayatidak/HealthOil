@@ -1,7 +1,7 @@
+const { limitAuth } = require('../middleware/authRateLimit');
+const { sanitizeFor } = require('../middleware/registrationSanitization');
 const express = require('express');
 const router = express.Router();
-const multer = require('multer');
-const { CloudinaryStorage } = require('multer-storage-cloudinary');
 const cloudinary = require('cloudinary').v2;
 const { protectVendor } = require('../middleware/vendorAuth');
 
@@ -11,6 +11,7 @@ const {
   verifyOtp, 
   loginVendor, 
   forgotPassword,
+  resetPassword,
   getVendorRegistrationDetails,
   updateVendorRegistrationDetails
 } = require('../controllers/vendorAuthController');
@@ -22,29 +23,23 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET
 });
 
-const storage = new CloudinaryStorage({
-  cloudinary: cloudinary,
-  params: {
-    folder: 'HelthOil',
-    allowed_formats: ['jpg', 'png', 'jpeg', 'pdf'],
-    public_id: (req, file) => `vendor-${req.user.id}-${Date.now()}`
-  }
-});
-
-const upload = multer({ storage });
+const { secureUpload } = require('../middleware/secureUpload');
+const { getPrivateDocument } = require('../controllers/privateDocumentController');
+router.get('/documents/:vendorId/:documentId', getPrivateDocument);
 
 // Auth Routes
-router.post('/register', registerVendor);
-router.post('/otp/send', sendOtp);
-router.post('/otp/verify', verifyOtp);
-router.post('/login', loginVendor);
-router.post('/forgot-password', forgotPassword);
+router.post('/register', limitAuth('login'), sanitizeFor('vendor'), registerVendor);
+router.post('/otp/send', limitAuth('send'), sendOtp);
+router.post('/otp/verify', limitAuth('verify'), verifyOtp);
+router.post('/login', limitAuth('login'), loginVendor);
+router.post('/forgot-password', limitAuth('send'), forgotPassword);
+router.post('/reset-password', limitAuth('verify'), resetPassword);
 
 // Onboarding Routes (Protected)
-router.post('/onboarding/business', protectVendor, saveBusinessDetails);
-router.post('/onboarding/documents', protectVendor, upload.single('document'), uploadDocument);
-router.post('/onboarding/pickup', protectVendor, savePickupAddress);
-router.post('/onboarding/bank', protectVendor, saveBankDetails);
+router.post('/onboarding/business', protectVendor, sanitizeFor('business'), saveBusinessDetails);
+router.post('/onboarding/documents', protectVendor, secureUpload('kyc'), uploadDocument);
+router.post('/onboarding/pickup', protectVendor, sanitizeFor('pickup'), savePickupAddress);
+router.post('/onboarding/bank', protectVendor, sanitizeFor('bank'), saveBankDetails);
 router.post('/onboarding/submit', protectVendor, submitApplication);
 
 // Vendor Registration Details Update Routes
@@ -56,7 +51,7 @@ const { getStoreProfile, updateStoreProfile, uploadStoreImages } = require('../c
 // Shop Profile Routes
 router.get('/shop/profile', protectVendor, getStoreProfile);
 router.put('/shop/profile', protectVendor, updateStoreProfile);
-router.post('/shop/profile/images', protectVendor, upload.any(), uploadStoreImages);
+router.post('/shop/profile/images', protectVendor, secureUpload('profile'), uploadStoreImages);
 
 const { getVendorOrders, updateOrderStatus, getVendorDashboardStats } = require('../controllers/vendorOrderController');
 const { getVendorAnalyticsReports } = require('../controllers/vendorAnalyticsController');
@@ -81,5 +76,20 @@ router.post('/offers', protectVendor, createVendorOffer);
 router.put('/offers/:id', protectVendor, updateVendorOffer);
 router.patch('/offers/:id/status', protectVendor, toggleOfferStatus);
 router.delete('/offers/:id', protectVendor, deleteVendorOffer);
+
+const {
+  getVendorNotifications,
+  markVendorNotificationAsRead,
+  markAllVendorNotificationsAsRead,
+  deleteVendorNotification,
+  clearAllVendorNotifications
+} = require('../controllers/notificationController');
+
+// Vendor Notification Routes
+router.get('/notifications', protectVendor, getVendorNotifications);
+router.patch('/notifications/mark-all-read', protectVendor, markAllVendorNotificationsAsRead);
+router.patch('/notifications/:id/read', protectVendor, markVendorNotificationAsRead);
+router.delete('/notifications/clear-all', protectVendor, clearAllVendorNotifications);
+router.delete('/notifications/:id', protectVendor, deleteVendorNotification);
 
 module.exports = router;

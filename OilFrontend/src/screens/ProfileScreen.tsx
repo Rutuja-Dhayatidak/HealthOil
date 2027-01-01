@@ -5,7 +5,7 @@ import {
   StyleSheet,
   TouchableOpacity,
   ActivityIndicator,
-  Dimensions,
+  useWindowDimensions,
   ScrollView,
   Alert,
   Modal,
@@ -25,11 +25,9 @@ import Svg, {
   LinearGradient,
   Stop,
 } from 'react-native-svg';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import AsyncStorage from '../utils/safeStorage';
 import { getUserProfile, deleteAccountAPI } from '../services/userService';
-import Geolocation from '@react-native-community/geolocation';
-
-const { width } = Dimensions.get('window');
+import { getCurrentPositionSafe } from '../utils/safeGeolocation';
 
 // ── Clean SVG Icons ─────────────────────────────────────────────────────────
 
@@ -187,6 +185,7 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({
   onNavigateToOrders,
   onNavigateToWishlist,
 }) => {
+  const { width } = useWindowDimensions();
   const [userData, setUserData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -330,7 +329,7 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({
     }
 
     setIsFetchingLocation(true);
-    Geolocation.getCurrentPosition(
+    getCurrentPositionSafe(
       async (position) => {
         const { latitude, longitude } = position.coords;
         try {

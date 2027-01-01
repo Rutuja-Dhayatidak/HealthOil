@@ -1,0 +1,10 @@
+[
+  {
+    "id": "DB-SCHEMA-INDEXES",
+    "category": "schema-validation",
+    "status": "PASS",
+    "detail": {
+      "modelCount": 20
+    }
+  }
+]

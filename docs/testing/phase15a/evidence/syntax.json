@@ -1,0 +1,147 @@
+[
+  {
+    "file": "backend/app.js",
+    "exit_code": 0,
+    "error": ""
+  },
+  {
+    "file": "backend/config/security.js",
+    "exit_code": 0,
+    "error": ""
+  },
+  {
+    "file": "backend/controllers/adminController.js",
+    "exit_code": 0,
+    "error": ""
+  },
+  {
+    "file": "backend/controllers/authController.js",
+    "exit_code": 0,
+    "error": ""
+  },
+  {
+    "file": "backend/controllers/contactController.js",
+    "exit_code": 0,
+    "error": ""
+  },
+  {
+    "file": "backend/controllers/privateDocumentController.js",
+    "exit_code": 0,
+    "error": ""
+  },
+  {
+    "file": "backend/controllers/publicShopController.js",
+    "exit_code": 0,
+    "error": ""
+  },
+  {
+    "file": "backend/controllers/rightSidebarNewsController.js",
+    "exit_code": 0,
+    "error": ""
+  },
+  {
+    "file": "backend/controllers/vendorAuthController.js",
+    "exit_code": 0,
+    "error": ""
+  },
+  {
+    "file": "backend/controllers/vendorOnboardingController.js",
+    "exit_code": 0,
+    "error": ""
+  },
+  {
+    "file": "backend/middleware/adminAuth.js",
+    "exit_code": 0,
+    "error": ""
+  },
+  {
+    "file": "backend/middleware/authMiddleware.js",
+    "exit_code": 0,
+    "error": ""
+  },
+  {
+    "file": "backend/middleware/authRateLimit.js",
+    "exit_code": 0,
+    "error": ""
+  },
+  {
+    "file": "backend/middleware/secureUpload.js",
+    "exit_code": 0,
+    "error": ""
+  },
+  {
+    "file": "backend/middleware/vendorAuth.js",
+    "exit_code": 0,
+    "error": ""
+  },
+  {
+    "file": "backend/models/AuthRateLimit.js",
+    "exit_code": 0,
+    "error": ""
+  },
+  {
+    "file": "backend/models/Otp.js",
+    "exit_code": 0,
+    "error": ""
+  },
+  {
+    "file": "backend/models/Vendor.js",
+    "exit_code": 0,
+    "error": ""
+  },
+  {
+    "file": "backend/routes/adminRoutes.js",
+    "exit_code": 0,
+    "error": ""
+  },
+  {
+    "file": "backend/routes/authRoutes.js",
+    "exit_code": 0,
+    "error": ""
+  },
+  {
+    "file": "backend/routes/reviewRoutes.js",
+    "exit_code": 0,
+    "error": ""
+  },
+  {
+    "file": "backend/routes/vendorProductRoutes.js",
+    "exit_code": 0,
+    "error": ""
+  },
+  {
+    "file": "backend/routes/vendorRoutes.js",
+    "exit_code": 0,
+    "error": ""
+  },
+  {
+    "file": "backend/server.js",
+    "exit_code": 0,
+    "error": ""
+  },
+  {
+    "file": "backend/services/otpService.js",
+    "exit_code": 0,
+    "error": ""
+  },
+  {
+    "file": "backend/services/sessionIdentity.js",
+    "exit_code": 0,
+    "error": ""
+  },
+  {
+    "file": "backend/services/socketServer.js",
+    "exit_code": 0,
+    "error": ""
+  },
+  {
+    "file": "backend/tests/security-phase15a.cjs",
+    "exit_code": 0,
+    "error": ""
+  },
+  {
+    "file": "backend/utils/email.js",
+    "exit_code": 0,
+    "error": ""
+  }
+]

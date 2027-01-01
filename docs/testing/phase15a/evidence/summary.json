@@ -1,0 +1,26 @@
+{
+  "scoped_defects": 12,
+  "fixed_verified": 11,
+  "still_failing": 0,
+  "blocked": 1,
+  "regression_tests_executed": 79,
+  "regression_tests_passed": 79,
+  "regression_tests_failed": 0,
+  "provider_test_cases_blocked": 2,
+  "builds": {
+    "frontend": "PASS",
+    "admin": "PASS",
+    "vendor": "PASS"
+  },
+  "baseline_defects": 37,
+  "remaining_registered_defects": 26,
+  "remaining_defects_by_severity": {
+    "Critical": 5,
+    "High": 16,
+    "Medium": 5
+  },
+  "changed_application_files": 36,
+  "baseline_preserved": true,
+  "verdict": "NOT READY FOR PRODUCTION",
+  "phase15b_started": false
+}

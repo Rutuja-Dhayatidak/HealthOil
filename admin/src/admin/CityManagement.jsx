@@ -29,10 +29,13 @@ import {
 import CityModal from './CityModal'
 import AreaManagementModal from './AreaManagementModal'
 import StateModal from './StateModal'
+import ConfirmDeleteModal from './ConfirmDeleteModal'
 
 function CityManagement() {
   const [cities, setCities] = useState([])
   const [loading, setLoading] = useState(true)
+  const [deleteTarget, setDeleteTarget] = useState(null)
+  const [deleteLoading, setDeleteLoading] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [statusFilter, setStatusFilter] = useState('all')
   const [stats, setStats] = useState({ total: 0, active: 0 })
@@ -169,20 +172,25 @@ function CityManagement() {
     }
   }
 
-  const handleDeleteCity = async (city) => {
-    if (!window.confirm(`Are you sure you want to delete "${city.name}"? This action cannot be undone.`)) {
-      return
-    }
+  const handleDeleteCity = (city) => {
+    setDeleteTarget(city)
+  }
 
+  const handleConfirmDeleteCity = async () => {
+    if (!deleteTarget) return
+    setDeleteLoading(true)
     try {
-      const res = await deleteCityApi(city._id)
+      const res = await deleteCityApi(deleteTarget._id)
       if (res?.success) {
         toast.success('City deleted successfully')
+        setDeleteTarget(null)
         fetchCities()
       }
     } catch (error) {
       console.error('Delete city error:', error)
       toast.error(error.message || 'Failed to delete city')
+    } finally {
+      setDeleteLoading(false)
     }
   }
 
@@ -532,6 +540,16 @@ function CityManagement() {
         onClose={() => setIsAreaModalOpen(false)}
         city={areaCity}
         onCityUpdated={handleCityUpdatedFromArea}
+      />
+
+      <ConfirmDeleteModal
+        isOpen={Boolean(deleteTarget)}
+        title="Delete City"
+        itemName={deleteTarget?.name}
+        message="Are you sure you want to delete this city and all its configured areas? This action cannot be undone."
+        loading={deleteLoading}
+        onCancel={() => setDeleteTarget(null)}
+        onConfirm={handleConfirmDeleteCity}
       />
     </div>
   )

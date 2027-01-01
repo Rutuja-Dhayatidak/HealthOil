@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
+import { API_URL, API_ORIGIN } from '../../ApiServices/vendorAuthService'
 import { Search, Eye, XCircle, CheckCircle, RefreshCcw, MapPin, ExternalLink, Navigation, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Loader2, X } from 'lucide-react'
 import { StatusBadge, OrderStatusTimeline } from '../components/VendorComponents'
 import { getVendorOrders } from '../../ApiServices/vendorAuthService'
@@ -89,7 +90,7 @@ export default function Orders() {
         const payload = JSON.parse(atob(token.split('.')[1]))
         const vendorId = payload.id
 
-        const socket = io('http://localhost:5006')
+        const socket = io(API_ORIGIN || undefined, { auth: { token } })
         socket.emit('joinVendorRoom', vendorId)
 
         socket.on('new-order', () => {
@@ -130,7 +131,7 @@ export default function Orders() {
       if (!order) return
 
       const encodedId = encodeURIComponent(order.id);
-      await axios.put(`http://localhost:5006/api/vendors/orders/${encodedId}/status`, { status: newStatus }, {
+      await axios.put(`${API_URL}/vendors/orders/${encodedId}/status`, { status: newStatus }, {
         headers: { Authorization: `Bearer ${token}` }
       })
 
@@ -469,7 +470,7 @@ export default function Orders() {
 
             {/* Actions footer */}
             <div className="border-t border-gray-100 pt-4 mt-6 space-y-2">
-              {selectedOrder.status === 'New' && (
+              {(selectedOrder.status === 'New' || selectedOrder.status === 'Pending') ? (
                 <div className="grid grid-cols-2 gap-3">
                   <button
                     onClick={() => setShowRejectModal(true)}
@@ -484,42 +485,18 @@ export default function Orders() {
                     <CheckCircle className="w-4 h-4" /> Accept Order
                   </button>
                 </div>
-              )}
-
-              {selectedOrder.status === 'Accepted' && (
-                <button
-                  onClick={() => handleStatusChange(selectedOrder.id, 'Preparing')}
-                  className="w-full py-3 bg-[#D4AF37] hover:bg-[#C29F30] text-[#002F24] rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer shadow-md shadow-[#D4AF37]/10"
-                >
-                  Start Preparing (Bottling / Packing)
-                </button>
-              )}
-
-              {selectedOrder.status === 'Preparing' && (
-                <button
-                  onClick={() => handleStatusChange(selectedOrder.id, 'Ready for Pickup')}
-                  className="w-full py-3 bg-[#002F24] hover:bg-[#014D3A] text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer shadow-md shadow-[#002F24]/10"
-                >
-                  Mark Ready for Pickup
-                </button>
-              )}
-
-              {selectedOrder.status === 'Ready for Pickup' && (
-                <button
-                  onClick={() => handleStatusChange(selectedOrder.id, 'Picked Up')}
-                  className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer shadow-md shadow-blue-600/10"
-                >
-                  Handed Over / Picked Up
-                </button>
-              )}
-
-              {selectedOrder.status === 'Picked Up' && (
-                <button
-                  onClick={() => handleStatusChange(selectedOrder.id, 'Delivered')}
-                  className="w-full py-3 bg-[#16A34A] hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer shadow-md shadow-[#16A34A]/10"
-                >
-                  Mark as Delivered
-                </button>
+              ) : (
+                <div className={`rounded-xl p-3 text-xs font-semibold text-center border ${
+                  selectedOrder.status === 'Cancelled'
+                    ? 'bg-rose-50 text-rose-700 border-rose-200'
+                    : 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                }`}>
+                  {selectedOrder.status === 'Accepted'
+                    ? 'Order accepted — sent to Admin for fulfillment status updates.'
+                    : selectedOrder.status === 'Cancelled'
+                    ? 'Order declined — Admin has been notified.'
+                    : `Order status is "${selectedOrder.status}" (managed by Admin).`}
+                </div>
               )}
             </div>
           </div>

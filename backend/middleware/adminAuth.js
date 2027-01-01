@@ -1,3 +1,4 @@
+const { getSigningSecret } = require('../config/security');
 const jwt = require('jsonwebtoken');
 const Admin = require('../models/Admin');
 
@@ -15,7 +16,7 @@ const protectAdmin = async (req, res, next) => {
   }
 
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'secret');
+    const decoded = jwt.verify(token, getSigningSecret(), { algorithms: ['HS256'] });
     const admin = await Admin.findById(decoded.id).select('-password');
 
     if (!admin) {

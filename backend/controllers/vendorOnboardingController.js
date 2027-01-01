@@ -28,8 +28,14 @@ const uploadDocument = async (req, res) => {
     const { documentType } = req.body;
     vendor.documents.push({
       documentType,
-      fileLocation: req.file.path
+      fileLocation: '',
+      cloudinaryPublicId: req.file.filename,
+      cloudinaryResourceType: req.file.cloudinaryResourceType,
+      cloudinaryFormat: req.file.cloudinaryFormat,
+      deliveryType: req.file.deliveryType
     });
+    const savedDocument = vendor.documents[vendor.documents.length - 1];
+    savedDocument.fileLocation = `/api/vendors/documents/${vendor._id}/${savedDocument._id}`;
     
     vendor.onboardingStatus = 'DOCUMENTS_PENDING';
     await vendor.save();

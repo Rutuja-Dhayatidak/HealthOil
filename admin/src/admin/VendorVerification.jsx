@@ -1,7 +1,9 @@
+import { downloadVendorDocument } from '../ApiServices/privateDocumentService'
 import { useState, useEffect } from 'react'
 import { FileCheck, Search, ShieldCheck, CheckCircle, XCircle, FileText, Download, Building2, User, Phone, Mail, MapPin, CreditCard, AlertTriangle, Eye, Send } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { getPendingVendors, getApprovedVendors, approveVendor, rejectVendor } from '../ApiServices/adminService'
+import { getAssetUrl } from '../ApiServices/axiosConfig'
 import SendVendorLinkModal from './SendVendorLinkModal'
 
 function VendorVerification({ refreshStats }) {
@@ -12,6 +14,9 @@ function VendorVerification({ refreshStats }) {
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedVendor, setSelectedVendor] = useState(null)
   const [sendLinkVendor, setSendLinkVendor] = useState(null)
+  const [approveId, setApproveId] = useState(null)
+  const [rejectId, setRejectId] = useState(null)
+  const [rejectReason, setRejectReason] = useState('')
   
   useEffect(() => {
     fetchVendors()
@@ -33,11 +38,16 @@ function VendorVerification({ refreshStats }) {
     }
   }
 
-  const handleApprove = async (id) => {
-    if (!window.confirm("Are you sure you want to approve this vendor for selling on HealthOil?")) return;
+  const handleApprove = (id) => {
+    setApproveId(id)
+  }
+
+  const confirmApprove = async () => {
+    if (!approveId) return
     try {
-      await approveVendor(id)
+      await approveVendor(approveId)
       toast.success("Vendor Approved Successfully!")
+      setApproveId(null)
       setSelectedVendor(null)
       fetchVendors()
       if (refreshStats) refreshStats()
@@ -46,12 +56,24 @@ function VendorVerification({ refreshStats }) {
     }
   }
 
-  const handleReject = async (id) => {
-    const reason = window.prompt("Enter rejection reason for vendor notification:")
-    if (reason === null) return; // User cancelled
+  const handleReject = (id) => {
+    setRejectReason('')
+    setRejectId(id)
+  }
+
+  const confirmReject = async (e) => {
+    e.preventDefault()
+    if (!rejectId) return
+    const cleanReason = rejectReason.trim()
+    if (!cleanReason) {
+      toast.error("Please provide a reason for rejection")
+      return
+    }
     try {
-      await rejectVendor(id, reason || 'Document verification failed')
+      await rejectVendor(rejectId, cleanReason)
       toast.error("Vendor Application Rejected")
+      setRejectId(null)
+      setRejectReason('')
       setSelectedVendor(null)
       fetchVendors()
       if (refreshStats) refreshStats()
@@ -402,9 +424,7 @@ function VendorVerification({ refreshStats }) {
                 {selectedVendor.documents?.length > 0 ? (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {selectedVendor.documents.map((doc, idx) => {
-                      const fileUrl = doc.fileLocation.startsWith('http') 
-                        ? doc.fileLocation 
-                        : `http://localhost:5006/${doc.fileLocation.replace(/\\/g, '/')}`
+                      const fileUrl = `/api/vendors/documents/${selectedVendor._id || selectedVendor.id}/${doc._id}`
                       
                       return (
                         <div key={idx} className="flex items-center justify-between p-3.5 bg-white border border-gray-200 rounded-xl shadow-xs">
@@ -418,7 +438,8 @@ function VendorVerification({ refreshStats }) {
                             </div>
                           </div>
                           <a 
-                            href={fileUrl} 
+                            href={fileUrl}
+                            onClick={(event) => { event.preventDefault(); downloadVendorDocument(selectedVendor._id || selectedVendor.id, doc._id).catch(() => toast.error('Unable to retrieve document. A legacy file may require migration.')) }} 
                             target="_blank" 
                             rel="noreferrer" 
                             className="px-3 py-1.5 bg-blue-50 hover:bg-blue-600 hover:text-white text-blue-600 rounded-lg text-xs font-bold flex items-center gap-1 transition-all"
@@ -479,6 +500,69 @@ function VendorVerification({ refreshStats }) {
         onClose={() => setSendLinkVendor(null)}
         vendor={sendLinkVendor}
       />
+
+      {approveId && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-[130] flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl w-full max-w-md border border-emerald-200 shadow-2xl p-6 text-left space-y-4">
+            <h3 className="text-base font-serif font-bold text-[#031d13]">Approve Vendor</h3>
+            <p className="text-xs text-gray-600 leading-relaxed">
+              Are you sure you want to approve this vendor for selling on HealthOil?
+            </p>
+            <div className="flex items-center justify-end gap-2.5">
+              <button
+                type="button"
+                onClick={() => setApproveId(null)}
+                className="px-4 py-2 text-xs font-semibold text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-xl cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={confirmApprove}
+                className="px-4 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl cursor-pointer"
+              >
+                Approve Vendor
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {rejectId && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-[130] flex items-center justify-center p-4">
+          <form
+            onSubmit={confirmReject}
+            className="bg-white rounded-2xl w-full max-w-md border border-rose-200 shadow-2xl p-6 text-left space-y-4"
+          >
+            <h3 className="text-base font-serif font-bold text-[#031d13]">Reject Vendor Application</h3>
+            <div>
+              <label className="block text-xs font-bold text-gray-700 mb-1.5">Rejection Reason</label>
+              <textarea
+                rows={3}
+                value={rejectReason}
+                onChange={(e) => setRejectReason(e.target.value)}
+                placeholder="Enter rejection reason for vendor notification..."
+                className="w-full px-3.5 py-2.5 text-xs border border-gray-200 rounded-xl focus:outline-none focus:border-rose-500 resize-none"
+              />
+            </div>
+            <div className="flex items-center justify-end gap-2.5">
+              <button
+                type="button"
+                onClick={() => setRejectId(null)}
+                className="px-4 py-2 text-xs font-semibold text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-xl cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="px-4 py-2 text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 rounded-xl cursor-pointer"
+              >
+                Reject Application
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
 
     </div>
   )

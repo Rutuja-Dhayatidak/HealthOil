@@ -1,10 +1,12 @@
+import ProductActions, { type BuyNow } from '../components/ProductActions';
 import React, { useEffect, useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Image, SafeAreaView, Dimensions, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Image, useWindowDimensions, ActivityIndicator } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { getPublicShopDetails } from '../services/shopService';
 
-const { width } = Dimensions.get('window');
-
-const StoreDetailsScreen = ({ storeId, onNavigateToProduct, onBack }: { storeId?: string | null, onNavigateToProduct?: (id: string) => void, onBack?: () => void }) => {
+const StoreDetailsScreen = ({ onBuyNow, storeId, onNavigateToProduct, onBack }: { onBuyNow: BuyNow, storeId?: string | null, onNavigateToProduct?: (id: string) => void, onBack?: () => void }) => {
+  const { width } = useWindowDimensions();
+  const reviewCardWidth = Math.min(280, Math.max(220, width * 0.7));
   const [storeData, setStoreData] = useState<any>(null);
   const [productsData, setProductsData] = useState<any[]>([]);
   const [storeReviews, setStoreReviews] = useState<any[]>([]);
@@ -192,8 +194,8 @@ const StoreDetailsScreen = ({ storeId, onNavigateToProduct, onBack }: { storeId?
                   </View>
                   <View style={styles.cardFooter}>
                     <View style={styles.discountPill}><Text style={styles.discountText}>10% OFF</Text></View>
-                    <TouchableOpacity style={styles.addBtn}><Text style={styles.addBtnText}>+</Text></TouchableOpacity>
-                  </View>
+                   </View>
+                  <ProductActions product={prod} onBuyNow={onBuyNow} />
                 </View>
               </TouchableOpacity>
             ))

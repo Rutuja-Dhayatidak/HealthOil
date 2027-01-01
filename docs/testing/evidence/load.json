@@ -1,0 +1,42 @@
+[
+  {
+    "concurrency": 10,
+    "requests": 200,
+    "errors": 0,
+    "errorDetails": [],
+    "p50ms": 48.81589999998687,
+    "p95ms": 69.34409999998752,
+    "seconds": 1.2017850000000325,
+    "requestsPerSecond": 166.41911822829758
+  },
+  {
+    "concurrency": 25,
+    "requests": 200,
+    "errors": 0,
+    "errorDetails": [],
+    "p50ms": 94.39889999997104,
+    "p95ms": 125.44880000001285,
+    "seconds": 1.0268682999999728,
+    "requestsPerSecond": 194.76694333636095
+  },
+  {
+    "concurrency": 50,
+    "requests": 200,
+    "errors": 0,
+    "errorDetails": [],
+    "p50ms": 173.5295000000042,
+    "p95ms": 228.34290000004694,
+    "seconds": 0.9608110999999917,
+    "requestsPerSecond": 208.157461961047
+  },
+  {
+    "concurrency": 100,
+    "requests": 200,
+    "errors": 0,
+    "errorDetails": [],
+    "p50ms": 321.2114999999758,
+    "p95ms": 452.88530000002356,
+    "seconds": 0.960912399999972,
+    "requestsPerSecond": 208.13551786823214
+  }
+]

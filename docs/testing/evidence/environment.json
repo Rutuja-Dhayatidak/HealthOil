@@ -1,0 +1,89 @@
+{
+  "node": "v22.17.1",
+  "platform": "win32",
+  "arch": "x64",
+  "environmentFiles": {
+    "admin/.env": {
+      "VITE_VENDOR_URL": {
+        "present": true,
+        "nonempty": true
+      }
+    },
+    "backend/.env": {
+      "PORT": {
+        "present": true,
+        "nonempty": true
+      },
+      "MONGODB_URI": {
+        "present": true,
+        "nonempty": true
+      },
+      "JWT_SECRET": {
+        "present": true,
+        "nonempty": true
+      },
+      "JWT_EXPIRES_IN": {
+        "present": true,
+        "nonempty": true
+      },
+      "DEFAULT_ADMIN_NAME": {
+        "present": true,
+        "nonempty": true
+      },
+      "DEFAULT_ADMIN_EMAIL": {
+        "present": true,
+        "nonempty": true
+      },
+      "DEFAULT_ADMIN_PASSWORD": {
+        "present": true,
+        "nonempty": true
+      },
+      "DEFAULT_ADMIN_ROLE": {
+        "present": true,
+        "nonempty": true
+      },
+      "SMTP_HOST": {
+        "present": true,
+        "nonempty": true
+      },
+      "SMTP_PORT": {
+        "present": true,
+        "nonempty": true
+      },
+      "SMTP_USER": {
+        "present": true,
+        "nonempty": true
+      },
+      "SMTP_PASS": {
+        "present": true,
+        "nonempty": true
+      },
+      "CLOUDINARY_CLOUD_NAME": {
+        "present": true,
+        "nonempty": true
+      },
+      "CLOUDINARY_API_KEY": {
+        "present": true,
+        "nonempty": true
+      },
+      "CLOUDINARY_API_SECRET": {
+        "present": true,
+        "nonempty": true
+      },
+      "RAZORPAY_KEY_ID": {
+        "present": true,
+        "nonempty": true
+      },
+      "RAZORPAY_KEY_SECRET": {
+        "present": true,
+        "nonempty": true
+      },
+      "GOOGLE_CLIENT_ID": {
+        "present": true,
+        "nonempty": true
+      }
+    }
+  },
+  "npm": "11.6.3",
+  "configuredRazorpayMode": "test"
+}

@@ -8,10 +8,10 @@ function VendorLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   return (
-    <div className="min-h-screen bg-[#F4F7F6] text-[#1e293b] font-sans flex w-full">
+    <div className="h-screen overflow-hidden bg-[#F8FAFC] text-slate-800 font-sans flex w-full">
       
       {/* Desktop Sidebar (hidden on mobile) */}
-      <div className="hidden md:flex">
+      <div className="hidden md:flex h-screen shrink-0">
         <VendorSidebar />
       </div>
 
@@ -22,7 +22,7 @@ function VendorLayout() {
       />
 
       {/* Main content wrapper */}
-      <div className="flex-1 flex flex-col min-w-0 min-h-screen">
+      <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
         
         {/* Top Navbar */}
         <VendorNavbar onMenuToggle={() => setMobileMenuOpen(true)} />

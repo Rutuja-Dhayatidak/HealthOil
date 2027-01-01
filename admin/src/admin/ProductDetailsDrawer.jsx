@@ -55,7 +55,7 @@ export default function ProductDetailsDrawer({ isOpen, onClose, product }) {
       {/* Drawer */}
       <div
         ref={drawerRef}
-        className="fixed top-0 right-0 h-full w-[30%] min-w-[350px] bg-[#FAF4E8] shadow-2xl z-[100] flex flex-col translate-x-full"
+        className="fixed top-0 right-0 h-full w-full max-w-[440px] bg-[#FAF4E8] shadow-2xl z-[100] flex flex-col translate-x-full"
       >
         {/* Header */}
         <div className="bg-[#031d13] p-6 text-white flex justify-between items-center shrink-0">

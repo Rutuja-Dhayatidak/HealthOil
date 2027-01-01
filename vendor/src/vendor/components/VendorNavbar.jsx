@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import { Menu, Search, Bell, HelpCircle, User, LogOut, ShieldCheck } from 'lucide-react'
 import { io } from 'socket.io-client'
 import axios from 'axios'
+import toast from 'react-hot-toast'
+import { API_URL, API_ORIGIN } from '../../ApiServices/vendorAuthService'
 
 function VendorNavbar({ onMenuToggle }) {
   const navigate = useNavigate()
@@ -18,11 +20,11 @@ function VendorNavbar({ onMenuToggle }) {
         const payload = JSON.parse(atob(token.split('.')[1]))
         const vendorId = payload.id
         
-        const socket = io('http://localhost:5006')
+        const socket = io(API_ORIGIN || undefined, { auth: { token } })
         socket.emit('joinVendorRoom', vendorId)
         
         // Fetch profile
-        axios.get('http://localhost:5006/api/vendors/shop/profile', {
+        axios.get(`${API_URL}/vendors/shop/profile`, {
           headers: { Authorization: `Bearer ${token}` }
         }).then(res => {
           if (res.data.success && res.data.data) {
@@ -31,9 +33,18 @@ function VendorNavbar({ onMenuToggle }) {
           }
         }).catch(err => console.error('Failed to fetch profile', err));
         
+        // Fetch initial unread notification count
+        axios.get(`${API_URL}/vendors/notifications`, {
+          headers: { Authorization: `Bearer ${token}` }
+        }).then(res => {
+          if (res.data?.success && typeof res.data.unreadCount === 'number') {
+            setNotificationCount(res.data.unreadCount);
+          }
+        }).catch(err => console.error('Failed to fetch notifications', err));
+
         socket.on('new-order', (data) => {
           setNotificationCount(prev => prev + 1)
-          // Optional: Show toast here
+          toast.success(data?.message || 'New order received!')
         })
 
         return () => socket.disconnect()
@@ -49,32 +60,32 @@ function VendorNavbar({ onMenuToggle }) {
   }
 
   return (
-    <header className="h-20 border-b border-gray-200 px-6 flex items-center justify-between bg-white sticky top-0 z-40">
+    <header className="h-16 border-b border-slate-200/80 px-4 sm:px-6 flex items-center justify-between bg-white/95 backdrop-blur-sm sticky top-0 z-40">
       
       {/* Left side menu toggle */}
-      <div className="flex items-center gap-4 w-1/3">
+      <div className="flex items-center gap-3">
         <button 
           onClick={onMenuToggle}
-          className="p-2 rounded-lg hover:bg-gray-100 text-gray-600 cursor-pointer md:hidden"
+          className="p-2 rounded-xl hover:bg-slate-100 text-slate-600 cursor-pointer md:hidden"
         >
           <Menu className="w-5 h-5" />
         </button>
       </div>
 
       {/* Center Search bar */}
-      <div className="hidden md:flex w-1/3 justify-center">
-        <div className="flex items-center gap-2.5 bg-gray-50 border border-gray-200 rounded-lg px-4 py-2 w-full max-w-md shadow-sm focus-within:border-blue-400 focus-within:ring-2 focus-within:ring-blue-100 transition-all duration-200">
-          <Search className="w-4 h-4 text-gray-400" />
+      <div className="hidden md:flex flex-1 max-w-md mx-4">
+        <div className="flex items-center gap-2.5 bg-slate-50 border border-slate-200/90 rounded-xl px-3.5 py-2 w-full focus-within:bg-white focus-within:border-[#5B4CF5] focus-within:ring-2 focus-within:ring-indigo-100 transition-all duration-200">
+          <Search className="w-4 h-4 text-slate-400" />
           <input 
             type="text" 
-            placeholder="Search orders, products, customers..." 
-            className="bg-transparent text-sm outline-none w-full text-gray-700 placeholder-gray-400"
+            placeholder="Search orders, products, analytics..." 
+            className="bg-transparent text-xs outline-none w-full text-slate-700 placeholder-slate-400"
           />
         </div>
       </div>
 
       {/* Right side controls */}
-      <div className="flex items-center justify-end gap-5 w-1/3">
+      <div className="flex items-center justify-end gap-3 sm:gap-4">
         
         {/* Notification icon */}
         <button 
@@ -103,20 +114,20 @@ function VendorNavbar({ onMenuToggle }) {
         </button>
 
         {/* Profile dropdown */}
-        <div className="relative border-l border-gray-200 pl-5 flex items-center gap-3">
+        <div className="relative border-l border-slate-200 pl-4 flex items-center gap-3">
           <button 
             onClick={() => setProfileOpen(!profileOpen)}
-            className="w-10 h-10 rounded-full bg-blue-50 text-blue-600 font-bold flex items-center justify-center border border-blue-100 shadow-sm cursor-pointer hover:bg-blue-100 transition-colors shrink-0"
+            className="w-9 h-9 rounded-full bg-indigo-50 text-[#5B4CF5] font-bold text-xs flex items-center justify-center border border-indigo-100 cursor-pointer hover:bg-indigo-100 transition-colors shrink-0"
           >
             {vendorName.charAt(0).toUpperCase()}
           </button>
           
           <div className="hidden lg:block text-left cursor-pointer" onClick={() => setProfileOpen(!profileOpen)}>
-            <h4 className="text-sm font-bold text-gray-800 leading-none">{vendorName}</h4>
+            <h4 className="text-xs font-bold text-slate-800 leading-none">{vendorName}</h4>
             <div className="flex items-center gap-1 mt-1">
-              <span className="text-[10px] text-gray-500 truncate max-w-[100px]">{storeName}</span>
-              <ShieldCheck className="w-3 h-3 text-blue-500" />
-              <span className="text-[9px] font-bold text-blue-500">Verified Vendor</span>
+              <span className="text-[10px] text-slate-500 truncate max-w-[110px]">{storeName}</span>
+              <ShieldCheck className="w-3 h-3 text-[#5B4CF5]" />
+              <span className="text-[9px] font-bold text-[#5B4CF5]">Verified</span>
             </div>
           </div>
 

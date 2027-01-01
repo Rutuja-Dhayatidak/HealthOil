@@ -1,0 +1,290 @@
+Field ID,Application,Component File,Line,Field Name,Input Type,Required,Status
+FLD-0001,frontend,frontend/src/components/AddressMapPicker.jsx,259,fullName,text,false,INVENTORIED
+FLD-0002,frontend,frontend/src/components/AddressMapPicker.jsx,279,phone,tel,false,INVENTORIED
+FLD-0003,frontend,frontend/src/components/AddressMapPicker.jsx,302,pincode,text,false,INVENTORIED
+FLD-0004,frontend,frontend/src/components/AddressMapPicker.jsx,323,city,text,false,INVENTORIED
+FLD-0005,frontend,frontend/src/components/AddressMapPicker.jsx,343,stateName,text,false,INVENTORIED
+FLD-0006,frontend,frontend/src/components/AddressMapPicker.jsx,365,houseNo,text,false,INVENTORIED
+FLD-0007,frontend,frontend/src/components/AddressMapPicker.jsx,385,roadArea,text,false,INVENTORIED
+FLD-0008,frontend,frontend/src/components/AddressMapPicker.jsx,407,landmark,text,false,INVENTORIED
+FLD-0009,frontend,frontend/src/components/AddressMapPicker.jsx,421,alternatePhone,tel,false,INVENTORIED
+FLD-0010,frontend,frontend/src/components/AddressMapPicker.jsx,466,field_10,checkbox,false,INVENTORIED
+FLD-0011,frontend,frontend/src/components/Footer.jsx,184,email,email,true,INVENTORIED
+FLD-0012,frontend,frontend/src/components/ProductDetailsDrawer.jsx,419,pincode,text,false,INVENTORIED
+FLD-0013,frontend,frontend/src/components/ProductSearchInput.jsx,143,value,text,false,INVENTORIED
+FLD-0014,frontend,frontend/src/pages/Cart.jsx,896,couponCode,text,false,INVENTORIED
+FLD-0015,frontend,frontend/src/pages/Cart.jsx,988,field_15,checkbox,false,INVENTORIED
+FLD-0016,frontend,frontend/src/pages/Cart.jsx,1002,field_16,checkbox,false,INVENTORIED
+FLD-0017,frontend,frontend/src/pages/ForgotPassword.jsx,144,email,email,false,INVENTORIED
+FLD-0018,frontend,frontend/src/pages/ForgotPassword.jsx,168,digit,text,false,INVENTORIED
+FLD-0019,frontend,frontend/src/pages/ForgotPassword.jsx,199,newPassword,password,false,INVENTORIED
+FLD-0020,frontend,frontend/src/pages/ForgotPassword.jsx,210,confirmPassword,password,false,INVENTORIED
+FLD-0021,frontend,frontend/src/pages/InfoPage.jsx,331,contactForm.name,text,false,INVENTORIED
+FLD-0022,frontend,frontend/src/pages/InfoPage.jsx,338,contactForm.email,email,false,INVENTORIED
+FLD-0023,frontend,frontend/src/pages/InfoPage.jsx,346,contactForm.subject,text,false,INVENTORIED
+FLD-0024,frontend,frontend/src/pages/InfoPage.jsx,353,contactForm.message,textarea,false,INVENTORIED
+FLD-0025,frontend,frontend/src/pages/Login.jsx,91,email,email,false,INVENTORIED
+FLD-0026,frontend,frontend/src/pages/Login.jsx,102,password,password,false,INVENTORIED
+FLD-0027,frontend,frontend/src/pages/Login.jsx,114,field_27,checkbox,false,INVENTORIED
+FLD-0028,frontend,frontend/src/pages/NearbyShops.jsx,262,locationText,text,false,INVENTORIED
+FLD-0029,frontend,frontend/src/pages/Products.jsx,276,selectedVendor,select,false,INVENTORIED
+FLD-0030,frontend,frontend/src/pages/Products.jsx,334,sortBy,select,false,INVENTORIED
+FLD-0031,frontend,frontend/src/pages/Profile.jsx,566,tempName,text,false,INVENTORIED
+FLD-0032,frontend,frontend/src/pages/Profile.jsx,580,tempEmail,email,false,INVENTORIED
+FLD-0033,frontend,frontend/src/pages/Profile.jsx,594,tempPhone,tel,false,INVENTORIED
+FLD-0034,frontend,frontend/src/pages/Profile.jsx,906,trackOrderId,text,false,INVENTORIED
+FLD-0035,frontend,frontend/src/pages/Profile.jsx,1215,reviewComment,textarea,false,INVENTORIED
+FLD-0036,frontend,frontend/src/pages/Profile.jsx,1334,returnDetails,textarea,false,INVENTORIED
+FLD-0037,frontend,frontend/src/pages/Register.jsx,210,name,text,true,INVENTORIED
+FLD-0038,frontend,frontend/src/pages/Register.jsx,225,email,email,true,INVENTORIED
+FLD-0039,frontend,frontend/src/pages/Register.jsx,240,phone,tel,true,INVENTORIED
+FLD-0040,frontend,frontend/src/pages/Register.jsx,255,password,password,true,INVENTORIED
+FLD-0041,frontend,frontend/src/pages/Register.jsx,281,digit,text,false,INVENTORIED
+FLD-0042,admin,admin/src/admin/AdminPanel.jsx,291,"Search orders, customers, vendors, products...",text,false,INVENTORIED
+FLD-0043,admin,admin/src/admin/AreaManagementModal.jsx,249,areaName,text,false,INVENTORIED
+FLD-0044,admin,admin/src/admin/AreaManagementModal.jsx,264,pincode,text,false,INVENTORIED
+FLD-0045,admin,admin/src/admin/AreaManagementModal.jsx,298,displayOrder,number,false,INVENTORIED
+FLD-0046,admin,admin/src/admin/AreaManagementModal.jsx,331,field_46,checkbox,false,INVENTORIED
+FLD-0047,admin,admin/src/admin/AreaManagementModal.jsx,361,searchQuery,text,false,INVENTORIED
+FLD-0048,admin,admin/src/admin/CityManagement.jsx,267,searchQuery,text,false,INVENTORIED
+FLD-0049,admin,admin/src/admin/CityModal.jsx,237,state,text,false,INVENTORIED
+FLD-0050,admin,admin/src/admin/CityModal.jsx,249,state,select,false,INVENTORIED
+FLD-0051,admin,admin/src/admin/CityModal.jsx,294,name,text,false,INVENTORIED
+FLD-0052,admin,admin/src/admin/CityModal.jsx,306,name,select,false,INVENTORIED
+FLD-0053,admin,admin/src/admin/CityModal.jsx,362,field_53,file,false,INVENTORIED
+FLD-0054,admin,admin/src/admin/CityModal.jsx,402,displayOrder,number,false,INVENTORIED
+FLD-0055,admin,admin/src/admin/CityModal.jsx,414,field_55,checkbox,false,INVENTORIED
+FLD-0056,admin,admin/src/admin/Orders.jsx,174,searchQuery,text,false,INVENTORIED
+FLD-0057,admin,admin/src/admin/Orders.jsx,516,returnNote,text,false,INVENTORIED
+FLD-0058,admin,admin/src/admin/Orders.jsx,560,newStatusValue,select,false,INVENTORIED
+FLD-0059,admin,admin/src/admin/Payments.jsx,230,searchQuery,text,false,INVENTORIED
+FLD-0060,admin,admin/src/admin/ProductApproval.jsx,132,searchTerm,text,false,INVENTORIED
+FLD-0061,admin,admin/src/admin/ProductApproval.jsx,282,rejectionReason,textarea,false,INVENTORIED
+FLD-0062,admin,admin/src/admin/ProductEditDrawer.jsx,43,value,textarea,false,INVENTORIED
+FLD-0063,admin,admin/src/admin/ProductEditDrawer.jsx,51,value,input,true,INVENTORIED
+FLD-0064,admin,admin/src/admin/ProductEditDrawer.jsx,372,h.text,text,false,INVENTORIED
+FLD-0065,admin,admin/src/admin/ProductEditDrawer.jsx,516,v.unit,select,false,INVENTORIED
+FLD-0066,admin,admin/src/admin/Products.jsx,234,searchTerm,text,false,INVENTORIED
+FLD-0067,admin,admin/src/admin/Products.jsx,541,rejectReasonInput,textarea,true,INVENTORIED
+FLD-0068,admin,admin/src/admin/RightSidebarNews.jsx,445,search,text,false,INVENTORIED
+FLD-0069,admin,admin/src/admin/RightSidebarNews.jsx,455,statusFilter,select,false,INVENTORIED
+FLD-0070,admin,admin/src/admin/RightSidebarNews.jsx,793,formData.title,text,false,INVENTORIED
+FLD-0071,admin,admin/src/admin/RightSidebarNews.jsx,806,formData.description,text,false,INVENTORIED
+FLD-0072,admin,admin/src/admin/RightSidebarNews.jsx,820,formData.badgeText,text,false,INVENTORIED
+FLD-0073,admin,admin/src/admin/RightSidebarNews.jsx,835,field_73,file,false,INVENTORIED
+FLD-0074,admin,admin/src/admin/RightSidebarNews.jsx,902,linkType,radio,false,INVENTORIED
+FLD-0075,admin,admin/src/admin/RightSidebarNews.jsx,921,formData.productId,select,false,INVENTORIED
+FLD-0076,admin,admin/src/admin/RightSidebarNews.jsx,939,formData.customUrl,select,false,INVENTORIED
+FLD-0077,admin,admin/src/admin/RightSidebarNews.jsx,957,formData.blogId,select,false,INVENTORIED
+FLD-0078,admin,admin/src/admin/RightSidebarNews.jsx,975,formData.customUrl,text,false,INVENTORIED
+FLD-0079,admin,admin/src/admin/RightSidebarNews.jsx,990,formData.benefits,textarea,false,INVENTORIED
+FLD-0080,admin,admin/src/admin/RightSidebarNews.jsx,1003,formData.startDate,date,false,INVENTORIED
+FLD-0081,admin,admin/src/admin/RightSidebarNews.jsx,1012,formData.endDate,date,false,INVENTORIED
+FLD-0082,admin,admin/src/admin/SendVendorLinkModal.jsx,265,activeOption.url,text,false,INVENTORIED
+FLD-0083,admin,admin/src/admin/SendVendorLinkModal.jsx,297,customMessage,textarea,false,INVENTORIED
+FLD-0084,admin,admin/src/admin/Settings.jsx,17,field_84,number,false,INVENTORIED
+FLD-0085,admin,admin/src/admin/Settings.jsx,26,field_85,number,false,INVENTORIED
+FLD-0086,admin,admin/src/admin/Settings.jsx,35,field_86,text,false,INVENTORIED
+FLD-0087,admin,admin/src/admin/Shops.jsx,503,selectedCity,select,false,INVENTORIED
+FLD-0088,admin,admin/src/admin/Shops.jsx,535,searchQuery,text,false,INVENTORIED
+FLD-0089,admin,admin/src/admin/Shops.jsx,966,rejectReason,textarea,true,INVENTORIED
+FLD-0090,admin,admin/src/admin/StateModal.jsx,94,stateName,text,false,INVENTORIED
+FLD-0091,admin,admin/src/admin/StateModal.jsx,112,cityName,text,false,INVENTORIED
+FLD-0092,admin,admin/src/admin/StateModal.jsx,134,displayOrder,number,false,INVENTORIED
+FLD-0093,admin,admin/src/admin/StateModal.jsx,146,field_93,checkbox,false,INVENTORIED
+FLD-0094,admin,admin/src/admin/Support.jsx,165,searchQuery,text,false,INVENTORIED
+FLD-0095,admin,admin/src/admin/Support.jsx,229,msg.status,select,false,INVENTORIED
+FLD-0096,admin,admin/src/admin/Support.jsx,372,ticketForm.category,select,false,INVENTORIED
+FLD-0097,admin,admin/src/admin/Support.jsx,387,ticketForm.subject,text,false,INVENTORIED
+FLD-0098,admin,admin/src/admin/Support.jsx,398,ticketForm.message,textarea,false,INVENTORIED
+FLD-0099,admin,admin/src/admin/Users.jsx,225,searchQuery,text,false,INVENTORIED
+FLD-0100,admin,admin/src/admin/Users.jsx,342,formData.name,text,true,INVENTORIED
+FLD-0101,admin,admin/src/admin/Users.jsx,353,formData.email,email,true,INVENTORIED
+FLD-0102,admin,admin/src/admin/Users.jsx,364,formData.phone,text,false,INVENTORIED
+FLD-0103,admin,admin/src/admin/Users.jsx,375,formData.password,password,true,INVENTORIED
+FLD-0104,admin,admin/src/admin/VendorEditDrawer.jsx,36,value || '',input,false,INVENTORIED
+FLD-0105,admin,admin/src/admin/VendorEditDrawer.jsx,236,vendor.storeProfile?.description || '',textarea,false,INVENTORIED
+FLD-0106,admin,admin/src/admin/VendorVerification.jsx,132,searchTerm,text,false,INVENTORIED
+FLD-0107,admin,admin/src/admin/VendorVerification.jsx,540,rejectReason,textarea,false,INVENTORIED
+FLD-0108,admin,admin/src/pages/Login.jsx,74,email,email,false,INVENTORIED
+FLD-0109,admin,admin/src/pages/Login.jsx,91,password,password,false,INVENTORIED
+FLD-0110,vendor,vendor/src/features/vendor/inventory/components/AdjustStockDrawer.jsx,76,quantity,number,true,INVENTORIED
+FLD-0111,vendor,vendor/src/features/vendor/inventory/components/AdjustStockDrawer.jsx,88,reason,text,true,INVENTORIED
+FLD-0112,vendor,vendor/src/features/vendor/inventory/components/AdjustStockPopover.jsx,102,quantity,number,true,INVENTORIED
+FLD-0113,vendor,vendor/src/features/vendor/inventory/components/AdjustStockPopover.jsx,114,reason,text,true,INVENTORIED
+FLD-0114,vendor,vendor/src/features/vendor/inventory/components/CsvUploadModal.jsx,99,field_114,file,false,INVENTORIED
+FLD-0115,vendor,vendor/src/features/vendor/inventory/components/LedgerDrawer.jsx,32,filters.type,select,false,INVENTORIED
+FLD-0116,vendor,vendor/src/features/vendor/inventory/components/LedgerDrawer.jsx,46,filters.from,date,false,INVENTORIED
+FLD-0117,vendor,vendor/src/features/vendor/inventory/components/LedgerDrawer.jsx,56,filters.to,date,false,INVENTORIED
+FLD-0118,vendor,vendor/src/features/vendor/inventory/components/LedgerPanel.jsx,45,filters.type,select,false,INVENTORIED
+FLD-0119,vendor,vendor/src/features/vendor/inventory/components/LedgerPanel.jsx,56,filters.from,date,false,INVENTORIED
+FLD-0120,vendor,vendor/src/features/vendor/inventory/components/LedgerPanel.jsx,63,filters.to,date,false,INVENTORIED
+FLD-0121,vendor,vendor/src/features/vendor/inventory/InventoryPage.jsx,153,filters.q,text,false,INVENTORIED
+FLD-0122,vendor,vendor/src/features/vendor/products/steps/Step1Basic.jsx,30,e.g. Premium Wood Pressed Groundnut Oil,input,false,INVENTORIED
+FLD-0123,vendor,vendor/src/features/vendor/products/steps/Step1Basic.jsx,43,Your brand name,input,false,INVENTORIED
+FLD-0124,vendor,vendor/src/features/vendor/products/steps/Step1Basic.jsx,61,Describe your oil,textarea,false,INVENTORIED
+FLD-0125,vendor,vendor/src/features/vendor/products/steps/Step1Basic.jsx,96,field_125,input,false,INVENTORIED
+FLD-0126,vendor,vendor/src/features/vendor/products/steps/Step2OilDetails.jsx,44,field_126,select,false,INVENTORIED
+FLD-0127,vendor,vendor/src/features/vendor/products/steps/Step2OilDetails.jsx,53,field_127,select,false,INVENTORIED
+FLD-0128,vendor,vendor/src/features/vendor/products/steps/Step2OilDetails.jsx,62,field_128,select,false,INVENTORIED
+FLD-0129,vendor,vendor/src/features/vendor/products/steps/Step2OilDetails.jsx,70,field_129,select,false,INVENTORIED
+FLD-0130,vendor,vendor/src/features/vendor/products/steps/Step2OilDetails.jsx,90,/^#([A-Fa-f0-9]{6,color,false,INVENTORIED
+FLD-0131,vendor,vendor/src/features/vendor/products/steps/Step2OilDetails.jsx,98,value || '',text,false,INVENTORIED
+FLD-0132,vendor,vendor/src/features/vendor/products/steps/Step2OilDetails.jsx,117,field_132,checkbox,false,INVENTORIED
+FLD-0133,vendor,vendor/src/features/vendor/products/steps/Step2OilDetails.jsx,134,value || '',input,false,INVENTORIED
+FLD-0134,vendor,vendor/src/features/vendor/products/steps/Step2OilDetails.jsx,157,e.g. 1508,input,false,INVENTORIED
+FLD-0135,vendor,vendor/src/features/vendor/products/steps/Step2OilDetails.jsx,167,e.g. 180,number,false,INVENTORIED
+FLD-0136,vendor,vendor/src/features/vendor/products/steps/Step2OilDetails.jsx,180,field_136,number,false,INVENTORIED
+FLD-0137,vendor,vendor/src/features/vendor/products/steps/Step3Variants.jsx,64,e.g. 1,input,false,INVENTORIED
+FLD-0138,vendor,vendor/src/features/vendor/products/steps/Step3Variants.jsx,71,field_138,select,false,INVENTORIED
+FLD-0139,vendor,vendor/src/features/vendor/products/steps/Step3Variants.jsx,86,MUST-1L-001,input,false,INVENTORIED
+FLD-0140,vendor,vendor/src/features/vendor/products/steps/Step3Variants.jsx,99,field_140,number,false,INVENTORIED
+FLD-0141,vendor,vendor/src/features/vendor/products/steps/Step3Variants.jsx,111,field_141,number,false,INVENTORIED
+FLD-0142,vendor,vendor/src/features/vendor/products/steps/Step3Variants.jsx,124,field_142,number,false,INVENTORIED
+FLD-0143,vendor,vendor/src/features/vendor/products/steps/Step3Variants.jsx,136,field_143,number,false,INVENTORIED
+FLD-0144,vendor,vendor/src/features/vendor/products/steps/Step4Images.jsx,73,field_144,file,false,INVENTORIED
+FLD-0145,vendor,vendor/src/features/vendor/products/steps/Step4Images.jsx,126,field_145,file,false,INVENTORIED
+FLD-0146,vendor,vendor/src/features/vendor/products/steps/Step4Images.jsx,168,field_146,file,false,INVENTORIED
+FLD-0147,vendor,vendor/src/vendor/components/VendorNavbar.jsx,79,"Search orders, products, analytics...",text,false,INVENTORIED
+FLD-0148,vendor,vendor/src/vendor/pages/AdditionalPages.jsx,218,searchQuery,text,false,INVENTORIED
+FLD-0149,vendor,vendor/src/vendor/pages/AdditionalPages.jsx,691,searchQuery,text,false,INVENTORIED
+FLD-0150,vendor,vendor/src/vendor/pages/AdditionalPages.jsx,1004,scope,radio,false,INVENTORIED
+FLD-0151,vendor,vendor/src/vendor/pages/AdditionalPages.jsx,1020,scope,radio,false,INVENTORIED
+FLD-0152,vendor,vendor/src/vendor/pages/AdditionalPages.jsx,1036,scope,radio,false,INVENTORIED
+FLD-0153,vendor,vendor/src/vendor/pages/AdditionalPages.jsx,1052,scope,radio,false,INVENTORIED
+FLD-0154,vendor,vendor/src/vendor/pages/AdditionalPages.jsx,1614,searchQuery,text,false,INVENTORIED
+FLD-0155,vendor,vendor/src/vendor/pages/AdditionalPages.jsx,1837,ticketForm.subject,text,false,INVENTORIED
+FLD-0156,vendor,vendor/src/vendor/pages/AdditionalPages.jsx,1849,ticketForm.category,select,false,INVENTORIED
+FLD-0157,vendor,vendor/src/vendor/pages/AdditionalPages.jsx,1865,ticketForm.priority,select,false,INVENTORIED
+FLD-0158,vendor,vendor/src/vendor/pages/AdditionalPages.jsx,1882,ticketForm.description,textarea,false,INVENTORIED
+FLD-0159,vendor,vendor/src/vendor/pages/AdditionalPages.jsx,1988,passForm.oldPass,input,false,INVENTORIED
+FLD-0160,vendor,vendor/src/vendor/pages/AdditionalPages.jsx,2007,passForm.newPass,input,false,INVENTORIED
+FLD-0161,vendor,vendor/src/vendor/pages/ForgotPassword.jsx,50,email,email,true,INVENTORIED
+FLD-0162,vendor,vendor/src/vendor/pages/Login.jsx,76,email,email,true,INVENTORIED
+FLD-0163,vendor,vendor/src/vendor/pages/Login.jsx,94,password,input,true,INVENTORIED
+FLD-0164,vendor,vendor/src/vendor/pages/Login.jsx,113,field_164,checkbox,false,INVENTORIED
+FLD-0165,vendor,vendor/src/vendor/pages/OffersPage.jsx,499,searchTerm,text,false,INVENTORIED
+FLD-0166,vendor,vendor/src/vendor/pages/OffersPage.jsx,856,formData.title,text,true,INVENTORIED
+FLD-0167,vendor,vendor/src/vendor/pages/OffersPage.jsx,880,formData.code,text,true,INVENTORIED
+FLD-0168,vendor,vendor/src/vendor/pages/OffersPage.jsx,941,formData.discountValue,number,true,INVENTORIED
+FLD-0169,vendor,vendor/src/vendor/pages/OffersPage.jsx,962,formData.maxDiscountAmount,number,false,INVENTORIED
+FLD-0170,vendor,vendor/src/vendor/pages/OffersPage.jsx,1045,productSearch,text,false,INVENTORIED
+FLD-0171,vendor,vendor/src/vendor/pages/OffersPage.jsx,1077,field_171,checkbox,false,INVENTORIED
+FLD-0172,vendor,vendor/src/vendor/pages/OffersPage.jsx,1114,formData.startDate,date,true,INVENTORIED
+FLD-0173,vendor,vendor/src/vendor/pages/OffersPage.jsx,1141,formData.endDate,date,true,INVENTORIED
+FLD-0174,vendor,vendor/src/vendor/pages/OffersPage.jsx,1154,formData.minOrderValue,number,false,INVENTORIED
+FLD-0175,vendor,vendor/src/vendor/pages/OffersPage.jsx,1170,formData.description,textarea,false,INVENTORIED
+FLD-0176,vendor,vendor/src/vendor/pages/Orders.jsx,218,searchQuery,text,false,INVENTORIED
+FLD-0177,vendor,vendor/src/vendor/pages/Orders.jsx,515,rejectReason,select,false,INVENTORIED
+FLD-0178,vendor,vendor/src/vendor/pages/Products.jsx,165,searchQuery,text,false,INVENTORIED
+FLD-0179,vendor,vendor/src/vendor/pages/Register.jsx,342,ownerName,text,false,INVENTORIED
+FLD-0180,vendor,vendor/src/vendor/pages/Register.jsx,348,mobile,text,false,INVENTORIED
+FLD-0181,vendor,vendor/src/vendor/pages/Register.jsx,372,email,email,false,INVENTORIED
+FLD-0182,vendor,vendor/src/vendor/pages/Register.jsx,378,password,input,false,INVENTORIED
+FLD-0183,vendor,vendor/src/vendor/pages/Register.jsx,399,confirmPassword,input,false,INVENTORIED
+FLD-0184,vendor,vendor/src/vendor/pages/Register.jsx,430,shopName,text,false,INVENTORIED
+FLD-0185,vendor,vendor/src/vendor/pages/Register.jsx,434,businessType,select,false,INVENTORIED
+FLD-0186,vendor,vendor/src/vendor/pages/Register.jsx,445,address,text,false,INVENTORIED
+FLD-0187,vendor,vendor/src/vendor/pages/Register.jsx,488,city,text,false,INVENTORIED
+FLD-0188,vendor,vendor/src/vendor/pages/Register.jsx,499,city,select,false,INVENTORIED
+FLD-0189,vendor,vendor/src/vendor/pages/Register.jsx,557,subCity,text,false,INVENTORIED
+FLD-0190,vendor,vendor/src/vendor/pages/Register.jsx,568,subCity,select,false,INVENTORIED
+FLD-0191,vendor,vendor/src/vendor/pages/Register.jsx,601,state,text,false,INVENTORIED
+FLD-0192,vendor,vendor/src/vendor/pages/Register.jsx,621,pincode,text,false,INVENTORIED
+FLD-0193,vendor,vendor/src/vendor/pages/Register.jsx,636,mapsLocation,text,false,INVENTORIED
+FLD-0194,vendor,vendor/src/vendor/pages/Register.jsx,640,latitude,text,false,INVENTORIED
+FLD-0195,vendor,vendor/src/vendor/pages/Register.jsx,644,longitude,text,false,INVENTORIED
+FLD-0196,vendor,vendor/src/vendor/pages/Register.jsx,657,gstNumber,text,false,INVENTORIED
+FLD-0197,vendor,vendor/src/vendor/pages/Register.jsx,661,fssaiNumber,text,false,INVENTORIED
+FLD-0198,vendor,vendor/src/vendor/pages/Register.jsx,667,shopRegNumber,text,false,INVENTORIED
+FLD-0199,vendor,vendor/src/vendor/pages/Register.jsx,671,panNumber,text,false,INVENTORIED
+FLD-0200,vendor,vendor/src/vendor/pages/Register.jsx,684,field_200,file,false,INVENTORIED
+FLD-0201,vendor,vendor/src/vendor/pages/Register.jsx,690,field_201,file,false,INVENTORIED
+FLD-0202,vendor,vendor/src/vendor/pages/Register.jsx,699,field_202,file,false,INVENTORIED
+FLD-0203,vendor,vendor/src/vendor/pages/Register.jsx,705,field_203,file,false,INVENTORIED
+FLD-0204,vendor,vendor/src/vendor/pages/Register.jsx,721,holderName,text,false,INVENTORIED
+FLD-0205,vendor,vendor/src/vendor/pages/Register.jsx,725,bankName,text,false,INVENTORIED
+FLD-0206,vendor,vendor/src/vendor/pages/Register.jsx,732,accountNumber,input,false,INVENTORIED
+FLD-0207,vendor,vendor/src/vendor/pages/Register.jsx,752,confirmAccount,input,false,INVENTORIED
+FLD-0208,vendor,vendor/src/vendor/pages/Register.jsx,789,ifscCode,text,false,INVENTORIED
+FLD-0209,vendor,vendor/src/vendor/pages/Register.jsx,793,accountType,select,false,INVENTORIED
+FLD-0210,vendor,vendor/src/vendor/pages/Register.jsx,815,field_210,checkbox,false,INVENTORIED
+FLD-0211,vendor,vendor/src/vendor/pages/ResetPassword.jsx,79,newPassword,input,true,INVENTORIED
+FLD-0212,vendor,vendor/src/vendor/pages/ResetPassword.jsx,102,confirmPassword,input,true,INVENTORIED
+FLD-0213,vendor,vendor/src/vendor/pages/ReviewsPage.jsx,373,searchTerm,text,false,INVENTORIED
+FLD-0214,vendor,vendor/src/vendor/pages/ReviewsPage.jsx,536,replyText,textarea,false,INVENTORIED
+FLD-0215,vendor,vendor/src/vendor/pages/Shop.jsx,234,field_215,file,false,INVENTORIED
+FLD-0216,vendor,vendor/src/vendor/pages/Shop.jsx,251,field_216,file,false,INVENTORIED
+FLD-0217,vendor,vendor/src/vendor/pages/Shop.jsx,261,formData.storeName,text,false,INVENTORIED
+FLD-0218,vendor,vendor/src/vendor/pages/Shop.jsx,265,formData.businessCategory,text,false,INVENTORIED
+FLD-0219,vendor,vendor/src/vendor/pages/Shop.jsx,273,formData.description,textarea,false,INVENTORIED
+FLD-0220,vendor,vendor/src/vendor/pages/Shop.jsx,281,formData.socialLinks?.website || '',url,false,INVENTORIED
+FLD-0221,vendor,vendor/src/vendor/pages/Shop.jsx,285,formData.socialLinks?.facebook || '',url,false,INVENTORIED
+FLD-0222,vendor,vendor/src/vendor/pages/Shop.jsx,289,formData.socialLinks?.instagram || '',url,false,INVENTORIED
+FLD-0223,vendor,vendor/src/vendor/pages/Shop.jsx,311,formData.address?.addressLine1 || '',text,false,INVENTORIED
+FLD-0224,vendor,vendor/src/vendor/pages/Shop.jsx,315,formData.address?.addressLine2 || '',text,false,INVENTORIED
+FLD-0225,vendor,vendor/src/vendor/pages/Shop.jsx,319,formData.address?.city || '',text,false,INVENTORIED
+FLD-0226,vendor,vendor/src/vendor/pages/Shop.jsx,323,formData.address?.state || '',text,false,INVENTORIED
+FLD-0227,vendor,vendor/src/vendor/pages/Shop.jsx,327,formData.address?.pincode || '',text,false,INVENTORIED
+FLD-0228,vendor,vendor/src/vendor/pages/Shop.jsx,331,formData.mobile || '',text,false,INVENTORIED
+FLD-0229,vendor,vendor/src/vendor/pages/Shop.jsx,353,formData.pickupAddress?.contactName || '',text,false,INVENTORIED
+FLD-0230,vendor,vendor/src/vendor/pages/Shop.jsx,357,formData.pickupAddress?.mobile || '',text,false,INVENTORIED
+FLD-0231,vendor,vendor/src/vendor/pages/Shop.jsx,361,formData.pickupAddress?.addressLine1 || '',text,false,INVENTORIED
+FLD-0232,vendor,vendor/src/vendor/pages/Shop.jsx,365,formData.pickupAddress?.addressLine2 || '',text,false,INVENTORIED
+FLD-0233,vendor,vendor/src/vendor/pages/Shop.jsx,369,formData.pickupAddress?.landmark || '',text,false,INVENTORIED
+FLD-0234,vendor,vendor/src/vendor/pages/Shop.jsx,373,formData.pickupAddress?.city || '',text,false,INVENTORIED
+FLD-0235,vendor,vendor/src/vendor/pages/Shop.jsx,377,formData.pickupAddress?.state || '',text,false,INVENTORIED
+FLD-0236,vendor,vendor/src/vendor/pages/Shop.jsx,381,formData.pickupAddress?.pincode || '',text,false,INVENTORIED
+FLD-0237,vendor,vendor/src/vendor/pages/Shop.jsx,397,formData.openTime,time,false,INVENTORIED
+FLD-0238,vendor,vendor/src/vendor/pages/Shop.jsx,401,formData.closeTime,time,false,INVENTORIED
+FLD-0239,vendor,vendor/src/vendor/pages/Shop.jsx,410,field_239,checkbox,false,INVENTORIED
+FLD-0240,vendor,vendor/src/vendor/pages/VendorRegistrationDetails.jsx,444,formData.fullName,text,true,INVENTORIED
+FLD-0241,vendor,vendor/src/vendor/pages/VendorRegistrationDetails.jsx,458,formData.email,email,true,INVENTORIED
+FLD-0242,vendor,vendor/src/vendor/pages/VendorRegistrationDetails.jsx,472,formData.mobile,tel,true,INVENTORIED
+FLD-0243,vendor,vendor/src/vendor/pages/VendorRegistrationDetails.jsx,513,formData.business.storeName,text,true,INVENTORIED
+FLD-0244,vendor,vendor/src/vendor/pages/VendorRegistrationDetails.jsx,527,formData.business.legalBusinessName,text,false,INVENTORIED
+FLD-0245,vendor,vendor/src/vendor/pages/VendorRegistrationDetails.jsx,540,formData.business.businessType,select,false,INVENTORIED
+FLD-0246,vendor,vendor/src/vendor/pages/VendorRegistrationDetails.jsx,557,formData.business.gstNumber,text,false,INVENTORIED
+FLD-0247,vendor,vendor/src/vendor/pages/VendorRegistrationDetails.jsx,570,formData.business.panNumber,text,false,INVENTORIED
+FLD-0248,vendor,vendor/src/vendor/pages/VendorRegistrationDetails.jsx,583,formData.business.businessEmail,email,false,INVENTORIED
+FLD-0249,vendor,vendor/src/vendor/pages/VendorRegistrationDetails.jsx,599,formData.business.address.addressLine1,text,false,INVENTORIED
+FLD-0250,vendor,vendor/src/vendor/pages/VendorRegistrationDetails.jsx,610,formData.business.address.landmark,text,false,INVENTORIED
+FLD-0251,vendor,vendor/src/vendor/pages/VendorRegistrationDetails.jsx,662,formData.business.address.city || '',text,false,INVENTORIED
+FLD-0252,vendor,vendor/src/vendor/pages/VendorRegistrationDetails.jsx,671,formData.business.address.city || '',select,false,INVENTORIED
+FLD-0253,vendor,vendor/src/vendor/pages/VendorRegistrationDetails.jsx,769,formData.business.address.subCity || '',text,false,INVENTORIED
+FLD-0254,vendor,vendor/src/vendor/pages/VendorRegistrationDetails.jsx,778,formData.business.address.subCity || '',select,false,INVENTORIED
+FLD-0255,vendor,vendor/src/vendor/pages/VendorRegistrationDetails.jsx,837,formData.business.address.state,text,false,INVENTORIED
+FLD-0256,vendor,vendor/src/vendor/pages/VendorRegistrationDetails.jsx,854,formData.business.address.pincode,text,false,INVENTORIED
+FLD-0257,vendor,vendor/src/vendor/pages/VendorRegistrationDetails.jsx,885,formData.bank.accountHolderName,text,false,INVENTORIED
+FLD-0258,vendor,vendor/src/vendor/pages/VendorRegistrationDetails.jsx,898,formData.bank.bankName,text,false,INVENTORIED
+FLD-0259,vendor,vendor/src/vendor/pages/VendorRegistrationDetails.jsx,911,formData.bank.accountNumber,text,false,INVENTORIED
+FLD-0260,vendor,vendor/src/vendor/pages/VendorRegistrationDetails.jsx,924,formData.bank.confirmAccount,text,false,INVENTORIED
+FLD-0261,vendor,vendor/src/vendor/pages/VendorRegistrationDetails.jsx,953,formData.bank.ifscCode,text,false,INVENTORIED
+FLD-0262,vendor,vendor/src/vendor/pages/VendorRegistrationDetails.jsx,966,formData.bank.accountType,select,false,INVENTORIED
+FLD-0263,vendor,vendor/src/vendor/pages/VendorRegistrationDetails.jsx,1007,formData.pickupAddress.contactName,text,false,INVENTORIED
+FLD-0264,vendor,vendor/src/vendor/pages/VendorRegistrationDetails.jsx,1020,formData.pickupAddress.mobile,tel,false,INVENTORIED
+FLD-0265,vendor,vendor/src/vendor/pages/VendorRegistrationDetails.jsx,1033,formData.pickupAddress.addressLine1,text,false,INVENTORIED
+FLD-0266,vendor,vendor/src/vendor/pages/VendorRegistrationDetails.jsx,1044,formData.pickupAddress.landmark,text,false,INVENTORIED
+FLD-0267,vendor,vendor/src/vendor/pages/VendorRegistrationDetails.jsx,1090,formData.pickupAddress.city || '',text,false,INVENTORIED
+FLD-0268,vendor,vendor/src/vendor/pages/VendorRegistrationDetails.jsx,1099,formData.pickupAddress.city || '',select,false,INVENTORIED
+FLD-0269,vendor,vendor/src/vendor/pages/VendorRegistrationDetails.jsx,1185,formData.pickupAddress.subCity || '',text,false,INVENTORIED
+FLD-0270,vendor,vendor/src/vendor/pages/VendorRegistrationDetails.jsx,1194,formData.pickupAddress.subCity || '',select,false,INVENTORIED
+FLD-0271,vendor,vendor/src/vendor/pages/VendorRegistrationDetails.jsx,1247,formData.pickupAddress.state,text,false,INVENTORIED
+FLD-0272,vendor,vendor/src/vendor/pages/VendorRegistrationDetails.jsx,1264,formData.pickupAddress.pincode,text,false,INVENTORIED
+FLD-0273,OilFrontend,OilFrontend/src/components/ForgotPasswordScreen.tsx,157,email,TextInput,false,INVENTORIED
+FLD-0274,OilFrontend,OilFrontend/src/components/ForgotPasswordScreen.tsx,181,field_274,TextInput,false,INVENTORIED
+FLD-0275,OilFrontend,OilFrontend/src/components/ForgotPasswordScreen.tsx,208,newPassword,TextInput,false,INVENTORIED
+FLD-0276,OilFrontend,OilFrontend/src/components/ForgotPasswordScreen.tsx,220,confirmPassword,TextInput,false,INVENTORIED
+FLD-0277,OilFrontend,OilFrontend/src/components/LoginScreen.tsx,180,email,TextInput,false,INVENTORIED
+FLD-0278,OilFrontend,OilFrontend/src/components/LoginScreen.tsx,194,password,TextInput,false,INVENTORIED
+FLD-0279,OilFrontend,OilFrontend/src/components/RegisterScreen.tsx,126,name,TextInput,false,INVENTORIED
+FLD-0280,OilFrontend,OilFrontend/src/components/RegisterScreen.tsx,137,email,TextInput,false,INVENTORIED
+FLD-0281,OilFrontend,OilFrontend/src/components/RegisterScreen.tsx,149,phone,TextInput,false,INVENTORIED
+FLD-0282,OilFrontend,OilFrontend/src/components/RegisterScreen.tsx,161,password,TextInput,false,INVENTORIED
+FLD-0283,OilFrontend,OilFrontend/src/components/RegisterScreen.tsx,195,otp,TextInput,false,INVENTORIED
+FLD-0284,OilFrontend,OilFrontend/src/screens/CheckoutScreen.tsx,301,tempPhone,TextInput,false,INVENTORIED
+FLD-0285,OilFrontend,OilFrontend/src/screens/CheckoutScreen.tsx,378,field_285,TextInput,false,INVENTORIED
+FLD-0286,OilFrontend,OilFrontend/src/screens/HomeScreen.tsx,76,searchText,TextInput,false,INVENTORIED
+FLD-0287,OilFrontend,OilFrontend/src/screens/ProfileScreen.tsx,762,manualTitle,TextInput,false,INVENTORIED
+FLD-0288,OilFrontend,OilFrontend/src/screens/ProfileScreen.tsx,771,manualAddress,TextInput,false,INVENTORIED
+FLD-0289,OilFrontend,OilFrontend/src/screens/SearchResultsScreen.tsx,507,searchQuery,TextInput,false,INVENTORIED

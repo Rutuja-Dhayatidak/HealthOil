@@ -1,12 +1,14 @@
-  import { useState, useEffect } from 'react'
-  import { 
-    ArrowLeft, MapPin, ShieldCheck, Clock, Star, Phone, ShoppingCart, 
-    Plus, Minus, Shield, CreditCard, Truck, Award, ShoppingBag, Search, ChevronRight, Navigation,
-    Store, LayoutGrid, RotateCcw, ArrowRight
-  } from 'lucide-react'
+import { useState, useEffect } from 'react'
+import { useSearchParams, useLocation } from 'react-router-dom'
+import { 
+  ArrowLeft, MapPin, ShieldCheck, Clock, Star, Phone, 
+  Plus, Minus, Shield, CreditCard, Truck, Award, ShoppingBag, Search, ChevronRight, Navigation,
+  Store, LayoutGrid, RotateCcw, ArrowRight, Loader2
+} from 'lucide-react'
   import bannerBg from '../assets/image copy.png'
   import Navbar from '../components/Navbar'
   import ProductDetailsDrawer from '../components/ProductDetailsDrawer'
+  import ProductSearchInput from '../components/ProductSearchInput'
   import { fetchPublicShopDetails } from '../ApiServices/publicShopService'
   import { MapContainer, TileLayer, Marker } from 'react-leaflet'
   import 'leaflet/dist/leaflet.css'
@@ -20,13 +22,18 @@
     shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
   });
 
-  export default function ShopDetailsPage({ shop: initialShopProps, onBackToShops, onSelectShop, onAddToCart, cartCount, onOpenCart, onOpenNearbyShops, onOpenProfile }) {
+  export default function ShopDetailsPage({ shop: initialShopProps, onBackToShops, onSelectShop, onAddToCart, onBuyNow, cartCount, onOpenCart, onOpenNearbyShops, onOpenProfile }) {
+    const [searchParams] = useSearchParams()
+    const routerLocation = useLocation()
+    const queryShopId = searchParams.get('id') || routerLocation.state?.shopId || ''
+    const effectiveShopId = initialShopProps?.id || initialShopProps?._id || queryShopId
+
     const [shop, setShop] = useState(initialShopProps)
     const [productsList, setProductsList] = useState([])
     const [shopReviews, setShopReviews] = useState([])
     const [similarShops, setSimilarShops] = useState([])
     const [searchQuery, setSearchQuery] = useState('')
-    const [loading, setLoading] = useState(false)
+    const [loading, setLoading] = useState(Boolean(effectiveShopId && !initialShopProps))
     const [activeFilter, setActiveFilter] = useState('All Products')
     const [quantities, setQuantities] = useState({})
     const [addedItemIds, setAddedItemIds] = useState([])
@@ -42,15 +49,17 @@
     };
 
     useEffect(() => {
-      if (!initialShopProps?.id) return
-      setShop(initialShopProps)
+      if (!effectiveShopId) return
+      if (initialShopProps && (initialShopProps.id === effectiveShopId || initialShopProps._id === effectiveShopId)) {
+        setShop(initialShopProps)
+      }
 
       const loadShopDetails = async () => {
         setLoading(true)
-        const res = await fetchPublicShopDetails(initialShopProps.id)
+        const res = await fetchPublicShopDetails(effectiveShopId)
         if (res && res.success) {
           if (res.shop) {
-            setShop(prev => ({ ...prev, ...res.shop }))
+            setShop(prev => ({ ...(prev || {}), ...res.shop }))
           }
           
           const formattedProducts = (res.products || []).map(p => ({
@@ -70,14 +79,23 @@
       }
 
       loadShopDetails()
-    }, [initialShopProps?.id])
+    }, [effectiveShopId])
+
+    if (!shop && loading) {
+      return (
+        <div className="min-h-screen bg-[#FAF7F0] flex flex-col items-center justify-center p-6 text-center">
+          <Loader2 className="w-8 h-8 animate-spin text-[#143320] mb-3" />
+          <p className="text-sm font-semibold text-[#4B6354]">Loading store details...</p>
+        </div>
+      )
+    }
 
     if (!shop) {
       return (
-        <div className="min-h-screen bg-[#fafaf9] flex flex-col items-center justify-center p-6 text-center">
+        <div className="min-h-screen bg-[#FAF7F0] flex flex-col items-center justify-center p-6 text-center">
           <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 max-w-md w-full">
             <h2 className="text-2xl font-bold text-gray-900 mb-3">No Shop Selected</h2>
-            <button onClick={onBackToShops} className="w-full h-11 bg-[#005c4a] text-white font-bold rounded-xl flex items-center justify-center gap-2">
+            <button onClick={onBackToShops} className="w-full h-11 bg-[#1F5E3B] text-white font-bold rounded-xl flex items-center justify-center gap-2">
               <ArrowLeft className="w-4 h-4" /> Back to Directory
             </button>
           </div>
@@ -93,19 +111,20 @@
       })
     }
 
-    const handleAddToCartClick = (product) => {
-      const qty = quantities[product.id] || 1
-      onAddToCart({
-        id: product.id,
-        name: product.name,
-        brand: shop.name,
-        variant: product.size,
-        price: product.price,
-        qty: qty,
-        image: product.image,
-        vendorId: shop.id || shop._id
-      })
-      
+    const purchaseItem = (product) => ({
+      id: product.id,
+      name: product.name,
+      brand: shop.name,
+      variant: product.size,
+      price: product.price,
+      mrp: product.mrp,
+      qty: quantities[product.id] || 1,
+      image: product.image,
+      vendorId: shop.id || shop._id
+    })
+
+    const handleAddToCartClick = async (product) => {
+      if (!await onAddToCart(purchaseItem(product))) return
       setAddedItemIds(prev => [...prev, product.id])
       setTimeout(() => {
         setAddedItemIds(prev => prev.filter(id => id !== product.id))
@@ -118,48 +137,46 @@
     const shopLng = shop.pickupAddress?.lng || shop.lng || 77.6446;
 
     return (
-      <div className="min-h-screen bg-[#fcfdfc] text-[#1a1a1a] font-sans selection:bg-[#005c4a]/20 animate-landing">
-        <Navbar cartCount={cartCount} onOpenCart={onOpenCart} onOpenNearbyShops={onOpenNearbyShops} onOpenProfile={onOpenProfile} />
-        
+      <div className="min-h-screen bg-[#FAF7F0] text-[#143320] font-sans selection:bg-[#143320]/15">
         <div className="max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 py-4">
           
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-[11px] md:text-xs font-medium text-gray-500 mb-4">
-            <button onClick={onBackToShops} className="hover:text-[#005c4a] transition-colors cursor-pointer">Home</button>
+          <div className="flex items-center gap-2 text-[11px] md:text-xs font-medium text-[#4B6354] mb-4">
+            <button onClick={onBackToShops} className="hover:text-[#143320] transition-colors cursor-pointer">Home</button>
             <span>/</span>
-            <button onClick={onBackToShops} className="hover:text-[#005c4a] transition-colors cursor-pointer">Nearby Shops</button>
+            <button onClick={onBackToShops} className="hover:text-[#143320] transition-colors cursor-pointer">Nearby Shops</button>
             <span>/</span>
-            <span className="text-[#005c4a] font-bold">{shop.name}</span>
+            <span className="text-[#143320] font-bold">{shop.name}</span>
           </div>
 
           {/* Hero Section */}
           <div className="flex flex-col lg:flex-row gap-5 mb-6">
             {/* Left: Banner & Info Card */}
-            <div className="lg:flex-[2] relative rounded-none overflow-hidden h-[240px] md:h-[280px]">
+            <div className="lg:flex-[2] relative rounded-3xl overflow-hidden min-h-[260px] md:min-h-[290px] border border-[#143320]/10 shadow-sm flex flex-col justify-end p-4 md:p-6">
               <img src={bannerImage} alt="Banner" className="absolute inset-0 w-full h-full object-cover" />
-              <div className="absolute inset-0 bg-black/20"></div>
+              <div className="absolute inset-0 bg-[#143320]/30"></div>
 
               {/* Floating Info Card */}
-              <div className="absolute bottom-4 left-4 right-4 md:bottom-6 md:left-6 md:w-[600px] bg-white rounded-none p-4 shadow-lg flex flex-col md:flex-row gap-4">
-                <div className="w-20 h-20 md:w-28 md:h-28 rounded-none overflow-hidden shrink-0 border border-gray-100 shadow-sm relative group">
+              <div className="relative z-10 w-full max-w-[640px] bg-[#FAF7F0]/95 backdrop-blur-sm border border-[#143320]/10 rounded-2xl p-4 shadow-lg flex flex-col sm:flex-row gap-4">
+                <div className="w-20 h-20 md:w-28 md:h-28 rounded-xl overflow-hidden shrink-0 border border-[#143320]/10 shadow-sm relative group">
                   {shop.logo ? (
                     <img src={shop.logo} alt={shop.name} className="w-full h-full object-cover" />
                   ) : (
-                    <div className="w-full h-full bg-emerald-50 flex items-center justify-center text-2xl font-bold text-[#005c4a]">
+                    <div className="w-full h-full bg-emerald-50 flex items-center justify-center text-2xl font-bold text-[#1F5E3B]">
                       {shop.name.charAt(0)}
                     </div>
                   )}
                   {/* Verified Badge overlay on image */}
                   <div className="absolute bottom-1 left-1 right-1 bg-white/95 backdrop-blur py-0.5 rounded flex items-center justify-center gap-1 shadow-sm">
-                    <ShieldCheck className="w-3 h-3 text-[#005c4a]" />
-                    <span className="text-[8px] font-bold text-[#005c4a]">Verified</span>
+                    <ShieldCheck className="w-3 h-3 text-[#1F5E3B]" />
+                    <span className="text-[8px] font-bold text-[#1F5E3B]">Verified</span>
                   </div>
                 </div>
 
                 <div className="flex-1 flex flex-col justify-between">
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                      <h1 className="text-xl md:text-2xl font-bold text-gray-900">{shop.name}</h1>
+                      <h1 className="font-serif text-xl md:text-2xl font-bold text-[#143320]">{shop.name}</h1>
                       <div className="flex items-center gap-1 bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded text-[10px] font-bold border border-emerald-100">
                         <ShieldCheck className="w-3 h-3" /> Verified Seller
                       </div>
@@ -211,7 +228,7 @@
                     <button className="flex-1 py-2 rounded-lg border border-gray-200 text-gray-700 font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-gray-50 transition-colors">
                       <Phone className="w-3.5 h-3.5 text-gray-400" /> Contact Shop
                     </button>
-                    <button className="flex-[1.2] py-2 rounded-lg bg-[#005c4a] text-white font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-[#004d40] shadow-sm transition-colors">
+                    <button className="flex-[1.2] py-2 rounded-lg bg-[#1F5E3B] text-white font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-[#143320] shadow-sm transition-colors">
                       <Store className="w-3.5 h-3.5" /> Visit Store
                     </button>
                   </div>
@@ -233,7 +250,7 @@
 
               <div>
                 <div className="flex items-start gap-2 mb-1">
-                  <MapPin className="w-4 h-4 text-[#005c4a] shrink-0 mt-0.5" />
+                  <MapPin className="w-4 h-4 text-[#1F5E3B] shrink-0 mt-0.5" />
                   <div>
                     <h4 className="text-sm font-bold text-gray-900">{shop.name}</h4>
                     <p className="text-[11px] text-gray-500 leading-snug mt-0.5">
@@ -241,7 +258,7 @@
                     </p>
                   </div>
                 </div>
-                <button className="text-[11px] font-bold text-[#005c4a] hover:underline flex items-center gap-1 mt-3 ml-6">
+                <button className="text-[11px] font-bold text-[#1F5E3B] hover:underline flex items-center gap-1 mt-3 ml-6">
                   View larger map <ArrowRight className="w-3 h-3" />
                 </button>
               </div>
@@ -293,7 +310,7 @@
 
               {/* Delivery Widget */}
               <div className="bg-[#fcfdfc] border border-gray-100 rounded-none p-4 shadow-sm">
-                <h3 className="text-xs font-bold text-gray-900 mb-4 flex items-center gap-2"><Truck className="w-3.5 h-3.5 text-[#005c4a]" /> Delivery Info</h3>
+                <h3 className="text-xs font-bold text-gray-900 mb-4 flex items-center gap-2"><Truck className="w-3.5 h-3.5 text-[#1F5E3B]" /> Delivery Info</h3>
                 <div className="space-y-3 text-[11px]">
                   <div className="flex justify-between items-center border-b border-gray-50 pb-2">
                     <span className="text-gray-500">Delivery Time</span>
@@ -305,7 +322,7 @@
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-gray-500">Delivery Fee</span>
-                    <span className="font-bold text-[#005c4a]">{shop.deliveryFee ? `₹${shop.deliveryFee}` : 'Dynamic'}</span>
+                    <span className="font-bold text-[#1F5E3B]">{shop.deliveryFee ? `₹${shop.deliveryFee}` : 'Dynamic'}</span>
                   </div>
                 </div>
               </div>
@@ -316,7 +333,7 @@
                   <h3 className="text-xs font-bold text-gray-900 mb-4 flex items-center gap-2"><LayoutGrid className="w-3.5 h-3.5 text-gray-400" /> Available Categories</h3>
                   <div className="grid grid-cols-2 gap-2">
                     {shop.categories.map(cat => (
-                      <div key={cat} className="border border-gray-200 rounded-none text-center py-2 px-1 text-[10px] font-semibold text-gray-600 hover:border-[#005c4a] hover:text-[#005c4a] cursor-pointer transition-colors line-clamp-1">
+                      <div key={cat} className="border border-gray-200 rounded-none text-center py-2 px-1 text-[10px] font-semibold text-gray-600 hover:border-[#1F5E3B] hover:text-[#1F5E3B] cursor-pointer transition-colors line-clamp-1">
                         {cat}
                       </div>
                     ))}
@@ -337,22 +354,27 @@
                       onClick={() => setActiveFilter(tab)}
                       className={`px-4 py-2 rounded-none text-xs font-bold transition-all whitespace-nowrap border ${
                         activeFilter === tab
-                          ? 'bg-[#005c4a] text-white border-[#005c4a]'
-                          : 'bg-white text-gray-600 border-gray-200 hover:border-[#005c4a]'
+                          ? 'bg-[#1F5E3B] text-white border-[#1F5E3B]'
+                          : 'bg-white text-gray-600 border-gray-200 hover:border-[#1F5E3B]'
                       }`}
                     >
                       {tab}
                     </button>
                   ))}
                 </div>
-                <div className="relative w-full md:w-64 shrink-0">
-                  <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                  <input 
-                    type="text" 
+                <div className="w-full md:w-64 shrink-0">
+                  <ProductSearchInput
                     value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search in this shop..." 
-                    className="w-full h-10 pl-9 pr-4 rounded-none border border-gray-200 text-xs font-medium focus:outline-none focus:border-[#005c4a] transition-colors bg-[#f8f9f8]"
+                    onChange={setSearchQuery}
+                    products={productsList}
+                    onSelectProduct={(product, normalized) => {
+                      setSearchQuery(normalized?.name || '')
+                      setSelectedProductForDrawer(product)
+                    }}
+                    placeholder="Search in this shop..."
+                    wrapperClassName="flex items-center h-10 px-3 rounded-none border border-gray-200 focus-within:border-[#1F5E3B] transition-colors bg-[#f8f9f8]"
+                    iconClassName="w-4 h-4 text-gray-400 mr-2 shrink-0"
+                    inputClassName="w-full bg-transparent text-xs font-medium text-gray-800 placeholder-gray-400 focus:outline-none"
                   />
                 </div>
               </div>
@@ -385,7 +407,7 @@
                         setSearchQuery('');
                         setActiveFilter('All Products');
                       }}
-                      className="mt-4 px-4 py-2 bg-[#005c4a] text-white text-xs font-bold rounded hover:bg-[#004d40] transition-colors"
+                      className="mt-4 px-4 py-2 bg-[#1F5E3B] text-white text-xs font-bold rounded hover:bg-[#143320] transition-colors"
                     >
                       Clear Filters
                     </button>
@@ -411,7 +433,7 @@
                     return (
                       <div 
                         key={product.id}
-                        className="bg-white border border-gray-100 rounded-none p-3 sm:p-5 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:-translate-y-1 hover:border-[#005c4a]/20 transition-all duration-300 flex flex-col relative group cursor-pointer"
+                        className="bg-white border border-gray-100 rounded-none p-3 sm:p-5 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:-translate-y-1 hover:border-[#1F5E3B]/20 transition-all duration-300 flex flex-col relative group cursor-pointer"
                         onClick={() => setSelectedProductForDrawer(product)}
                       >
                         {/* Image Area */}
@@ -425,7 +447,7 @@
 
                         {/* Content Area */}
                         <div className="flex-1 flex flex-col text-left">
-                          <h3 className="font-bold text-gray-900 text-xs sm:text-[15px] leading-tight line-clamp-2 group-hover:text-[#005c4a]">
+                          <h3 className="font-bold text-gray-900 text-xs sm:text-[15px] leading-tight line-clamp-2 group-hover:text-[#1F5E3B]">
                             {product.name}
                           </h3>
                           {product.size && <span className="text-[11px] text-gray-500 mt-1 block font-medium">{product.size}</span>}
@@ -460,21 +482,20 @@
                                 e.stopPropagation()
                                 handleAddToCartClick(product)
                               }}
-                              className="w-10 h-10 rounded-none border-2 border-gray-100 text-[#005c4a] flex items-center justify-center hover:bg-[#005c4a] hover:border-[#005c4a] hover:text-white transition-all shrink-0"
+                              disabled={product.inStock === false || isAdded}
+                              className="flex-1 h-10 border border-[#1F5E3B] text-[#1F5E3B] text-xs font-bold disabled:opacity-60"
                             >
-                              <ShoppingCart className="w-4 h-4" />
+                              {isAdded ? 'Added' : 'Add to Cart'}
                             </button>
-                            <button 
+                            <button
                               onClick={(e) => {
                                 e.stopPropagation()
-                                handleAddToCartClick(product)
+                                onBuyNow(purchaseItem(product))
                               }}
-                              disabled={isAdded}
-                              className={`flex-1 h-10 rounded-none font-bold text-xs flex items-center justify-center transition-all shadow-sm ${
-                                isAdded ? 'bg-emerald-600 text-white border border-emerald-600' : 'bg-[#005c4a] text-white hover:bg-[#004d40] border border-[#005c4a]'
-                              }`}
+                              disabled={product.inStock === false}
+                              className="flex-1 h-10 bg-[#1F5E3B] text-white text-xs font-bold disabled:opacity-60"
                             >
-                              {isAdded ? 'Added' : 'Buy Now'}
+                              Buy Now
                             </button>
                           </div>
                         </div>
@@ -491,7 +512,7 @@
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="text-sm font-bold text-gray-900">Customer Reviews ({shopReviews.length})</h3>
-                    {shopReviews.length > 0 && <button className="text-[11px] font-bold text-[#005c4a] hover:underline">View All Reviews</button>}
+                    {shopReviews.length > 0 && <button className="text-[11px] font-bold text-[#1F5E3B] hover:underline">View All Reviews</button>}
                   </div>
                   <div className="flex gap-4 overflow-x-auto hide-scrollbar pb-2">
                     {shopReviews.length === 0 ? (
@@ -518,7 +539,7 @@
                           </div>
                         </div>
                         <p className="text-[9px] text-gray-600 line-clamp-3 leading-relaxed">"{rev.comment}"</p>
-                        {rev.productName && <p className="text-[8px] text-[#005c4a] mt-1 font-bold">Purchased: {rev.productName}</p>}
+                        {rev.productName && <p className="text-[8px] text-[#1F5E3B] mt-1 font-bold">Purchased: {rev.productName}</p>}
                       </div>
                     ))}
                   </div>
@@ -529,7 +550,7 @@
                   <div>
                     <div className="flex items-center justify-between mb-4">
                       <h3 className="text-sm font-bold text-gray-900">You may also like</h3>
-                      <button onClick={onBackToShops} className="text-[11px] font-bold text-[#005c4a] hover:underline">View All Shops</button>
+                      <button onClick={onBackToShops} className="text-[11px] font-bold text-[#1F5E3B] hover:underline">View All Shops</button>
                     </div>
                     <div className="flex gap-4 overflow-x-auto hide-scrollbar pb-2">
                       {similarShops.map((like) => (
@@ -551,7 +572,7 @@
                               onClick={() => {
                                 if (onSelectShop) onSelectShop(like)
                               }}
-                              className="mt-auto py-1 bg-[#005c4a] text-white text-[9px] font-bold rounded-none hover:bg-[#004d40] transition-colors"
+                              className="mt-auto py-1 bg-[#1F5E3B] text-white text-[9px] font-bold rounded-none hover:bg-[#143320] transition-colors"
                             >
                               View Shop
                             </button>
@@ -630,9 +651,8 @@
           shop={shop}
           isOpen={!!selectedProductForDrawer} 
           onClose={() => setSelectedProductForDrawer(null)} 
-          onAddToCart={(item) => {
-            onAddToCart({ ...item, brand: shop.name })
-          }}
+          onBuyNow={onBuyNow}
+          onAddToCart={onAddToCart}
       />
     </div>
   )

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "INTEGRATION-RAZORPAY-ORDER",
+    "application": "backend",
+    "module": "integration",
+    "feature": "Real Razorpay Test Mode order create and fetch",
+    "source": "backend/controllers/orderController.js",
+    "preconditions": "Configured key ID must have test-mode prefix; no actual payment requested",
+    "steps": [
+      "Read only Razorpay key pair from backend configuration without logging values",
+      "Require rzp_test_ key prefix",
+      "Create INR 1.00 test order",
+      "Fetch created order and compare amount/currency"
+    ],
+    "expected": "Real sandbox creates and returns matching test order",
+    "severity": "High",
+    "recommended_fix": "Provide valid Razorpay test credentials if blocked",
+    "status": "PASS",
+    "actual": {
+      "provider": "Razorpay actual test API",
+      "createdOrderId": "order_UIWch93JZGKUep",
+      "fetchedOrderId": "order_UIWch93JZGKUep",
+      "amount": 100,
+      "currency": "INR",
+      "status": "created",
+      "paymentAttempted": false,
+      "environment": "TEST"
+    }
+  }
+]

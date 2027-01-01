@@ -8,6 +8,10 @@ import { MapContainer, TileLayer, Marker, Popup, Circle } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
 import L from 'leaflet'
 import headerIcon from '../assets/image copy 2.png'
+import oilsPodium from '../assets/oils_podium.png'
+import Navbar from '../components/Navbar'
+import Footer from '../components/Footer'
+import { toast } from '../utils/toast'
 
 // Fix Leaflet's default icon path issues in React
 delete L.Icon.Default.prototype._getIconUrl;
@@ -17,7 +21,15 @@ L.Icon.Default.mergeOptions({
   shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
 });
 
-export default function NearbyShops({ onBackToShop, onSelectShop, userLocation = 'Koramangala, Bengaluru' }) {
+export default function NearbyShops({
+  onBackToShop,
+  onSelectShop,
+  cartCount = 0,
+  onOpenCart,
+  onOpenNearbyShops,
+  onOpenProfile,
+  userLocation = 'Koramangala, Bengaluru'
+}) {
   const [shopsList, setShopsList] = useState([])
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedShopId, setSelectedShopId] = useState(null)
@@ -127,7 +139,7 @@ export default function NearbyShops({ onBackToShop, onSelectShop, userLocation =
 
   const handleGetLocation = () => {
     if (!navigator.geolocation) {
-      alert("Geolocation is not supported by your browser");
+      toast.error("Geolocation is not supported by your browser");
       return;
     }
     setIsLocating(true);
@@ -197,13 +209,13 @@ export default function NearbyShops({ onBackToShop, onSelectShop, userLocation =
     .sort((a, b) => parseFloat(a.distance) - parseFloat(b.distance));
 
   return (
-    <div className="min-h-screen bg-[#FDFBF7] text-[#1a1a1a] font-sans selection:bg-[#005c4a]/20 selection:text-[#005c4a] text-left pt-2 pb-6 animate-landing w-full overflow-x-hidden">
-      <div className="max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#FAF7F0] text-[#143320] font-sans selection:bg-[#143320]/15 selection:text-[#143320] text-left pb-6 w-full overflow-x-clip">
+      <div className="max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4">
 
         {/* Navigation back */}
         <button
           onClick={onBackToShop}
-          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-gray-500 hover:text-[#005c4a] transition-colors cursor-pointer group mb-2"
+          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#4B6354] hover:text-[#143320] transition-colors cursor-pointer group mb-2"
         >
           <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
           Back
@@ -212,14 +224,14 @@ export default function NearbyShops({ onBackToShop, onSelectShop, userLocation =
         {/* Header Section */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4 w-full min-w-0">
           <div className="w-full lg:max-w-md xl:max-w-lg flex items-center gap-3 sm:gap-4 min-w-0">
-            <div className="hidden sm:block shrink-0 relative w-12 h-12 sm:w-14 sm:h-14 bg-amber-50 rounded-xl overflow-hidden border border-amber-100 p-1">
+            <div className="hidden sm:block shrink-0 relative w-12 h-12 sm:w-14 sm:h-14 bg-[#E5ECD8] rounded-2xl overflow-hidden border border-[#143320]/10 p-1.5">
               <img src={headerIcon} alt="Nearby Shops Icon" className="w-full h-full object-contain" />
             </div>
             <div className="min-w-0">
-              <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#004d40] tracking-tight mb-0.5 leading-tight" style={{ fontFamily: "'Variable', sans-serif" }}>
-                Discover <span className="text-[#005c4a]">Nearby Shops</span> Around You
+              <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#143320] tracking-tight mb-0.5 leading-tight">
+                Discover <span className="text-[#C88D28]">Nearby Shops</span> Around You
               </h1>
-              <p className="text-xs text-gray-500 leading-snug">
+              <p className="text-xs text-[#4B6354] leading-snug">
                 Find trusted local shops, compare options and shop from the best businesses near you.
               </p>
             </div>
@@ -251,9 +263,9 @@ export default function NearbyShops({ onBackToShop, onSelectShop, userLocation =
                     placeholder="Enter location"
                   />
                   {isLocating ? (
-                    <div className="w-3.5 h-3.5 rounded-full border-2 border-[#005c4a] border-t-transparent animate-spin shrink-0"></div>
+                    <div className="w-3.5 h-3.5 rounded-full border-2 border-[#1F5E3B] border-t-transparent animate-spin shrink-0"></div>
                   ) : (
-                    <Compass onClick={handleGetLocation} className="w-4 h-4 text-gray-400 shrink-0 cursor-pointer hover:text-[#005c4a]" />
+                    <Compass onClick={handleGetLocation} className="w-4 h-4 text-gray-400 shrink-0 cursor-pointer hover:text-[#1F5E3B]" />
                   )}
                 </div>
               </div>
@@ -323,7 +335,7 @@ export default function NearbyShops({ onBackToShop, onSelectShop, userLocation =
                     if (btn) btn.classList.remove('animate-spin');
                   }, 600);
                 }}
-                className="w-full md:w-auto bg-[#005c4a] hover:bg-[#004d40] text-white px-4 sm:px-5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 shrink-0 h-[38px] cursor-pointer"
+                className="w-full md:w-auto bg-[#1F5E3B] hover:bg-[#143320] text-white px-4 sm:px-5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 shrink-0 h-[38px] cursor-pointer"
               >
                 <Search id="search-btn-icon" className="w-3.5 h-3.5" /> Search
               </button>
@@ -336,64 +348,64 @@ export default function NearbyShops({ onBackToShop, onSelectShop, userLocation =
         </div>
 
         {/* Stats Row */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 mb-4 mt-2 w-full min-w-0">
-          <div className="bg-emerald-50/50 border border-emerald-100 rounded-lg p-2.5 flex items-center gap-3 min-w-0">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 bg-emerald-100 rounded-lg flex items-center justify-center text-emerald-600 shrink-0">
-              <Store className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5 mt-2 w-full min-w-0">
+          <div className="bg-white border border-[#143320]/10 rounded-2xl p-3 flex items-center gap-3 min-w-0 shadow-2xs">
+            <div className="w-9 h-9 bg-[#E5ECD8] rounded-xl flex items-center justify-center text-[#1F5E3B] shrink-0">
+              <Store className="w-4.5 h-4.5" />
             </div>
             <div className="min-w-0">
               <div className="flex items-baseline gap-1.5">
-                <h3 className="text-base sm:text-lg font-bold text-emerald-900 leading-none truncate">{filteredShops.length}</h3>
-                <p className="text-[11px] font-semibold text-emerald-800 truncate">Nearby Shops</p>
+                <h3 className="text-base sm:text-lg font-bold text-[#143320] leading-none truncate">{filteredShops.length}</h3>
+                <p className="text-[11px] font-semibold text-[#143320] truncate">Nearby Shops</p>
               </div>
-              <p className="text-[10px] text-emerald-600 truncate mt-0.5">within {radius}</p>
+              <p className="text-[10px] text-[#5C7365] truncate mt-0.5">within {radius}</p>
             </div>
           </div>
 
-          <div className="bg-orange-50/50 border border-orange-100 rounded-lg p-2.5 flex items-center gap-3 min-w-0">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 bg-orange-100 rounded-lg flex items-center justify-center text-orange-500 shrink-0">
-              <Clock className="w-4 h-4 sm:w-4.5 sm:h-4.5 stroke-orange-500" />
+          <div className="bg-white border border-[#143320]/10 rounded-2xl p-3 flex items-center gap-3 min-w-0 shadow-2xs">
+            <div className="w-9 h-9 bg-[#F7EEDB] rounded-xl flex items-center justify-center text-[#C88D28] shrink-0">
+              <Clock className="w-4.5 h-4.5" />
             </div>
             <div className="min-w-0">
               <div className="flex items-baseline gap-1.5">
-                <h3 className="text-base sm:text-lg font-bold text-orange-900 leading-none truncate">
+                <h3 className="text-base sm:text-lg font-bold text-[#143320] leading-none truncate">
                   {filteredShops.filter(shop => shop.status !== 'closed' && shop.status !== 'inactive').length}
                 </h3>
-                <p className="text-[11px] font-semibold text-orange-800 truncate">Open Now</p>
+                <p className="text-[11px] font-semibold text-[#143320] truncate">Open Now</p>
               </div>
-              <p className="text-[10px] text-orange-600 truncate mt-0.5">ready to serve you</p>
+              <p className="text-[10px] text-[#5C7365] truncate mt-0.5">ready to serve you</p>
             </div>
           </div>
 
-          <div className="bg-purple-50/50 border border-purple-100 rounded-lg p-2.5 flex items-center gap-3 min-w-0">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600 shrink-0">
-              <Star className="w-4 h-4 sm:w-4.5 sm:h-4.5 fill-current text-purple-600" />
+          <div className="bg-white border border-[#143320]/10 rounded-2xl p-3 flex items-center gap-3 min-w-0 shadow-2xs">
+            <div className="w-9 h-9 bg-[#F7EEDB] rounded-xl flex items-center justify-center text-[#E3AE3D] shrink-0">
+              <Star className="w-4.5 h-4.5 fill-current" />
             </div>
             <div className="min-w-0">
               <div className="flex items-baseline gap-1.5">
-                <h3 className="text-base sm:text-lg font-bold text-purple-900 leading-none truncate">
+                <h3 className="text-base sm:text-lg font-bold text-[#143320] leading-none truncate">
                   {filteredShops.length > 0 
                     ? (filteredShops.reduce((acc, shop) => acc + (parseFloat(shop.rating) || 4.0), 0) / filteredShops.length).toFixed(1) 
                     : '0.0'}
                 </h3>
-                <p className="text-[11px] font-semibold text-purple-800 truncate">Top Rated</p>
+                <p className="text-[11px] font-semibold text-[#143320] truncate">Top Rated</p>
               </div>
-              <p className="text-[10px] text-purple-600 truncate mt-0.5">average rating</p>
+              <p className="text-[10px] text-[#5C7365] truncate mt-0.5">average rating</p>
             </div>
           </div>
 
-          <div className="bg-blue-50/50 border border-blue-100 rounded-lg p-2.5 flex items-center gap-3 min-w-0">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 bg-blue-100 rounded-lg flex items-center justify-center text-blue-500 shrink-0">
-              <Truck className="w-4 h-4 sm:w-4.5 sm:h-4.5 stroke-blue-500" />
+          <div className="bg-white border border-[#143320]/10 rounded-2xl p-3 flex items-center gap-3 min-w-0 shadow-2xs">
+            <div className="w-9 h-9 bg-[#E5ECD8] rounded-xl flex items-center justify-center text-[#1F5E3B] shrink-0">
+              <Truck className="w-4.5 h-4.5" />
             </div>
             <div className="min-w-0">
               <div className="flex items-baseline gap-1.5">
-                <h3 className="text-base sm:text-lg font-bold text-blue-900 leading-none truncate">
+                <h3 className="text-base sm:text-lg font-bold text-[#143320] leading-none truncate">
                   {filteredShops.filter(shop => shop.deliveryAvailable).length}
                 </h3>
-                <p className="text-[11px] font-semibold text-blue-800 truncate">Delivery Available</p>
+                <p className="text-[11px] font-semibold text-[#143320] truncate">Delivery Available</p>
               </div>
-              <p className="text-[10px] text-blue-600 truncate mt-0.5">fast to your door</p>
+              <p className="text-[10px] text-[#5C7365] truncate mt-0.5">fast to your door</p>
             </div>
           </div>
         </div>
@@ -422,9 +434,9 @@ export default function NearbyShops({ onBackToShop, onSelectShop, userLocation =
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start w-full min-w-0">
 
           {/* Left: Map Section */}
-          <div className="lg:col-span-5 min-w-0 w-full bg-white border border-gray-100 rounded-md p-4 shadow-sm relative h-[450px] sm:h-[520px] lg:h-[600px] overflow-hidden flex flex-col">
-            <div className="absolute top-6 left-6 z-10 bg-white/90 backdrop-blur px-3 py-1.5 rounded-md text-[10px] font-bold text-gray-700 border border-gray-200 flex items-center gap-1.5 shadow-sm">
-              <Compass className="w-3.5 h-3.5 text-green-600 shrink-0" /> <span className="truncate">Showing shops within {radius}</span>
+          <div className="lg:col-span-5 min-w-0 w-full bg-white border border-[#143320]/10 rounded-3xl p-3 shadow-sm relative h-[450px] sm:h-[520px] lg:h-[600px] lg:sticky lg:top-28 overflow-hidden flex flex-col">
+            <div className="absolute top-6 left-6 z-10 bg-white/95 backdrop-blur px-3 py-1.5 rounded-full text-[10px] font-bold text-[#143320] border border-[#143320]/15 flex items-center gap-1.5 shadow-sm">
+              <Compass className="w-3.5 h-3.5 text-[#1F5E3B] shrink-0" /> <span className="truncate">Showing shops within {radius}</span>
             </div>
 
             <div className="absolute top-6 right-6 z-10">
@@ -465,11 +477,11 @@ export default function NearbyShops({ onBackToShop, onSelectShop, userLocation =
                   >
                     <Popup>
                       <div className="text-center font-sans">
-                        <strong className="block text-[#005c4a] mb-1">{shop.name}</strong>
+                        <strong className="block text-[#1F5E3B] mb-1">{shop.name}</strong>
                         <span className="text-xs text-gray-600 block">{shop.distance} km away</span>
                         <button 
                           onClick={() => onSelectShop(shop)}
-                          className="mt-2 bg-[#005c4a] text-white px-3 py-1 rounded text-xs font-bold w-full"
+                          className="mt-2 bg-[#1F5E3B] text-white px-3 py-1 rounded text-xs font-bold w-full"
                         >
                           View Store
                         </button>
@@ -489,12 +501,12 @@ export default function NearbyShops({ onBackToShop, onSelectShop, userLocation =
           </div>
 
           {/* Right: Shop Cards List */}
-          <div className="lg:col-span-7 min-w-0 w-full flex flex-col gap-5 max-h-[700px] overflow-y-auto pr-1 sm:pr-2 custom-scrollbar">
+          <div className="lg:col-span-7 min-w-0 w-full flex flex-col gap-4 max-h-[700px] overflow-y-auto pr-1 sm:pr-2 custom-scrollbar">
             {filteredShops.length === 0 ? (
-              <div className="bg-white border border-gray-200 rounded-none p-12 text-center flex flex-col items-center justify-center">
-                <Store className="w-12 h-12 text-gray-300 mb-3" />
-                <h3 className="text-base font-bold text-gray-800">No Shops Found</h3>
-                <p className="text-xs text-gray-500 mt-1 max-w-sm">
+              <div className="bg-white border border-[#143320]/10 rounded-3xl p-12 text-center flex flex-col items-center justify-center shadow-2xs">
+                <Store className="w-12 h-12 text-[#C88D28]/50 mb-3" />
+                <h3 className="text-base font-bold text-[#143320]">No Shops Found</h3>
+                <p className="text-xs text-[#4B6354] mt-1 max-w-sm">
                   Try increasing your search radius or clearing category filters to find shops near you.
                 </p>
                 <button
@@ -503,24 +515,25 @@ export default function NearbyShops({ onBackToShop, onSelectShop, userLocation =
                     setCategory('All Categories');
                     setSearchQuery('');
                   }}
-                  className="mt-4 px-4 py-2 bg-[#005c4a] text-white text-xs font-bold rounded hover:bg-[#004d40] transition-colors"
+                  className="mt-4 px-5 py-2.5 bg-[#143320] text-white text-xs font-bold rounded-full hover:bg-[#1E472D] transition-colors cursor-pointer"
                 >
                   Reset Filters (300 km)
                 </button>
               </div>
             ) : (
               filteredShops.map((shop, i) => (
-                <div key={shop.id || i} className="bg-white border border-[#005c4a] rounded-none p-3.5 sm:p-4 shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:shadow-[0_12px_40px_rgb(0,0,0,0.2)] transition-shadow flex flex-col sm:flex-row gap-4 sm:gap-5 relative group min-w-0 w-full">
+                <div key={shop.id || i} className="bg-white border border-[#143320]/10 hover:border-[#C88D28] rounded-2xl p-4 shadow-2xs hover:shadow-md transition-all duration-300 flex flex-col sm:flex-row gap-4 sm:gap-5 relative group min-w-0 w-full">
 
                   {/* Image (Left) */}
-                  <div className="w-full sm:w-[150px] md:w-[160px] h-[160px] rounded-none overflow-hidden relative shrink-0">
-                    <div className="absolute top-2 left-2 bg-gray-800/85 backdrop-blur-sm text-white text-[11px] font-bold px-2 py-0.5 rounded shadow-sm z-10">
+                  <div className="w-full sm:w-[155px] md:w-[165px] h-[160px] rounded-xl overflow-hidden relative shrink-0 bg-[#FAF7F0] border border-[#143320]/10">
+                    <div className="absolute top-2 left-2 bg-[#143320]/90 backdrop-blur-sm text-[#FAF7F0] text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-sm z-10">
                       {shop.distance || '0.4'} km
                     </div>
                     <img
-                      src={shop.image || 'https://images.unsplash.com/photo-1578916171728-46686eac8d58?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'}
+                      src={(!shop.image || shop.image.includes('photo-1544367567-0f2fcb009e0b')) ? oilsPodium : shop.image}
                       alt={shop.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      onError={(e) => { e.currentTarget.src = oilsPodium; }}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
 
@@ -578,17 +591,17 @@ export default function NearbyShops({ onBackToShop, onSelectShop, userLocation =
                     </div>
 
                     {/* Buttons */}
-                    <div className="flex items-center gap-2 sm:gap-3 mt-auto w-full pt-1">
+                    <div className="flex items-center gap-2.5 mt-auto w-full pt-1">
                       <button
                         onClick={() => onSelectShop(shop)}
-                        className="flex-1 py-2 px-2 border border-gray-200 rounded-lg text-gray-700 font-bold text-xs hover:bg-gray-50 flex items-center justify-center gap-1.5 transition-colors cursor-pointer min-w-0"
+                        className="flex-1 py-2.5 px-3 border border-[#143320]/20 rounded-xl text-[#143320] font-bold text-xs hover:bg-[#FAF7F0] flex items-center justify-center gap-1.5 transition-colors cursor-pointer min-w-0"
                       >
                         <span className="truncate">View Store</span>
                         <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                       </button>
                       <button
                         onClick={() => onSelectShop(shop)}
-                        className="flex-1 py-2 px-2 bg-[#005c4a] text-white rounded-lg font-bold text-xs hover:bg-[#004d40] shadow-sm transition-colors cursor-pointer min-w-0"
+                        className="flex-1 py-2.5 px-3 bg-[#143320] text-white rounded-xl font-bold text-xs hover:bg-[#1E472D] shadow-xs transition-colors cursor-pointer min-w-0"
                       >
                         <span className="truncate">Browse Products</span>
                       </button>
@@ -603,11 +616,11 @@ export default function NearbyShops({ onBackToShop, onSelectShop, userLocation =
         </div>
 
         {/* Bottom Feature Banner */}
-        <div className="mt-12 bg-orange-50/50 rounded-2xl p-6 border border-orange-100 flex flex-col md:flex-row justify-between gap-6 items-center w-full min-w-0">
+        <div className="mt-10 mb-6 bg-[#E5ECD8]/70 rounded-2xl p-6 border border-[#143320]/10 flex flex-col md:flex-row justify-between gap-6 items-center w-full min-w-0">
           <div className="flex items-center gap-3 text-left w-full md:w-auto">
-            <ShieldCheck className="w-8 h-8 text-[#005c4a]" />
+            <ShieldCheck className="w-8 h-8 text-[#1F5E3B]" />
             <div>
-              <h4 className="font-bold text-[#005c4a] text-sm">Verified Shops</h4>
+              <h4 className="font-bold text-[#1F5E3B] text-sm">Verified Shops</h4>
               <p className="text-[11px] text-gray-600">Quality checked & trusted</p>
             </div>
           </div>
@@ -615,9 +628,9 @@ export default function NearbyShops({ onBackToShop, onSelectShop, userLocation =
           <div className="hidden md:block w-px h-10 bg-orange-200/50"></div>
 
           <div className="flex items-center gap-3 text-left w-full md:w-auto">
-            <Truck className="w-8 h-8 text-[#005c4a]" />
+            <Truck className="w-8 h-8 text-[#1F5E3B]" />
             <div>
-              <h4 className="font-bold text-[#005c4a] text-sm">Fast Delivery</h4>
+              <h4 className="font-bold text-[#1F5E3B] text-sm">Fast Delivery</h4>
               <p className="text-[11px] text-gray-600">Quick & reliable delivery</p>
             </div>
           </div>
@@ -625,9 +638,9 @@ export default function NearbyShops({ onBackToShop, onSelectShop, userLocation =
           <div className="hidden md:block w-px h-10 bg-orange-200/50"></div>
 
           <div className="flex items-center gap-3 text-left w-full md:w-auto">
-            <Tag className="w-8 h-8 text-[#D4AF37]" />
+            <Tag className="w-8 h-8 text-[#E3AE3D]" />
             <div>
-              <h4 className="font-bold text-[#005c4a] text-sm">Best Prices</h4>
+              <h4 className="font-bold text-[#1F5E3B] text-sm">Best Prices</h4>
               <p className="text-[11px] text-gray-600">Compare & save more</p>
             </div>
           </div>
@@ -635,15 +648,16 @@ export default function NearbyShops({ onBackToShop, onSelectShop, userLocation =
           <div className="hidden md:block w-px h-10 bg-orange-200/50"></div>
 
           <div className="flex items-center gap-3 text-left w-full md:w-auto">
-            <Users className="w-8 h-8 text-[#005c4a]" />
+            <Users className="w-8 h-8 text-[#1F5E3B]" />
             <div>
-              <h4 className="font-bold text-[#005c4a] text-sm">Local & Trusted</h4>
+              <h4 className="font-bold text-[#1F5E3B] text-sm">Local & Trusted</h4>
               <p className="text-[11px] text-gray-600">Supporting local businesses</p>
             </div>
           </div>
         </div>
 
       </div>
+      <Footer />
     </div>
   )
 }

@@ -41,6 +41,12 @@ export default function ForgotPassword() {
     setLoading(true)
     setError('')
 
+    if (newPassword.length < 6) {
+      setError('Password must be at least 6 characters long')
+      setLoading(false)
+      return
+    }
+
     if (newPassword !== confirmPassword) {
       setError('Passwords do not match')
       setLoading(false)
@@ -87,9 +93,9 @@ export default function ForgotPassword() {
   }
 
   const getIcon = () => {
-    if (step === 1) return <Mail className="w-8 h-8 text-[#D4AF37]" />
-    if (step === 2) return <KeyRound className="w-8 h-8 text-[#D4AF37]" />
-    return <CheckCircle className="w-8 h-8 text-[#D4AF37]" />
+    if (step === 1) return <Mail className="w-8 h-8 text-[#E3AE3D]" />
+    if (step === 2) return <KeyRound className="w-8 h-8 text-[#E3AE3D]" />
+    return <CheckCircle className="w-8 h-8 text-[#E3AE3D]" />
   }
 
   const getTitle = () => {
@@ -105,7 +111,7 @@ export default function ForgotPassword() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF4E8] text-[#15251F] font-sans flex flex-col items-center justify-center p-4">
+    <div className="min-h-screen bg-[#FAF7F0] text-[#15251F] font-sans flex flex-col items-center justify-center p-4">
       <button 
         onClick={() => {
           if (step > 1) setStep(step - 1)
@@ -114,11 +120,11 @@ export default function ForgotPassword() {
         disabled={loading}
         className="absolute top-6 left-6 inline-flex items-center gap-1.5 text-xs font-bold text-gray-500 hover:text-[#002F24] transition-colors cursor-pointer group bg-transparent border-none disabled:opacity-50"
       >
-        <ArrowLeft className="w-4 h-4 text-[#D4AF37] group-hover:-translate-x-0.5 transition-transform" />
+        <ArrowLeft className="w-4 h-4 text-[#E3AE3D] group-hover:-translate-x-0.5 transition-transform" />
         {step > 1 ? 'Back' : 'Back to Login'}
       </button>
 
-      <div className="bg-white border border-[#D4AF37]/15 rounded-2xl p-8 shadow-lg max-w-md w-full text-center">
+      <div className="bg-white border border-[#E3AE3D]/15 rounded-2xl p-8 shadow-lg max-w-md w-full text-center">
         <div className="w-16 h-16 bg-[#FAF6EC] rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner">
           {getIcon()}
         </div>
@@ -139,7 +145,7 @@ export default function ForgotPassword() {
                 type="email" 
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full bg-[#FAF6EC] border border-gray-200 outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] rounded-xl py-3 px-4 text-sm font-bold text-[#002F24] transition-all" 
+                className="w-full bg-[#FAF6EC] border border-gray-200 outline-none focus:border-[#E3AE3D] focus:ring-1 focus:ring-[#E3AE3D] rounded-xl py-3 px-4 text-sm font-bold text-[#002F24] transition-all" 
                 placeholder="e.g. aarav@example.com" 
                 required 
               />
@@ -167,14 +173,14 @@ export default function ForgotPassword() {
                   ref={(el) => (inputRefs.current[index] = el)}
                   onChange={(e) => handleOtpChange(index, e.target.value)}
                   onKeyDown={(e) => handleKeyDown(index, e)}
-                  className="w-12 h-14 bg-[#FAF6EC] border border-gray-200 outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] rounded-xl text-center text-xl font-bold text-[#002F24] transition-all"
+                  className="w-12 h-14 bg-[#FAF6EC] border border-gray-200 outline-none focus:border-[#E3AE3D] focus:ring-1 focus:ring-[#E3AE3D] rounded-xl text-center text-xl font-bold text-[#002F24] transition-all"
                   required
                 />
               ))}
             </div>
             
             <p className="text-xs text-gray-500 mt-4">
-              Didn't receive the code? <button type="button" onClick={handleSendOtp} className="text-[#D4AF37] font-bold hover:underline bg-transparent border-none cursor-pointer">Resend OTP</button>
+              Didn't receive the code? <button type="button" onClick={handleSendOtp} className="text-[#E3AE3D] font-bold hover:underline bg-transparent border-none cursor-pointer">Resend OTP</button>
             </p>
 
             <button
@@ -194,7 +200,7 @@ export default function ForgotPassword() {
                 type="password"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                className="w-full bg-[#FAF6EC] border border-gray-200 outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] rounded-xl py-3 px-4 text-sm font-bold text-[#002F24] transition-all" 
+                className="w-full bg-[#FAF6EC] border border-gray-200 outline-none focus:border-[#E3AE3D] focus:ring-1 focus:ring-[#E3AE3D] rounded-xl py-3 px-4 text-sm font-bold text-[#002F24] transition-all" 
                 placeholder="••••••••" 
                 required 
               />
@@ -205,7 +211,7 @@ export default function ForgotPassword() {
                 type="password" 
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                className="w-full bg-[#FAF6EC] border border-gray-200 outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] rounded-xl py-3 px-4 text-sm font-bold text-[#002F24] transition-all" 
+                className="w-full bg-[#FAF6EC] border border-gray-200 outline-none focus:border-[#E3AE3D] focus:ring-1 focus:ring-[#E3AE3D] rounded-xl py-3 px-4 text-sm font-bold text-[#002F24] transition-all" 
                 placeholder="••••••••" 
                 required 
               />

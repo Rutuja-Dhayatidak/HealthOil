@@ -1,3 +1,4 @@
+const { getSigningSecret } = require('../config/security');
 const jwt = require('jsonwebtoken');
 const WebsiteUser = require('../models/WebsiteUser');
 const MobileUser = require('../models/MobileUser');
@@ -7,7 +8,7 @@ const protect = async (req, res, next) => {
   if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
     try {
       token = req.headers.authorization.split(' ')[1];
-      const decoded = jwt.verify(token, process.env.JWT_SECRET || 'secret');
+      const decoded = jwt.verify(token, getSigningSecret(), { algorithms: ['HS256'] });
       const Model = decoded.platform === 'mobile' ? MobileUser : WebsiteUser;
       const user = await Model.findById(decoded.id).select('-password');
       

@@ -16,7 +16,12 @@ export default function RightSidebarNewsWidget({ onOpenCart }) {
     let isMounted = true;
     getPublicNews()
       .then((res) => {
-        if (isMounted && res.success && Array.isArray(res.data)) {
+        if (!isMounted) return;
+        if (res.enabled === false) {
+          setNewsItems([]);
+          return;
+        }
+        if (res.success && Array.isArray(res.data)) {
           setNewsItems(res.data);
         }
       })
@@ -36,16 +41,19 @@ export default function RightSidebarNewsWidget({ onOpenCart }) {
   };
 
   const handleShopNow = (item) => {
-    if (item && item.customUrl) {
+    const prodId = item?.productId && typeof item.productId === 'object' ? item.productId._id : item?.productId;
+    if (item?.linkType === 'Product' && prodId) {
+      navigate(`/products?productId=${prodId}`);
+    } else if (item?.customUrl) {
       if (item.customUrl.startsWith('http')) {
         window.open(item.customUrl, '_blank');
       } else {
         navigate(item.customUrl);
       }
-    } else if (onOpenCart) {
-      onOpenCart();
+    } else if (item?.linkType === 'Offer') {
+      navigate('/offers');
     } else {
-      navigate('/shop-details');
+      navigate('/products');
     }
   };
 

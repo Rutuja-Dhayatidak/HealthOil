@@ -1,0 +1,1495 @@
+[
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "customer@audit.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "token": "[REDACTED]",
+      "user": {
+        "id": "6b35dbae5f6c41429380cc92",
+        "name": "Audit Customer",
+        "email": "customer@audit.invalid",
+        "phone": "9000000001",
+        "status": "active"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/login",
+      "body": {
+        "email": "vendor@audit.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "token": "[REDACTED]",
+      "data": {
+        "id": "6b35dbae5f6c41429380cc94",
+        "fullName": "Audit Vendor",
+        "email": "vendor@audit.invalid",
+        "onboardingStatus": "APPROVED",
+        "vendorStatus": "ACTIVE"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/login",
+      "body": {
+        "email": "admin@audit.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "token": "[REDACTED]",
+      "admin": {
+        "id": "6b35dbae5f6c41429380cc91",
+        "name": "Audit Admin",
+        "email": "admin@audit.invalid",
+        "role": "ADMIN"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/stats",
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/users",
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/users",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/admin/users/000000000000000000000001",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "DELETE",
+      "url": "/api/admin/users/000000000000000000000001",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/admin/users/000000000000000000000001/suspend",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/vendors",
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/vendors/export-excel",
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/vendors/pending",
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/vendors/approved",
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "PATCH",
+      "url": "/api/admin/vendors/000000000000000000000001/approve",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "PATCH",
+      "url": "/api/admin/vendors/000000000000000000000001/reject",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/admin/vendors/000000000000000000000001/suspend",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/vendors/000000000000000000000001/communication",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/admin/vendors/000000000000000000000001",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "DELETE",
+      "url": "/api/admin/vendors/000000000000000000000001",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/products",
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "PATCH",
+      "url": "/api/admin/products/000000000000000000000001/approve",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "PATCH",
+      "url": "/api/admin/products/000000000000000000000001/reject",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/admin/products/000000000000000000000001",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "DELETE",
+      "url": "/api/admin/products/000000000000000000000001",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/orders",
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/admin/orders/000000000000000000000001/status",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/admin/orders/000000000000000000000001/return",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "DELETE",
+      "url": "/api/admin/orders/000000000000000000000001",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/payments",
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/notifications",
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "PATCH",
+      "url": "/api/admin/notifications/mark-all-read",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "PATCH",
+      "url": "/api/admin/notifications/000000000000000000000001/read",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "DELETE",
+      "url": "/api/admin/notifications/000000000000000000000001",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "DELETE",
+      "url": "/api/admin/notifications",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/contacts",
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "PATCH",
+      "url": "/api/admin/contacts/000000000000000000000001",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "DELETE",
+      "url": "/api/admin/contacts/000000000000000000000001",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/cities",
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/cities/vendor-distribution",
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/cities",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/admin/cities/000000000000000000000001",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "DELETE",
+      "url": "/api/admin/cities/000000000000000000000001",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "PATCH",
+      "url": "/api/admin/cities/000000000000000000000001/toggle",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/cities/000000000000000000000001/areas",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/admin/cities/000000000000000000000001/areas/000000000000000000000001",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "DELETE",
+      "url": "/api/admin/cities/000000000000000000000001/areas/000000000000000000000001",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "PATCH",
+      "url": "/api/admin/cities/000000000000000000000001/areas/000000000000000000000001/toggle",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/right-sidebar-news/resources",
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/admin/right-sidebar-news/settings",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/admin/right-sidebar-news/reorder",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/right-sidebar-news",
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/right-sidebar-news",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/right-sidebar-news/000000000000000000000001",
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/admin/right-sidebar-news/000000000000000000000001",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "PATCH",
+      "url": "/api/admin/right-sidebar-news/000000000000000000000001/status",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "DELETE",
+      "url": "/api/admin/right-sidebar-news/000000000000000000000001",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/cities",
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/cities/vendor-distribution",
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/cities",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/cities/000000000000000000000001",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "DELETE",
+      "url": "/api/cities/000000000000000000000001",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "PATCH",
+      "url": "/api/cities/000000000000000000000001/toggle",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/cities/000000000000000000000001/areas",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/cities/000000000000000000000001/areas/000000000000000000000001",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "DELETE",
+      "url": "/api/cities/000000000000000000000001/areas/000000000000000000000001",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "PATCH",
+      "url": "/api/cities/000000000000000000000001/areas/000000000000000000000001/toggle",
+      "body": {},
+      "authenticated": true
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Admin account not found"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/addresses",
+      "body": {
+        "id": "audit-address",
+        "name": "Audit Customer",
+        "phone": "9000000001",
+        "addressText": "Synthetic Test Address, Pune 411001",
+        "pincode": "411001",
+        "isPrimary": true,
+        "lat": 18.52,
+        "lng": 73.85
+      },
+      "authenticated": true
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "address": {
+        "id": "audit-address",
+        "label": "Home",
+        "name": "Audit Customer",
+        "phone": "9000000001",
+        "alternatePhone": "",
+        "houseNo": "",
+        "roadArea": "",
+        "landmark": "",
+        "city": "",
+        "state": "",
+        "pincode": "411001",
+        "addressText": "Synthetic Test Address, Pune 411001",
+        "line1": "Synthetic Test Address, Pune 411001",
+        "line2": "411001",
+        "lat": 18.52,
+        "lng": 73.85,
+        "isPrimary": true
+      },
+      "savedAddresses": [
+        {
+          "id": "audit-address",
+          "label": "Home",
+          "name": "Audit Customer",
+          "phone": "9000000001",
+          "alternatePhone": "",
+          "houseNo": "",
+          "roadArea": "",
+          "landmark": "",
+          "city": "",
+          "state": "",
+          "pincode": "411001",
+          "addressText": "Synthetic Test Address, Pune 411001",
+          "line1": "Synthetic Test Address, Pune 411001",
+          "line2": "411001",
+          "lat": 18.52,
+          "lng": 73.85,
+          "isPrimary": true
+        }
+      ]
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/auth/me",
+      "authenticated": true
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "user": {
+        "_id": "6b35dbae5f6c41429380cc92",
+        "name": "Audit Customer",
+        "email": "customer@audit.invalid",
+        "phone": "9000000001",
+        "walletBalance": 800,
+        "coins": 0,
+        "status": "active",
+        "walletTransactions": [
+          {
+            "type": "CREDIT",
+            "amount": 200,
+            "coinsDelta": 0,
+            "description": "Refund for returned order AUDIT-1798691774854-218",
+            "orderId": "AUDIT-1798691774854-218",
+            "createdAt": "2026-12-31T04:36:14.935Z"
+          },
+          {
+            "type": "CREDIT",
+            "amount": 200,
+            "coinsDelta": 0,
+            "description": "Refund for cancelled order AUDIT-1798691774728-217",
+            "orderId": "AUDIT-1798691774728-217",
+            "createdAt": "2026-12-31T04:36:14.806Z"
+          },
+          {
+            "type": "CREDIT",
+            "amount": 200,
+            "coinsDelta": 0,
+            "description": "Refund for cancelled order AUDIT-1798691774728-217",
+            "orderId": "AUDIT-1798691774728-217",
+            "createdAt": "2026-12-31T04:36:14.797Z"
+          },
+          {
+            "type": "CREDIT",
+            "amount": 200,
+            "coinsDelta": 0,
+            "description": "Refund for cancelled order AUDIT-1798691774638-216",
+            "orderId": "AUDIT-1798691774638-216",
+            "createdAt": "2026-12-31T04:36:14.679Z"
+          }
+        ],
+        "savedAddresses": [
+          {
+            "id": "audit-address",
+            "label": "Home",
+            "name": "Audit Customer",
+            "phone": "9000000001",
+            "alternatePhone": "",
+            "houseNo": "",
+            "roadArea": "",
+            "landmark": "",
+            "city": "",
+            "state": "",
+            "pincode": "411001",
+            "addressText": "Synthetic Test Address, Pune 411001",
+            "line1": "Synthetic Test Address, Pune 411001",
+            "line2": "411001",
+            "lat": 18.52,
+            "lng": 73.85,
+            "isPrimary": true
+          }
+        ],
+        "createdAt": "2026-12-31T04:35:58.832Z",
+        "updatedAt": "2026-12-31T04:38:59.308Z",
+        "__v": 5
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/wishlist/add",
+      "body": {
+        "id": "6b35dbae5f6c41429380cc96",
+        "name": "Audit Mustard Oil",
+        "price": 200,
+        "variant": "1 Litre"
+      },
+      "authenticated": true
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "items": [
+        {
+          "id": "6b35dbae5f6c41429380cc96",
+          "name": "Audit Mustard Oil",
+          "variant": "1 Litre",
+          "price": 200,
+          "_id": "6b35dc636ffe8747c291544b"
+        }
+      ]
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/wishlist",
+      "authenticated": true
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "items": [
+        {
+          "id": "6b35dbae5f6c41429380cc96",
+          "name": "Audit Mustard Oil",
+          "variant": "1 Litre",
+          "price": 200,
+          "_id": "6b35dc636ffe8747c291544b"
+        }
+      ]
+    }
+  },
+  {
+    "request": {
+      "method": "PATCH",
+      "url": "/api/v1/vendor/products/6b35dbae5f6c41429380cc96",
+      "body": {
+        "variants": [
+          {
+            "size": "1",
+            "unit": "Litre",
+            "sku": "AUDIT-INVALID",
+            "price": -5,
+            "mrp": 10,
+            "initialStock": 0,
+            "currentStock": -3,
+            "lowStockThreshold": 0
+          }
+        ]
+      },
+      "authenticated": true
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "message": "Product updated successfully",
+      "data": {
+        "basicDetails": {
+          "name": "Audit Mustard Oil",
+          "brandName": "Audit",
+          "description": "",
+          "highlights": []
+        },
+        "compliance": {
+          "oilType": "Mustard",
+          "refiningType": "",
+          "extractionMethod": "",
+          "packagingType": "",
+          "hexCode": "",
+          "isOrganic": false,
+          "fssaiLicenseNo": "",
+          "hsnCode": "",
+          "shelfLifeDays": 180
+        },
+        "nutrition": {
+          "energy": 0,
+          "totalFat": 0,
+          "saturatedFat": 0,
+          "transFat": 0,
+          "mufa": 0,
+          "pufa": 0,
+          "cholesterol": 0
+        },
+        "images": {
+          "mainImage": "http://127.0.0.1:5173/favicon.svg",
+          "gallery": []
+        },
+        "_id": "6b35dbae5f6c41429380cc96",
+        "vendor": "6b35dbae5f6c41429380cc94",
+        "variants": [
+          {
+            "size": "1",
+            "unit": "Litre",
+            "sku": "AUDIT-INVALID",
+            "price": -5,
+            "mrp": 10,
+            "initialStock": 0,
+            "currentStock": -3,
+            "lowStockThreshold": 0,
+            "_id": "6b35dc636ffe8747c291544e"
+          }
+        ],
+        "status": "ACTIVE",
+        "rejectionReason": "",
+        "createdAt": "2026-12-31T04:35:58.882Z",
+        "updatedAt": "2026-12-31T04:38:59.387Z",
+        "__v": 1
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/v1/vendor/inventory/export",
+      "authenticated": true
+    },
+    "status": 200,
+    "response": {},
+    "text": "Product Name,Category,SKU,Size/Variant,Physical Stock,Reserved,Available,Status\n\"undefined\",\"undefined\",\"undefined\",\"1\",\"18\",\"0\",\"18\",\"IN_STOCK\"\n\"undefined\",\"undefined\",\"undefined\",\"1\",\"5\",\"0\",\"5\",\"IN_STOCK\"\n\"undefined\",\"undefined\",\"undefined\",\"1\",\"0\",\"0\",\"0\",\"OUT_OF_STOCK\"\n"
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/offers",
+      "body": {
+        "title": "Audit Offer",
+        "code": "AUDIT10",
+        "discountType": "PERCENTAGE",
+        "discountValue": 10,
+        "applicableTo": "ALL_PRODUCTS",
+        "minOrderValue": 0,
+        "endDate": "2027-01-01T04:38:59.449Z"
+      },
+      "authenticated": true
+    },
+    "status": 201,
+    "response": {
+      "success": true,
+      "message": "Offer created successfully",
+      "offer": {
+        "vendor": "6b35dbae5f6c41429380cc94",
+        "title": "Audit Offer",
+        "code": "AUDIT10",
+        "discountType": "PERCENTAGE",
+        "discountValue": 10,
+        "applicableTo": "ALL_PRODUCTS",
+        "applicableProducts": [],
+        "minOrderValue": 0,
+        "maxDiscountAmount": null,
+        "startDate": "2026-12-31T04:38:59.456Z",
+        "endDate": "2027-01-01T04:38:59.449Z",
+        "usageLimit": null,
+        "usedCount": 0,
+        "status": "ACTIVE",
+        "description": "",
+        "_id": "6b35dc636ffe8747c2915452",
+        "createdAt": "2026-12-31T04:38:59.462Z",
+        "updatedAt": "2026-12-31T04:38:59.462Z",
+        "__v": 0
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/public/validate-coupon",
+      "body": {
+        "code": "AUDIT10",
+        "items": [
+          {
+            "id": "6b35dbae5f6c41429380cc96",
+            "vendorId": "6b35dbae5f6c41429380cc94",
+            "price": 200,
+            "qty": 1
+          }
+        ],
+        "subtotal": 200
+      },
+      "authenticated": false
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "valid": true,
+      "code": "AUDIT10",
+      "discount": 20,
+      "message": "Coupon AUDIT10 applied!"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/public/validate-coupon",
+      "body": {
+        "code": "AUDIT10",
+        "items": [
+          {
+            "id": "6b35dbae5f6c41429380cc96",
+            "vendorId": "6b35dbae5f6c41429380cc94",
+            "price": 200,
+            "qty": 1
+          }
+        ],
+        "subtotal": 200
+      },
+      "authenticated": false
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "valid": true,
+      "code": "AUDIT10",
+      "discount": 20,
+      "message": "Coupon AUDIT10 applied!"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/cities",
+      "body": {
+        "name": "Audit City",
+        "state": "Audit State"
+      },
+      "authenticated": true
+    },
+    "status": 201,
+    "response": {
+      "success": true,
+      "message": "City created successfully",
+      "city": {
+        "name": "Audit City",
+        "state": "Audit State",
+        "image": "",
+        "displayOrder": 0,
+        "isActive": true,
+        "areas": [],
+        "_id": "6b35dc636ffe8747c2915453",
+        "createdAt": "2026-12-31T04:38:59.521Z",
+        "updatedAt": "2026-12-31T04:38:59.521Z",
+        "__v": 0
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/cities/6b35dc636ffe8747c2915453/areas",
+      "body": {
+        "name": "Audit Area",
+        "pincode": "411999"
+      },
+      "authenticated": true
+    },
+    "status": 201,
+    "response": {
+      "success": true,
+      "message": "Area \"Audit Area\" added to Audit City",
+      "city": {
+        "_id": "6b35dc636ffe8747c2915453",
+        "name": "Audit City",
+        "state": "Audit State",
+        "image": "",
+        "displayOrder": 0,
+        "isActive": true,
+        "areas": [
+          {
+            "name": "Audit Area",
+            "pincode": "411999",
+            "displayOrder": 1,
+            "isActive": true,
+            "_id": "6b35dc636ffe8747c2915454",
+            "createdAt": "2026-12-31T04:38:59.552Z",
+            "updatedAt": "2026-12-31T04:38:59.552Z"
+          }
+        ],
+        "createdAt": "2026-12-31T04:38:59.521Z",
+        "updatedAt": "2026-12-31T04:38:59.553Z",
+        "__v": 1
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/public/check-pincode?pincode=411999",
+      "authenticated": false
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "serviceable": true,
+      "pincode": "411999",
+      "city": "Audit City",
+      "area": "Audit Area",
+      "message": "Delivery available to Audit Area, Audit City (411999)."
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/payments",
+      "authenticated": true
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "summary": {
+        "totalRevenue": 400,
+        "paidCount": 2,
+        "pendingAmount": 600,
+        "refundedAmount": 800,
+        "totalTransactions": 9
+      },
+      "payments": [
+        {
+          "id": "PAY-9169CE4D",
+          "orderId": "AUDIT-PAYMENT-STATUS",
+          "rawOrderId": "6b35dc63f19c73739169ce4d",
+          "date": "31 Dec 2026, 10:08 am",
+          "createdAt": "2026-12-31T04:38:59.589Z",
+          "customer": "Audit Customer",
+          "customerEmail": "customer@audit.invalid",
+          "store": "Audit Oil Store",
+          "method": "Online",
+          "amount": 200,
+          "platformFee": 10,
+          "netPayout": 190,
+          "status": "PENDING",
+          "orderStatus": "New",
+          "itemsCount": 0
+        },
+        {
+          "id": "PAY-9380CCB4",
+          "orderId": "AUDIT-1798691775032-220",
+          "rawOrderId": "6b35dbbf5f6c41429380ccb4",
+          "date": "31 Dec 2026, 10:06 am",
+          "createdAt": "2026-12-31T04:36:15.033Z",
+          "customer": "Audit Customer",
+          "customerEmail": "customer@audit.invalid",
+          "store": "Audit Oil Store",
+          "method": "Online",
+          "amount": 200,
+          "platformFee": 10,
+          "netPayout": 190,
+          "status": "PENDING",
+          "orderStatus": "Accepted",
+          "itemsCount": 1
+        },
+        {
+          "id": "PAY-9380CCB1",
+          "orderId": "AUDIT-1798691774999-219",
+          "rawOrderId": "6b35dbbe5f6c41429380ccb1",
+          "date": "31 Dec 2026, 10:06 am",
+          "createdAt": "2026-12-31T04:36:15.000Z",
+          "customer": "Audit Customer",
+          "customerEmail": "customer@audit.invalid",
+          "store": "Audit Oil Store",
+          "method": "Online",
+          "amount": 200,
+          "platformFee": 10,
+          "netPayout": 190,
+          "status": "PAID",
+          "orderStatus": "Delivered",
+          "itemsCount": 1
+        },
+        {
+          "id": "PAY-9380CCAD",
+          "orderId": "AUDIT-1798691774854-218",
+          "rawOrderId": "6b35dbbe5f6c41429380ccad",
+          "date": "31 Dec 2026, 10:06 am",
+          "createdAt": "2026-12-31T04:36:14.857Z",
+          "customer": "Audit Customer",
+          "customerEmail": "customer@audit.invalid",
+          "store": "Audit Oil Store",
+          "method": "Online",
+          "amount": 200,
+          "platformFee": 10,
+          "netPayout": 190,
+          "status": "REFUNDED",
+          "orderStatus": "Returned",
+          "itemsCount": 1
+        },
+        {
+          "id": "PAY-9380CCAB",
+          "orderId": "AUDIT-1798691774728-217",
+          "rawOrderId": "6b35dbbe5f6c41429380ccab",
+          "date": "31 Dec 2026, 10:06 am",
+          "createdAt": "2026-12-31T04:36:14.730Z",
+          "customer": "Audit Customer",
+          "customerEmail": "customer@audit.invalid",
+          "store": "Audit Oil Store",
+          "method": "Online",
+          "amount": 200,
+          "platformFee": 10,
+          "netPayout": 190,
+          "status": "REFUNDED",
+          "orderStatus": "Cancelled",
+          "itemsCount": 1
+        },
+        {
+          "id": "PAY-9380CCA7",
+          "orderId": "AUDIT-1798691774638-216",
+          "rawOrderId": "6b35dbbe5f6c41429380cca7",
+          "date": "31 Dec 2026, 10:06 am",
+          "createdAt": "2026-12-31T04:36:14.640Z",
+          "customer": "Audit Customer",
+          "customerEmail": "customer@audit.invalid",
+          "store": "Audit Oil Store",
+          "method": "Online",
+          "amount": 200,
+          "platformFee": 10,
+          "netPayout": 190,
+          "status": "REFUNDED",
+          "orderStatus": "Cancelled",
+          "itemsCount": 1
+        },
+        {
+          "id": "PAY-9380CCA3",
+          "orderId": "AUDIT-1798691774584-215",
+          "rawOrderId": "6b35dbbe5f6c41429380cca3",
+          "date": "31 Dec 2026, 10:06 am",
+          "createdAt": "2026-12-31T04:36:14.585Z",
+          "customer": "Audit Customer",
+          "customerEmail": "customer@audit.invalid",
+          "store": "Audit Oil Store",
+          "method": "Online",
+          "amount": 200,
+          "platformFee": 10,
+          "netPayout": 190,
+          "status": "REFUNDED",
+          "orderStatus": "Cancelled",
+          "itemsCount": 1
+        },
+        {
+          "id": "PAY-9380CCA1",
+          "orderId": "AUDIT-1798691774455-214",
+          "rawOrderId": "6b35dbbe5f6c41429380cca1",
+          "date": "31 Dec 2026, 10:06 am",
+          "createdAt": "2026-12-31T04:36:14.457Z",
+          "customer": "Audit Customer",
+          "customerEmail": "customer@audit.invalid",
+          "store": "Audit Oil Store",
+          "method": "Online",
+          "amount": 200,
+          "platformFee": 10,
+          "netPayout": 190,
+          "status": "PAID",
+          "orderStatus": "Delivered",
+          "itemsCount": 1
+        },
+        {
+          "id": "PAY-9380CC9F",
+          "orderId": "AUDIT-1798691774410-213",
+          "rawOrderId": "6b35dbbe5f6c41429380cc9f",
+          "date": "31 Dec 2026, 10:06 am",
+          "createdAt": "2026-12-31T04:36:14.416Z",
+          "customer": "Audit Customer",
+          "customerEmail": "customer@audit.invalid",
+          "store": "Audit Oil Store",
+          "method": "Online",
+          "amount": 200,
+          "platformFee": 10,
+          "netPayout": 190,
+          "status": "PENDING",
+          "orderStatus": "New",
+          "itemsCount": 1
+        }
+      ]
+    }
+  }
+]

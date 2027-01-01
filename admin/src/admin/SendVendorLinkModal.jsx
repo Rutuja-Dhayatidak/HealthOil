@@ -20,10 +20,16 @@ function SendVendorLinkModal({ isOpen, onClose, vendor }) {
 
   // Determine vendor portal origin
   const getVendorBaseUrl = () => {
+    if (import.meta.env.VITE_VENDOR_URL) {
+      return import.meta.env.VITE_VENDOR_URL
+    }
     if (typeof window !== 'undefined') {
+      if (window.location.hostname.startsWith('admin.')) {
+        return window.location.origin.replace('://admin.', '://vendor.')
+      }
       const port = window.location.port
-      if (port === '5174') {
-        return window.location.origin.replace(':5174', ':5173')
+      if (['5174', '5175', '5176', '5177', '5178', '5179'].includes(port)) {
+        return window.location.origin.replace(`:${port}`, ':5173')
       }
       return window.location.origin
     }

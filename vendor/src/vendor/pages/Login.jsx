@@ -14,18 +14,27 @@ export default function Login() {
 
   const handleLogin = async (e) => {
     e.preventDefault()
+    const cleanEmail = email.trim().toLowerCase()
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setError('Please enter a valid email address')
+      return
+    }
+    if (!password) {
+      setError('Please enter your password')
+      return
+    }
     setLoading(true)
     setError('')
 
     try {
-      const response = await loginVendor(email, password);
+      const response = await loginVendor(cleanEmail, password);
       toast.success("Login successful!");
       
       // Check onboarding status
       if (response.data.onboardingStatus !== 'APPROVED') {
-        navigate('/vendor/kyc');
+        navigate('/vendor/kyc', { replace: true });
       } else {
-        navigate('/vendor/dashboard');
+        navigate('/vendor/dashboard', { replace: true });
       }
     } catch (err) {
       setError(err.message || 'Invalid email or password');

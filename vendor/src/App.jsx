@@ -7,6 +7,7 @@ import VendorLayout from './vendor/layouts/VendorLayout'
 // Import Pages
 import Login from './vendor/pages/Login'
 import ForgotPassword from './vendor/pages/ForgotPassword'
+import ResetPassword from './vendor/pages/ResetPassword'
 import Register from './vendor/pages/Register'
 import KYC from './vendor/pages/KYC'
 import Dashboard from './vendor/pages/Dashboard'
@@ -51,6 +52,24 @@ function ProtectedRoute({ children }) {
   return children
 }
 
+// Redirect already-authenticated vendors away from guest/auth pages
+function GuestRoute({ children }) {
+  const token = localStorage.getItem('vendorToken')
+  const vendorDataStr = localStorage.getItem('vendorData')
+
+  if (token && vendorDataStr) {
+    try {
+      const vendorData = JSON.parse(vendorDataStr)
+      if (vendorData.onboardingStatus === 'APPROVED') {
+        return <Navigate to="/vendor/dashboard" replace />
+      }
+      return <Navigate to="/vendor/kyc" replace />
+    } catch (_) {}
+  }
+
+  return children
+}
+
 function App() {
   return (
     <BrowserRouter>
@@ -58,9 +77,10 @@ function App() {
       <Routes>
 
         {/* Auth routes */}
-        <Route path="/vendor/login" element={<Login />} />
-        <Route path="/vendor/forgot-password" element={<ForgotPassword />} />
-        <Route path="/vendor/register" element={<Register />} />
+        <Route path="/vendor/login" element={<GuestRoute><Login /></GuestRoute>} />
+        <Route path="/vendor/forgot-password" element={<GuestRoute><ForgotPassword /></GuestRoute>} />
+        <Route path="/vendor/reset-password" element={<GuestRoute><ResetPassword /></GuestRoute>} />
+        <Route path="/vendor/register" element={<GuestRoute><Register /></GuestRoute>} />
         <Route path="/vendor/kyc" element={<KYC />} />
 
         {/* Dashboard wrapper routes */}
@@ -79,7 +99,7 @@ function App() {
           <Route path="vendor/inventory" element={<Inventory />} />
           <Route path="vendor/shop" element={<Shop />} />
           <Route path="vendor/offers" element={<OffersPage />} />
-          <Route path="vendor/promotions" element={<OffersPage />} />
+          <Route path="vendor/promotions" element={<Navigate to="/vendor/offers" replace />} />
           <Route path="vendor/settlements" element={<Settlements />} />
           <Route path="vendor/returns" element={<Returns />} />
           <Route path="vendor/reviews" element={<ReviewsPage />} />

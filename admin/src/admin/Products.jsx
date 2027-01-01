@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { Package, Search, Plus, CheckCircle, XCircle, Pencil, Trash2, X, Loader2, AlertTriangle, Mail, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react'
 import { getAllProducts, approveProduct, rejectProduct, updateProductAdmin, deleteProductAdmin } from '../ApiServices/adminService'
+import { getAssetUrl } from '../ApiServices/axiosConfig'
 import toast from 'react-hot-toast'
 import ProductDetailsDrawer from './ProductDetailsDrawer'
 import ProductEditDrawer from './ProductEditDrawer'
@@ -22,11 +23,7 @@ const getProductImageUrl = (product) => {
   }
 
   if (!rawUrl) return null
-  if (rawUrl.startsWith('http') || rawUrl.startsWith('data:') || rawUrl.startsWith('blob:')) {
-    return rawUrl
-  }
-  const cleanPath = rawUrl.startsWith('/') ? rawUrl : `/${rawUrl.replace(/\\/g, '/')}`
-  return `http://localhost:5006${cleanPath}`
+  return getAssetUrl(rawUrl)
 }
 
 function Products({ refreshStats }) {
@@ -109,20 +106,26 @@ function Products({ refreshStats }) {
     }
   }
 
+  const [rejectModalId, setRejectModalId] = useState(null)
+  const [rejectReasonInput, setRejectReasonInput] = useState('')
+
   const handleReject = async (id, reason) => {
-    let rejectionReason = reason
-    if (!rejectionReason) {
-      rejectionReason = window.prompt("Mandatory reason for rejection:")
+    if (!reason) {
+      setRejectReasonInput('')
+      setRejectModalId(id)
+      return
     }
-    if (!rejectionReason || !rejectionReason.trim()) {
+    if (!reason.trim()) {
       toast.error('Rejection reason is required')
       return
     }
 
     try {
-      const res = await rejectProduct(id, rejectionReason.trim())
+      const res = await rejectProduct(id, reason.trim())
       if (res.success) {
         toast.success('Product rejected successfully')
+        setRejectModalId(null)
+        setRejectReasonInput('')
         fetchProducts(currentPage, searchTerm)
         if (refreshStats) refreshStats()
       }
@@ -150,7 +153,7 @@ function Products({ refreshStats }) {
         if (refreshStats) refreshStats()
       }
     } catch (error) {
-      toast.error('Failed to update product')
+      toast.error(error?.message || 'Failed to update product')
     } finally {
       setIsActionLoading(false)
     }
@@ -518,6 +521,50 @@ function Products({ refreshStats }) {
         onClose={() => setIsDrawerOpen(false)} 
         product={selectedProduct} 
       />
+
+      {rejectModalId && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <form
+            onSubmit={(e) => {
+              e.preventDefault()
+              if (!rejectReasonInput.trim()) {
+                toast.error('Please enter a rejection reason')
+                return
+              }
+              handleReject(rejectModalId, rejectReasonInput.trim())
+            }}
+            className="bg-white rounded-2xl w-full max-w-md border border-rose-200 shadow-2xl p-6 text-left space-y-4"
+          >
+            <h3 className="font-serif font-bold text-lg text-gray-900">Reject Product</h3>
+            <div>
+              <label className="block text-xs font-bold text-gray-700 mb-1.5">Mandatory Reason for Rejection *</label>
+              <textarea
+                rows={3}
+                required
+                value={rejectReasonInput}
+                onChange={(e) => setRejectReasonInput(e.target.value)}
+                placeholder="Enter reason for rejecting this product..."
+                className="w-full px-3.5 py-2.5 text-xs border border-gray-200 rounded-xl focus:outline-none focus:border-rose-500 resize-none"
+              />
+            </div>
+            <div className="flex items-center justify-end gap-2.5">
+              <button
+                type="button"
+                onClick={() => setRejectModalId(null)}
+                className="px-4 py-2 text-xs font-semibold text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-xl cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="px-4 py-2 text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 rounded-xl cursor-pointer"
+              >
+                Reject Product
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
     </div>
   )
 }

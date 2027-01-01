@@ -1,10 +1,10 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { sendForgotPasswordOtp, resetPassword } from '../services/userService';
-import { View, StyleSheet, TextInput, TouchableOpacity, Text, Dimensions, SafeAreaView, KeyboardAvoidingView, Platform, ScrollView, Image, Alert, Animated } from 'react-native';
-
-const { width, height } = Dimensions.get('window');
+import { View, StyleSheet, TextInput, TouchableOpacity, Text, useWindowDimensions, KeyboardAvoidingView, Platform, ScrollView, Image, Alert, Animated } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const ForgotPasswordScreen = ({ onNavigateToLogin }: { onNavigateToLogin: () => void }) => {
+  const { width, height } = useWindowDimensions();
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [email, setEmail] = useState('');
   const [otp, setOtp] = useState('');
@@ -123,6 +123,8 @@ const ForgotPasswordScreen = ({ onNavigateToLogin }: { onNavigateToLogin: () => 
         style={[
           styles.backgroundImage,
           { 
+            width,
+            height,
             opacity: fadeAnim, 
             transform: [{ scale: scaleAnim }] 
           }
@@ -136,7 +138,7 @@ const ForgotPasswordScreen = ({ onNavigateToLogin }: { onNavigateToLogin: () => 
       >
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
           
-          <View style={styles.spacer} />
+          <View style={{ height: Math.max(height * 0.37, 250) }} />
 
           <Animated.View style={[
             styles.formContainer,
@@ -251,8 +253,6 @@ const styles = StyleSheet.create({
   },
   backgroundImage: {
     position: 'absolute',
-    width: width,
-    height: height,
     opacity: 1,
   },
   keyboardView: {
@@ -261,13 +261,13 @@ const styles = StyleSheet.create({
   scrollContent: {
     flexGrow: 1,
   },
-  spacer: {
-    height: height * 0.40, // Match Login screen spacing
-  },
   formContainer: {
     paddingHorizontal: 25,
     paddingBottom: 40,
     paddingTop: 10,
+    width: '100%',
+    maxWidth: 480,
+    alignSelf: 'center',
   },
   instructionText: {
     fontSize: 16,

@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, Alert, ActivityIndicator, PermissionsAndroid, Platform } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, Alert, ActivityIndicator, PermissionsAndroid, Platform, NativeModules } from 'react-native';
 import MapView, { Marker, UrlTile } from 'react-native-maps';
-import { getCartAPI } from '../services/cartService';
+import { getCartAPI, type CartItemInput } from '../services/cartService';
 import { createRazorpayOrderAPI, verifyPaymentAPI } from '../services/orderService';
 import { getUserProfile } from '../services/userService';
 import RazorpayCheckout from 'react-native-razorpay';
-import Geolocation from '@react-native-community/geolocation';
+import AsyncStorage from '../utils/safeStorage';
+import { getCurrentPositionSafe } from '../utils/safeGeolocation';
 
-const CheckoutScreen = ({ onBack, onOrderSuccess }: { onBack?: () => void, onOrderSuccess?: (orderId?: string) => void }) => {
+const CheckoutScreen = ({ directItem, onBack, onOrderSuccess }: { directItem: CartItemInput | null, onBack?: () => void, onOrderSuccess?: (orderId?: string) => void }) => {
   const [paymentMethod, setPaymentMethod] = useState('Online');
   const [cartItems, setCartItems] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -27,6 +28,11 @@ const CheckoutScreen = ({ onBack, onOrderSuccess }: { onBack?: () => void, onOrd
 
   useEffect(() => {
     const fetchCart = async () => {
+      if (directItem) {
+        setCartItems([directItem]);
+        setLoading(false);
+        return;
+      }
       const res = await getCartAPI();
       if (res.success && res.cart) {
         setCartItems(res.cart.items || []);
@@ -49,7 +55,7 @@ const CheckoutScreen = ({ onBack, onOrderSuccess }: { onBack?: () => void, onOrd
 
     fetchCart();
     fetchProfile();
-  }, []);
+  }, [directItem]);
 
   useEffect(() => {
     const fetchAddress = async () => {
@@ -112,7 +118,7 @@ const CheckoutScreen = ({ onBack, onOrderSuccess }: { onBack?: () => void, onOrd
     }
 
     setFetchingLocation(true);
-    Geolocation.getCurrentPosition(
+    getCurrentPositionSafe(
       (position) => {
         setLocation({
           latitude: position.coords.latitude,
@@ -122,13 +128,19 @@ const CheckoutScreen = ({ onBack, onOrderSuccess }: { onBack?: () => void, onOrd
       },
       (error) => {
         setFetchingLocation(false);
-        Alert.alert('Error', 'Failed to get your location. Please check if GPS is enabled.');
+        Alert.alert('Location Unavailable', error?.message || 'Failed to get your location. Please check if GPS is enabled.');
       },
       { enableHighAccuracy: false, timeout: 15000, maximumAge: 10000 }
     );
   };
 
   const handlePlaceOrder = async () => {
+    const token = await AsyncStorage.getItem('userToken');
+    if (!token) {
+      Alert.alert('Login Required', 'Please sign in from the Profile tab to place an order.');
+      return;
+    }
+
     if (cartItems.length === 0) {
       Alert.alert('Error', 'Your cart is empty');
       return;
@@ -141,11 +153,28 @@ const CheckoutScreen = ({ onBack, onOrderSuccess }: { onBack?: () => void, onOrd
       const packagingCharge = itemTotal > 0 ? 10 : 0;
       const totalAmount = itemTotal + deliveryCharge + packagingCharge;
 
-      // 1. Create Razorpay Order
-      const orderRes = await createRazorpayOrderAPI(totalAmount);
+      const deliveryAddressText =
+        addressName && addressName !== 'Fetching location...'
+          ? addressName
+          : `Lat: ${location.latitude.toFixed(4)}, Lng: ${location.longitude.toFixed(4)}`;
+
+      // 1. Create Razorpay Order (server computes pricing from cartItems)
+      const orderRes = await createRazorpayOrderAPI({
+        cartItems,
+        deliveryAddress: deliveryAddressText,
+      });
       
       if (!orderRes.success || !orderRes.orderId) {
         Alert.alert('Error', orderRes.message || 'Failed to initialize payment');
+        setPlacingOrder(false);
+        return;
+      }
+
+      if (!NativeModules?.RNRazorpayCheckout || !RazorpayCheckout || typeof RazorpayCheckout.open !== 'function') {
+        Alert.alert(
+          'Native Build Required',
+          'Razorpay payment checkout requires a native Android/iOS build (it is not available inside Expo Go).'
+        );
         setPlacingOrder(false);
         return;
       }
@@ -161,7 +190,7 @@ const CheckoutScreen = ({ onBack, onOrderSuccess }: { onBack?: () => void, onOrd
         order_id: orderRes.orderId,
         prefill: {
           email: 'user@example.com',
-          contact: '9876543210',
+          contact: phoneNumber || '9876543210',
           name: 'HealthOil User'
         },
         theme: { color: '#1A3616' }
@@ -173,9 +202,10 @@ const CheckoutScreen = ({ onBack, onOrderSuccess }: { onBack?: () => void, onOrd
           razorpay_order_id: data.razorpay_order_id,
           razorpay_payment_id: data.razorpay_payment_id,
           razorpay_signature: data.razorpay_signature,
-          cartItems: cartItems,
-          deliveryAddress: `Lat: ${location.latitude.toFixed(4)}, Lng: ${location.longitude.toFixed(4)}`,
-          totalAmount: totalAmount
+          cartItems,
+          checkoutMode: directItem ? 'buyNow' : 'cart',
+          deliveryAddress: deliveryAddressText,
+          totalAmount: orderRes.pricing?.totalPayable ?? totalAmount
         });
 
         if (verifyRes.success) {
@@ -211,6 +241,12 @@ const CheckoutScreen = ({ onBack, onOrderSuccess }: { onBack?: () => void, onOrd
       </View>
 
       <ScrollView style={styles.scrollContent} showsVerticalScrollIndicator={false}>
+        {directItem && (
+          <View style={{ padding: 16 }}>
+            <Text style={{ fontWeight: '700' }}>{directItem.name}</Text>
+            <Text>{directItem.variant} | Qty {directItem.qty} | INR {directItem.price * directItem.qty}</Text>
+          </View>
+        )}
         {/* Deliver To */}
         <View style={styles.sectionContainer}>
           <Text style={styles.sectionTitle}>Deliver to</Text>

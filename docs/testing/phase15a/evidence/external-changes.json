@@ -1,0 +1,14 @@
+[
+  {
+    "path": "OilFrontend/package-lock.json",
+    "before_sha256": "dbe0b552099020fad398561d590adec569a5a7d3b5ed6c81dcc25ce356eba764",
+    "current_sha256": "efea7f6aec700e07825aa8f9589d0af50217d3997858831129b4ba6ef3b8c35a",
+    "attribution": "No Phase 15A command wrote this path; concurrent/unattributed change preserved; excluded from implementation diff"
+  },
+  {
+    "path": "OilFrontend/package.json",
+    "before_sha256": "e87b73e7fe98904695e0aa93532b312f30ac56bb033ec09d71fa1fd1223537f4",
+    "current_sha256": "c2963ca8b1408e572ba8dd5d36d25857b0148c31700ced6ba65b1ad4c079359e",
+    "attribution": "No Phase 15A command wrote this path; concurrent/unattributed change preserved; excluded from implementation diff"
+  }
+]

@@ -1,13 +1,13 @@
+import type { BuyNow } from '../components/ProductActions';
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Image, Dimensions, ActivityIndicator, Alert } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Image, useWindowDimensions, ActivityIndicator, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getPublicProductDetails } from '../services/shopService';
 import { addToCartAPI } from '../services/cartService';
 import { addToWishlistAPI, removeFromWishlistAPI, getWishlistAPI } from '../services/wishlistService';
 
-const { width } = Dimensions.get('window');
-
-const ProductDetailsScreen = ({ productId, onNavigateToCart, onBack }: { productId?: string | null, onNavigateToCart?: () => void, onBack?: () => void }) => {
+const ProductDetailsScreen = ({ onBuyNow, productId, onNavigateToCart, onBack }: { onBuyNow: BuyNow, productId?: string | null, onNavigateToCart?: () => void, onBack?: () => void }) => {
+  const { width } = useWindowDimensions();
   const [activeImage, setActiveImage] = useState(0);
   const [product, setProduct] = useState<any>(null);
   const [selectedVariant, setSelectedVariant] = useState<any>(null);
@@ -46,11 +46,7 @@ const ProductDetailsScreen = ({ productId, onNavigateToCart, onBack }: { product
     setLoading(false);
   };
 
-  const handleAddToCart = async () => {
-    if (!product || !selectedVariant) return;
-    
-    setIsAddingToCart(true);
-    const res = await addToCartAPI({
+  const purchaseItem = () => ({
       id: product.id || product._id,
       name: product.basicDetails?.name || product.name,
       brand: product.basicDetails?.brandName || product.brandName,
@@ -58,7 +54,13 @@ const ProductDetailsScreen = ({ productId, onNavigateToCart, onBack }: { product
       price: selectedVariant.price,
       qty: quantity,
       image: product.images?.mainImage?.url || (typeof product.image === 'string' ? product.image : '')
-    });
+  });
+
+  const handleAddToCart = async () => {
+    if (!product || !selectedVariant) return;
+    
+    setIsAddingToCart(true);
+    const res = await addToCartAPI(purchaseItem());
     setIsAddingToCart(false);
     
     if (res.success) {
@@ -95,28 +97,8 @@ const ProductDetailsScreen = ({ productId, onNavigateToCart, onBack }: { product
     setIsTogglingFavorite(false);
   };
 
-  const handleBuyNow = async () => {
-    if (!product || !selectedVariant) return;
-    
-    setIsAddingToCart(true);
-    const res = await addToCartAPI({
-      id: product.id || product._id,
-      name: product.basicDetails?.name || product.name,
-      brand: product.basicDetails?.brandName || product.brandName,
-      variant: selectedVariant.size,
-      price: selectedVariant.price,
-      qty: quantity,
-      image: product.images?.mainImage?.url || (typeof product.image === 'string' ? product.image : '')
-    });
-    setIsAddingToCart(false);
-    
-    if (res.success) {
-      if (onNavigateToCart) {
-        onNavigateToCart();
-      }
-    } else {
-      Alert.alert('Error', res.message || 'Could not process buy now. Please make sure you are logged in.');
-    }
+  const handleBuyNow = () => {
+    if (product && selectedVariant) onBuyNow(purchaseItem());
   };
 
   const increaseQty = () => setQuantity(q => q + 1);
@@ -346,14 +328,14 @@ const ProductDetailsScreen = ({ productId, onNavigateToCart, onBack }: { product
             <Text style={styles.bottomSubtext}>{selectedVariant?.size || product.size}  •  View Price Details ⓘ</Text>
           </View>
           <View style={styles.bottomBarRight}>
-            <TouchableOpacity style={styles.addToCartBtn} onPress={handleAddToCart} disabled={isAddingToCart}>
+            <TouchableOpacity style={styles.addToCartBtn} onPress={handleAddToCart} disabled={isAddingToCart || selectedVariant?.inStock === false}>
               {isAddingToCart ? (
                 <ActivityIndicator color="#1A3616" size="small" />
               ) : (
                 <Text style={styles.addToCartText}>🛒 Add to Cart</Text>
               )}
             </TouchableOpacity>
-            <TouchableOpacity style={styles.buyNowBtn} onPress={handleBuyNow} disabled={isAddingToCart}>
+            <TouchableOpacity style={styles.buyNowBtn} onPress={handleBuyNow} disabled={isAddingToCart || selectedVariant?.inStock === false}>
               {isAddingToCart ? (
                 <ActivityIndicator color="#fff" size="small" />
               ) : (

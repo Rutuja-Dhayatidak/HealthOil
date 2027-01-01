@@ -1,0 +1,2892 @@
+[
+  {
+    "fieldId": "FLD-0001",
+    "application": "frontend",
+    "componentFile": "frontend/src/components/AddressMapPicker.jsx",
+    "line": 259,
+    "fieldName": "fullName",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0002",
+    "application": "frontend",
+    "componentFile": "frontend/src/components/AddressMapPicker.jsx",
+    "line": 279,
+    "fieldName": "phone",
+    "inputType": "tel",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0003",
+    "application": "frontend",
+    "componentFile": "frontend/src/components/AddressMapPicker.jsx",
+    "line": 302,
+    "fieldName": "pincode",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0004",
+    "application": "frontend",
+    "componentFile": "frontend/src/components/AddressMapPicker.jsx",
+    "line": 323,
+    "fieldName": "city",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0005",
+    "application": "frontend",
+    "componentFile": "frontend/src/components/AddressMapPicker.jsx",
+    "line": 343,
+    "fieldName": "stateName",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0006",
+    "application": "frontend",
+    "componentFile": "frontend/src/components/AddressMapPicker.jsx",
+    "line": 365,
+    "fieldName": "houseNo",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0007",
+    "application": "frontend",
+    "componentFile": "frontend/src/components/AddressMapPicker.jsx",
+    "line": 385,
+    "fieldName": "roadArea",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0008",
+    "application": "frontend",
+    "componentFile": "frontend/src/components/AddressMapPicker.jsx",
+    "line": 407,
+    "fieldName": "landmark",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0009",
+    "application": "frontend",
+    "componentFile": "frontend/src/components/AddressMapPicker.jsx",
+    "line": 421,
+    "fieldName": "alternatePhone",
+    "inputType": "tel",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0010",
+    "application": "frontend",
+    "componentFile": "frontend/src/components/AddressMapPicker.jsx",
+    "line": 466,
+    "fieldName": "field_10",
+    "inputType": "checkbox",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0011",
+    "application": "frontend",
+    "componentFile": "frontend/src/components/Footer.jsx",
+    "line": 184,
+    "fieldName": "email",
+    "inputType": "email",
+    "required": true,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0012",
+    "application": "frontend",
+    "componentFile": "frontend/src/components/ProductDetailsDrawer.jsx",
+    "line": 419,
+    "fieldName": "pincode",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0013",
+    "application": "frontend",
+    "componentFile": "frontend/src/components/ProductSearchInput.jsx",
+    "line": 143,
+    "fieldName": "value",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0014",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/Cart.jsx",
+    "line": 896,
+    "fieldName": "couponCode",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0015",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/Cart.jsx",
+    "line": 988,
+    "fieldName": "field_15",
+    "inputType": "checkbox",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0016",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/Cart.jsx",
+    "line": 1002,
+    "fieldName": "field_16",
+    "inputType": "checkbox",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0017",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/ForgotPassword.jsx",
+    "line": 144,
+    "fieldName": "email",
+    "inputType": "email",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0018",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/ForgotPassword.jsx",
+    "line": 168,
+    "fieldName": "digit",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0019",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/ForgotPassword.jsx",
+    "line": 199,
+    "fieldName": "newPassword",
+    "inputType": "password",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0020",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/ForgotPassword.jsx",
+    "line": 210,
+    "fieldName": "confirmPassword",
+    "inputType": "password",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0021",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/InfoPage.jsx",
+    "line": 331,
+    "fieldName": "contactForm.name",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0022",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/InfoPage.jsx",
+    "line": 338,
+    "fieldName": "contactForm.email",
+    "inputType": "email",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0023",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/InfoPage.jsx",
+    "line": 346,
+    "fieldName": "contactForm.subject",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0024",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/InfoPage.jsx",
+    "line": 353,
+    "fieldName": "contactForm.message",
+    "inputType": "textarea",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0025",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/Login.jsx",
+    "line": 91,
+    "fieldName": "email",
+    "inputType": "email",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0026",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/Login.jsx",
+    "line": 102,
+    "fieldName": "password",
+    "inputType": "password",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0027",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/Login.jsx",
+    "line": 114,
+    "fieldName": "field_27",
+    "inputType": "checkbox",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0028",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/NearbyShops.jsx",
+    "line": 262,
+    "fieldName": "locationText",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0029",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/Products.jsx",
+    "line": 276,
+    "fieldName": "selectedVendor",
+    "inputType": "select",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0030",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/Products.jsx",
+    "line": 334,
+    "fieldName": "sortBy",
+    "inputType": "select",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0031",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/Profile.jsx",
+    "line": 566,
+    "fieldName": "tempName",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0032",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/Profile.jsx",
+    "line": 580,
+    "fieldName": "tempEmail",
+    "inputType": "email",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0033",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/Profile.jsx",
+    "line": 594,
+    "fieldName": "tempPhone",
+    "inputType": "tel",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0034",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/Profile.jsx",
+    "line": 906,
+    "fieldName": "trackOrderId",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0035",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/Profile.jsx",
+    "line": 1215,
+    "fieldName": "reviewComment",
+    "inputType": "textarea",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0036",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/Profile.jsx",
+    "line": 1334,
+    "fieldName": "returnDetails",
+    "inputType": "textarea",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0037",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/Register.jsx",
+    "line": 210,
+    "fieldName": "name",
+    "inputType": "text",
+    "required": true,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0038",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/Register.jsx",
+    "line": 225,
+    "fieldName": "email",
+    "inputType": "email",
+    "required": true,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0039",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/Register.jsx",
+    "line": 240,
+    "fieldName": "phone",
+    "inputType": "tel",
+    "required": true,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0040",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/Register.jsx",
+    "line": 255,
+    "fieldName": "password",
+    "inputType": "password",
+    "required": true,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0041",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/Register.jsx",
+    "line": 281,
+    "fieldName": "digit",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0042",
+    "application": "admin",
+    "componentFile": "admin/src/admin/AdminPanel.jsx",
+    "line": 291,
+    "fieldName": "Search orders, customers, vendors, products...",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0043",
+    "application": "admin",
+    "componentFile": "admin/src/admin/AreaManagementModal.jsx",
+    "line": 249,
+    "fieldName": "areaName",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0044",
+    "application": "admin",
+    "componentFile": "admin/src/admin/AreaManagementModal.jsx",
+    "line": 264,
+    "fieldName": "pincode",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0045",
+    "application": "admin",
+    "componentFile": "admin/src/admin/AreaManagementModal.jsx",
+    "line": 298,
+    "fieldName": "displayOrder",
+    "inputType": "number",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0046",
+    "application": "admin",
+    "componentFile": "admin/src/admin/AreaManagementModal.jsx",
+    "line": 331,
+    "fieldName": "field_46",
+    "inputType": "checkbox",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0047",
+    "application": "admin",
+    "componentFile": "admin/src/admin/AreaManagementModal.jsx",
+    "line": 361,
+    "fieldName": "searchQuery",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0048",
+    "application": "admin",
+    "componentFile": "admin/src/admin/CityManagement.jsx",
+    "line": 267,
+    "fieldName": "searchQuery",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0049",
+    "application": "admin",
+    "componentFile": "admin/src/admin/CityModal.jsx",
+    "line": 237,
+    "fieldName": "state",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0050",
+    "application": "admin",
+    "componentFile": "admin/src/admin/CityModal.jsx",
+    "line": 249,
+    "fieldName": "state",
+    "inputType": "select",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0051",
+    "application": "admin",
+    "componentFile": "admin/src/admin/CityModal.jsx",
+    "line": 294,
+    "fieldName": "name",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0052",
+    "application": "admin",
+    "componentFile": "admin/src/admin/CityModal.jsx",
+    "line": 306,
+    "fieldName": "name",
+    "inputType": "select",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0053",
+    "application": "admin",
+    "componentFile": "admin/src/admin/CityModal.jsx",
+    "line": 362,
+    "fieldName": "field_53",
+    "inputType": "file",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0054",
+    "application": "admin",
+    "componentFile": "admin/src/admin/CityModal.jsx",
+    "line": 402,
+    "fieldName": "displayOrder",
+    "inputType": "number",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0055",
+    "application": "admin",
+    "componentFile": "admin/src/admin/CityModal.jsx",
+    "line": 414,
+    "fieldName": "field_55",
+    "inputType": "checkbox",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0056",
+    "application": "admin",
+    "componentFile": "admin/src/admin/Orders.jsx",
+    "line": 174,
+    "fieldName": "searchQuery",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0057",
+    "application": "admin",
+    "componentFile": "admin/src/admin/Orders.jsx",
+    "line": 516,
+    "fieldName": "returnNote",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0058",
+    "application": "admin",
+    "componentFile": "admin/src/admin/Orders.jsx",
+    "line": 560,
+    "fieldName": "newStatusValue",
+    "inputType": "select",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0059",
+    "application": "admin",
+    "componentFile": "admin/src/admin/Payments.jsx",
+    "line": 230,
+    "fieldName": "searchQuery",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0060",
+    "application": "admin",
+    "componentFile": "admin/src/admin/ProductApproval.jsx",
+    "line": 132,
+    "fieldName": "searchTerm",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0061",
+    "application": "admin",
+    "componentFile": "admin/src/admin/ProductApproval.jsx",
+    "line": 282,
+    "fieldName": "rejectionReason",
+    "inputType": "textarea",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0062",
+    "application": "admin",
+    "componentFile": "admin/src/admin/ProductEditDrawer.jsx",
+    "line": 43,
+    "fieldName": "value",
+    "inputType": "textarea",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0063",
+    "application": "admin",
+    "componentFile": "admin/src/admin/ProductEditDrawer.jsx",
+    "line": 51,
+    "fieldName": "value",
+    "inputType": "input",
+    "required": true,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0064",
+    "application": "admin",
+    "componentFile": "admin/src/admin/ProductEditDrawer.jsx",
+    "line": 372,
+    "fieldName": "h.text",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0065",
+    "application": "admin",
+    "componentFile": "admin/src/admin/ProductEditDrawer.jsx",
+    "line": 516,
+    "fieldName": "v.unit",
+    "inputType": "select",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0066",
+    "application": "admin",
+    "componentFile": "admin/src/admin/Products.jsx",
+    "line": 234,
+    "fieldName": "searchTerm",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0067",
+    "application": "admin",
+    "componentFile": "admin/src/admin/Products.jsx",
+    "line": 541,
+    "fieldName": "rejectReasonInput",
+    "inputType": "textarea",
+    "required": true,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0068",
+    "application": "admin",
+    "componentFile": "admin/src/admin/RightSidebarNews.jsx",
+    "line": 445,
+    "fieldName": "search",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0069",
+    "application": "admin",
+    "componentFile": "admin/src/admin/RightSidebarNews.jsx",
+    "line": 455,
+    "fieldName": "statusFilter",
+    "inputType": "select",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0070",
+    "application": "admin",
+    "componentFile": "admin/src/admin/RightSidebarNews.jsx",
+    "line": 793,
+    "fieldName": "formData.title",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0071",
+    "application": "admin",
+    "componentFile": "admin/src/admin/RightSidebarNews.jsx",
+    "line": 806,
+    "fieldName": "formData.description",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0072",
+    "application": "admin",
+    "componentFile": "admin/src/admin/RightSidebarNews.jsx",
+    "line": 820,
+    "fieldName": "formData.badgeText",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0073",
+    "application": "admin",
+    "componentFile": "admin/src/admin/RightSidebarNews.jsx",
+    "line": 835,
+    "fieldName": "field_73",
+    "inputType": "file",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0074",
+    "application": "admin",
+    "componentFile": "admin/src/admin/RightSidebarNews.jsx",
+    "line": 902,
+    "fieldName": "linkType",
+    "inputType": "radio",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0075",
+    "application": "admin",
+    "componentFile": "admin/src/admin/RightSidebarNews.jsx",
+    "line": 921,
+    "fieldName": "formData.productId",
+    "inputType": "select",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0076",
+    "application": "admin",
+    "componentFile": "admin/src/admin/RightSidebarNews.jsx",
+    "line": 939,
+    "fieldName": "formData.customUrl",
+    "inputType": "select",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0077",
+    "application": "admin",
+    "componentFile": "admin/src/admin/RightSidebarNews.jsx",
+    "line": 957,
+    "fieldName": "formData.blogId",
+    "inputType": "select",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0078",
+    "application": "admin",
+    "componentFile": "admin/src/admin/RightSidebarNews.jsx",
+    "line": 975,
+    "fieldName": "formData.customUrl",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0079",
+    "application": "admin",
+    "componentFile": "admin/src/admin/RightSidebarNews.jsx",
+    "line": 990,
+    "fieldName": "formData.benefits",
+    "inputType": "textarea",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0080",
+    "application": "admin",
+    "componentFile": "admin/src/admin/RightSidebarNews.jsx",
+    "line": 1003,
+    "fieldName": "formData.startDate",
+    "inputType": "date",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0081",
+    "application": "admin",
+    "componentFile": "admin/src/admin/RightSidebarNews.jsx",
+    "line": 1012,
+    "fieldName": "formData.endDate",
+    "inputType": "date",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0082",
+    "application": "admin",
+    "componentFile": "admin/src/admin/SendVendorLinkModal.jsx",
+    "line": 265,
+    "fieldName": "activeOption.url",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0083",
+    "application": "admin",
+    "componentFile": "admin/src/admin/SendVendorLinkModal.jsx",
+    "line": 297,
+    "fieldName": "customMessage",
+    "inputType": "textarea",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0084",
+    "application": "admin",
+    "componentFile": "admin/src/admin/Settings.jsx",
+    "line": 17,
+    "fieldName": "field_84",
+    "inputType": "number",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0085",
+    "application": "admin",
+    "componentFile": "admin/src/admin/Settings.jsx",
+    "line": 26,
+    "fieldName": "field_85",
+    "inputType": "number",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0086",
+    "application": "admin",
+    "componentFile": "admin/src/admin/Settings.jsx",
+    "line": 35,
+    "fieldName": "field_86",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0087",
+    "application": "admin",
+    "componentFile": "admin/src/admin/Shops.jsx",
+    "line": 503,
+    "fieldName": "selectedCity",
+    "inputType": "select",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0088",
+    "application": "admin",
+    "componentFile": "admin/src/admin/Shops.jsx",
+    "line": 535,
+    "fieldName": "searchQuery",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0089",
+    "application": "admin",
+    "componentFile": "admin/src/admin/Shops.jsx",
+    "line": 966,
+    "fieldName": "rejectReason",
+    "inputType": "textarea",
+    "required": true,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0090",
+    "application": "admin",
+    "componentFile": "admin/src/admin/StateModal.jsx",
+    "line": 94,
+    "fieldName": "stateName",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0091",
+    "application": "admin",
+    "componentFile": "admin/src/admin/StateModal.jsx",
+    "line": 112,
+    "fieldName": "cityName",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0092",
+    "application": "admin",
+    "componentFile": "admin/src/admin/StateModal.jsx",
+    "line": 134,
+    "fieldName": "displayOrder",
+    "inputType": "number",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0093",
+    "application": "admin",
+    "componentFile": "admin/src/admin/StateModal.jsx",
+    "line": 146,
+    "fieldName": "field_93",
+    "inputType": "checkbox",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0094",
+    "application": "admin",
+    "componentFile": "admin/src/admin/Support.jsx",
+    "line": 165,
+    "fieldName": "searchQuery",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0095",
+    "application": "admin",
+    "componentFile": "admin/src/admin/Support.jsx",
+    "line": 229,
+    "fieldName": "msg.status",
+    "inputType": "select",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0096",
+    "application": "admin",
+    "componentFile": "admin/src/admin/Support.jsx",
+    "line": 372,
+    "fieldName": "ticketForm.category",
+    "inputType": "select",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0097",
+    "application": "admin",
+    "componentFile": "admin/src/admin/Support.jsx",
+    "line": 387,
+    "fieldName": "ticketForm.subject",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0098",
+    "application": "admin",
+    "componentFile": "admin/src/admin/Support.jsx",
+    "line": 398,
+    "fieldName": "ticketForm.message",
+    "inputType": "textarea",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0099",
+    "application": "admin",
+    "componentFile": "admin/src/admin/Users.jsx",
+    "line": 225,
+    "fieldName": "searchQuery",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0100",
+    "application": "admin",
+    "componentFile": "admin/src/admin/Users.jsx",
+    "line": 342,
+    "fieldName": "formData.name",
+    "inputType": "text",
+    "required": true,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0101",
+    "application": "admin",
+    "componentFile": "admin/src/admin/Users.jsx",
+    "line": 353,
+    "fieldName": "formData.email",
+    "inputType": "email",
+    "required": true,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0102",
+    "application": "admin",
+    "componentFile": "admin/src/admin/Users.jsx",
+    "line": 364,
+    "fieldName": "formData.phone",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0103",
+    "application": "admin",
+    "componentFile": "admin/src/admin/Users.jsx",
+    "line": 375,
+    "fieldName": "formData.password",
+    "inputType": "password",
+    "required": true,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0104",
+    "application": "admin",
+    "componentFile": "admin/src/admin/VendorEditDrawer.jsx",
+    "line": 36,
+    "fieldName": "value || ''",
+    "inputType": "input",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0105",
+    "application": "admin",
+    "componentFile": "admin/src/admin/VendorEditDrawer.jsx",
+    "line": 236,
+    "fieldName": "vendor.storeProfile?.description || ''",
+    "inputType": "textarea",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0106",
+    "application": "admin",
+    "componentFile": "admin/src/admin/VendorVerification.jsx",
+    "line": 132,
+    "fieldName": "searchTerm",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0107",
+    "application": "admin",
+    "componentFile": "admin/src/admin/VendorVerification.jsx",
+    "line": 540,
+    "fieldName": "rejectReason",
+    "inputType": "textarea",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0108",
+    "application": "admin",
+    "componentFile": "admin/src/pages/Login.jsx",
+    "line": 74,
+    "fieldName": "email",
+    "inputType": "email",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0109",
+    "application": "admin",
+    "componentFile": "admin/src/pages/Login.jsx",
+    "line": 91,
+    "fieldName": "password",
+    "inputType": "password",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0110",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/inventory/components/AdjustStockDrawer.jsx",
+    "line": 76,
+    "fieldName": "quantity",
+    "inputType": "number",
+    "required": true,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0111",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/inventory/components/AdjustStockDrawer.jsx",
+    "line": 88,
+    "fieldName": "reason",
+    "inputType": "text",
+    "required": true,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0112",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/inventory/components/AdjustStockPopover.jsx",
+    "line": 102,
+    "fieldName": "quantity",
+    "inputType": "number",
+    "required": true,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0113",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/inventory/components/AdjustStockPopover.jsx",
+    "line": 114,
+    "fieldName": "reason",
+    "inputType": "text",
+    "required": true,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0114",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/inventory/components/CsvUploadModal.jsx",
+    "line": 99,
+    "fieldName": "field_114",
+    "inputType": "file",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0115",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/inventory/components/LedgerDrawer.jsx",
+    "line": 32,
+    "fieldName": "filters.type",
+    "inputType": "select",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0116",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/inventory/components/LedgerDrawer.jsx",
+    "line": 46,
+    "fieldName": "filters.from",
+    "inputType": "date",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0117",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/inventory/components/LedgerDrawer.jsx",
+    "line": 56,
+    "fieldName": "filters.to",
+    "inputType": "date",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0118",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/inventory/components/LedgerPanel.jsx",
+    "line": 45,
+    "fieldName": "filters.type",
+    "inputType": "select",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0119",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/inventory/components/LedgerPanel.jsx",
+    "line": 56,
+    "fieldName": "filters.from",
+    "inputType": "date",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0120",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/inventory/components/LedgerPanel.jsx",
+    "line": 63,
+    "fieldName": "filters.to",
+    "inputType": "date",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0121",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/inventory/InventoryPage.jsx",
+    "line": 153,
+    "fieldName": "filters.q",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0122",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/products/steps/Step1Basic.jsx",
+    "line": 30,
+    "fieldName": "e.g. Premium Wood Pressed Groundnut Oil",
+    "inputType": "input",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0123",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/products/steps/Step1Basic.jsx",
+    "line": 43,
+    "fieldName": "Your brand name",
+    "inputType": "input",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0124",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/products/steps/Step1Basic.jsx",
+    "line": 61,
+    "fieldName": "Describe your oil",
+    "inputType": "textarea",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0125",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/products/steps/Step1Basic.jsx",
+    "line": 96,
+    "fieldName": "field_125",
+    "inputType": "input",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0126",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/products/steps/Step2OilDetails.jsx",
+    "line": 44,
+    "fieldName": "field_126",
+    "inputType": "select",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0127",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/products/steps/Step2OilDetails.jsx",
+    "line": 53,
+    "fieldName": "field_127",
+    "inputType": "select",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0128",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/products/steps/Step2OilDetails.jsx",
+    "line": 62,
+    "fieldName": "field_128",
+    "inputType": "select",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0129",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/products/steps/Step2OilDetails.jsx",
+    "line": 70,
+    "fieldName": "field_129",
+    "inputType": "select",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0130",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/products/steps/Step2OilDetails.jsx",
+    "line": 90,
+    "fieldName": "/^#([A-Fa-f0-9]{6",
+    "inputType": "color",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0131",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/products/steps/Step2OilDetails.jsx",
+    "line": 98,
+    "fieldName": "value || ''",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0132",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/products/steps/Step2OilDetails.jsx",
+    "line": 117,
+    "fieldName": "field_132",
+    "inputType": "checkbox",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0133",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/products/steps/Step2OilDetails.jsx",
+    "line": 134,
+    "fieldName": "value || ''",
+    "inputType": "input",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0134",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/products/steps/Step2OilDetails.jsx",
+    "line": 157,
+    "fieldName": "e.g. 1508",
+    "inputType": "input",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0135",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/products/steps/Step2OilDetails.jsx",
+    "line": 167,
+    "fieldName": "e.g. 180",
+    "inputType": "number",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0136",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/products/steps/Step2OilDetails.jsx",
+    "line": 180,
+    "fieldName": "field_136",
+    "inputType": "number",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0137",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/products/steps/Step3Variants.jsx",
+    "line": 64,
+    "fieldName": "e.g. 1",
+    "inputType": "input",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0138",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/products/steps/Step3Variants.jsx",
+    "line": 71,
+    "fieldName": "field_138",
+    "inputType": "select",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0139",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/products/steps/Step3Variants.jsx",
+    "line": 86,
+    "fieldName": "MUST-1L-001",
+    "inputType": "input",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0140",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/products/steps/Step3Variants.jsx",
+    "line": 99,
+    "fieldName": "field_140",
+    "inputType": "number",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0141",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/products/steps/Step3Variants.jsx",
+    "line": 111,
+    "fieldName": "field_141",
+    "inputType": "number",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0142",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/products/steps/Step3Variants.jsx",
+    "line": 124,
+    "fieldName": "field_142",
+    "inputType": "number",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0143",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/products/steps/Step3Variants.jsx",
+    "line": 136,
+    "fieldName": "field_143",
+    "inputType": "number",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0144",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/products/steps/Step4Images.jsx",
+    "line": 73,
+    "fieldName": "field_144",
+    "inputType": "file",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0145",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/products/steps/Step4Images.jsx",
+    "line": 126,
+    "fieldName": "field_145",
+    "inputType": "file",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0146",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/products/steps/Step4Images.jsx",
+    "line": 168,
+    "fieldName": "field_146",
+    "inputType": "file",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0147",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/components/VendorNavbar.jsx",
+    "line": 79,
+    "fieldName": "Search orders, products, analytics...",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0148",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/AdditionalPages.jsx",
+    "line": 218,
+    "fieldName": "searchQuery",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0149",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/AdditionalPages.jsx",
+    "line": 691,
+    "fieldName": "searchQuery",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0150",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/AdditionalPages.jsx",
+    "line": 1004,
+    "fieldName": "scope",
+    "inputType": "radio",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0151",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/AdditionalPages.jsx",
+    "line": 1020,
+    "fieldName": "scope",
+    "inputType": "radio",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0152",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/AdditionalPages.jsx",
+    "line": 1036,
+    "fieldName": "scope",
+    "inputType": "radio",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0153",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/AdditionalPages.jsx",
+    "line": 1052,
+    "fieldName": "scope",
+    "inputType": "radio",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0154",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/AdditionalPages.jsx",
+    "line": 1614,
+    "fieldName": "searchQuery",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0155",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/AdditionalPages.jsx",
+    "line": 1837,
+    "fieldName": "ticketForm.subject",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0156",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/AdditionalPages.jsx",
+    "line": 1849,
+    "fieldName": "ticketForm.category",
+    "inputType": "select",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0157",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/AdditionalPages.jsx",
+    "line": 1865,
+    "fieldName": "ticketForm.priority",
+    "inputType": "select",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0158",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/AdditionalPages.jsx",
+    "line": 1882,
+    "fieldName": "ticketForm.description",
+    "inputType": "textarea",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0159",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/AdditionalPages.jsx",
+    "line": 1988,
+    "fieldName": "passForm.oldPass",
+    "inputType": "input",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0160",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/AdditionalPages.jsx",
+    "line": 2007,
+    "fieldName": "passForm.newPass",
+    "inputType": "input",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0161",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/ForgotPassword.jsx",
+    "line": 50,
+    "fieldName": "email",
+    "inputType": "email",
+    "required": true,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0162",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Login.jsx",
+    "line": 76,
+    "fieldName": "email",
+    "inputType": "email",
+    "required": true,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0163",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Login.jsx",
+    "line": 94,
+    "fieldName": "password",
+    "inputType": "input",
+    "required": true,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0164",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Login.jsx",
+    "line": 113,
+    "fieldName": "field_164",
+    "inputType": "checkbox",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0165",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/OffersPage.jsx",
+    "line": 499,
+    "fieldName": "searchTerm",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0166",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/OffersPage.jsx",
+    "line": 856,
+    "fieldName": "formData.title",
+    "inputType": "text",
+    "required": true,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0167",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/OffersPage.jsx",
+    "line": 880,
+    "fieldName": "formData.code",
+    "inputType": "text",
+    "required": true,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0168",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/OffersPage.jsx",
+    "line": 941,
+    "fieldName": "formData.discountValue",
+    "inputType": "number",
+    "required": true,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0169",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/OffersPage.jsx",
+    "line": 962,
+    "fieldName": "formData.maxDiscountAmount",
+    "inputType": "number",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0170",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/OffersPage.jsx",
+    "line": 1045,
+    "fieldName": "productSearch",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0171",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/OffersPage.jsx",
+    "line": 1077,
+    "fieldName": "field_171",
+    "inputType": "checkbox",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0172",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/OffersPage.jsx",
+    "line": 1114,
+    "fieldName": "formData.startDate",
+    "inputType": "date",
+    "required": true,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0173",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/OffersPage.jsx",
+    "line": 1141,
+    "fieldName": "formData.endDate",
+    "inputType": "date",
+    "required": true,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0174",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/OffersPage.jsx",
+    "line": 1154,
+    "fieldName": "formData.minOrderValue",
+    "inputType": "number",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0175",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/OffersPage.jsx",
+    "line": 1170,
+    "fieldName": "formData.description",
+    "inputType": "textarea",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0176",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Orders.jsx",
+    "line": 218,
+    "fieldName": "searchQuery",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0177",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Orders.jsx",
+    "line": 515,
+    "fieldName": "rejectReason",
+    "inputType": "select",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0178",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Products.jsx",
+    "line": 165,
+    "fieldName": "searchQuery",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0179",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Register.jsx",
+    "line": 342,
+    "fieldName": "ownerName",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0180",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Register.jsx",
+    "line": 348,
+    "fieldName": "mobile",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0181",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Register.jsx",
+    "line": 372,
+    "fieldName": "email",
+    "inputType": "email",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0182",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Register.jsx",
+    "line": 378,
+    "fieldName": "password",
+    "inputType": "input",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0183",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Register.jsx",
+    "line": 399,
+    "fieldName": "confirmPassword",
+    "inputType": "input",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0184",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Register.jsx",
+    "line": 430,
+    "fieldName": "shopName",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0185",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Register.jsx",
+    "line": 434,
+    "fieldName": "businessType",
+    "inputType": "select",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0186",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Register.jsx",
+    "line": 445,
+    "fieldName": "address",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0187",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Register.jsx",
+    "line": 488,
+    "fieldName": "city",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0188",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Register.jsx",
+    "line": 499,
+    "fieldName": "city",
+    "inputType": "select",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0189",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Register.jsx",
+    "line": 557,
+    "fieldName": "subCity",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0190",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Register.jsx",
+    "line": 568,
+    "fieldName": "subCity",
+    "inputType": "select",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0191",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Register.jsx",
+    "line": 601,
+    "fieldName": "state",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0192",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Register.jsx",
+    "line": 621,
+    "fieldName": "pincode",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0193",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Register.jsx",
+    "line": 636,
+    "fieldName": "mapsLocation",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0194",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Register.jsx",
+    "line": 640,
+    "fieldName": "latitude",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0195",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Register.jsx",
+    "line": 644,
+    "fieldName": "longitude",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0196",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Register.jsx",
+    "line": 657,
+    "fieldName": "gstNumber",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0197",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Register.jsx",
+    "line": 661,
+    "fieldName": "fssaiNumber",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0198",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Register.jsx",
+    "line": 667,
+    "fieldName": "shopRegNumber",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0199",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Register.jsx",
+    "line": 671,
+    "fieldName": "panNumber",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0200",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Register.jsx",
+    "line": 684,
+    "fieldName": "field_200",
+    "inputType": "file",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0201",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Register.jsx",
+    "line": 690,
+    "fieldName": "field_201",
+    "inputType": "file",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0202",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Register.jsx",
+    "line": 699,
+    "fieldName": "field_202",
+    "inputType": "file",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0203",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Register.jsx",
+    "line": 705,
+    "fieldName": "field_203",
+    "inputType": "file",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0204",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Register.jsx",
+    "line": 721,
+    "fieldName": "holderName",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0205",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Register.jsx",
+    "line": 725,
+    "fieldName": "bankName",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0206",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Register.jsx",
+    "line": 732,
+    "fieldName": "accountNumber",
+    "inputType": "input",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0207",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Register.jsx",
+    "line": 752,
+    "fieldName": "confirmAccount",
+    "inputType": "input",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0208",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Register.jsx",
+    "line": 789,
+    "fieldName": "ifscCode",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0209",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Register.jsx",
+    "line": 793,
+    "fieldName": "accountType",
+    "inputType": "select",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0210",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Register.jsx",
+    "line": 815,
+    "fieldName": "field_210",
+    "inputType": "checkbox",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0211",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/ResetPassword.jsx",
+    "line": 79,
+    "fieldName": "newPassword",
+    "inputType": "input",
+    "required": true,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0212",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/ResetPassword.jsx",
+    "line": 102,
+    "fieldName": "confirmPassword",
+    "inputType": "input",
+    "required": true,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0213",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/ReviewsPage.jsx",
+    "line": 373,
+    "fieldName": "searchTerm",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0214",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/ReviewsPage.jsx",
+    "line": 536,
+    "fieldName": "replyText",
+    "inputType": "textarea",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0215",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Shop.jsx",
+    "line": 234,
+    "fieldName": "field_215",
+    "inputType": "file",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0216",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Shop.jsx",
+    "line": 251,
+    "fieldName": "field_216",
+    "inputType": "file",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0217",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Shop.jsx",
+    "line": 261,
+    "fieldName": "formData.storeName",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0218",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Shop.jsx",
+    "line": 265,
+    "fieldName": "formData.businessCategory",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0219",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Shop.jsx",
+    "line": 273,
+    "fieldName": "formData.description",
+    "inputType": "textarea",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0220",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Shop.jsx",
+    "line": 281,
+    "fieldName": "formData.socialLinks?.website || ''",
+    "inputType": "url",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0221",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Shop.jsx",
+    "line": 285,
+    "fieldName": "formData.socialLinks?.facebook || ''",
+    "inputType": "url",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0222",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Shop.jsx",
+    "line": 289,
+    "fieldName": "formData.socialLinks?.instagram || ''",
+    "inputType": "url",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0223",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Shop.jsx",
+    "line": 311,
+    "fieldName": "formData.address?.addressLine1 || ''",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0224",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Shop.jsx",
+    "line": 315,
+    "fieldName": "formData.address?.addressLine2 || ''",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0225",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Shop.jsx",
+    "line": 319,
+    "fieldName": "formData.address?.city || ''",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0226",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Shop.jsx",
+    "line": 323,
+    "fieldName": "formData.address?.state || ''",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0227",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Shop.jsx",
+    "line": 327,
+    "fieldName": "formData.address?.pincode || ''",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0228",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Shop.jsx",
+    "line": 331,
+    "fieldName": "formData.mobile || ''",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0229",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Shop.jsx",
+    "line": 353,
+    "fieldName": "formData.pickupAddress?.contactName || ''",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0230",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Shop.jsx",
+    "line": 357,
+    "fieldName": "formData.pickupAddress?.mobile || ''",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0231",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Shop.jsx",
+    "line": 361,
+    "fieldName": "formData.pickupAddress?.addressLine1 || ''",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0232",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Shop.jsx",
+    "line": 365,
+    "fieldName": "formData.pickupAddress?.addressLine2 || ''",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0233",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Shop.jsx",
+    "line": 369,
+    "fieldName": "formData.pickupAddress?.landmark || ''",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0234",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Shop.jsx",
+    "line": 373,
+    "fieldName": "formData.pickupAddress?.city || ''",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0235",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Shop.jsx",
+    "line": 377,
+    "fieldName": "formData.pickupAddress?.state || ''",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0236",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Shop.jsx",
+    "line": 381,
+    "fieldName": "formData.pickupAddress?.pincode || ''",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0237",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Shop.jsx",
+    "line": 397,
+    "fieldName": "formData.openTime",
+    "inputType": "time",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0238",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Shop.jsx",
+    "line": 401,
+    "fieldName": "formData.closeTime",
+    "inputType": "time",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0239",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Shop.jsx",
+    "line": 410,
+    "fieldName": "field_239",
+    "inputType": "checkbox",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0240",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "line": 444,
+    "fieldName": "formData.fullName",
+    "inputType": "text",
+    "required": true,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0241",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "line": 458,
+    "fieldName": "formData.email",
+    "inputType": "email",
+    "required": true,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0242",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "line": 472,
+    "fieldName": "formData.mobile",
+    "inputType": "tel",
+    "required": true,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0243",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "line": 513,
+    "fieldName": "formData.business.storeName",
+    "inputType": "text",
+    "required": true,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0244",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "line": 527,
+    "fieldName": "formData.business.legalBusinessName",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0245",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "line": 540,
+    "fieldName": "formData.business.businessType",
+    "inputType": "select",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0246",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "line": 557,
+    "fieldName": "formData.business.gstNumber",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0247",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "line": 570,
+    "fieldName": "formData.business.panNumber",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0248",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "line": 583,
+    "fieldName": "formData.business.businessEmail",
+    "inputType": "email",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0249",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "line": 599,
+    "fieldName": "formData.business.address.addressLine1",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0250",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "line": 610,
+    "fieldName": "formData.business.address.landmark",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0251",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "line": 662,
+    "fieldName": "formData.business.address.city || ''",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0252",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "line": 671,
+    "fieldName": "formData.business.address.city || ''",
+    "inputType": "select",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0253",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "line": 769,
+    "fieldName": "formData.business.address.subCity || ''",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0254",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "line": 778,
+    "fieldName": "formData.business.address.subCity || ''",
+    "inputType": "select",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0255",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "line": 837,
+    "fieldName": "formData.business.address.state",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0256",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "line": 854,
+    "fieldName": "formData.business.address.pincode",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0257",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "line": 885,
+    "fieldName": "formData.bank.accountHolderName",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0258",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "line": 898,
+    "fieldName": "formData.bank.bankName",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0259",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "line": 911,
+    "fieldName": "formData.bank.accountNumber",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0260",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "line": 924,
+    "fieldName": "formData.bank.confirmAccount",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0261",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "line": 953,
+    "fieldName": "formData.bank.ifscCode",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0262",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "line": 966,
+    "fieldName": "formData.bank.accountType",
+    "inputType": "select",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0263",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "line": 1007,
+    "fieldName": "formData.pickupAddress.contactName",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0264",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "line": 1020,
+    "fieldName": "formData.pickupAddress.mobile",
+    "inputType": "tel",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0265",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "line": 1033,
+    "fieldName": "formData.pickupAddress.addressLine1",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0266",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "line": 1044,
+    "fieldName": "formData.pickupAddress.landmark",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0267",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "line": 1090,
+    "fieldName": "formData.pickupAddress.city || ''",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0268",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "line": 1099,
+    "fieldName": "formData.pickupAddress.city || ''",
+    "inputType": "select",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0269",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "line": 1185,
+    "fieldName": "formData.pickupAddress.subCity || ''",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0270",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "line": 1194,
+    "fieldName": "formData.pickupAddress.subCity || ''",
+    "inputType": "select",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0271",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "line": 1247,
+    "fieldName": "formData.pickupAddress.state",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0272",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "line": 1264,
+    "fieldName": "formData.pickupAddress.pincode",
+    "inputType": "text",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0273",
+    "application": "OilFrontend",
+    "componentFile": "OilFrontend/src/components/ForgotPasswordScreen.tsx",
+    "line": 157,
+    "fieldName": "email",
+    "inputType": "TextInput",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0274",
+    "application": "OilFrontend",
+    "componentFile": "OilFrontend/src/components/ForgotPasswordScreen.tsx",
+    "line": 181,
+    "fieldName": "field_274",
+    "inputType": "TextInput",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0275",
+    "application": "OilFrontend",
+    "componentFile": "OilFrontend/src/components/ForgotPasswordScreen.tsx",
+    "line": 208,
+    "fieldName": "newPassword",
+    "inputType": "TextInput",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0276",
+    "application": "OilFrontend",
+    "componentFile": "OilFrontend/src/components/ForgotPasswordScreen.tsx",
+    "line": 220,
+    "fieldName": "confirmPassword",
+    "inputType": "TextInput",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0277",
+    "application": "OilFrontend",
+    "componentFile": "OilFrontend/src/components/LoginScreen.tsx",
+    "line": 180,
+    "fieldName": "email",
+    "inputType": "TextInput",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0278",
+    "application": "OilFrontend",
+    "componentFile": "OilFrontend/src/components/LoginScreen.tsx",
+    "line": 194,
+    "fieldName": "password",
+    "inputType": "TextInput",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0279",
+    "application": "OilFrontend",
+    "componentFile": "OilFrontend/src/components/RegisterScreen.tsx",
+    "line": 126,
+    "fieldName": "name",
+    "inputType": "TextInput",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0280",
+    "application": "OilFrontend",
+    "componentFile": "OilFrontend/src/components/RegisterScreen.tsx",
+    "line": 137,
+    "fieldName": "email",
+    "inputType": "TextInput",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0281",
+    "application": "OilFrontend",
+    "componentFile": "OilFrontend/src/components/RegisterScreen.tsx",
+    "line": 149,
+    "fieldName": "phone",
+    "inputType": "TextInput",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0282",
+    "application": "OilFrontend",
+    "componentFile": "OilFrontend/src/components/RegisterScreen.tsx",
+    "line": 161,
+    "fieldName": "password",
+    "inputType": "TextInput",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0283",
+    "application": "OilFrontend",
+    "componentFile": "OilFrontend/src/components/RegisterScreen.tsx",
+    "line": 195,
+    "fieldName": "otp",
+    "inputType": "TextInput",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0284",
+    "application": "OilFrontend",
+    "componentFile": "OilFrontend/src/screens/CheckoutScreen.tsx",
+    "line": 301,
+    "fieldName": "tempPhone",
+    "inputType": "TextInput",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0285",
+    "application": "OilFrontend",
+    "componentFile": "OilFrontend/src/screens/CheckoutScreen.tsx",
+    "line": 378,
+    "fieldName": "field_285",
+    "inputType": "TextInput",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0286",
+    "application": "OilFrontend",
+    "componentFile": "OilFrontend/src/screens/HomeScreen.tsx",
+    "line": 76,
+    "fieldName": "searchText",
+    "inputType": "TextInput",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0287",
+    "application": "OilFrontend",
+    "componentFile": "OilFrontend/src/screens/ProfileScreen.tsx",
+    "line": 762,
+    "fieldName": "manualTitle",
+    "inputType": "TextInput",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0288",
+    "application": "OilFrontend",
+    "componentFile": "OilFrontend/src/screens/ProfileScreen.tsx",
+    "line": 771,
+    "fieldName": "manualAddress",
+    "inputType": "TextInput",
+    "required": false,
+    "status": "INVENTORIED"
+  },
+  {
+    "fieldId": "FLD-0289",
+    "application": "OilFrontend",
+    "componentFile": "OilFrontend/src/screens/SearchResultsScreen.tsx",
+    "line": 507,
+    "fieldName": "searchQuery",
+    "inputType": "TextInput",
+    "required": false,
+    "status": "INVENTORIED"
+  }
+]

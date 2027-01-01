@@ -1,0 +1,139 @@
+[
+  {
+    "id": "VENDOR-CANONICALIZATION",
+    "status": "PASS",
+    "actual": {
+      "normalized": true,
+      "passwordPreserved": true,
+      "unexpectedFieldsDropped": true
+    },
+    "mode": "Real local API/database or local normalization assertion"
+  },
+  {
+    "id": "UNCHANGED-PASSWORD-LOGIN",
+    "status": "PASS",
+    "actual": {},
+    "mode": "Real local API/database or local normalization assertion"
+  },
+  {
+    "id": "VENDOR-REJECT-MARKUP",
+    "status": "PASS",
+    "actual": {},
+    "mode": "Real local API/database or local normalization assertion"
+  },
+  {
+    "id": "VENDOR-REJECT-OBJECT-EMAIL",
+    "status": "PASS",
+    "actual": {},
+    "mode": "Real local API/database or local normalization assertion"
+  },
+  {
+    "id": "VENDOR-REJECT-INVALID-PHONE",
+    "status": "PASS",
+    "actual": {},
+    "mode": "Real local API/database or local normalization assertion"
+  },
+  {
+    "id": "VENDOR-REJECT-ARRAY-PASSWORD",
+    "status": "PASS",
+    "actual": {},
+    "mode": "Real local API/database or local normalization assertion"
+  },
+  {
+    "id": "VENDOR-REJECT-BLANK-PASSWORD",
+    "status": "PASS",
+    "actual": {},
+    "mode": "Real local API/database or local normalization assertion"
+  },
+  {
+    "id": "VENDOR-REJECT-CONTROL-EMAIL",
+    "status": "PASS",
+    "actual": {},
+    "mode": "Real local API/database or local normalization assertion"
+  },
+  {
+    "id": "CUSTOMER-SANITIZED-OTP-DELIVERY",
+    "status": "PASS",
+    "actual": {
+      "delivery": "actual loopback SMTP",
+      "canonicalRecipient": true
+    },
+    "mode": "Real local API/database or local normalization assertion"
+  },
+  {
+    "id": "CUSTOMER-REJECT-MARKUP-BEFORE-OTP-CONSUMPTION",
+    "status": "PASS",
+    "actual": {},
+    "mode": "Real local API/database or local normalization assertion"
+  },
+  {
+    "id": "CUSTOMER-PERSISTED-CANONICAL-FIELDS",
+    "status": "PASS",
+    "actual": {
+      "normalized": true,
+      "privilegeFieldsIgnored": true,
+      "passwordPreserved": true
+    },
+    "mode": "Real local API/database or local normalization assertion"
+  },
+  {
+    "id": "ROOT-SHAPE-REJECTION",
+    "status": "PASS",
+    "actual": {},
+    "mode": "Real local API/database or local normalization assertion"
+  },
+  {
+    "id": "BUSINESS-ALLOWLIST-AND-NESTED-TEXT",
+    "status": "PASS",
+    "actual": {},
+    "mode": "Real local API/database or local normalization assertion"
+  },
+  {
+    "id": "BUSINESS-MARKUP-DOES-NOT-PERSIST",
+    "status": "PASS",
+    "actual": {},
+    "mode": "Real local API/database or local normalization assertion"
+  },
+  {
+    "id": "BANK-CODES-LEADING-ZEROS-AND-ALLOWLIST",
+    "status": "PASS",
+    "actual": {},
+    "mode": "Real local API/database or local normalization assertion"
+  },
+  {
+    "id": "BANK-MALFORMED-NESTED-FIELD",
+    "status": "PASS",
+    "actual": {},
+    "mode": "Real local API/database or local normalization assertion"
+  },
+  {
+    "id": "OPTIONAL-BANK-DETAILS-REMAIN-OPTIONAL",
+    "status": "PASS",
+    "actual": {},
+    "mode": "Real local API/database or local normalization assertion"
+  },
+  {
+    "id": "PICKUP-SANITIZATION",
+    "status": "PASS",
+    "actual": {},
+    "mode": "Real local API/database or local normalization assertion"
+  },
+  {
+    "id": "UNSAFE-OBJECT-KEYS",
+    "status": "PASS",
+    "actual": {},
+    "mode": "Real local API/database or local normalization assertion"
+  },
+  {
+    "id": "FRONTEND-BACKEND-NORMALIZATION-PARITY",
+    "status": "PASS",
+    "actual": {},
+    "mode": "Real local API/database or local normalization assertion"
+  },
+  {
+    "id": "OPTIONAL-CONTACT-WHITESPACE",
+    "status": "PASS",
+    "actual": {},
+    "mode": "Real local API/database or local normalization assertion"
+  }
+]

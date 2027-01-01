@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { X, Package, Tag, FileText, Activity, Plus, Trash2, Loader2, Save, ChevronDown, ChevronUp, Sparkles, Leaf, Box } from 'lucide-react'
 import gsap from 'gsap'
+import toast from 'react-hot-toast'
 
 const SectionHeader = ({ icon: Icon, title, subtitle, isOpen, onToggle, accentColor = '#b89547' }) => (
   <button
@@ -172,22 +173,66 @@ export default function ProductEditDrawer({ isOpen, onClose, product, onSave, is
     e.preventDefault()
     if (isLoading) return
 
+    const cleanName = (form.basicDetails.name || '').trim()
+    if (cleanName.length < 2) {
+      toast.error('Product name must be at least 2 characters')
+      return
+    }
+    const cleanFssai = (form.compliance.fssaiLicenseNo || '').trim()
+    if (cleanFssai && !/^\d{14}$/.test(cleanFssai)) {
+      toast.error('FSSAI License No must be exactly 14 digits')
+      return
+    }
+    const shelfLife = Number(form.compliance.shelfLifeDays)
+    if (Number.isNaN(shelfLife) || shelfLife < 1) {
+      toast.error('Shelf life must be at least 1 day')
+      return
+    }
+    for (const [key, val] of Object.entries(form.nutrition || {})) {
+      const num = Number(val)
+      if (Number.isNaN(num) || num < 0) {
+        toast.error(`Nutrition ${key} cannot be negative`)
+        return
+      }
+    }
+    if (!form.variants || form.variants.length === 0) {
+      toast.error('At least one variant is required')
+      return
+    }
+    for (const v of form.variants) {
+      const price = Number(v.price)
+      const mrp = Number(v.mrp)
+      const initial = Number(v.initialStock) || 0
+      const current = Number(v.currentStock) || 0
+      const threshold = Number(v.lowStockThreshold) || 0
+      if (Number.isNaN(price) || price < 1 || Number.isNaN(mrp) || mrp < 1) {
+        toast.error('Variant price and MRP must be at least 1')
+        return
+      }
+      if (initial < 0 || current < 0 || threshold < 0) {
+        toast.error('Variant stock values cannot be negative')
+        return
+      }
+    }
+
     const payload = {
       basicDetails: {
-        name: form.basicDetails.name,
-        brandName: form.basicDetails.brandName,
-        description: form.basicDetails.description,
-        highlights: form.basicDetails.highlights.filter(h => h.text.trim() !== '')
+        name: cleanName,
+        brandName: (form.basicDetails.brandName || '').trim(),
+        description: (form.basicDetails.description || '').trim(),
+        highlights: form.basicDetails.highlights
+          .map(h => ({ ...h, text: (h.text || '').trim() }))
+          .filter(h => h.text !== '')
       },
       compliance: {
-        oilType: form.compliance.oilType,
-        extractionMethod: form.compliance.extractionMethod,
-        refiningType: form.compliance.refiningType,
-        packagingType: form.compliance.packagingType,
-        isOrganic: form.compliance.isOrganic,
-        fssaiLicenseNo: form.compliance.fssaiLicenseNo,
-        hsnCode: form.compliance.hsnCode,
-        shelfLifeDays: Number(form.compliance.shelfLifeDays)
+        oilType: (form.compliance.oilType || '').trim(),
+        extractionMethod: (form.compliance.extractionMethod || '').trim(),
+        refiningType: (form.compliance.refiningType || '').trim(),
+        packagingType: (form.compliance.packagingType || '').trim(),
+        isOrganic: Boolean(form.compliance.isOrganic),
+        fssaiLicenseNo: cleanFssai,
+        hsnCode: (form.compliance.hsnCode || '').trim(),
+        shelfLifeDays: shelfLife
       },
       nutrition: {
         energy: Number(form.nutrition.energy),
@@ -200,14 +245,14 @@ export default function ProductEditDrawer({ isOpen, onClose, product, onSave, is
       },
       variants: form.variants.map(v => ({
         ...(v._id ? { _id: v._id } : {}),
-        size: v.size,
-        unit: v.unit,
-        sku: v.sku,
+        size: String(v.size || '1').trim(),
+        unit: String(v.unit || 'Litre').trim(),
+        sku: String(v.sku || '').trim(),
         price: Number(v.price),
         mrp: Number(v.mrp),
-        initialStock: Number(v.initialStock),
-        currentStock: Number(v.currentStock),
-        lowStockThreshold: Number(v.lowStockThreshold)
+        initialStock: Number(v.initialStock) || 0,
+        currentStock: Number(v.currentStock) || 0,
+        lowStockThreshold: Number(v.lowStockThreshold) || 0
       })),
       status: form.status
     }
@@ -239,7 +284,7 @@ export default function ProductEditDrawer({ isOpen, onClose, product, onSave, is
       {/* Drawer */}
       <div
         ref={drawerRef}
-        className="fixed top-0 right-0 h-full w-[520px] bg-white shadow-[-8px_0_40px_rgba(0,0,0,0.12)] z-[120] flex flex-col translate-x-full"
+        className="fixed top-0 right-0 h-full w-full max-w-[520px] bg-white shadow-[-8px_0_40px_rgba(0,0,0,0.12)] z-[120] flex flex-col translate-x-full"
         style={{ borderLeft: '1px solid #e5e7eb' }}
       >
         {/* Header */}
@@ -251,7 +296,7 @@ export default function ProductEditDrawer({ isOpen, onClose, product, onSave, is
               </div>
               <div>
                 <h3 className="font-bold text-[17px] text-white tracking-tight leading-tight">Edit Product</h3>
-                <p className="text-[11px] text-blue-200/80 mt-0.5 truncate max-w-[300px] font-medium">
+                <p className="text-[11px] text-blue-200/80 mt-0.5 truncate max-w-[190px] sm:max-w-[300px] font-medium">
                   {product?.basicDetails?.name || 'Product'}
                 </p>
               </div>

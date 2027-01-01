@@ -23,6 +23,7 @@ import {
   deleteNotificationApi, 
   clearAllNotificationsApi 
 } from '../ApiServices/adminService'
+import ConfirmDeleteModal from './ConfirmDeleteModal'
 
 function formatTimeAgo(dateString) {
   if (!dateString) return 'Just now'
@@ -83,6 +84,8 @@ export default function NotificationsPanel({ isOpen, onClose, onNavigate, onUnre
   const [refreshing, setRefreshing] = useState(false)
   const [filter, setFilter] = useState('all') // 'all' | 'unread' | 'system'
   const [notifications, setNotifications] = useState([])
+  const [confirmState, setConfirmState] = useState({ isOpen: false, mode: null, id: null })
+  const [confirmLoading, setConfirmLoading] = useState(false)
 
   const fetchLiveNotifications = async (isBackground = false) => {
     if (!isBackground) setLoading(true)
@@ -138,16 +141,30 @@ export default function NotificationsPanel({ isOpen, onClose, onNavigate, onUnre
     }
   }
 
-  const handleClearAll = async () => {
-    if (!window.confirm('Are you sure you want to clear all notifications?')) return
+  const handleClearAll = () => {
+    setConfirmState({ isOpen: true, mode: 'all', id: null })
+  }
 
-    setNotifications([])
-    if (onUnreadCountChange) onUnreadCountChange(0)
-
+  const handleConfirmAction = async () => {
+    setConfirmLoading(true)
     try {
-      await clearAllNotificationsApi()
+      if (confirmState.mode === 'all') {
+        setNotifications([])
+        if (onUnreadCountChange) onUnreadCountChange(0)
+        await clearAllNotificationsApi()
+      } else if (confirmState.mode === 'single' && confirmState.id) {
+        const target = notifications.find(n => n._id === confirmState.id)
+        setNotifications(prev => prev.filter(n => n._id !== confirmState.id))
+        if (target?.unread && onUnreadCountChange) {
+          onUnreadCountChange(prev => Math.max(0, prev - 1))
+        }
+        await deleteNotificationApi(confirmState.id)
+      }
+      setConfirmState({ isOpen: false, mode: null, id: null })
     } catch (err) {
-      console.error('Failed to clear notifications:', err)
+      console.error('Failed to delete notifications:', err)
+    } finally {
+      setConfirmLoading(false)
     }
   }
 
@@ -167,20 +184,9 @@ export default function NotificationsPanel({ isOpen, onClose, onNavigate, onUnre
     }
   }
 
-  const handleDeleteSingle = async (id, e) => {
+  const handleDeleteSingle = (id, e) => {
     if (e) e.stopPropagation()
-
-    const target = notifications.find(n => n._id === id)
-    setNotifications(prev => prev.filter(n => n._id !== id))
-    if (target?.unread && onUnreadCountChange) {
-      onUnreadCountChange(prev => Math.max(0, prev - 1))
-    }
-
-    try {
-      await deleteNotificationApi(id)
-    } catch (err) {
-      console.error('Failed to delete notification:', err)
-    }
+    setConfirmState({ isOpen: true, mode: 'single', id })
   }
 
   const handleNotificationClick = async (notif) => {
@@ -382,6 +388,21 @@ export default function NotificationsPanel({ isOpen, onClose, onNavigate, onUnre
           View All Support & System Activity →
         </button>
       </div>
+
+      <ConfirmDeleteModal
+        isOpen={confirmState.isOpen}
+        title={confirmState.mode === 'all' ? 'Clear All Notifications' : 'Delete Notification'}
+        itemName={confirmState.mode === 'all' ? 'All notifications' : 'This notification'}
+        message={
+          confirmState.mode === 'all'
+            ? 'Are you sure you want to clear all notifications? This action cannot be undone.'
+            : 'Are you sure you want to delete this notification?'
+        }
+        confirmLabel={confirmState.mode === 'all' ? 'Clear All' : 'Delete'}
+        loading={confirmLoading}
+        onCancel={() => setConfirmState({ isOpen: false, mode: null, id: null })}
+        onConfirm={handleConfirmAction}
+      />
     </div>
   )
 }

@@ -1,4 +1,7 @@
 {
   "name": "HealthyFoodCafe",
-  "displayName": "HealthyFood.Cafe"
+  "displayName": "HealthyFood.Cafe",
+  "plugins": [
+    "expo-secure-store"
+  ]
 }

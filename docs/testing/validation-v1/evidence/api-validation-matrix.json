@@ -1,0 +1,1162 @@
+[
+  {
+    "apiId": "API-001",
+    "method": "POST",
+    "path": "/login",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 49,
+    "middlewareChain": "limitAuth('login'), loginAdmin"
+  },
+  {
+    "apiId": "API-002",
+    "method": "GET",
+    "path": "/stats",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 54,
+    "middlewareChain": "getAdminStats"
+  },
+  {
+    "apiId": "API-003",
+    "method": "GET",
+    "path": "/users",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 55,
+    "middlewareChain": "getAllUsers"
+  },
+  {
+    "apiId": "API-004",
+    "method": "POST",
+    "path": "/users",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 56,
+    "middlewareChain": "createUserAdmin"
+  },
+  {
+    "apiId": "API-005",
+    "method": "PUT",
+    "path": "/users/:id",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 57,
+    "middlewareChain": "updateUserAdmin"
+  },
+  {
+    "apiId": "API-006",
+    "method": "DELETE",
+    "path": "/users/:id",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 58,
+    "middlewareChain": "deleteUser"
+  },
+  {
+    "apiId": "API-007",
+    "method": "PUT",
+    "path": "/users/:id/suspend",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 59,
+    "middlewareChain": "toggleUserStatus"
+  },
+  {
+    "apiId": "API-008",
+    "method": "GET",
+    "path": "/vendors",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 61,
+    "middlewareChain": "getVendorsAdmin"
+  },
+  {
+    "apiId": "API-009",
+    "method": "GET",
+    "path": "/vendors/export-excel",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 62,
+    "middlewareChain": "exportVendorsExcel"
+  },
+  {
+    "apiId": "API-010",
+    "method": "GET",
+    "path": "/vendors/pending",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 63,
+    "middlewareChain": "getPendingVendors"
+  },
+  {
+    "apiId": "API-011",
+    "method": "GET",
+    "path": "/vendors/approved",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 64,
+    "middlewareChain": "getApprovedVendors"
+  },
+  {
+    "apiId": "API-012",
+    "method": "PATCH",
+    "path": "/vendors/:id/approve",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 65,
+    "middlewareChain": "approveVendor"
+  },
+  {
+    "apiId": "API-013",
+    "method": "PATCH",
+    "path": "/vendors/:id/reject",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 66,
+    "middlewareChain": "rejectVendor"
+  },
+  {
+    "apiId": "API-014",
+    "method": "PUT",
+    "path": "/vendors/:id/suspend",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 67,
+    "middlewareChain": "toggleVendorSuspendStatus"
+  },
+  {
+    "apiId": "API-015",
+    "method": "POST",
+    "path": "/vendors/:id/communication",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 68,
+    "middlewareChain": "sendVendorCommunication"
+  },
+  {
+    "apiId": "API-016",
+    "method": "PUT",
+    "path": "/vendors/:id",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 69,
+    "middlewareChain": "updateVendor"
+  },
+  {
+    "apiId": "API-017",
+    "method": "DELETE",
+    "path": "/vendors/:id",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 70,
+    "middlewareChain": "deleteVendor"
+  },
+  {
+    "apiId": "API-018",
+    "method": "GET",
+    "path": "/products",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 72,
+    "middlewareChain": "getAllProducts"
+  },
+  {
+    "apiId": "API-019",
+    "method": "PATCH",
+    "path": "/products/:id/approve",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 73,
+    "middlewareChain": "approveProduct"
+  },
+  {
+    "apiId": "API-020",
+    "method": "PATCH",
+    "path": "/products/:id/reject",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 74,
+    "middlewareChain": "rejectProduct"
+  },
+  {
+    "apiId": "API-021",
+    "method": "PUT",
+    "path": "/products/:id",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 75,
+    "middlewareChain": "updateProduct"
+  },
+  {
+    "apiId": "API-022",
+    "method": "DELETE",
+    "path": "/products/:id",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 76,
+    "middlewareChain": "deleteProduct"
+  },
+  {
+    "apiId": "API-023",
+    "method": "GET",
+    "path": "/orders",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 78,
+    "middlewareChain": "getAllOrders"
+  },
+  {
+    "apiId": "API-024",
+    "method": "PUT",
+    "path": "/orders/:id/status",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 79,
+    "middlewareChain": "updateOrderStatusAdmin"
+  },
+  {
+    "apiId": "API-025",
+    "method": "PUT",
+    "path": "/orders/:id/return",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 80,
+    "middlewareChain": "handleReturnAdmin"
+  },
+  {
+    "apiId": "API-026",
+    "method": "DELETE",
+    "path": "/orders/:id",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 81,
+    "middlewareChain": "deleteOrderAdmin"
+  },
+  {
+    "apiId": "API-027",
+    "method": "GET",
+    "path": "/payments",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 82,
+    "middlewareChain": "getAdminPayments"
+  },
+  {
+    "apiId": "API-028",
+    "method": "GET",
+    "path": "/notifications",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 85,
+    "middlewareChain": "getNotifications"
+  },
+  {
+    "apiId": "API-029",
+    "method": "PATCH",
+    "path": "/notifications/mark-all-read",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 86,
+    "middlewareChain": "markAllNotificationsAsRead"
+  },
+  {
+    "apiId": "API-030",
+    "method": "PATCH",
+    "path": "/notifications/:id/read",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 87,
+    "middlewareChain": "markNotificationAsRead"
+  },
+  {
+    "apiId": "API-031",
+    "method": "DELETE",
+    "path": "/notifications/:id",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 88,
+    "middlewareChain": "deleteNotification"
+  },
+  {
+    "apiId": "API-032",
+    "method": "DELETE",
+    "path": "/notifications",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 89,
+    "middlewareChain": "clearAllNotifications"
+  },
+  {
+    "apiId": "API-033",
+    "method": "GET",
+    "path": "/contacts",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 92,
+    "middlewareChain": "getAllContactMessagesAdmin"
+  },
+  {
+    "apiId": "API-034",
+    "method": "PATCH",
+    "path": "/contacts/:id",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 93,
+    "middlewareChain": "updateContactStatusAdmin"
+  },
+  {
+    "apiId": "API-035",
+    "method": "DELETE",
+    "path": "/contacts/:id",
+    "routeFile": "backend/routes/adminRoutes.js",
+    "line": 94,
+    "middlewareChain": "deleteContactMessageAdmin"
+  },
+  {
+    "apiId": "API-036",
+    "method": "POST",
+    "path": "/send-otp",
+    "routeFile": "backend/routes/authRoutes.js",
+    "line": 20,
+    "middlewareChain": "limitAuth('send'), sanitizeFor('otp'), sendOtp"
+  },
+  {
+    "apiId": "API-037",
+    "method": "POST",
+    "path": "/register",
+    "routeFile": "backend/routes/authRoutes.js",
+    "line": 21,
+    "middlewareChain": "limitAuth('verify'), sanitizeFor('customer'), registerUser"
+  },
+  {
+    "apiId": "API-038",
+    "method": "POST",
+    "path": "/login",
+    "routeFile": "backend/routes/authRoutes.js",
+    "line": 22,
+    "middlewareChain": "limitAuth('login'), loginUser"
+  },
+  {
+    "apiId": "API-039",
+    "method": "POST",
+    "path": "/google-login",
+    "routeFile": "backend/routes/authRoutes.js",
+    "line": 23,
+    "middlewareChain": "limitAuth('login'), googleLogin"
+  },
+  {
+    "apiId": "API-040",
+    "method": "POST",
+    "path": "/forgot-password-otp",
+    "routeFile": "backend/routes/authRoutes.js",
+    "line": 24,
+    "middlewareChain": "limitAuth('send'), sendForgotPasswordOtp"
+  },
+  {
+    "apiId": "API-041",
+    "method": "POST",
+    "path": "/reset-password",
+    "routeFile": "backend/routes/authRoutes.js",
+    "line": 25,
+    "middlewareChain": "limitAuth('verify'), resetPassword"
+  },
+  {
+    "apiId": "API-042",
+    "method": "GET",
+    "path": "/me",
+    "routeFile": "backend/routes/authRoutes.js",
+    "line": 26,
+    "middlewareChain": "protect, getUserProfile"
+  },
+  {
+    "apiId": "API-043",
+    "method": "PUT",
+    "path": "/me",
+    "routeFile": "backend/routes/authRoutes.js",
+    "line": 27,
+    "middlewareChain": "protect, updateUserProfile"
+  },
+  {
+    "apiId": "API-044",
+    "method": "POST",
+    "path": "/addresses",
+    "routeFile": "backend/routes/authRoutes.js",
+    "line": 28,
+    "middlewareChain": "protect, saveUserAddress"
+  },
+  {
+    "apiId": "API-045",
+    "method": "DELETE",
+    "path": "/addresses/:id",
+    "routeFile": "backend/routes/authRoutes.js",
+    "line": 29,
+    "middlewareChain": "protect, deleteUserAddress"
+  },
+  {
+    "apiId": "API-046",
+    "method": "DELETE",
+    "path": "/delete-account",
+    "routeFile": "backend/routes/authRoutes.js",
+    "line": 30,
+    "middlewareChain": "protect, deleteAccount"
+  },
+  {
+    "apiId": "API-047",
+    "method": "DELETE",
+    "path": "/me",
+    "routeFile": "backend/routes/authRoutes.js",
+    "line": 31,
+    "middlewareChain": "protect, deleteAccount"
+  },
+  {
+    "apiId": "API-048",
+    "method": "GET",
+    "path": "/",
+    "routeFile": "backend/routes/cartRoutes.js",
+    "line": 9,
+    "middlewareChain": "cartController.getCart"
+  },
+  {
+    "apiId": "API-049",
+    "method": "POST",
+    "path": "/add",
+    "routeFile": "backend/routes/cartRoutes.js",
+    "line": 10,
+    "middlewareChain": "cartController.addToCart"
+  },
+  {
+    "apiId": "API-050",
+    "method": "PUT",
+    "path": "/update",
+    "routeFile": "backend/routes/cartRoutes.js",
+    "line": 11,
+    "middlewareChain": "cartController.updateCartItem"
+  },
+  {
+    "apiId": "API-051",
+    "method": "DELETE",
+    "path": "/remove",
+    "routeFile": "backend/routes/cartRoutes.js",
+    "line": 12,
+    "middlewareChain": "cartController.removeFromCart"
+  },
+  {
+    "apiId": "API-052",
+    "method": "POST",
+    "path": "/merge",
+    "routeFile": "backend/routes/cartRoutes.js",
+    "line": 13,
+    "middlewareChain": "cartController.mergeCart"
+  },
+  {
+    "apiId": "API-053",
+    "method": "GET",
+    "path": "/active",
+    "routeFile": "backend/routes/cityRoutes.js",
+    "line": 44,
+    "middlewareChain": "getActiveCities"
+  },
+  {
+    "apiId": "API-054",
+    "method": "GET",
+    "path": "/",
+    "routeFile": "backend/routes/cityRoutes.js",
+    "line": 48,
+    "middlewareChain": "getAllCities"
+  },
+  {
+    "apiId": "API-055",
+    "method": "GET",
+    "path": "/vendor-distribution",
+    "routeFile": "backend/routes/cityRoutes.js",
+    "line": 49,
+    "middlewareChain": "getCityVendorDistribution"
+  },
+  {
+    "apiId": "API-056",
+    "method": "POST",
+    "path": "/",
+    "routeFile": "backend/routes/cityRoutes.js",
+    "line": 50,
+    "middlewareChain": "upload.single('image'), createCity"
+  },
+  {
+    "apiId": "API-057",
+    "method": "PUT",
+    "path": "/:id",
+    "routeFile": "backend/routes/cityRoutes.js",
+    "line": 51,
+    "middlewareChain": "upload.single('image'), updateCity"
+  },
+  {
+    "apiId": "API-058",
+    "method": "DELETE",
+    "path": "/:id",
+    "routeFile": "backend/routes/cityRoutes.js",
+    "line": 52,
+    "middlewareChain": "deleteCity"
+  },
+  {
+    "apiId": "API-059",
+    "method": "PATCH",
+    "path": "/:id/toggle",
+    "routeFile": "backend/routes/cityRoutes.js",
+    "line": 53,
+    "middlewareChain": "toggleCityStatus"
+  },
+  {
+    "apiId": "API-060",
+    "method": "POST",
+    "path": "/:cityId/areas",
+    "routeFile": "backend/routes/cityRoutes.js",
+    "line": 56,
+    "middlewareChain": "addArea"
+  },
+  {
+    "apiId": "API-061",
+    "method": "PUT",
+    "path": "/:cityId/areas/:areaId",
+    "routeFile": "backend/routes/cityRoutes.js",
+    "line": 57,
+    "middlewareChain": "updateArea"
+  },
+  {
+    "apiId": "API-062",
+    "method": "DELETE",
+    "path": "/:cityId/areas/:areaId",
+    "routeFile": "backend/routes/cityRoutes.js",
+    "line": 58,
+    "middlewareChain": "deleteArea"
+  },
+  {
+    "apiId": "API-063",
+    "method": "PATCH",
+    "path": "/:cityId/areas/:areaId/toggle",
+    "routeFile": "backend/routes/cityRoutes.js",
+    "line": 59,
+    "middlewareChain": "toggleAreaStatus"
+  },
+  {
+    "apiId": "API-064",
+    "method": "POST",
+    "path": "/create-razorpay-order",
+    "routeFile": "backend/routes/orderRoutes.js",
+    "line": 6,
+    "middlewareChain": "protect, orderController.createRazorpayOrder"
+  },
+  {
+    "apiId": "API-065",
+    "method": "POST",
+    "path": "/verify-payment",
+    "routeFile": "backend/routes/orderRoutes.js",
+    "line": 7,
+    "middlewareChain": "protect, orderController.verifyPaymentAndCreateOrders"
+  },
+  {
+    "apiId": "API-066",
+    "method": "POST",
+    "path": "/:id/return",
+    "routeFile": "backend/routes/orderRoutes.js",
+    "line": 8,
+    "middlewareChain": "protect, orderController.requestOrderReturn"
+  },
+  {
+    "apiId": "API-067",
+    "method": "POST",
+    "path": "/:id/cancel",
+    "routeFile": "backend/routes/orderRoutes.js",
+    "line": 9,
+    "middlewareChain": "protect, orderController.cancelOrder"
+  },
+  {
+    "apiId": "API-068",
+    "method": "GET",
+    "path": "/my-orders",
+    "routeFile": "backend/routes/orderRoutes.js",
+    "line": 10,
+    "middlewareChain": "protect, orderController.getUserOrders"
+  },
+  {
+    "apiId": "API-069",
+    "method": "GET",
+    "path": "/track/:id",
+    "routeFile": "backend/routes/orderRoutes.js",
+    "line": 11,
+    "middlewareChain": "protect, orderController.trackOrder"
+  },
+  {
+    "apiId": "API-070",
+    "method": "GET",
+    "path": "/",
+    "routeFile": "backend/routes/orderRoutes.js",
+    "line": 12,
+    "middlewareChain": "protect, orderController.getUserOrders"
+  },
+  {
+    "apiId": "API-071",
+    "method": "GET",
+    "path": "/:id",
+    "routeFile": "backend/routes/orderRoutes.js",
+    "line": 13,
+    "middlewareChain": "protect, orderController.trackOrder"
+  },
+  {
+    "apiId": "API-072",
+    "method": "GET",
+    "path": "/shops",
+    "routeFile": "backend/routes/publicShopRoutes.js",
+    "line": 7,
+    "middlewareChain": "getPublicShops"
+  },
+  {
+    "apiId": "API-073",
+    "method": "GET",
+    "path": "/shops/:id",
+    "routeFile": "backend/routes/publicShopRoutes.js",
+    "line": 8,
+    "middlewareChain": "getPublicShopDetails"
+  },
+  {
+    "apiId": "API-074",
+    "method": "GET",
+    "path": "/products",
+    "routeFile": "backend/routes/publicShopRoutes.js",
+    "line": 9,
+    "middlewareChain": "getPublicProducts"
+  },
+  {
+    "apiId": "API-075",
+    "method": "GET",
+    "path": "/products/:id",
+    "routeFile": "backend/routes/publicShopRoutes.js",
+    "line": 10,
+    "middlewareChain": "getPublicProductDetails"
+  },
+  {
+    "apiId": "API-076",
+    "method": "GET",
+    "path": "/check-pincode",
+    "routeFile": "backend/routes/publicShopRoutes.js",
+    "line": 11,
+    "middlewareChain": "checkPincodeServiceability"
+  },
+  {
+    "apiId": "API-077",
+    "method": "POST",
+    "path": "/validate-coupon",
+    "routeFile": "backend/routes/publicShopRoutes.js",
+    "line": 12,
+    "middlewareChain": "validateCouponCode"
+  },
+  {
+    "apiId": "API-078",
+    "method": "POST",
+    "path": "/newsletter/subscribe",
+    "routeFile": "backend/routes/publicShopRoutes.js",
+    "line": 13,
+    "middlewareChain": "subscribeNewsletter"
+  },
+  {
+    "apiId": "API-079",
+    "method": "GET",
+    "path": "/right-sidebar-news",
+    "routeFile": "backend/routes/publicShopRoutes.js",
+    "line": 14,
+    "middlewareChain": "getPublicActiveNews"
+  },
+  {
+    "apiId": "API-080",
+    "method": "POST",
+    "path": "/contact",
+    "routeFile": "backend/routes/publicShopRoutes.js",
+    "line": 15,
+    "middlewareChain": "submitContactMessage"
+  },
+  {
+    "apiId": "API-081",
+    "method": "POST",
+    "path": "/",
+    "routeFile": "backend/routes/reviewRoutes.js",
+    "line": 13,
+    "middlewareChain": "protect, async (req, res) => {"
+  },
+  {
+    "apiId": "API-082",
+    "method": "GET",
+    "path": "/vendor/:vendorId",
+    "routeFile": "backend/routes/reviewRoutes.js",
+    "line": 62,
+    "middlewareChain": "async (req, res) => {"
+  },
+  {
+    "apiId": "API-083",
+    "method": "PUT",
+    "path": "/:id/feature",
+    "routeFile": "backend/routes/reviewRoutes.js",
+    "line": 102,
+    "middlewareChain": "protectVendor, async (req, res) => {"
+  },
+  {
+    "apiId": "API-084",
+    "method": "PUT",
+    "path": "/:id/reply",
+    "routeFile": "backend/routes/reviewRoutes.js",
+    "line": 122,
+    "middlewareChain": "protectVendor, async (req, res) => {"
+  },
+  {
+    "apiId": "API-085",
+    "method": "GET",
+    "path": "/shop/:vendorId",
+    "routeFile": "backend/routes/reviewRoutes.js",
+    "line": 150,
+    "middlewareChain": "async (req, res) => {"
+  },
+  {
+    "apiId": "API-086",
+    "method": "GET",
+    "path": "/resources",
+    "routeFile": "backend/routes/rightSidebarNewsRoutes.js",
+    "line": 21,
+    "middlewareChain": "getNewsResources"
+  },
+  {
+    "apiId": "API-087",
+    "method": "PUT",
+    "path": "/settings",
+    "routeFile": "backend/routes/rightSidebarNewsRoutes.js",
+    "line": 24,
+    "middlewareChain": "updateSidebarSettings"
+  },
+  {
+    "apiId": "API-088",
+    "method": "PUT",
+    "path": "/reorder",
+    "routeFile": "backend/routes/rightSidebarNewsRoutes.js",
+    "line": 27,
+    "middlewareChain": "reorderNews"
+  },
+  {
+    "apiId": "API-089",
+    "method": "GET",
+    "path": "/",
+    "routeFile": "backend/routes/rightSidebarNewsRoutes.js",
+    "line": 30,
+    "middlewareChain": "getAllNewsAdmin"
+  },
+  {
+    "apiId": "API-090",
+    "method": "POST",
+    "path": "/",
+    "routeFile": "backend/routes/rightSidebarNewsRoutes.js",
+    "line": 33,
+    "middlewareChain": "uploadNewsImage.single('image'), createNews"
+  },
+  {
+    "apiId": "API-091",
+    "method": "GET",
+    "path": "/:id",
+    "routeFile": "backend/routes/rightSidebarNewsRoutes.js",
+    "line": 36,
+    "middlewareChain": "getNewsById"
+  },
+  {
+    "apiId": "API-092",
+    "method": "PUT",
+    "path": "/:id",
+    "routeFile": "backend/routes/rightSidebarNewsRoutes.js",
+    "line": 39,
+    "middlewareChain": "uploadNewsImage.single('image'), updateNews"
+  },
+  {
+    "apiId": "API-093",
+    "method": "PATCH",
+    "path": "/:id/status",
+    "routeFile": "backend/routes/rightSidebarNewsRoutes.js",
+    "line": 42,
+    "middlewareChain": "toggleNewsStatus"
+  },
+  {
+    "apiId": "API-094",
+    "method": "DELETE",
+    "path": "/:id",
+    "routeFile": "backend/routes/rightSidebarNewsRoutes.js",
+    "line": 45,
+    "middlewareChain": "deleteNews"
+  },
+  {
+    "apiId": "API-095",
+    "method": "GET",
+    "path": "/config/oil-options",
+    "routeFile": "backend/routes/vendorProductRoutes.js",
+    "line": 36,
+    "middlewareChain": "getOilConfig"
+  },
+  {
+    "apiId": "API-096",
+    "method": "POST",
+    "path": "/products",
+    "routeFile": "backend/routes/vendorProductRoutes.js",
+    "line": 39,
+    "middlewareChain": "protectVendor, createProduct"
+  },
+  {
+    "apiId": "API-097",
+    "method": "GET",
+    "path": "/products",
+    "routeFile": "backend/routes/vendorProductRoutes.js",
+    "line": 40,
+    "middlewareChain": "protectVendor, getProducts"
+  },
+  {
+    "apiId": "API-098",
+    "method": "GET",
+    "path": "/products/:id",
+    "routeFile": "backend/routes/vendorProductRoutes.js",
+    "line": 41,
+    "middlewareChain": "protectVendor, getProductById"
+  },
+  {
+    "apiId": "API-099",
+    "method": "PATCH",
+    "path": "/products/:id",
+    "routeFile": "backend/routes/vendorProductRoutes.js",
+    "line": 42,
+    "middlewareChain": "protectVendor, updateProduct"
+  },
+  {
+    "apiId": "API-100",
+    "method": "POST",
+    "path": "/products/:id/publish",
+    "routeFile": "backend/routes/vendorProductRoutes.js",
+    "line": 43,
+    "middlewareChain": "protectVendor, publishProduct"
+  },
+  {
+    "apiId": "API-101",
+    "method": "POST",
+    "path": "/products/:id/images",
+    "routeFile": "backend/routes/vendorProductRoutes.js",
+    "line": 44,
+    "middlewareChain": "protectVendor, ownProductUpload, secureUpload('product'), uploadProductImages"
+  },
+  {
+    "apiId": "API-102",
+    "method": "GET",
+    "path": "/variants/check-sku",
+    "routeFile": "backend/routes/vendorProductRoutes.js",
+    "line": 45,
+    "middlewareChain": "protectVendor, checkSku"
+  },
+  {
+    "apiId": "API-103",
+    "method": "GET",
+    "path": "/inventory",
+    "routeFile": "backend/routes/vendorProductRoutes.js",
+    "line": 48,
+    "middlewareChain": "protectVendor, getInventory"
+  },
+  {
+    "apiId": "API-104",
+    "method": "PATCH",
+    "path": "/inventory/:variantId/adjust",
+    "routeFile": "backend/routes/vendorProductRoutes.js",
+    "line": 49,
+    "middlewareChain": "protectVendor, adjustVariantStock"
+  },
+  {
+    "apiId": "API-105",
+    "method": "PATCH",
+    "path": "/inventory/:variantId/threshold",
+    "routeFile": "backend/routes/vendorProductRoutes.js",
+    "line": 50,
+    "middlewareChain": "protectVendor, updateThreshold"
+  },
+  {
+    "apiId": "API-106",
+    "method": "GET",
+    "path": "/inventory/ledger",
+    "routeFile": "backend/routes/vendorProductRoutes.js",
+    "line": 51,
+    "middlewareChain": "protectVendor, getLedger"
+  },
+  {
+    "apiId": "API-107",
+    "method": "GET",
+    "path": "/inventory/export",
+    "routeFile": "backend/routes/vendorProductRoutes.js",
+    "line": 52,
+    "middlewareChain": "protectVendor, exportInventory"
+  },
+  {
+    "apiId": "API-108",
+    "method": "POST",
+    "path": "/inventory/import",
+    "routeFile": "backend/routes/vendorProductRoutes.js",
+    "line": 53,
+    "middlewareChain": "protectVendor, memoryUpload.single('file'), importInventory"
+  },
+  {
+    "apiId": "API-109",
+    "method": "GET",
+    "path": "/inventory/import/:jobId",
+    "routeFile": "backend/routes/vendorProductRoutes.js",
+    "line": 54,
+    "middlewareChain": "protectVendor, getImportStatus"
+  },
+  {
+    "apiId": "API-110",
+    "method": "GET",
+    "path": "/documents/:vendorId/:documentId",
+    "routeFile": "backend/routes/vendorRoutes.js",
+    "line": 28,
+    "middlewareChain": "getPrivateDocument"
+  },
+  {
+    "apiId": "API-111",
+    "method": "POST",
+    "path": "/register",
+    "routeFile": "backend/routes/vendorRoutes.js",
+    "line": 31,
+    "middlewareChain": "limitAuth('login'), sanitizeFor('vendor'), registerVendor"
+  },
+  {
+    "apiId": "API-112",
+    "method": "POST",
+    "path": "/otp/send",
+    "routeFile": "backend/routes/vendorRoutes.js",
+    "line": 32,
+    "middlewareChain": "limitAuth('send'), sendOtp"
+  },
+  {
+    "apiId": "API-113",
+    "method": "POST",
+    "path": "/otp/verify",
+    "routeFile": "backend/routes/vendorRoutes.js",
+    "line": 33,
+    "middlewareChain": "limitAuth('verify'), verifyOtp"
+  },
+  {
+    "apiId": "API-114",
+    "method": "POST",
+    "path": "/login",
+    "routeFile": "backend/routes/vendorRoutes.js",
+    "line": 34,
+    "middlewareChain": "limitAuth('login'), loginVendor"
+  },
+  {
+    "apiId": "API-115",
+    "method": "POST",
+    "path": "/forgot-password",
+    "routeFile": "backend/routes/vendorRoutes.js",
+    "line": 35,
+    "middlewareChain": "limitAuth('send'), forgotPassword"
+  },
+  {
+    "apiId": "API-116",
+    "method": "POST",
+    "path": "/reset-password",
+    "routeFile": "backend/routes/vendorRoutes.js",
+    "line": 36,
+    "middlewareChain": "limitAuth('verify'), resetPassword"
+  },
+  {
+    "apiId": "API-117",
+    "method": "POST",
+    "path": "/onboarding/business",
+    "routeFile": "backend/routes/vendorRoutes.js",
+    "line": 39,
+    "middlewareChain": "protectVendor, sanitizeFor('business'), saveBusinessDetails"
+  },
+  {
+    "apiId": "API-118",
+    "method": "POST",
+    "path": "/onboarding/documents",
+    "routeFile": "backend/routes/vendorRoutes.js",
+    "line": 40,
+    "middlewareChain": "protectVendor, secureUpload('kyc'), uploadDocument"
+  },
+  {
+    "apiId": "API-119",
+    "method": "POST",
+    "path": "/onboarding/pickup",
+    "routeFile": "backend/routes/vendorRoutes.js",
+    "line": 41,
+    "middlewareChain": "protectVendor, sanitizeFor('pickup'), savePickupAddress"
+  },
+  {
+    "apiId": "API-120",
+    "method": "POST",
+    "path": "/onboarding/bank",
+    "routeFile": "backend/routes/vendorRoutes.js",
+    "line": 42,
+    "middlewareChain": "protectVendor, sanitizeFor('bank'), saveBankDetails"
+  },
+  {
+    "apiId": "API-121",
+    "method": "POST",
+    "path": "/onboarding/submit",
+    "routeFile": "backend/routes/vendorRoutes.js",
+    "line": 43,
+    "middlewareChain": "protectVendor, submitApplication"
+  },
+  {
+    "apiId": "API-122",
+    "method": "GET",
+    "path": "/registration-details",
+    "routeFile": "backend/routes/vendorRoutes.js",
+    "line": 46,
+    "middlewareChain": "protectVendor, getVendorRegistrationDetails"
+  },
+  {
+    "apiId": "API-123",
+    "method": "PUT",
+    "path": "/registration-details",
+    "routeFile": "backend/routes/vendorRoutes.js",
+    "line": 47,
+    "middlewareChain": "protectVendor, updateVendorRegistrationDetails"
+  },
+  {
+    "apiId": "API-124",
+    "method": "GET",
+    "path": "/shop/profile",
+    "routeFile": "backend/routes/vendorRoutes.js",
+    "line": 52,
+    "middlewareChain": "protectVendor, getStoreProfile"
+  },
+  {
+    "apiId": "API-125",
+    "method": "PUT",
+    "path": "/shop/profile",
+    "routeFile": "backend/routes/vendorRoutes.js",
+    "line": 53,
+    "middlewareChain": "protectVendor, updateStoreProfile"
+  },
+  {
+    "apiId": "API-126",
+    "method": "POST",
+    "path": "/shop/profile/images",
+    "routeFile": "backend/routes/vendorRoutes.js",
+    "line": 54,
+    "middlewareChain": "protectVendor, secureUpload('profile'), uploadStoreImages"
+  },
+  {
+    "apiId": "API-127",
+    "method": "GET",
+    "path": "/dashboard/stats",
+    "routeFile": "backend/routes/vendorRoutes.js",
+    "line": 60,
+    "middlewareChain": "protectVendor, getVendorDashboardStats"
+  },
+  {
+    "apiId": "API-128",
+    "method": "GET",
+    "path": "/orders",
+    "routeFile": "backend/routes/vendorRoutes.js",
+    "line": 61,
+    "middlewareChain": "protectVendor, getVendorOrders"
+  },
+  {
+    "apiId": "API-129",
+    "method": "PUT",
+    "path": "/orders/:orderId/status",
+    "routeFile": "backend/routes/vendorRoutes.js",
+    "line": 62,
+    "middlewareChain": "protectVendor, updateOrderStatus"
+  },
+  {
+    "apiId": "API-130",
+    "method": "GET",
+    "path": "/analytics/reports",
+    "routeFile": "backend/routes/vendorRoutes.js",
+    "line": 63,
+    "middlewareChain": "protectVendor, getVendorAnalyticsReports"
+  },
+  {
+    "apiId": "API-131",
+    "method": "GET",
+    "path": "/offers",
+    "routeFile": "backend/routes/vendorRoutes.js",
+    "line": 74,
+    "middlewareChain": "protectVendor, getVendorOffers"
+  },
+  {
+    "apiId": "API-132",
+    "method": "POST",
+    "path": "/offers",
+    "routeFile": "backend/routes/vendorRoutes.js",
+    "line": 75,
+    "middlewareChain": "protectVendor, createVendorOffer"
+  },
+  {
+    "apiId": "API-133",
+    "method": "PUT",
+    "path": "/offers/:id",
+    "routeFile": "backend/routes/vendorRoutes.js",
+    "line": 76,
+    "middlewareChain": "protectVendor, updateVendorOffer"
+  },
+  {
+    "apiId": "API-134",
+    "method": "PATCH",
+    "path": "/offers/:id/status",
+    "routeFile": "backend/routes/vendorRoutes.js",
+    "line": 77,
+    "middlewareChain": "protectVendor, toggleOfferStatus"
+  },
+  {
+    "apiId": "API-135",
+    "method": "DELETE",
+    "path": "/offers/:id",
+    "routeFile": "backend/routes/vendorRoutes.js",
+    "line": 78,
+    "middlewareChain": "protectVendor, deleteVendorOffer"
+  },
+  {
+    "apiId": "API-136",
+    "method": "GET",
+    "path": "/notifications",
+    "routeFile": "backend/routes/vendorRoutes.js",
+    "line": 89,
+    "middlewareChain": "protectVendor, getVendorNotifications"
+  },
+  {
+    "apiId": "API-137",
+    "method": "PATCH",
+    "path": "/notifications/mark-all-read",
+    "routeFile": "backend/routes/vendorRoutes.js",
+    "line": 90,
+    "middlewareChain": "protectVendor, markAllVendorNotificationsAsRead"
+  },
+  {
+    "apiId": "API-138",
+    "method": "PATCH",
+    "path": "/notifications/:id/read",
+    "routeFile": "backend/routes/vendorRoutes.js",
+    "line": 91,
+    "middlewareChain": "protectVendor, markVendorNotificationAsRead"
+  },
+  {
+    "apiId": "API-139",
+    "method": "DELETE",
+    "path": "/notifications/clear-all",
+    "routeFile": "backend/routes/vendorRoutes.js",
+    "line": 92,
+    "middlewareChain": "protectVendor, clearAllVendorNotifications"
+  },
+  {
+    "apiId": "API-140",
+    "method": "DELETE",
+    "path": "/notifications/:id",
+    "routeFile": "backend/routes/vendorRoutes.js",
+    "line": 93,
+    "middlewareChain": "protectVendor, deleteVendorNotification"
+  },
+  {
+    "apiId": "API-141",
+    "method": "GET",
+    "path": "/",
+    "routeFile": "backend/routes/wishlistRoutes.js",
+    "line": 8,
+    "middlewareChain": "wishlistController.getWishlist"
+  },
+  {
+    "apiId": "API-142",
+    "method": "POST",
+    "path": "/add",
+    "routeFile": "backend/routes/wishlistRoutes.js",
+    "line": 9,
+    "middlewareChain": "wishlistController.addToWishlist"
+  },
+  {
+    "apiId": "API-143",
+    "method": "POST",
+    "path": "/remove",
+    "routeFile": "backend/routes/wishlistRoutes.js",
+    "line": 10,
+    "middlewareChain": "wishlistController.removeFromWishlist"
+  },
+  {
+    "apiId": "API-144",
+    "method": "DELETE",
+    "path": "/remove",
+    "routeFile": "backend/routes/wishlistRoutes.js",
+    "line": 11,
+    "middlewareChain": "wishlistController.removeFromWishlist"
+  },
+  {
+    "apiId": "API-145",
+    "method": "DELETE",
+    "path": "/:id",
+    "routeFile": "backend/routes/wishlistRoutes.js",
+    "line": 12,
+    "middlewareChain": "wishlistController.removeFromWishlist"
+  }
+]

@@ -114,31 +114,41 @@ function AdminPanel() {
 
   const navItems = [
     { id: 'dashboard', name: 'Dashboard', icon: LayoutDashboard },
-    { id: 'products', name: 'Products', icon: Package, badge: stats.products > 0 ? String(stats.products) : undefined, badgeColor: 'bg-blue-600' },
-    { id: 'orders', name: 'Orders', icon: ShoppingBag, badge: stats.orders > 0 ? String(stats.orders) : undefined, badgeColor: 'bg-blue-600' },
-    { id: 'users', name: 'Customers', icon: UsersIcon, badge: stats.customers > 0 ? String(stats.customers) : undefined, badgeColor: 'bg-blue-600' },
-    { id: 'shops', name: 'Vendors', icon: Store, badge: stats.vendors > 0 ? String(stats.vendors) : undefined, badgeColor: 'bg-blue-600' },
+    { id: 'products', name: 'Products', icon: Package, badge: stats.products > 0 ? String(stats.products) : undefined, badgeColor: 'bg-[#14532D] text-white' },
+    { id: 'orders', name: 'Orders', icon: ShoppingBag, badge: stats.orders > 0 ? String(stats.orders) : undefined, badgeColor: 'bg-[#14532D] text-white' },
+    { id: 'users', name: 'Customers', icon: UsersIcon, badge: stats.customers > 0 ? String(stats.customers) : undefined, badgeColor: 'bg-[#14532D] text-white' },
+    { id: 'shops', name: 'Vendors', icon: Store, badge: stats.vendors > 0 ? String(stats.vendors) : undefined, badgeColor: 'bg-[#14532D] text-white' },
     { id: 'right-sidebar-news', name: 'Right Sidebar News', icon: Megaphone, badge: 'New', badgeColor: 'bg-amber-400 text-amber-950 font-black' },
     { id: 'cities', name: 'Manage Cities', icon: MapPin },
-    { id: 'verification', name: 'Vendor Verification', icon: FileCheck, badge: stats.vendorVerification > 0 ? String(stats.vendorVerification) : undefined, badgeColor: 'bg-blue-600' },
-    { id: 'approval', name: 'Product Approval', icon: CheckSquare, badge: stats.productApproval > 0 ? String(stats.productApproval) : undefined, badgeColor: 'bg-blue-600' },
-    { id: 'returns', name: 'Returns & Refunds', icon: RotateCcw, badge: stats.returns > 0 ? String(stats.returns) : undefined, badgeColor: 'bg-blue-600' },
+    { id: 'verification', name: 'Vendor Verification', icon: FileCheck, badge: stats.vendorVerification > 0 ? String(stats.vendorVerification) : undefined, badgeColor: 'bg-[#14532D] text-white' },
+    { id: 'approval', name: 'Product Approval', icon: CheckSquare, badge: stats.productApproval > 0 ? String(stats.productApproval) : undefined, badgeColor: 'bg-[#14532D] text-white' },
+    { id: 'returns', name: 'Returns & Refunds', icon: RotateCcw, badge: stats.returns > 0 ? String(stats.returns) : undefined, badgeColor: 'bg-[#14532D] text-white' },
     { id: 'payments', name: 'Payments', icon: CreditCard },
     { id: 'support', name: 'Help & Support', icon: HelpCircle },
     { id: 'settings', name: 'Settings', icon: SettingsIcon },
   ]
 
   return (
-    <div className="h-screen overflow-hidden bg-[#F4F7F6] text-gray-800 font-sans flex w-full relative">
+    <div className="h-screen overflow-hidden bg-[#F4F7F5] text-slate-800 font-sans flex w-full relative">
+
+      {/* Mobile Backdrop */}
+      {sidebarOpen && (
+        <div
+          onClick={() => setSidebarOpen(false)}
+          className="fixed inset-0 bg-black/40 backdrop-blur-[1px] z-30 lg:hidden"
+        />
+      )}
 
       {/* Sidebar */}
       <aside
-        className={`bg-[#0A1931] flex flex-col shrink-0 transition-all duration-300 ease-in-out z-40 text-white sticky top-0 h-screen border-r border-[#152e52] select-none ${
-          sidebarOpen ? 'w-[260px] min-w-[260px]' : 'w-[74px] min-w-[74px]'
+        className={`bg-white flex flex-col shrink-0 transition-all duration-300 ease-in-out z-40 text-slate-700 fixed inset-y-0 left-0 lg:sticky lg:top-0 h-screen border-r border-emerald-100/90 select-none ${
+          sidebarOpen
+            ? 'translate-x-0 w-[260px] min-w-[260px]'
+            : '-translate-x-full lg:translate-x-0 w-[260px] lg:w-[74px] lg:min-w-[74px]'
         }`}
       >
         {/* Brand logo header */}
-        <div className={`h-20 flex items-center border-b border-blue-900/40 shrink-0 transition-all duration-300 ${
+        <div className={`h-16 flex items-center border-b border-emerald-100/70 shrink-0 transition-all duration-300 ${
           sidebarOpen ? 'justify-between px-5' : 'justify-center px-2'
         }`}>
           <div 
@@ -146,15 +156,15 @@ function AdminPanel() {
             className={`flex items-center gap-3 min-w-0 ${!sidebarOpen ? 'cursor-pointer hover:opacity-90' : ''}`}
             title={!sidebarOpen ? "Click to expand sidebar" : undefined}
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-blue-600 flex items-center justify-center text-white shadow-md shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#14532D] to-[#22C55E] flex items-center justify-center text-white shadow-sm shadow-emerald-600/20 shrink-0">
               <Droplet className="w-5 h-5 fill-white" />
             </div>
             {sidebarOpen && (
               <div className="min-w-0 overflow-hidden whitespace-nowrap">
-                <h1 className="text-base font-extrabold tracking-tight text-white leading-tight truncate">
-                  HealthyFood<span className="text-amber-400">.cafe</span>
+                <h1 className="text-base font-extrabold tracking-tight text-slate-900 leading-tight truncate">
+                  Health<span className="text-[#16A34A]">Oil</span>
                 </h1>
-                <span className="text-[10px] text-blue-200/80 font-semibold tracking-wider block">Admin Panel</span>
+                <span className="text-[10px] text-emerald-700 font-semibold tracking-wide block">Admin Dashboard</span>
               </div>
             )}
           </div>
@@ -162,7 +172,7 @@ function AdminPanel() {
           {sidebarOpen && (
             <button 
               onClick={() => setSidebarOpen(false)}
-              className="p-1.5 rounded-lg text-blue-200 hover:text-white hover:bg-blue-800/40 transition-colors cursor-pointer shrink-0 ml-1"
+              className="p-1.5 rounded-lg text-slate-400 hover:text-[#14532D] hover:bg-emerald-50 transition-colors cursor-pointer shrink-0 ml-1"
               title="Collapse to icons"
               aria-label="Collapse to icons"
             >
@@ -180,27 +190,32 @@ function AdminPanel() {
             return (
               <button
                 key={item.id}
-                onClick={() => navigate(`/admin/${item.id}`)}
+                onClick={() => {
+                  navigate(`/admin/${item.id}`)
+                  if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+                    setSidebarOpen(false)
+                  }
+                }}
                 title={!sidebarOpen ? item.name : undefined}
                 className={`transition-all duration-200 cursor-pointer relative group flex items-center ${
                   sidebarOpen 
                     ? `w-full gap-3 px-3.5 py-2.5 rounded-xl text-[13px] font-semibold ${
                         isActive 
-                          ? 'bg-[#183B6B] text-white shadow-sm border border-blue-400/40 font-bold' 
-                          : 'text-blue-100/75 hover:bg-[#112644] hover:text-white'
+                          ? 'bg-[#14532D] text-white shadow-md shadow-emerald-900/15 font-bold' 
+                          : 'text-slate-600 hover:bg-emerald-50/70 hover:text-[#14532D]'
                       }`
                     : `w-11 h-11 mx-auto justify-center rounded-xl ${
                         isActive 
-                          ? 'bg-[#183B6B] text-amber-400 shadow-sm border border-blue-400/40' 
-                          : 'text-blue-100/75 hover:bg-[#112644] hover:text-white'
+                          ? 'bg-[#14532D] text-white shadow-md shadow-emerald-900/15' 
+                          : 'text-slate-500 hover:bg-emerald-50/70 hover:text-[#14532D]'
                       }`
                 }`}
               >
                 <item.icon 
                   className={`shrink-0 transition-transform duration-200 ${
                     sidebarOpen 
-                      ? `w-4 h-4 ${isActive ? 'text-amber-400' : 'text-blue-300/70 group-hover:text-blue-200'}` 
-                      : `w-5 h-5 ${isActive ? 'text-amber-400' : 'text-blue-300/80 group-hover:text-white group-hover:scale-110'}`
+                      ? `w-4 h-4 ${isActive ? 'text-white' : 'text-slate-400 group-hover:text-[#14532D]'}` 
+                      : `w-5 h-5 ${isActive ? 'text-white' : 'text-slate-400 group-hover:text-[#14532D] group-hover:scale-110'}`
                   }`} 
                 />
 
@@ -209,7 +224,7 @@ function AdminPanel() {
                     <span className="flex-1 text-left truncate">{item.name}</span>
                     {item.badge && (
                       <span className={`min-w-[22px] h-[22px] flex items-center justify-center px-1.5 rounded-full text-[10px] font-bold ${
-                        item.badgeColor || (isActive ? 'bg-amber-400 text-amber-950' : 'bg-blue-600 text-white')
+                        isActive ? 'bg-white/20 text-white' : (item.badgeColor || 'bg-[#14532D] text-white')
                       }`}>
                         {item.badge}
                       </span>
@@ -219,10 +234,10 @@ function AdminPanel() {
 
                 {/* Collapsed mini indicator dot / badge */}
                 {!sidebarOpen && item.badge && (
-                  <span className={`absolute -top-1 -right-1 flex items-center justify-center rounded-full border-2 border-[#0A1931] ${
+                  <span className={`absolute -top-1 -right-1 flex items-center justify-center rounded-full border-2 border-white ${
                     item.badge === 'New' 
-                      ? 'w-2.5 h-2.5 bg-amber-400' 
-                      : 'min-w-[18px] h-[18px] px-1 text-[9px] font-bold bg-blue-600 text-white'
+                      ? 'w-2.5 h-2.5 bg-emerald-500' 
+                      : 'min-w-[18px] h-[18px] px-1 text-[9px] font-bold bg-[#14532D] text-white'
                   }`}>
                     {item.badge === 'New' ? null : item.badge}
                   </span>
@@ -233,16 +248,15 @@ function AdminPanel() {
         </nav>
 
         {/* Footer Area (Logout) */}
-        <div className={`border-t border-blue-900/40 relative shrink-0 transition-all duration-300 ${
+        <div className={`border-t border-emerald-100/70 relative shrink-0 transition-all duration-300 ${
           sidebarOpen ? 'p-4' : 'p-2 flex justify-center'
         }`}>
-          {sidebarOpen && <div className="absolute bottom-16 right-4 text-5xl opacity-20 pointer-events-none">🫒</div>}
           <button 
             onClick={handleLogout}
             title={!sidebarOpen ? "Logout" : undefined}
-            className={`transition-all duration-200 cursor-pointer relative z-10 flex items-center text-blue-100 hover:bg-blue-800/40 hover:text-white ${
+            className={`transition-all duration-200 cursor-pointer relative z-10 flex items-center text-slate-600 hover:bg-rose-50 hover:text-rose-600 ${
               sidebarOpen 
-                ? 'w-full gap-3 px-4 py-3 rounded-lg text-[13px] font-semibold' 
+                ? 'w-full gap-3 px-4 py-2.5 rounded-xl text-[13px] font-semibold' 
                 : 'w-11 h-11 mx-auto justify-center rounded-xl'
             }`}
           >
@@ -256,46 +270,46 @@ function AdminPanel() {
       <main className="flex-1 flex flex-col min-w-0 h-screen overflow-y-auto">
         
         {/* Top Navbar */}
-        <header className="h-20 border-b border-gray-200 px-4 sm:px-8 flex items-center justify-between bg-white sticky top-0 z-40 shrink-0">
+        <header className="h-16 border-b border-emerald-100/80 px-4 sm:px-8 flex items-center justify-between bg-white/95 backdrop-blur-sm sticky top-0 z-40 shrink-0">
           
           {/* Menu Toggle Button */}
           <div className="flex items-center mr-2">
             <button
               onClick={() => setSidebarOpen(!sidebarOpen)}
-              className="p-2 text-gray-600 hover:text-gray-900 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer flex items-center justify-center"
+              className="p-2 text-slate-600 hover:text-[#14532D] rounded-xl hover:bg-emerald-50 transition-colors cursor-pointer flex items-center justify-center"
               title={sidebarOpen ? "Collapse Sidebar" : "Expand Sidebar"}
               aria-label={sidebarOpen ? "Collapse Sidebar" : "Expand Sidebar"}
             >
-              <Menu className="w-6 h-6" />
+              <Menu className="w-5 h-5" />
             </button>
           </div>
 
           {/* Search bar */}
           <div className="flex-1 max-w-2xl mr-4 sm:mx-8">
-            <div className="flex items-center gap-3 bg-gray-50 border border-gray-200 rounded-lg px-3.5 py-2.5 w-full focus-within:border-blue-400 focus-within:ring-2 focus-within:ring-blue-100 transition-all duration-200">
-              <Search className="w-4 h-4 text-gray-400" />
+            <div className="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 w-full focus-within:bg-white focus-within:border-[#166534] focus-within:ring-2 focus-within:ring-emerald-100 transition-all duration-200">
+              <Search className="w-4 h-4 text-slate-400" />
               <input 
                 type="text" 
                 placeholder="Search orders, customers, vendors, products..." 
-                className="bg-transparent text-sm outline-none w-full text-gray-700 placeholder-gray-400"
+                className="bg-transparent text-xs outline-none w-full text-slate-700 placeholder-slate-400"
               />
-              <span className="hidden sm:inline text-[10px] font-bold text-gray-400 border border-gray-200 rounded px-1.5 py-0.5 bg-white">⌘ K</span>
+              <span className="hidden sm:inline text-[10px] font-bold text-slate-400 border border-slate-200 rounded px-1.5 py-0.5 bg-white">⌘ K</span>
             </div>
           </div>
 
           {/* Right controls */}
-          <div className="flex items-center gap-3 sm:gap-6 relative">
+          <div className="flex items-center gap-3 sm:gap-5 relative">
             
             {/* Bell Icon & Notification Panel */}
             <div className="relative">
               <button 
                 onClick={() => setNotifOpen(!notifOpen)}
-                className="relative text-gray-500 hover:text-gray-800 p-2 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer"
+                className="relative text-slate-500 hover:text-[#14532D] p-2 rounded-xl hover:bg-emerald-50 transition-colors cursor-pointer"
                 title="Notifications"
               >
                 <Bell className="w-5 h-5" />
                 {unreadNotifCount > 0 && (
-                  <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-red-500 text-[10px] font-bold text-white flex items-center justify-center border border-white">
+                  <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-emerald-600 text-[10px] font-bold text-white flex items-center justify-center border border-white">
                     {unreadNotifCount > 9 ? '9+' : unreadNotifCount}
                   </span>
                 )}
@@ -312,16 +326,16 @@ function AdminPanel() {
             {/* Help / Question Icon */}
             <button 
               onClick={() => navigate('/admin/support')}
-              className="text-gray-500 hover:text-gray-800 p-2 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer"
+              className="text-slate-500 hover:text-[#14532D] p-2 rounded-xl hover:bg-emerald-50 transition-colors cursor-pointer"
               title="Help & Support"
             >
               <HelpIcon className="w-5 h-5" />
             </button>
 
             {/* User Profile Menu */}
-            <div className="relative border-l border-gray-200 pl-3 sm:pl-6 flex items-center gap-3 cursor-pointer" onClick={() => setProfileOpen(!profileOpen)}>
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-blue-50 text-blue-600 font-bold flex items-center justify-center border border-blue-100">
-                AS
+            <div className="relative border-l border-slate-200 pl-3 sm:pl-5 flex items-center gap-3 cursor-pointer" onClick={() => setProfileOpen(!profileOpen)}>
+              <div className="w-9 h-9 rounded-full bg-[#14532D] text-white font-bold text-xs flex items-center justify-center shadow-sm">
+                {(adminData.name || 'A').charAt(0).toUpperCase()}
               </div>
               <div className="hidden lg:block text-left">
                 <h4 className="text-sm font-bold text-gray-800 leading-none mb-1">
@@ -356,6 +370,7 @@ function AdminPanel() {
             />
           )}
           {activeTab === 'orders' && <Orders />}
+          {activeTab === 'returns' && <Orders initialStatusFilter="Return Requested" />}
           {activeTab === 'shops' && <Shops />}
           {activeTab === 'verification' && <VendorVerification refreshStats={fetchStats} />}
           {activeTab === 'cities' && <CityManagement />}
@@ -367,7 +382,7 @@ function AdminPanel() {
           {activeTab === 'support' && <Support />}
           {activeTab === 'settings' && <Settings />}
           {/* Fallback for non-existing tabs */}
-          {!['dashboard', 'orders', 'shops', 'verification', 'cities', 'products', 'approval', 'users', 'right-sidebar-news', 'payments', 'support', 'settings'].includes(activeTab) && (
+          {!['dashboard', 'orders', 'returns', 'shops', 'verification', 'cities', 'products', 'approval', 'users', 'right-sidebar-news', 'payments', 'support', 'settings'].includes(activeTab) && (
             <Dashboard 
               stats={stats} 
               salesRange={salesRange} 

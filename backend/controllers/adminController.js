@@ -1,13 +1,18 @@
+const { getSigningSecret } = require('../config/security');
+const mongoose = require('mongoose');
 const WebsiteUser = require('../models/WebsiteUser');
 const MobileUser = require('../models/MobileUser');
 const Admin = require('../models/Admin');
 const Vendor = require('../models/Vendor');
 const VendorProduct = require('../models/VendorProduct');
+const InventoryLedger = require('../models/InventoryLedger');
 const Order = require('../models/Order');
 const Notification = require('../models/Notification');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const XLSX = require('xlsx');
+const { escapeRegex, isValidEmail, normalizeEmail } = require('../utils/sanitize');
+const { sendEmail } = require('../utils/email');
 
 const getAdminStats = async (req, res) => {
   try {
@@ -15,9 +20,10 @@ const getAdminStats = async (req, res) => {
 
     const totalCustomers = await WebsiteUser.countDocuments() + await MobileUser.countDocuments();
     const totalVendors = await Vendor.countDocuments({ vendorStatus: 'ACTIVE' });
-    const pendingVendors = await Vendor.countDocuments({ onboardingStatus: 'PENDING' });
+    const pendingVendors = await Vendor.countDocuments({ onboardingStatus: { $nin: ['APPROVED', 'REJECTED'] } });
     const totalProducts = await VendorProduct.countDocuments({ status: 'ACTIVE' });
     const pendingProducts = await VendorProduct.countDocuments({ status: 'PENDING_APPROVAL' });
+    const returnedOrdersCount = await Order.countDocuments({ status: { $in: ['Return Requested', 'Returned'] } });
 
     // Calculate date range filter
     const now = new Date();
@@ -113,6 +119,22 @@ const getAdminStats = async (req, res) => {
           orders: wOrders.length
         });
       }
+    } else if (range === 'this_year' || range === 'year') {
+      const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      for (let m = 0; m < 12; m++) {
+        const mStart = new Date(now.getFullYear(), m, 1);
+        const mEnd = new Date(now.getFullYear(), m + 1, 1);
+        const monthOrders = filteredOrders.filter(o => {
+          const oDate = new Date(o.createdAt);
+          return oDate >= mStart && oDate < mEnd;
+        });
+        const mSales = monthOrders.reduce((sum, o) => sum + (o.totalAmount || 0), 0);
+        salesOverview.push({
+          day: monthNames[m],
+          sales: mSales,
+          orders: monthOrders.length
+        });
+      }
     } else {
       // Default / All Time 7-day trend
       for (let i = 6; i >= 0; i--) {
@@ -169,7 +191,7 @@ const getAdminStats = async (req, res) => {
         lifetimeOrders,
         salesOverview,
         recentOrders: recentOrdersRaw,
-        returns: 0
+        returns: returnedOrdersCount
       }
     });
   } catch (error) {
@@ -215,14 +237,17 @@ const getAllUsers = async (req, res) => {
 const loginAdmin = async (req, res) => {
   try {
     const { email, password } = req.body;
-    const admin = await Admin.findOne({ email });
+    if (!isValidEmail(email) || typeof password !== 'string' || !password) {
+      return res.status(400).json({ success: false, message: 'Valid email and password are required' });
+    }
+    const admin = await Admin.findOne({ email: normalizeEmail(email) });
 
     if (admin && (await bcrypt.compare(password, admin.password))) {
       res.json({
         success: true,
         token: jwt.sign(
           { id: admin._id, role: admin.role },
-          process.env.JWT_SECRET || 'secret',
+          getSigningSecret(),
           { expiresIn: '1d' }
         ),
         admin: {
@@ -341,12 +366,15 @@ const rejectVendor = async (req, res) => {
   try {
     const { id } = req.params;
     const { reason } = req.body;
+    if (!reason || !String(reason).trim()) {
+      return res.status(400).json({ success: false, message: 'Rejection reason is required' });
+    }
     const vendor = await Vendor.findById(id);
     if (!vendor) return res.status(404).json({ success: false, message: 'Vendor not found' });
     
     vendor.onboardingStatus = 'REJECTED';
     vendor.vendorStatus = 'INACTIVE';
-    // Ideally save the reason somewhere in vendor model
+    vendor.rejectionReason = String(reason).trim();
     await vendor.save();
     
     // Auto-resolve pending notification
@@ -381,7 +409,7 @@ const getVendorsAdmin = async (req, res) => {
     }
 
     if (city && city.trim() && city.trim().toUpperCase() !== 'ALL') {
-      const cityRegex = new RegExp(city.trim(), 'i');
+      const cityRegex = new RegExp(escapeRegex(city.trim()), 'i');
       conditions.push({
         $or: [
           { 'business.address.city': cityRegex },
@@ -394,7 +422,7 @@ const getVendorsAdmin = async (req, res) => {
     }
 
     if (search && search.trim()) {
-      const searchRegex = { $regex: search.trim(), $options: 'i' };
+      const searchRegex = { $regex: escapeRegex(search.trim()), $options: 'i' };
       conditions.push({
         $or: [
           { fullName: searchRegex },
@@ -415,7 +443,7 @@ const getVendorsAdmin = async (req, res) => {
     // For counts, respect the city filter if selected
     let countBaseConditions = [];
     if (city && city.trim() && city.trim().toUpperCase() !== 'ALL') {
-      const cityRegex = new RegExp(city.trim(), 'i');
+      const cityRegex = new RegExp(escapeRegex(city.trim()), 'i');
       countBaseConditions.push({
         $or: [
           { 'business.address.city': cityRegex },
@@ -689,6 +717,7 @@ const toggleVendorSuspendStatus = async (req, res) => {
     }
 
     await vendor.save();
+    if (vendor.vendorStatus === 'SUSPENDED') req.app.get('io')?.in(String(vendor._id)).disconnectSockets(true);
 
     res.json({
       success: true,
@@ -707,9 +736,11 @@ const sendVendorCommunication = async (req, res) => {
   try {
     const { id } = req.params;
     const { type, message, subject = 'HealthOil Vendor Communication' } = req.body;
+    const cleanMessage = typeof message === 'string' ? message.trim() : '';
+    const cleanSubject = typeof subject === 'string' && subject.trim() ? subject.trim() : 'HealthOil Vendor Communication';
 
-    if (!type || !message) {
-      return res.status(400).json({ success: false, message: 'Communication type and message are required' });
+    if (!['EMAIL', 'WHATSAPP'].includes(type) || !cleanMessage) {
+      return res.status(400).json({ success: false, message: 'Valid communication type (EMAIL or WHATSAPP) and message are required' });
     }
 
     const vendor = await Vendor.findById(id);
@@ -723,13 +754,13 @@ const sendVendorCommunication = async (req, res) => {
         return res.status(400).json({ success: false, message: 'Invalid or missing vendor email address.' });
       }
 
-      await sendEmail(email, subject, message);
+      await sendEmail(email, cleanSubject, cleanMessage);
 
       if (!vendor.communicationHistory) vendor.communicationHistory = [];
       vendor.communicationHistory.push({
         type: 'EMAIL',
-        subject,
-        message,
+        subject: cleanSubject,
+        message: cleanMessage,
         sentTo: email,
         sentAt: new Date(),
         status: 'SENT'
@@ -749,13 +780,13 @@ const sendVendorCommunication = async (req, res) => {
       }
 
       const cleanMobile = mobileRaw.length === 10 ? `91${mobileRaw}` : mobileRaw;
-      const whatsappUrl = `https://api.whatsapp.com/send?phone=${cleanMobile}&text=${encodeURIComponent(message)}`;
+      const whatsappUrl = `https://api.whatsapp.com/send?phone=${cleanMobile}&text=${encodeURIComponent(cleanMessage)}`;
 
       if (!vendor.communicationHistory) vendor.communicationHistory = [];
       vendor.communicationHistory.push({
         type: 'WHATSAPP',
         subject: 'WhatsApp Message',
-        message,
+        message: cleanMessage,
         sentTo: `+${cleanMobile}`,
         sentAt: new Date(),
         status: 'SENT'
@@ -928,38 +959,99 @@ const updateProduct = async (req, res) => {
     if (!product) return res.status(404).json({ success: false, message: 'Product not found' });
 
     // Update basicDetails (merge, don't replace)
-    if (basicDetails) {
-      if (basicDetails.name !== undefined) product.basicDetails.name = basicDetails.name;
-      if (basicDetails.brandName !== undefined) product.basicDetails.brandName = basicDetails.brandName;
-      if (basicDetails.description !== undefined) product.basicDetails.description = basicDetails.description;
-      if (basicDetails.highlights !== undefined) product.basicDetails.highlights = basicDetails.highlights;
+    if (basicDetails && typeof basicDetails === 'object') {
+      if (basicDetails.name !== undefined) {
+        const cleanName = String(basicDetails.name).trim();
+        if (cleanName.length < 2) {
+          return res.status(400).json({ success: false, message: 'Product name must be at least 2 characters.' });
+        }
+        product.basicDetails.name = cleanName;
+      }
+      if (basicDetails.brandName !== undefined) product.basicDetails.brandName = String(basicDetails.brandName).trim();
+      if (basicDetails.description !== undefined) product.basicDetails.description = String(basicDetails.description).trim();
+      if (basicDetails.highlights !== undefined && Array.isArray(basicDetails.highlights)) {
+        product.basicDetails.highlights = basicDetails.highlights
+          .map(h => typeof h === 'string' ? { text: h.trim() } : { ...h, text: String(h?.text || '').trim() })
+          .filter(h => h.text.length > 0);
+      }
     }
 
     // Update compliance
-    if (compliance) {
-      Object.keys(compliance).forEach(key => {
+    if (compliance && typeof compliance === 'object') {
+      if (compliance.fssaiLicenseNo !== undefined) {
+        const cleanFssai = String(compliance.fssaiLicenseNo).trim();
+        if (cleanFssai && !/^\d{14}$/.test(cleanFssai)) {
+          return res.status(400).json({ success: false, message: 'FSSAI License No must be 14 digits.' });
+        }
+        product.compliance.fssaiLicenseNo = cleanFssai;
+      }
+      if (compliance.shelfLifeDays !== undefined) {
+        const days = Number(compliance.shelfLifeDays);
+        if (Number.isNaN(days) || days < 1) {
+          return res.status(400).json({ success: false, message: 'Shelf life days must be at least 1.' });
+        }
+        product.compliance.shelfLifeDays = days;
+      }
+      ['oilType', 'extractionMethod', 'refiningType', 'packagingType', 'hsnCode'].forEach(key => {
         if (compliance[key] !== undefined) {
-          product.compliance[key] = compliance[key];
+          product.compliance[key] = String(compliance[key]).trim();
         }
       });
+      if (compliance.isOrganic !== undefined) {
+        product.compliance.isOrganic = Boolean(compliance.isOrganic);
+      }
     }
 
     // Update nutrition
-    if (nutrition) {
-      Object.keys(nutrition).forEach(key => {
+    if (nutrition && typeof nutrition === 'object') {
+      for (const key of Object.keys(nutrition)) {
         if (nutrition[key] !== undefined) {
-          product.nutrition[key] = nutrition[key];
+          const val = Number(nutrition[key]);
+          if (Number.isNaN(val) || val < 0) {
+            return res.status(400).json({ success: false, message: `Nutrition ${key} cannot be negative.` });
+          }
+          product.nutrition[key] = val;
         }
-      });
+      }
     }
 
-    // Update variants (full replace)
+    // Update variants (validate & replace)
     if (variants !== undefined) {
-      product.variants = variants;
+      if (!Array.isArray(variants) || variants.length === 0) {
+        return res.status(400).json({ success: false, message: 'At least one product variant is required.' });
+      }
+      for (const v of variants) {
+        const price = Number(v.price);
+        const mrp = Number(v.mrp);
+        const initial = Number(v.initialStock) || 0;
+        const current = Number(v.currentStock) || 0;
+        const threshold = Number(v.lowStockThreshold) || 0;
+        if (Number.isNaN(price) || price < 1 || Number.isNaN(mrp) || mrp < 1) {
+          return res.status(400).json({ success: false, message: 'Variant price and MRP must be at least 1.' });
+        }
+        if (initial < 0 || current < 0 || threshold < 0) {
+          return res.status(400).json({ success: false, message: 'Variant stock values cannot be negative.' });
+        }
+      }
+      product.variants = variants.map(v => ({
+        ...v,
+        size: String(v.size || '1').trim(),
+        unit: String(v.unit || 'Litre').trim(),
+        sku: String(v.sku || '').trim(),
+        price: Number(v.price),
+        mrp: Number(v.mrp),
+        initialStock: Number(v.initialStock) || 0,
+        currentStock: Number(v.currentStock) || 0,
+        lowStockThreshold: Number(v.lowStockThreshold) || 0
+      }));
     }
 
     // Update status
     if (status !== undefined) {
+      const allowedStatuses = ['ACTIVE', 'PENDING_APPROVAL', 'REJECTED', 'DRAFT'];
+      if (!allowedStatuses.includes(status)) {
+        return res.status(400).json({ success: false, message: 'Invalid product status.' });
+      }
       product.status = status;
     }
 
@@ -1022,21 +1114,41 @@ const updateOrderStatusAdmin = async (req, res) => {
   try {
     const { id } = req.params;
     const { status } = req.body;
+    const allowedOrderStatuses = ['Accepted', 'Packed', 'Shipped', 'Delivered'];
+    if (!status || !allowedOrderStatuses.includes(status)) {
+      return res.status(400).json({ success: false, message: 'Invalid order status value.' });
+    }
     
-    let order = await Order.findById(id);
+    let order = mongoose.Types.ObjectId.isValid(id) ? await Order.findById(id) : null;
     if (!order) {
       order = await Order.findOne({ orderId: id });
     }
     if (!order) return res.status(404).json({ success: false, message: 'Order not found' });
 
+    const fulfillmentStatuses = ['Preparing', 'Packed', 'Ready for Pickup', 'Picked Up', 'Shipped', 'Out for Delivery', 'In Transit', 'Delivered'];
+    if (['New', 'Pending'].includes(order.status) && fulfillmentStatuses.includes(status)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Order must be accepted by the vendor before updating fulfillment status.'
+      });
+    }
+    if (order.status === 'Cancelled' && fulfillmentStatuses.includes(status)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Rejected or cancelled orders cannot be moved to fulfillment.'
+      });
+    }
+
     order.status = status;
-    order.updatedAt = new Date();
+    if (status === 'Delivered' && !order.deliveredAt) {
+      order.deliveredAt = new Date();
+    }
     await order.save();
 
     res.json({ success: true, message: 'Order status updated successfully', order });
   } catch (error) {
     console.error('Admin update order status error:', error);
-    res.status(500).json({ success: false, message: 'Server error' });
+    res.status(500).json({ success: false, message: error.message || 'Server error' });
   }
 };
 
@@ -1116,10 +1228,231 @@ const getAdminPayments = async (req, res) => {
   }
 };
 
+const createUserAdmin = async (req, res) => {
+  try {
+    const { name, email, phone, password, type = 'website' } = req.body;
+    if (typeof name !== 'string' || !name.trim() || !isValidEmail(email) || typeof password !== 'string' || password.length < 6) {
+      return res.status(400).json({ success: false, message: 'Valid name, email, and password (min 6 chars) are required' });
+    }
+    const cleanEmail = normalizeEmail(email);
+    const Model = type === 'mobile' ? MobileUser : WebsiteUser;
+    const exists = await Model.findOne({ email: cleanEmail });
+    if (exists) {
+      return res.status(400).json({ success: false, message: 'A user with this email already exists' });
+    }
+    const cleanPhone = typeof phone === 'string' ? phone.replace(/\D/g, '') : '';
+    if (cleanPhone && (cleanPhone.length < 10 || cleanPhone.length > 15)) {
+      return res.status(400).json({ success: false, message: 'Phone number must be 10 to 15 digits' });
+    }
+    const hashedPassword = await bcrypt.hash(password, 10);
+    const created = await Model.create({
+      name: name.trim(),
+      email: cleanEmail,
+      phone: cleanPhone,
+      password: hashedPassword,
+      status: 'active'
+    });
+    const safe = created.toObject();
+    delete safe.password;
+    res.status(201).json({ success: true, message: 'User created successfully', user: safe });
+  } catch (error) {
+    console.error('Admin create user error:', error);
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+};
+
+const updateUserAdmin = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { type = 'website' } = req.query;
+    const { name, email, phone, status } = req.body;
+    const Model = type === 'mobile' ? MobileUser : WebsiteUser;
+    const user = await Model.findById(id);
+    if (!user) {
+      return res.status(404).json({ success: false, message: 'User not found' });
+    }
+    if (typeof name === 'string' && name.trim()) user.name = name.trim();
+    if (isValidEmail(email)) user.email = normalizeEmail(email);
+    if (typeof phone === 'string') {
+      const cleanPhone = phone.replace(/\D/g, '');
+      if (cleanPhone && (cleanPhone.length < 10 || cleanPhone.length > 15)) {
+        return res.status(400).json({ success: false, message: 'Phone number must be 10 to 15 digits' });
+      }
+      user.phone = cleanPhone;
+    }
+    if (['active', 'suspended'].includes(status)) user.status = status;
+    await user.save();
+    const safe = user.toObject();
+    delete safe.password;
+    res.json({ success: true, message: 'User updated successfully', user: safe });
+  } catch (error) {
+    console.error('Admin update user error:', error);
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+};
+
+const deleteVendor = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const vendor = await Vendor.findByIdAndDelete(id);
+    if (!vendor) {
+      return res.status(404).json({ success: false, message: 'Vendor not found' });
+    }
+    await VendorProduct.deleteMany({ vendor: id });
+    res.json({ success: true, message: 'Vendor and associated products deleted successfully' });
+  } catch (error) {
+    console.error('Admin delete vendor error:', error);
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+};
+
+const deleteOrderAdmin = async (req, res) => {
+  try {
+    const { id } = req.params;
+    let deleted = mongoose.Types.ObjectId.isValid(id) ? await Order.findByIdAndDelete(id) : null;
+    if (!deleted) {
+      deleted = await Order.findOneAndDelete({ orderId: id });
+    }
+    if (!deleted) {
+      return res.status(404).json({ success: false, message: 'Order not found' });
+    }
+    res.json({ success: true, message: 'Order deleted successfully' });
+  } catch (error) {
+    console.error('Admin delete order error:', error);
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+};
+
+const handleReturnAdmin = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { action, adminNote = '' } = req.body || {};
+
+    if (!['APPROVE', 'REJECT'].includes(action)) {
+      return res.status(400).json({ success: false, message: 'Action must be APPROVE or REJECT' });
+    }
+
+    let order = mongoose.Types.ObjectId.isValid(id) ? await Order.findById(id) : null;
+    if (!order) {
+      order = await Order.findOne({ orderId: id });
+    }
+    if (!order) {
+      return res.status(404).json({ success: false, message: 'Order not found' });
+    }
+
+    if (order.status !== 'Return Requested') {
+      return res.status(400).json({ success: false, message: 'Order does not have an active return request' });
+    }
+
+    const cleanNote = typeof adminNote === 'string' ? adminNote.replace(/[<>]/g, '').trim().slice(0, 300) : '';
+
+    if (action === 'APPROVE') {
+      const refundAmount = Number(order.returnRequest?.refundAmount || order.totalAmount) || 0;
+
+      // Credit refund to customer's wallet
+      if (refundAmount > 0 && order.user) {
+        let userDoc = await WebsiteUser.findById(order.user);
+        if (!userDoc) {
+          userDoc = await MobileUser.findById(order.user);
+        }
+        if (userDoc) {
+          userDoc.walletBalance = (Number(userDoc.walletBalance) || 0) + refundAmount;
+          if (!Array.isArray(userDoc.walletTransactions)) userDoc.walletTransactions = [];
+          userDoc.walletTransactions.unshift({
+            type: 'CREDIT',
+            amount: refundAmount,
+            coinsDelta: 0,
+            description: `Refund for returned order ${order.orderId}`,
+            orderId: order.orderId,
+            createdAt: new Date()
+          });
+          await userDoc.save();
+        }
+      }
+
+      // Restore inventory stock for returned items
+      for (const item of order.items || []) {
+        if (!item.productId || !mongoose.Types.ObjectId.isValid(String(item.productId))) continue;
+        const product = await VendorProduct.findById(item.productId);
+        if (!product || !Array.isArray(product.variants) || product.variants.length === 0) continue;
+
+        const variant = product.variants.find(
+          (v) => item.variant && `${v.size} ${v.unit}`.toLowerCase() === String(item.variant).toLowerCase()
+        ) || product.variants[0];
+
+        if (variant) {
+          const beforeStock = Number(variant.currentStock) || 0;
+          const qtyToRestore = Number(item.qty) || 1;
+          variant.currentStock = beforeStock + qtyToRestore;
+          await product.save();
+
+          try {
+            await InventoryLedger.create({
+              vendorId: product.vendor,
+              productId: product._id,
+              variantId: variant._id,
+              orderId: order.orderId,
+              type: 'RETURN_RESTOCK',
+              delta: qtyToRestore,
+              before: beforeStock,
+              after: variant.currentStock,
+              reason: `Return approved for order ${order.orderId}`,
+              actor: 'Admin'
+            });
+          } catch (ledgerErr) {
+            console.error('Return ledger error:', ledgerErr.message);
+          }
+        }
+      }
+
+      order.status = 'Returned';
+      order.returnRequest = {
+        ...(order.returnRequest?.toObject?.() || order.returnRequest || {}),
+        status: 'COMPLETED',
+        resolvedAt: new Date(),
+        resolvedBy: 'Admin',
+        adminNote: cleanNote,
+        refundAmount,
+        refundMethod: 'WALLET',
+        refundedAt: new Date()
+      };
+      await order.save();
+
+      return res.json({
+        success: true,
+        message: `Return approved! ₹${refundAmount} refunded to customer wallet and stock restored.`,
+        order
+      });
+    }
+
+    // REJECT return -> restore order status to Delivered
+    order.status = 'Delivered';
+    order.returnRequest = {
+      ...(order.returnRequest?.toObject?.() || order.returnRequest || {}),
+      status: 'REJECTED',
+      resolvedAt: new Date(),
+      resolvedBy: 'Admin',
+      adminNote: cleanNote || 'Return request did not meet eligibility criteria.'
+    };
+    await order.save();
+
+    res.json({
+      success: true,
+      message: 'Return request rejected.',
+      order
+    });
+  } catch (error) {
+    console.error('Admin handle return error:', error);
+    res.status(500).json({ success: false, message: 'Failed to process return request' });
+  }
+};
+
 module.exports = { 
   getAdminStats,
   getAllUsers, 
   loginAdmin, 
+  createUserAdmin,
+  updateUserAdmin,
   deleteUser, 
   toggleUserStatus, 
   getPendingVendors, 
@@ -1132,8 +1465,11 @@ module.exports = {
   updateProduct,
   deleteProduct,
   updateVendor,
+  deleteVendor,
   getAllOrders,
   updateOrderStatusAdmin,
+  handleReturnAdmin,
+  deleteOrderAdmin,
   getAdminPayments,
   getVendorsAdmin,
   exportVendorsExcel,

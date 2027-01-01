@@ -207,14 +207,19 @@ export default function NewsDetailModal({ news, isOpen, onClose, onShopNow }) {
               onClick={() => {
                 handleSmoothClose();
                 setTimeout(() => {
-                  if (news.customUrl) {
+                  const prodId = news.productId && typeof news.productId === 'object' ? news.productId._id : news.productId;
+                  if (news.linkType === 'Product' && prodId) {
+                    navigate(`/products?productId=${prodId}`);
+                  } else if (news.customUrl) {
                     if (news.customUrl.startsWith('http')) {
                       window.open(news.customUrl, '_blank');
                     } else {
                       navigate(news.customUrl);
                     }
+                  } else if (news.linkType === 'Offer') {
+                    navigate('/offers');
                   } else {
-                    navigate('/nearby-shops');
+                    navigate('/products');
                   }
                 }, 200);
               }}

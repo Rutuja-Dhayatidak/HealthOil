@@ -1,0 +1,70 @@
+[
+  {
+    "id": "VAL-NAME-UNICODE",
+    "category": "person-name",
+    "status": "PASS",
+    "detail": {
+      "en": "O'Connor-Smith",
+      "hi": "चेतन सोनवणे",
+      "mr": "मराठी ग्राहक"
+    }
+  },
+  {
+    "id": "VAL-EMAIL-RULES",
+    "category": "email",
+    "status": "PASS",
+    "detail": {}
+  },
+  {
+    "id": "VAL-PHONE-INDIA",
+    "category": "phone",
+    "status": "PASS",
+    "detail": {}
+  },
+  {
+    "id": "VAL-PASSWORD-UNMUTATED",
+    "category": "password",
+    "status": "PASS",
+    "detail": {}
+  },
+  {
+    "id": "VAL-NUMBERS-AND-COORDS",
+    "category": "numeric",
+    "status": "PASS",
+    "detail": {}
+  },
+  {
+    "id": "API-CONTACT-BYPASS",
+    "category": "contact-api",
+    "status": "PASS",
+    "detail": {
+      "badNameStatus": 400,
+      "xssStatus": 400,
+      "unicodeStatus": 201
+    }
+  },
+  {
+    "id": "API-NEWSLETTER-NOSQL",
+    "category": "newsletter-api",
+    "status": "PASS",
+    "detail": {}
+  },
+  {
+    "id": "API-REVIEWS-PARAM-AND-TYPE",
+    "category": "reviews-api",
+    "status": "PASS",
+    "detail": {}
+  },
+  {
+    "id": "API-CART-NUMERIC-GUARDS",
+    "category": "cart-api",
+    "status": "PASS",
+    "detail": {}
+  },
+  {
+    "id": "API-VENDOR-OFFERS-REGEX-AND-BOUNDS",
+    "category": "offers-api",
+    "status": "PASS",
+    "detail": {}
+  }
+]

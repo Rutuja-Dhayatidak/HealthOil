@@ -1,0 +1,67 @@
+[
+  {
+    "id": "CUSTOMER-REQUIRED",
+    "status": "PASS",
+    "mode": "Browser UI; mocked API boundary"
+  },
+  {
+    "id": "CUSTOMER-INVALID-DETAILS",
+    "status": "PASS",
+    "mode": "Browser UI; mocked API boundary"
+  },
+  {
+    "id": "CUSTOMER-NORMALIZE-AND-DUPLICATE",
+    "status": "PASS",
+    "mode": "Browser UI; mocked API boundary"
+  },
+  {
+    "id": "CUSTOMER-INCOMPLETE-OTP",
+    "status": "PASS",
+    "mode": "Browser UI; mocked API boundary"
+  },
+  {
+    "id": "CUSTOMER-NONDIGIT-OTP",
+    "status": "PASS",
+    "mode": "Browser UI; mocked API boundary"
+  },
+  {
+    "id": "CUSTOMER-PASTE-AND-PAYLOAD",
+    "status": "PASS",
+    "mode": "Browser UI; mocked API boundary"
+  },
+  {
+    "id": "VENDOR-REQUIRED",
+    "status": "PASS",
+    "mode": "Browser UI; mocked API boundary"
+  },
+  {
+    "id": "VENDOR-PASSWORD-CONFIRMATION",
+    "status": "PASS",
+    "mode": "Browser UI; mocked API boundary"
+  },
+  {
+    "id": "VENDOR-CITY-PINCODE-COORDINATES",
+    "status": "PASS",
+    "mode": "Browser UI; mocked API boundary"
+  },
+  {
+    "id": "VENDOR-LICENCES-CORRECT-STEP",
+    "status": "PASS",
+    "mode": "Browser UI; mocked API boundary"
+  },
+  {
+    "id": "VENDOR-FILE-TYPE-SIZE",
+    "status": "PASS",
+    "mode": "Browser UI; mocked API boundary"
+  },
+  {
+    "id": "VENDOR-BANK-VALIDATION-OPTIONALITY",
+    "status": "PASS",
+    "mode": "Browser UI; mocked API boundary"
+  },
+  {
+    "id": "VENDOR-CONSENT-AND-DUPLICATE",
+    "status": "PASS",
+    "mode": "Browser UI; mocked API boundary"
+  }
+]

@@ -222,7 +222,16 @@ export const getAllOrders = async () => {
 
 export const updateOrderStatusAdminApi = async (orderId, status) => {
   try {
-    const response = await api.put(`/admin/orders/${orderId}/status`, { status });
+    const response = await api.put(`/admin/orders/${encodeURIComponent(orderId)}/status`, { status });
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || error.message;
+  }
+};
+
+export const processOrderReturnAdminApi = async (orderId, { action, adminNote }) => {
+  try {
+    const response = await api.put(`/admin/orders/${encodeURIComponent(orderId)}/return`, { action, adminNote });
     return response.data;
   } catch (error) {
     throw error.response?.data || error.message;
@@ -268,6 +277,69 @@ export const deleteNotificationApi = async (id) => {
 export const clearAllNotificationsApi = async () => {
   try {
     const response = await api.delete('/admin/notifications');
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || error.message;
+  }
+};
+
+export const getContactMessagesApi = async () => {
+  try {
+    const response = await api.get('/admin/contacts');
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || error.message;
+  }
+};
+
+export const updateContactStatusApi = async (id, status) => {
+  try {
+    const response = await api.patch(`/admin/contacts/${id}`, { status });
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || error.message;
+  }
+};
+
+export const deleteContactMessageApi = async (id) => {
+  try {
+    const response = await api.delete(`/admin/contacts/${id}`);
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || error.message;
+  }
+};
+
+export const createUserAdminApi = async (data) => {
+  try {
+    const response = await api.post('/admin/users', data);
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || error.message;
+  }
+};
+
+export const updateUserAdminApi = async (id, data, type = 'website') => {
+  try {
+    const response = await api.put(`/admin/users/${id}?type=${type}`, data);
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || error.message;
+  }
+};
+
+export const deleteVendorApi = async (id) => {
+  try {
+    const response = await api.delete(`/admin/vendors/${id}`);
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || error.message;
+  }
+};
+
+export const deleteOrderAdminApi = async (id) => {
+  try {
+    const response = await api.delete(`/admin/orders/${encodeURIComponent(id)}`);
     return response.data;
   } catch (error) {
     throw error.response?.data || error.message;

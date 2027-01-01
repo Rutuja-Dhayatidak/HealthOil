@@ -1,3 +1,4 @@
+import type { CartItemInput } from './src/services/cartService';
 /**
  * Sample React Native App
  * https://github.com/facebook/react-native
@@ -25,6 +26,8 @@ import MyOrdersScreen from './src/screens/MyOrdersScreen';
 import ProfileScreen from './src/screens/ProfileScreen';
 import WishlistScreen from './src/screens/WishlistScreen';
 import BottomNavBar from './src/components/BottomNavBar';
+import AnimatedSplashScreen from './src/components/AnimatedSplashScreen';
+import AsyncStorage from './src/utils/safeStorage';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -32,7 +35,27 @@ function App() {
   const [selectedStoreId, setSelectedStoreId] = useState<string | null>(null);
   const [selectedProductId, setSelectedProductId] = useState<string | null>(null);
   const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
+  const [searchInitialQuery, setSearchInitialQuery] = useState('');
+  const [searchInitialTab, setSearchInitialTab] = useState<'All' | 'Products' | 'Stores'>('Products');
   const [currentScreen, setCurrentScreenState] = useState('onboarding');
+  const [authChecked, setAuthChecked] = useState(false);
+  const [showSplash, setShowSplash] = useState(true);
+
+  useEffect(() => {
+    let mounted = true;
+    AsyncStorage.getItem('userToken')
+      .then((token) => {
+        if (mounted && token) {
+          setCurrentScreenState('home');
+        }
+      })
+      .finally(() => {
+        if (mounted) setAuthChecked(true);
+      });
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   const setCurrentScreen = (screen: string) => {
     // Only add to history if we're actually changing screens
@@ -58,6 +81,12 @@ function App() {
   }, [history]);
 
 
+  const [buyNowItem, setBuyNowItem] = useState<CartItemInput | null>(null);
+  const buyNow = (item: CartItemInput) => {
+    setBuyNowItem(item);
+    setCurrentScreen('buyNow');
+  };
+
   const showBottomNav = ['home', 'searchResults', 'nearbyStores', 'cart', 'checkout', 'orderSuccess', 'orderTracking', 'myOrders', 'profile', 'wishlist'].includes(currentScreen);
   
   const getActiveTab = () => {
@@ -74,7 +103,7 @@ function App() {
       {/* @ts-ignore: Android specific props not recognized by this TS version */}
       <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} translucent backgroundColor="transparent" />
       
-      {currentScreen === 'onboarding' && (
+      {authChecked && currentScreen === 'onboarding' && (
         <OnboardingScreen 
           onNavigateToLogin={() => setCurrentScreen('login')} 
           onNavigateToHome={() => setCurrentScreen('home')}
@@ -102,7 +131,7 @@ function App() {
       )}
 
       {currentScreen === 'home' && (
-        <HomeScreen 
+        <HomeScreen onBuyNow={buyNow} 
           onNavigateToStore={(id) => {
             setSelectedStoreId(id);
             setCurrentScreen('storeDetails');
@@ -112,26 +141,53 @@ function App() {
             setCurrentScreen('productDetails');
           }}
           onNavigateToCart={() => setCurrentScreen('cart')}
+          onSelectCategory={(categoryName) => {
+            setSearchInitialQuery(categoryName);
+            setSearchInitialTab('Products');
+            setCurrentScreen('searchResults');
+          }}
+          onSearch={(query) => {
+            setSearchInitialQuery(query);
+            setSearchInitialTab('Products');
+            setCurrentScreen('searchResults');
+          }}
+          onViewAllProducts={() => {
+            setSearchInitialQuery('');
+            setSearchInitialTab('Products');
+            setCurrentScreen('searchResults');
+          }}
+          onViewAllStores={() => {
+            setSearchInitialQuery('');
+            setSearchInitialTab('Stores');
+            setCurrentScreen('searchResults');
+          }}
         />
       )}
       {currentScreen === 'searchResults' && (
-        <SearchResultsScreen 
+        <SearchResultsScreen onBuyNow={buyNow} 
           onNavigateToStore={(id) => { setSelectedStoreId(id); setCurrentScreen('storeDetails'); }} 
           onNavigateToProduct={(id) => { setSelectedProductId(id); setCurrentScreen('productDetails'); }}
           onBack={() => setCurrentScreen('home')}
           onNavigateToCart={() => setCurrentScreen('cart')}
+          initialQuery={searchInitialQuery}
+          initialTab={searchInitialTab}
         />
       )}
       {currentScreen === 'nearbyStores' && <NearbyStoresScreen />}
-      {currentScreen === 'storeDetails' && <StoreDetailsScreen storeId={selectedStoreId} onNavigateToProduct={(id) => { setSelectedProductId(id); setCurrentScreen('productDetails'); }} onBack={() => setCurrentScreen('home')} />}
-      {currentScreen === 'productDetails' && <ProductDetailsScreen productId={selectedProductId} onNavigateToCart={() => setCurrentScreen('cart')} onBack={() => setCurrentScreen('storeDetails')} />}
+      {currentScreen === 'storeDetails' && <StoreDetailsScreen onBuyNow={buyNow} storeId={selectedStoreId} onNavigateToProduct={(id) => { setSelectedProductId(id); setCurrentScreen('productDetails'); }} onBack={() => setCurrentScreen('home')} />}
+      {currentScreen === 'productDetails' && <ProductDetailsScreen onBuyNow={buyNow} productId={selectedProductId} onNavigateToCart={() => setCurrentScreen('cart')} onBack={() => setCurrentScreen('storeDetails')} />}
       {currentScreen === 'cart' && <CartScreen onBack={() => setCurrentScreen('home')} onCheckout={() => setCurrentScreen('checkout')} />}
-      {currentScreen === 'checkout' && (
-        <CheckoutScreen 
-          onBack={() => setCurrentScreen('cart')} 
+      {(currentScreen === 'checkout' || currentScreen === 'buyNow') && (
+        <CheckoutScreen
+          directItem={currentScreen === 'buyNow' ? buyNowItem : null}
+          onBack={() => {
+            setCurrentScreenState(history[history.length - 1] || 'cart');
+            setHistory(prev => prev.slice(0, -1));
+          }} 
           onOrderSuccess={(orderId) => { 
             if (orderId) setSelectedOrderId(orderId);
-            setCurrentScreen('orderSuccess'); 
+            setHistory(prev => prev.filter(screen => screen !== 'buyNow' && screen !== 'checkout'));
+            setCurrentScreenState('orderSuccess'); 
           }} 
         />
       )}
@@ -160,9 +216,9 @@ function App() {
           onNavigateToWishlist={() => setCurrentScreen('wishlist')}
         />
       )}
-      {currentScreen === 'wishlist' && <WishlistScreen onBack={() => setCurrentScreen('home')} onNavigateToCart={() => setCurrentScreen('cart')} />}
+      {currentScreen === 'wishlist' && <WishlistScreen onBuyNow={buyNow} onBack={() => setCurrentScreen('home')} onNavigateToCart={() => setCurrentScreen('cart')} />}
 
-      {showBottomNav && (
+      {showBottomNav && !showSplash && (
         <BottomNavBar 
           currentTab={getActiveTab()}
           onTabPress={(tab) => {
@@ -172,6 +228,13 @@ function App() {
             else if (tab === 'profile') setCurrentScreen('profile');
             else if (tab === 'wishlist') setCurrentScreen('wishlist');
           }}
+        />
+      )}
+
+      {showSplash && (
+        <AnimatedSplashScreen
+          ready={authChecked}
+          onFinish={() => setShowSplash(false)}
         />
       )}
     </SafeAreaProvider>

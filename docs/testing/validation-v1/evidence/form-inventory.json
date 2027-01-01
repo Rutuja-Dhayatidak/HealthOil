@@ -1,0 +1,224 @@
+[
+  {
+    "formId": "FRM-001",
+    "application": "frontend",
+    "componentFile": "frontend/src/components/AddressMapPicker.jsx",
+    "submitHandler": "handleSave"
+  },
+  {
+    "formId": "FRM-002",
+    "application": "frontend",
+    "componentFile": "frontend/src/components/Footer.jsx",
+    "submitHandler": "handleSubscribe"
+  },
+  {
+    "formId": "FRM-003",
+    "application": "frontend",
+    "componentFile": "frontend/src/components/ProductDetailsDrawer.jsx",
+    "submitHandler": "handlePincodeCheck"
+  },
+  {
+    "formId": "FRM-004",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/Cart.jsx",
+    "submitHandler": "handleApplyCoupon"
+  },
+  {
+    "formId": "FRM-005",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/ForgotPassword.jsx",
+    "submitHandler": "handleSendOtp"
+  },
+  {
+    "formId": "FRM-006",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/ForgotPassword.jsx",
+    "submitHandler": "handleVerifyOtp"
+  },
+  {
+    "formId": "FRM-007",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/ForgotPassword.jsx",
+    "submitHandler": "handleResetPassword"
+  },
+  {
+    "formId": "FRM-008",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/InfoPage.jsx",
+    "submitHandler": "handleContactSubmit"
+  },
+  {
+    "formId": "FRM-009",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/Login.jsx",
+    "submitHandler": "handleLogin"
+  },
+  {
+    "formId": "FRM-010",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/Profile.jsx",
+    "submitHandler": "handleProfileSave"
+  },
+  {
+    "formId": "FRM-011",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/Profile.jsx",
+    "submitHandler": "handleTrackOrder"
+  },
+  {
+    "formId": "FRM-012",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/Profile.jsx",
+    "submitHandler": "handleSubmitReview"
+  },
+  {
+    "formId": "FRM-013",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/Profile.jsx",
+    "submitHandler": "handleSubmitReturn"
+  },
+  {
+    "formId": "FRM-014",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/Profile.jsx",
+    "submitHandler": "handleConfirmCancelOrder"
+  },
+  {
+    "formId": "FRM-015",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/Register.jsx",
+    "submitHandler": "handleContinue"
+  },
+  {
+    "formId": "FRM-016",
+    "application": "frontend",
+    "componentFile": "frontend/src/pages/Register.jsx",
+    "submitHandler": "handleRegister"
+  },
+  {
+    "formId": "FRM-017",
+    "application": "admin",
+    "componentFile": "admin/src/admin/AreaManagementModal.jsx",
+    "submitHandler": "handleFormSubmit"
+  },
+  {
+    "formId": "FRM-018",
+    "application": "admin",
+    "componentFile": "admin/src/admin/CityModal.jsx",
+    "submitHandler": "handleSubmit"
+  },
+  {
+    "formId": "FRM-019",
+    "application": "admin",
+    "componentFile": "admin/src/admin/ProductEditDrawer.jsx",
+    "submitHandler": "handleSubmit"
+  },
+  {
+    "formId": "FRM-020",
+    "application": "admin",
+    "componentFile": "admin/src/admin/Products.jsx",
+    "submitHandler": "(e) => {\n              e.preventDefault()\n              if (!rejectReasonInput.trim()) {\n                toast.error('Please enter a rejection reason')\n                return"
+  },
+  {
+    "formId": "FRM-021",
+    "application": "admin",
+    "componentFile": "admin/src/admin/RightSidebarNews.jsx",
+    "submitHandler": "handleSubmit"
+  },
+  {
+    "formId": "FRM-022",
+    "application": "admin",
+    "componentFile": "admin/src/admin/Shops.jsx",
+    "submitHandler": "handleConfirmReject"
+  },
+  {
+    "formId": "FRM-023",
+    "application": "admin",
+    "componentFile": "admin/src/admin/StateModal.jsx",
+    "submitHandler": "handleSubmit"
+  },
+  {
+    "formId": "FRM-024",
+    "application": "admin",
+    "componentFile": "admin/src/admin/Support.jsx",
+    "submitHandler": "handleTicketSubmit"
+  },
+  {
+    "formId": "FRM-025",
+    "application": "admin",
+    "componentFile": "admin/src/admin/Users.jsx",
+    "submitHandler": "handleSaveUser"
+  },
+  {
+    "formId": "FRM-026",
+    "application": "admin",
+    "componentFile": "admin/src/admin/VendorVerification.jsx",
+    "submitHandler": "confirmReject"
+  },
+  {
+    "formId": "FRM-027",
+    "application": "admin",
+    "componentFile": "admin/src/pages/Login.jsx",
+    "submitHandler": "handleLogin"
+  },
+  {
+    "formId": "FRM-028",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/inventory/components/AdjustStockDrawer.jsx",
+    "submitHandler": "handleSubmit"
+  },
+  {
+    "formId": "FRM-029",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/inventory/components/AdjustStockPopover.jsx",
+    "submitHandler": "handleSubmit"
+  },
+  {
+    "formId": "FRM-030",
+    "application": "vendor",
+    "componentFile": "vendor/src/features/vendor/products/AddProductWizard.jsx",
+    "submitHandler": "handleSubmit(onSubmit)"
+  },
+  {
+    "formId": "FRM-031",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/AdditionalPages.jsx",
+    "submitHandler": "handleCreateTicket"
+  },
+  {
+    "formId": "FRM-032",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/ForgotPassword.jsx",
+    "submitHandler": "handleSubmit"
+  },
+  {
+    "formId": "FRM-033",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Login.jsx",
+    "submitHandler": "handleLogin"
+  },
+  {
+    "formId": "FRM-034",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/OffersPage.jsx",
+    "submitHandler": "handleSubmitOffer"
+  },
+  {
+    "formId": "FRM-035",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/ResetPassword.jsx",
+    "submitHandler": "handleSubmit"
+  },
+  {
+    "formId": "FRM-036",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/Shop.jsx",
+    "submitHandler": "handleSave"
+  },
+  {
+    "formId": "FRM-037",
+    "application": "vendor",
+    "componentFile": "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "submitHandler": "handleSave"
+  }
+]

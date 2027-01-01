@@ -1,0 +1,5 @@
+{
+  "reason": "Initial /favicon.svg test fixture worked only on storefront origin, causing panel image 404s",
+  "correction": "Audit product/news images changed to http://127.0.0.1:5173/favicon.svg",
+  "scope": "Synthetic fixtures in isolated audit database only"
+}

@@ -1,49 +1,39 @@
+const { getSigningSecret } = require('../config/security');
 const WebsiteUser = require('../models/WebsiteUser');
 const MobileUser = require('../models/MobileUser');
 const { OAuth2Client } = require('google-auth-library');
 
 const getModel = (platform) => platform === 'mobile' ? MobileUser : WebsiteUser;
-const Otp = require('../models/Otp');
+const { issueChallenge, consumeChallenge } = require('../services/otpService');
 const { sendEmail } = require('../utils/email');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const {
+  isValidEmail,
+  normalizeEmail,
+  isValidPhone
+} = require('../utils/sanitize');
 
-
-// Generate 6-digit OTP
-const generateOtp = () => Math.floor(100000 + Math.random() * 900000).toString();
 
 const sendOtp = async (req, res) => {
   try {
     const { email, platform = 'website' } = req.body;
-    if (!email) return res.status(400).json({ success: false, message: 'Email is required' });
+    if (!isValidEmail(email)) {
+      return res.status(400).json({ success: false, message: 'Please enter a valid email address' });
+    }
 
-    const cleanEmail = email.trim().toLowerCase();
+    if (!['website', 'mobile'].includes(platform)) return res.status(400).json({ success: false, message: 'Invalid platform' });
+    const cleanEmail = normalizeEmail(email);
     const Model = getModel(platform);
 
     // Check if user already exists
     const existingUser = await Model.findOne({ email: cleanEmail });
     if (existingUser) return res.status(400).json({ success: false, message: 'User already exists' });
 
-    const otpCode = generateOtp();
-    
-    // Save or update OTP
-    await Otp.findOneAndUpdate(
-      { email: cleanEmail },
-      { otp: otpCode, createdAt: new Date() },
-      { upsert: true, returnDocument: 'after' }
-    );
-
-    console.log(`\n==============================================`);
-    console.log(`🔑 GENERATED OTP for [ ${cleanEmail} ]: >>> ${otpCode} <<<`);
-    console.log(`==============================================\n`);
-
-    // Send OTP email
-    await sendEmail(cleanEmail, 'Your HealthOil Verification Code', `Your OTP is ${otpCode}. It is valid for 5 minutes.`);
-
-    res.json({ success: true, message: 'OTP sent successfully to email', devOtp: otpCode });
+    await issueChallenge({ email: cleanEmail, platform, purpose: 'REGISTER' });
+    res.json({ success: true, message: 'Verification code sent to email' });
   } catch (error) {
-    console.error('Send OTP error:', error);
-    res.status(500).json({ success: false, message: 'Server error' });
+    res.status(error.status || 500).json({ success: false, message: error.status ? error.message : 'Server error' });
   }
 };
 
@@ -51,19 +41,39 @@ const registerUser = async (req, res) => {
   try {
     const { name, email, phone, password, otp, platform = 'website' } = req.body;
 
-    if (!name || !email || !phone || !password || !otp) {
-      return res.status(400).json({ success: false, message: 'All fields are required' });
+    if (typeof name !== 'string' || !isValidEmail(email) || typeof password !== 'string' || !otp) {
+      return res.status(400).json({ success: false, message: 'Please provide valid name, email, phone, password, and OTP' });
     }
 
-    const cleanEmail = email.trim().toLowerCase();
+    const cleanName = name
+      .normalize('NFC')
+      .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u200b\u202a-\u202e\u2066-\u2069\ufeff<>]/gu, '')
+      .replace(/\s+/gu, ' ')
+      .trim();
+
+    if (cleanName.length < 2 || cleanName.length > 100 || !/\p{L}/u.test(cleanName)) {
+      return res.status(400).json({ success: false, message: 'Full name must be 2 to 100 characters and include letters' });
+    }
+
+    const cleanPhone = String(phone || '').normalize('NFC').replace(/[\s()-]/g, '').trim();
+    if (!/^\+?\d{10,15}$/.test(cleanPhone) || !isValidPhone(cleanPhone)) {
+      return res.status(400).json({ success: false, message: 'Please enter a valid 10 to 15 digit phone number' });
+    }
+
+    if (!password.trim() || password.length < 6) {
+      return res.status(400).json({ success: false, message: 'Password must be at least 6 characters and cannot be only spaces' });
+    }
+
+    if (!['website', 'mobile'].includes(platform)) return res.status(400).json({ success: false, message: 'Invalid platform' });
+    const cleanEmail = normalizeEmail(email);
     const cleanOtp = String(otp).trim();
+    if (!/^\d{6}$/.test(cleanOtp)) {
+      return res.status(400).json({ success: false, message: 'OTP must be 6 digits' });
+    }
+
     const Model = getModel(platform);
 
-    // Verify OTP
-    const validOtp = await Otp.findOne({ email: cleanEmail, otp: cleanOtp });
-    if (!validOtp) {
-      return res.status(400).json({ success: false, message: 'Invalid or expired OTP' });
-    }
+    await consumeChallenge({ email: cleanEmail, platform, purpose: 'REGISTER' }, cleanOtp);
 
     // Check again if user exists
     const existingUser = await Model.findOne({ email: cleanEmail });
@@ -75,21 +85,20 @@ const registerUser = async (req, res) => {
 
     // Create user
     const newUser = new Model({
-      name,
+      name: cleanName,
       email: cleanEmail,
-      phone,
+      phone: cleanPhone,
       password: hashedPassword
     });
 
     await newUser.save();
 
-    // Delete used OTP
-    await Otp.deleteOne({ email: cleanEmail });
+    // Challenge was atomically consumed before account creation.
 
     // Generate JWT
     const token = jwt.sign(
       { id: newUser._id, platform }, 
-      process.env.JWT_SECRET || 'secret', 
+      getSigningSecret(), 
       { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
     );
 
@@ -106,17 +115,19 @@ const registerUser = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('Registration error:', error);
-    res.status(500).json({ success: false, message: 'Server error' });
+    res.status(error.status || 500).json({ success: false, message: error.status ? error.message : 'Server error' });
   }
 };
 
 const sendForgotPasswordOtp = async (req, res) => {
   try {
     const { email, platform = 'website' } = req.body;
-    if (!email) return res.status(400).json({ success: false, message: 'Email is required' });
+    if (!isValidEmail(email)) {
+      return res.status(400).json({ success: false, message: 'Please enter a valid email address' });
+    }
 
-    const cleanEmail = email.trim().toLowerCase();
+    if (!['website', 'mobile'].includes(platform)) return res.status(400).json({ success: false, message: 'Invalid platform' });
+    const cleanEmail = normalizeEmail(email);
     const Model = getModel(platform);
 
     // Check if user exists
@@ -130,24 +141,10 @@ const sendForgotPasswordOtp = async (req, res) => {
       });
     }
 
-    const otpCode = generateOtp();
-    
-    await Otp.findOneAndUpdate(
-      { email: cleanEmail },
-      { otp: otpCode, createdAt: new Date() },
-      { upsert: true, returnDocument: 'after' }
-    );
-
-    console.log(`\n==============================================`);
-    console.log(`🔑 FORGOT PASSWORD OTP for [ ${cleanEmail} ]: >>> ${otpCode} <<<`);
-    console.log(`==============================================\n`);
-
-    await sendEmail(cleanEmail, 'Password Reset Code', `Your password reset OTP is ${otpCode}. It is valid for 5 minutes.`);
-
-    res.json({ success: true, message: 'OTP sent successfully to email', devOtp: otpCode });
+    await issueChallenge({ email: cleanEmail, platform, purpose: 'PASSWORD_RESET', accountId: existingUser._id });
+    res.json({ success: true, message: 'Password reset code sent to email' });
   } catch (error) {
-    console.error('Forgot password OTP error:', error);
-    res.status(500).json({ success: false, message: 'Server error' });
+    res.status(error.status || 500).json({ success: false, message: error.status ? error.message : 'Server error' });
   }
 };
 
@@ -155,19 +152,22 @@ const resetPassword = async (req, res) => {
   try {
     const { email, otp, newPassword, platform = 'website' } = req.body;
 
-    if (!email || !otp || !newPassword) {
+    if (!isValidEmail(email) || !otp || typeof newPassword !== 'string') {
       return res.status(400).json({ success: false, message: 'All fields are required' });
     }
 
-    const cleanEmail = email.trim().toLowerCase();
+    if (newPassword.length < 6) {
+      return res.status(400).json({ success: false, message: 'New password must be at least 6 characters long' });
+    }
+
+    if (!['website', 'mobile'].includes(platform)) return res.status(400).json({ success: false, message: 'Invalid platform' });
+    const cleanEmail = normalizeEmail(email);
     const cleanOtp = String(otp).trim();
     const Model = getModel(platform);
 
-    // Verify OTP
-    const validOtp = await Otp.findOne({ email: cleanEmail, otp: cleanOtp });
-    if (!validOtp) {
-      return res.status(400).json({ success: false, message: 'Invalid or expired OTP' });
-    }
+    const account = await Model.findOne({ email: cleanEmail });
+    if (!account || account.status === 'suspended') return res.status(400).json({ success: false, message: 'Invalid or expired verification code' });
+    await consumeChallenge({ email: cleanEmail, platform, purpose: 'PASSWORD_RESET', accountId: account._id }, cleanOtp);
 
     // Hash new password
     const salt = await bcrypt.genSalt(10);
@@ -176,14 +176,12 @@ const resetPassword = async (req, res) => {
     // Update password
     await Model.findOneAndUpdate({ email: cleanEmail }, { password: hashedPassword });
 
-    // Delete used OTP
-    await Otp.deleteOne({ email: cleanEmail });
+    // Challenge was atomically consumed before account creation.
 
     res.json({ success: true, message: 'Password reset successfully' });
 
   } catch (error) {
-    console.error('Reset password error:', error);
-    res.status(500).json({ success: false, message: 'Server error' });
+    res.status(error.status || 500).json({ success: false, message: error.status ? error.message : 'Server error' });
   }
 };
 
@@ -213,8 +211,24 @@ const getUserProfile = async (req, res) => {
 const loginUser = async (req, res) => {
   try {
     const { email, password, platform = 'website' } = req.body;
-    const Model = getModel(platform);
-    const user = await Model.findOne({ email });
+    if (!isValidEmail(email) || typeof password !== 'string' || !password) {
+      return res.status(400).json({ success: false, message: 'Valid email and password are required' });
+    }
+
+    if (!['website', 'mobile'].includes(platform)) return res.status(400).json({ success: false, message: 'Invalid platform' });
+    const cleanEmail = normalizeEmail(email);
+    let effectivePlatform = platform;
+    let user = await getModel(effectivePlatform).findOne({ email: cleanEmail });
+
+    // Fall back to the other platform collection so website & mobile accounts stay synced
+    if (!user) {
+      const fallbackPlatform = platform === 'mobile' ? 'website' : 'mobile';
+      const fallbackUser = await getModel(fallbackPlatform).findOne({ email: cleanEmail });
+      if (fallbackUser) {
+        user = fallbackUser;
+        effectivePlatform = fallbackPlatform;
+      }
+    }
 
     if (!user) {
       return res.status(401).json({ success: false, message: 'Invalid email or password' });
@@ -227,12 +241,12 @@ const loginUser = async (req, res) => {
       });
     }
 
-    if (await bcrypt.compare(password, user.password)) {
+    if (user.password && (await bcrypt.compare(password, user.password))) {
       res.json({
         success: true,
         token: jwt.sign(
-          { id: user._id, platform }, 
-          process.env.JWT_SECRET || 'secret', 
+          { id: user._id, platform: effectivePlatform }, 
+          getSigningSecret(), 
           { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
         ),
         user: { id: user._id, name: user.name, email: user.email, phone: user.phone, status: user.status }
@@ -285,6 +299,7 @@ const googleClient = new OAuth2Client();
 const googleLogin = async (req, res) => {
   try {
     const { idToken, platform = 'website' } = req.body;
+    if (!['website', 'mobile'].includes(platform)) return res.status(400).json({ success: false, message: 'Invalid platform' });
     if (!idToken) {
       return res.status(400).json({ success: false, message: 'Google ID token is required' });
     }
@@ -296,29 +311,19 @@ const googleLogin = async (req, res) => {
 
     let payload;
     try {
-      const ticket = await googleClient.verifyIdToken({
-        idToken,
-        audience: envClientId,
-        maxAllowedSkewInSeconds: 86400,
-      });
+      const ticket = await googleClient.verifyIdToken({ idToken, audience: envClientId });
       payload = ticket.getPayload();
-    } catch (verifyError) {
-      console.error('Google ID token verification warning:', verifyError.message || verifyError);
-      
-      // Fallback: decode JWT and verify audience against envClientId if clock skew occurred
-      const decoded = jwt.decode(idToken);
-      if (decoded && (decoded.aud === envClientId || decoded.azp === envClientId)) {
-        console.log('Google token audience verified with clock skew fallback for:', decoded.aud);
-        payload = decoded;
-      } else {
-        return res.status(401).json({ success: false, message: `Invalid Google Token: ${verifyError.message || 'Verification failed'}` });
-      }
+    } catch {
+      return res.status(401).json({ success: false, message: 'Google identity verification failed' });
     }
-
-    const { sub: googleId, email, name, picture } = payload;
-    const cleanEmail = email ? email.trim().toLowerCase() : '';
-    if (!cleanEmail) {
-      return res.status(400).json({ success: false, message: 'Email missing from Google account' });
+    const { sub: googleId, email, name, picture } = payload || {};
+    const cleanEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
+    const audiences = Array.isArray(payload?.aud) ? payload.aud : [payload?.aud];
+    if (!googleId || !isValidEmail(cleanEmail) || payload.email_verified !== true ||
+        !['accounts.google.com', 'https://accounts.google.com'].includes(payload.iss) ||
+        !audiences.includes(envClientId) || !Number.isFinite(payload.exp) || payload.exp <= Date.now() / 1000 ||
+        !Number.isFinite(payload.iat) || payload.iat > Date.now() / 1000 + 300) {
+      return res.status(401).json({ success: false, message: 'Google identity verification failed' });
     }
 
     const Model = getModel(platform);
@@ -347,7 +352,7 @@ const googleLogin = async (req, res) => {
 
     const token = jwt.sign(
       { id: user._id, platform },
-      process.env.JWT_SECRET || 'secret',
+      getSigningSecret(),
       { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
     );
 
@@ -369,12 +374,201 @@ const googleLogin = async (req, res) => {
   }
 };
 
+const updateUserProfile = async (req, res) => {
+  try {
+    const Model = getModel(req.user.platform);
+    const user = await Model.findById(req.user._id);
+    if (!user) {
+      return res.status(404).json({ success: false, message: 'User not found' });
+    }
+
+    const { name, email, phone } = req.body;
+    const cleanName = typeof name === 'string' ? name.replace(/[<>]/g, '').replace(/\s+/g, ' ').trim() : '';
+    if (cleanName.length < 2 || cleanName.length > 100) {
+      return res.status(400).json({ success: false, message: 'Full name must be between 2 and 100 characters' });
+    }
+    if (!/^[A-Za-z\s.'-]+$/.test(cleanName)) {
+      return res.status(400).json({ success: false, message: 'Full name can only contain letters, spaces, dots, and hyphens' });
+    }
+    if (!isValidEmail(email)) {
+      return res.status(400).json({ success: false, message: 'Please enter a valid email address' });
+    }
+    if (!['website', 'mobile'].includes(platform)) return res.status(400).json({ success: false, message: 'Invalid platform' });
+    const cleanEmail = normalizeEmail(email);
+
+    const cleanPhone = typeof phone === 'string' || typeof phone === 'number'
+      ? String(phone).replace(/(?!^\+)[^\d]/g, '')
+      : '';
+    if (!isValidPhone(cleanPhone)) {
+      return res.status(400).json({ success: false, message: 'Please enter a valid 10 to 15 digit phone number' });
+    }
+
+    if (cleanEmail !== user.email) {
+      const existing = await Model.findOne({ email: cleanEmail, _id: { $ne: user._id } });
+      if (existing) {
+        return res.status(400).json({ success: false, message: 'Email is already in use by another account' });
+      }
+    }
+
+    user.name = cleanName;
+    user.email = cleanEmail;
+    user.phone = cleanPhone;
+    await user.save();
+
+    const safeUser = user.toObject();
+    delete safeUser.password;
+    res.json({ success: true, message: 'Profile updated successfully', user: safeUser });
+  } catch (error) {
+    console.error('Update profile error:', error);
+    res.status(500).json({ success: false, message: 'Failed to update profile' });
+  }
+};
+
+const saveUserAddress = async (req, res) => {
+  try {
+    const Model = getModel(req.user.platform);
+    const user = await Model.findById(req.user._id);
+    if (!user) {
+      return res.status(404).json({ success: false, message: 'User not found' });
+    }
+
+    const {
+      id,
+      label,
+      name,
+      phone,
+      alternatePhone,
+      houseNo,
+      roadArea,
+      landmark,
+      city,
+      state,
+      pincode,
+      addressText,
+      line1,
+      line2,
+      lat,
+      lng,
+      isPrimary
+    } = req.body;
+
+    const cleanStr = (v) => (typeof v === 'string' ? v.replace(/[<>]/g, '').replace(/\s+/g, ' ').trim() : '');
+    const cleanName = cleanStr(name || user.name || '');
+    const cleanPhone = String(phone || user.phone || '').replace(/\D/g, '').slice(-10);
+    const cleanAltPhone = alternatePhone ? String(alternatePhone).replace(/\D/g, '').slice(-10) : '';
+    const cleanHouse = cleanStr(houseNo);
+    const cleanRoad = cleanStr(roadArea);
+    const cleanLandmark = cleanStr(landmark);
+    const cleanCity = cleanStr(city);
+    const cleanState = cleanStr(state);
+    const cleanPincode = pincode ? String(pincode).replace(/\D/g, '').slice(0, 6) : '';
+
+    if (cleanPincode && !/^\d{6}$/.test(cleanPincode)) {
+      return res.status(400).json({ success: false, message: 'Pincode must be a valid 6-digit number' });
+    }
+    if (cleanPhone && !/^\d{10}$/.test(cleanPhone)) {
+      return res.status(400).json({ success: false, message: 'Phone number must be 10 digits' });
+    }
+
+    const structuredLine1 = [cleanHouse, cleanRoad].filter(Boolean).join(', ');
+    const structuredLine2 = [
+      cleanLandmark ? `Near ${cleanLandmark}` : '',
+      cleanCity,
+      cleanState && cleanPincode ? `${cleanState} - ${cleanPincode}` : (cleanState || cleanPincode)
+    ].filter(Boolean).join(', ');
+
+    const finalLine1 = cleanStr(line1) || structuredLine1;
+    const finalLine2 = cleanStr(line2) || structuredLine2;
+    const combinedText = (cleanStr(addressText) || [finalLine1, finalLine2].filter(Boolean).join(', ')).trim();
+
+    if (!combinedText) {
+      return res.status(400).json({ success: false, message: 'Delivery address is required' });
+    }
+
+    const newAddr = {
+      id: id || `addr-${Date.now()}`,
+      label: ['Home', 'Work', 'Other'].includes(cleanStr(label)) ? cleanStr(label) : 'Home',
+      name: cleanName,
+      phone: cleanPhone,
+      alternatePhone: cleanAltPhone,
+      houseNo: cleanHouse,
+      roadArea: cleanRoad,
+      landmark: cleanLandmark,
+      city: cleanCity,
+      state: cleanState,
+      pincode: cleanPincode,
+      addressText: combinedText,
+      line1: finalLine1 || combinedText,
+      line2: finalLine2,
+      lat: typeof lat === 'number' && Number.isFinite(lat) ? lat : undefined,
+      lng: typeof lng === 'number' && Number.isFinite(lng) ? lng : undefined,
+      isPrimary: Boolean(isPrimary)
+    };
+
+    if (!Array.isArray(user.savedAddresses)) {
+      user.savedAddresses = [];
+    }
+
+    const normalizeAddr = (str) => String(str || '').replace(/\s+/g, ' ').trim().toLowerCase();
+    const targetNorm = normalizeAddr(combinedText);
+    const duplicate = user.savedAddresses.find(
+      (a) => a.id !== newAddr.id && normalizeAddr(a.addressText) === targetNorm
+    );
+    if (duplicate) {
+      return res.status(409).json({
+        success: false,
+        message: 'This delivery address is already saved.'
+      });
+    }
+
+    if (newAddr.isPrimary) {
+      user.savedAddresses.forEach((a) => { a.isPrimary = false; });
+    }
+
+    const existingIdx = user.savedAddresses.findIndex((a) => a.id === newAddr.id);
+    if (existingIdx > -1) {
+      user.savedAddresses[existingIdx] = newAddr;
+    } else {
+      user.savedAddresses.unshift(newAddr);
+    }
+
+    await user.save();
+    res.json({ success: true, address: newAddr, savedAddresses: user.savedAddresses });
+  } catch (error) {
+    console.error('Save user address error:', error);
+    res.status(500).json({ success: false, message: 'Failed to save address' });
+  }
+};
+
+const deleteUserAddress = async (req, res) => {
+  try {
+    const Model = getModel(req.user.platform);
+    const user = await Model.findById(req.user._id);
+    if (!user) {
+      return res.status(404).json({ success: false, message: 'User not found' });
+    }
+    const addrId = req.params.id;
+    user.savedAddresses = (user.savedAddresses || []).filter((a) => a.id !== addrId);
+    if (user.savedAddresses.length > 0 && !user.savedAddresses.some((a) => a.isPrimary)) {
+      user.savedAddresses[0].isPrimary = true;
+    }
+    await user.save();
+    res.json({ success: true, savedAddresses: user.savedAddresses });
+  } catch (error) {
+    console.error('Delete user address error:', error);
+    res.status(500).json({ success: false, message: 'Failed to delete address' });
+  }
+};
+
 module.exports = { 
   sendOtp, 
   registerUser, 
   sendForgotPasswordOtp, 
   resetPassword, 
   getUserProfile, 
+  updateUserProfile,
+  saveUserAddress,
+  deleteUserAddress,
   loginUser,
   googleLogin,
   deleteAccount 

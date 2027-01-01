@@ -1,13 +1,35 @@
+import ProductActions, { type BuyNow } from '../components/ProductActions';
 import React, { useEffect, useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, TextInput, TouchableOpacity, Image, ImageBackground, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TextInput, TouchableOpacity, Image, ActivityIndicator, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getPublicShops, getPublicProducts } from '../services/shopService';
 import LatestNewsWidget from '../components/LatestNewsWidget';
 
-const HomeScreen = ({ onNavigateToStore, onNavigateToProduct, onNavigateToCart }: { onNavigateToStore?: (storeId: string) => void, onNavigateToProduct?: (productId: string) => void, onNavigateToCart?: () => void }) => {
+const HomeScreen = ({
+  onBuyNow,
+  onNavigateToStore,
+  onNavigateToProduct,
+  onNavigateToCart,
+  onSelectCategory,
+  onSearch,
+  onViewAllProducts,
+  onViewAllStores,
+}: {
+  onBuyNow: BuyNow;
+  onNavigateToStore?: (storeId: string) => void;
+  onNavigateToProduct?: (productId: string) => void;
+  onNavigateToCart?: () => void;
+  onSelectCategory?: (categoryName: string) => void;
+  onSearch?: (query: string) => void;
+  onViewAllProducts?: () => void;
+  onViewAllStores?: () => void;
+}) => {
+  const { width } = useWindowDimensions();
+  const storeCardWidth = Math.min(240, Math.max(195, Math.round(width * 0.56)));
   const [stores, setStores] = useState<any[]>([]);
   const [products, setProducts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [searchText, setSearchText] = useState('');
 
   useEffect(() => {
     const fetchData = async () => {
@@ -55,32 +77,42 @@ const HomeScreen = ({ onNavigateToStore, onNavigateToProduct, onNavigateToCart }
           style={styles.searchInput} 
           placeholder="Search oil, brand or store..." 
           placeholderTextColor="#999"
+          value={searchText}
+          onChangeText={setSearchText}
+          returnKeyType="search"
+          onSubmitEditing={() => onSearch && onSearch(searchText.trim())}
         />
-        <TouchableOpacity style={styles.filterButton}>
+        <TouchableOpacity style={styles.filterButton} onPress={() => onSearch && onSearch(searchText.trim())}>
           <Text>🔍</Text>
         </TouchableOpacity>
       </View>
 
       {/* Banner */}
-      <ImageBackground 
-        source={require('../assets/image copy.png')} 
-        style={styles.bannerContainer}
-        imageStyle={{ borderRadius: 12, resizeMode: 'cover' }}
-      >
+      <View style={styles.bannerContainer}>
+        <Image
+          source={require('../assets/image copy.png')}
+          style={[StyleSheet.absoluteFill, { width: '100%', height: '100%' }]}
+          resizeMode="cover"
+        />
+        <View style={styles.bannerOverlay} />
         <View style={styles.bannerTextContainer}>
           <Text style={styles.bannerTitle}>100% Pure Oils</Text>
           <Text style={styles.bannerSubtitle}>Delivered Near You</Text>
           <Text style={styles.bannerOffer}>Up to 30% OFF</Text>
-          <TouchableOpacity style={styles.shopNowButton}>
-            <Text style={styles.shopNowText}>Shop Now</Text>
+          <TouchableOpacity
+            style={styles.shopNowButton}
+            activeOpacity={0.85}
+            onPress={() => onViewAllProducts && onViewAllProducts()}
+          >
+            <Text style={styles.shopNowText}>Shop Now →</Text>
           </TouchableOpacity>
         </View>
-      </ImageBackground>
+      </View>
 
       {/* Categories */}
       <View style={styles.sectionHeader}>
         <Text style={styles.sectionTitle}>Categories</Text>
-        <TouchableOpacity><Text style={styles.viewAllText}>View All</Text></TouchableOpacity>
+        <TouchableOpacity onPress={() => onViewAllProducts && onViewAllProducts()}><Text style={styles.viewAllText}>View All</Text></TouchableOpacity>
       </View>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.categoriesContainer}>
         {[
@@ -91,20 +123,25 @@ const HomeScreen = ({ onNavigateToStore, onNavigateToProduct, onNavigateToCart }
           { name: 'Olive', image: require('../assets/OliveOil.png') },
           { name: 'Rice Bran', image: require('../assets/RiceBrainOil.png') }
         ].map((item, index) => (
-          <View key={index} style={styles.categoryItem}>
+          <TouchableOpacity
+            key={index}
+            style={styles.categoryItem}
+            activeOpacity={0.75}
+            onPress={() => onSelectCategory && onSelectCategory(item.name)}
+          >
             <Image 
               source={item.image} 
               style={[styles.categoryIcon, { resizeMode: 'cover' }]} 
             />
             <Text style={styles.categoryText}>{item.name}</Text>
-          </View>
+          </TouchableOpacity>
         ))}
       </ScrollView>
 
       {/* Nearby Stores */}
       <View style={styles.sectionHeader}>
         <Text style={styles.sectionTitle}>Nearby Stores</Text>
-        <TouchableOpacity><Text style={styles.viewAllText}>View All</Text></TouchableOpacity>
+        <TouchableOpacity onPress={() => onViewAllStores && onViewAllStores()}><Text style={styles.viewAllText}>View All</Text></TouchableOpacity>
       </View>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.storesContainer}>
         {loading ? (
@@ -115,7 +152,7 @@ const HomeScreen = ({ onNavigateToStore, onNavigateToProduct, onNavigateToCart }
           stores.map((store) => (
             <TouchableOpacity 
               key={store.id} 
-              style={styles.storeCard} 
+              style={[styles.storeCard, { width: storeCardWidth }]} 
               activeOpacity={0.8}
               onPress={() => onNavigateToStore && onNavigateToStore(store.id)}
             >
@@ -143,7 +180,7 @@ const HomeScreen = ({ onNavigateToStore, onNavigateToProduct, onNavigateToCart }
       {/* Popular Near You */}
       <View style={styles.sectionHeader}>
         <Text style={styles.sectionTitle}>Popular Near You</Text>
-        <TouchableOpacity><Text style={styles.viewAllText}>View All</Text></TouchableOpacity>
+        <TouchableOpacity onPress={() => onViewAllProducts && onViewAllProducts()}><Text style={styles.viewAllText}>View All</Text></TouchableOpacity>
       </View>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.productsContainer}>
         {loading ? (
@@ -174,8 +211,8 @@ const HomeScreen = ({ onNavigateToStore, onNavigateToProduct, onNavigateToCart }
                    {item.mrp > item.price ? (
                      <View style={styles.discountPill}><Text style={styles.discountText}>{Math.round(((item.mrp - item.price) / item.mrp) * 100)}% OFF</Text></View>
                    ) : <View style={styles.discountPill}><Text style={styles.discountText}>BEST PRICE</Text></View>}
-                   <TouchableOpacity style={styles.addBtn}><Text style={styles.addBtnText}>+</Text></TouchableOpacity>
                  </View>
+                 <ProductActions product={item} onBuyNow={onBuyNow} />
                </View>
             </TouchableOpacity>
           ))
@@ -243,42 +280,58 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   bannerContainer: {
-    backgroundColor: '#fff3cd',
-    borderRadius: 12,
-    padding: 20,
-    flexDirection: 'row',
-    alignItems: 'center',
+    backgroundColor: '#0E2918',
+    borderRadius: 16,
+    overflow: 'hidden',
+    minHeight: 160,
+    justifyContent: 'center',
     marginBottom: 25,
+    elevation: 3,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.14,
+    shadowRadius: 6,
+  },
+  bannerOverlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: 'rgba(10, 30, 18, 0.42)',
   },
   bannerTextContainer: {
-    flex: 1,
+    padding: 20,
+    maxWidth: '68%',
   },
   bannerTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#333',
+    fontSize: 20,
+    fontWeight: '800',
+    color: '#FFFFFF',
   },
   bannerSubtitle: {
-    fontSize: 14,
-    color: '#555',
-    marginVertical: 4,
+    fontSize: 13,
+    color: '#E2EFE5',
+    marginTop: 4,
+    marginBottom: 6,
   },
   bannerOffer: {
     fontSize: 14,
-    color: '#d9534f',
-    fontWeight: 'bold',
-    marginBottom: 10,
+    color: '#F5C451',
+    fontWeight: '700',
+    marginBottom: 12,
   },
   shopNowButton: {
-    backgroundColor: '#333',
-    paddingHorizontal: 15,
+    backgroundColor: '#E5A93B',
+    paddingHorizontal: 16,
     paddingVertical: 8,
-    borderRadius: 5,
+    borderRadius: 20,
     alignSelf: 'flex-start',
   },
   shopNowText: {
-    color: '#fff',
+    color: '#0E2918',
     fontSize: 12,
+    fontWeight: '700',
   },
   bannerImage: {
     width: 110,

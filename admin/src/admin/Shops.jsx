@@ -1,4 +1,6 @@
+import { downloadVendorDocument } from '../ApiServices/privateDocumentService'
 import { useState, useEffect, useRef } from 'react'
+import { getAssetUrl } from '../ApiServices/axiosConfig'
 import { 
   Store, 
   Search, 
@@ -19,7 +21,8 @@ import {
   FileSpreadsheet,
   ChevronDown,
   MapPin,
-  Check
+  Check,
+  Trash2
 } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { 
@@ -27,11 +30,13 @@ import {
   exportVendorsExcelApi,
   toggleVendorSuspendApi, 
   approveVendor, 
-  rejectVendor 
+  rejectVendor,
+  deleteVendorApi
 } from '../ApiServices/adminService'
 import { getCitiesApi } from '../ApiServices/cityService'
 import VendorEditDrawer from './VendorEditDrawer'
 import SendVendorLinkModal from './SendVendorLinkModal'
+import ConfirmDeleteModal from './ConfirmDeleteModal'
 
 function Shops() {
   const [statusFilter, setStatusFilter] = useState('ALL')
@@ -65,6 +70,17 @@ function Shops() {
 
   // Send link modal state
   const [sendLinkVendor, setSendLinkVendor] = useState(null)
+
+  // Delete confirmation modal state
+  const [deleteTarget, setDeleteTarget] = useState(null)
+  const [deleteLoading, setDeleteLoading] = useState(false)
+
+  // Approve / Reject modal states
+  const [approveTarget, setApproveTarget] = useState(null)
+  const [approveLoading, setApproveLoading] = useState(false)
+  const [rejectTarget, setRejectTarget] = useState(null)
+  const [rejectReason, setRejectReason] = useState('')
+  const [rejectLoading, setRejectLoading] = useState(false)
 
   useEffect(() => {
     fetchVendors(page, statusFilter, searchQuery, selectedCity)
@@ -203,28 +219,50 @@ function Shops() {
     }
   }
 
-  const handleApprove = async (id) => {
-    if (!window.confirm("Are you sure you want to approve this vendor?")) return;
+  const handleApprove = (vendor) => {
+    setApproveTarget(vendor)
+  }
+
+  const handleConfirmApprove = async () => {
+    if (!approveTarget) return
+    setApproveLoading(true)
     try {
-      await approveVendor(id)
+      await approveVendor(approveTarget._id || approveTarget)
       toast.success("Vendor Approved!")
+      setApproveTarget(null)
       setSelectedVendor(null)
       fetchVendors()
     } catch (error) {
       toast.error("Approval failed")
+    } finally {
+      setApproveLoading(false)
     }
   }
 
-  const handleReject = async (id) => {
-    const reason = window.prompt("Reason for rejection:")
-    if (!reason) return;
+  const handleReject = (vendor) => {
+    setRejectReason('')
+    setRejectTarget(vendor)
+  }
+
+  const handleConfirmReject = async (e) => {
+    e.preventDefault()
+    if (!rejectTarget) return
+    if (!rejectReason.trim()) {
+      toast.error("Please provide a reason for rejection")
+      return
+    }
+    setRejectLoading(true)
     try {
-      await rejectVendor(id, reason)
+      await rejectVendor(rejectTarget._id || rejectTarget, rejectReason.trim())
       toast.error("Vendor Rejected")
+      setRejectTarget(null)
+      setRejectReason('')
       setSelectedVendor(null)
       fetchVendors()
     } catch (error) {
       toast.error("Rejection failed")
+    } finally {
+      setRejectLoading(false)
     }
   }
 
@@ -232,6 +270,26 @@ function Shops() {
     setEditVendor(vendor)
     setIsEditDrawerOpen(true)
     setSelectedVendor(null)
+  }
+
+  const handleConfirmDeleteVendor = async () => {
+    if (!deleteTarget) return
+    setDeleteLoading(true)
+    try {
+      const res = await deleteVendorApi(deleteTarget._id)
+      if (res?.success) {
+        toast.success(res.message || 'Vendor deleted successfully')
+        setDeleteTarget(null)
+        if (selectedVendor && selectedVendor._id === deleteTarget._id) {
+          setSelectedVendor(null)
+        }
+        fetchVendors(page, statusFilter, searchQuery, selectedCity)
+      }
+    } catch (err) {
+      toast.error(err?.response?.data?.message || err?.message || 'Failed to delete vendor')
+    } finally {
+      setDeleteLoading(false)
+    }
   }
 
   const formatDate = (dateStr) => {
@@ -627,6 +685,15 @@ function Shops() {
                             </button>
                           )}
 
+                          {/* Delete Vendor */}
+                          <button
+                            onClick={() => setDeleteTarget(vendor)}
+                            className="p-1.5 bg-white hover:bg-red-50 border border-red-200 text-red-500 rounded-xl transition-colors cursor-pointer"
+                            title="Delete Vendor"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+
                         </div>
                       </td>
                     </tr>
@@ -758,7 +825,7 @@ function Shops() {
                       selectedVendor.documents.map((doc, idx) => (
                         <div key={idx} className="flex justify-between items-center p-2 bg-gray-50 rounded-lg border border-gray-100">
                           <span className="flex items-center gap-2"><FileText className="w-3.5 h-3.5" /> {doc.documentType}</span>
-                          <a href={doc.fileLocation.startsWith('http') ? doc.fileLocation : `http://localhost:5006/${doc.fileLocation.replace(/\\/g, '/')}`} target="_blank" rel="noreferrer" className="text-blue-600 hover:underline flex items-center gap-1">
+                          <a href={`/api/vendors/documents/${selectedVendor._id || selectedVendor.id}/${doc._id}`} onClick={(event) => { event.preventDefault(); downloadVendorDocument(selectedVendor._id || selectedVendor.id, doc._id).catch(() => toast.error('Unable to retrieve document. A legacy file may require migration.')) }} target="_blank" rel="noreferrer" className="text-blue-600 hover:underline flex items-center gap-1">
                             <Download className="w-3.5 h-3.5" /> View
                           </a>
                         </div>
@@ -782,13 +849,13 @@ function Shops() {
               ) : selectedVendor.onboardingStatus !== 'APPROVED' ? (
                 <>
                   <button 
-                    onClick={() => handleReject(selectedVendor._id)}
+                    onClick={() => handleReject(selectedVendor)}
                     className="px-6 py-2.5 border border-red-200 text-red-600 rounded-xl text-xs font-bold hover:bg-red-50 cursor-pointer flex items-center gap-2 transition-colors"
                   >
                     <XCircle className="w-4 h-4" /> Reject
                   </button>
                   <button 
-                    onClick={() => handleApprove(selectedVendor._id)}
+                    onClick={() => handleApprove(selectedVendor)}
                     className="px-6 py-2.5 bg-[#002F24] hover:bg-[#014D3A] text-white rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer shadow-md transition-colors"
                   >
                     <CheckCircle className="w-4 h-4" /> Approve Vendor
@@ -824,6 +891,108 @@ function Shops() {
         onClose={() => setSendLinkVendor(null)}
         vendor={sendLinkVendor}
       />
+
+      <ConfirmDeleteModal
+        isOpen={Boolean(deleteTarget)}
+        title="Delete Vendor"
+        itemName={deleteTarget?.shopName || deleteTarget?.ownerName}
+        message="Are you sure you want to permanently delete this vendor and all of their associated products? This action cannot be undone."
+        loading={deleteLoading}
+        onCancel={() => setDeleteTarget(null)}
+        onConfirm={handleConfirmDeleteVendor}
+      />
+
+      {/* Approve Vendor Confirmation Modal */}
+      {approveTarget && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-[130] flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl w-full max-w-md border border-emerald-200 shadow-2xl p-6 text-left space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 shrink-0">
+                <CheckCircle className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="text-base font-serif font-bold text-[#031d13]">Approve Vendor</h3>
+                <p className="text-xs text-gray-500">
+                  {approveTarget?.business?.storeName || approveTarget?.fullName || 'Vendor Application'}
+                </p>
+              </div>
+            </div>
+            <p className="text-xs text-gray-600 leading-relaxed">
+              Are you sure you want to approve this vendor? They will gain full access to list products and receive orders.
+            </p>
+            <div className="flex items-center justify-end gap-2.5 pt-2">
+              <button
+                type="button"
+                onClick={() => setApproveTarget(null)}
+                disabled={approveLoading}
+                className="px-4 py-2 text-xs font-semibold text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-xl cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handleConfirmApprove}
+                disabled={approveLoading}
+                className="px-4 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl cursor-pointer disabled:opacity-60 inline-flex items-center gap-1.5"
+              >
+                {approveLoading && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                Approve Vendor
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Reject Vendor Modal */}
+      {rejectTarget && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-[130] flex items-center justify-center p-4">
+          <form
+            onSubmit={handleConfirmReject}
+            className="bg-white rounded-2xl w-full max-w-md border border-rose-200 shadow-2xl p-6 text-left space-y-4"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-600 shrink-0">
+                <XCircle className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="text-base font-serif font-bold text-[#031d13]">Reject Vendor</h3>
+                <p className="text-xs text-gray-500">
+                  {rejectTarget?.business?.storeName || rejectTarget?.fullName || 'Vendor Application'}
+                </p>
+              </div>
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-gray-700 mb-1.5">Reason for Rejection *</label>
+              <textarea
+                rows={3}
+                required
+                value={rejectReason}
+                onChange={(e) => setRejectReason(e.target.value)}
+                placeholder="Explain why this vendor application is being rejected..."
+                className="w-full px-3.5 py-2.5 text-xs border border-gray-200 rounded-xl focus:outline-none focus:border-rose-500 resize-none"
+              />
+            </div>
+            <div className="flex items-center justify-end gap-2.5 pt-1">
+              <button
+                type="button"
+                onClick={() => setRejectTarget(null)}
+                disabled={rejectLoading}
+                className="px-4 py-2 text-xs font-semibold text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-xl cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={rejectLoading}
+                className="px-4 py-2 text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 rounded-xl cursor-pointer disabled:opacity-60 inline-flex items-center gap-1.5"
+              >
+                {rejectLoading && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                Reject Vendor
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
     </div>
   )
 }

@@ -1,0 +1,10 @@
+[
+  {
+    "app": "frontend",
+    "exit_code": 0
+  },
+  {
+    "app": "vendor",
+    "exit_code": 0
+  }
+]

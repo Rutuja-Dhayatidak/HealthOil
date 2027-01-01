@@ -1,0 +1,1502 @@
+--- before/admin/src/ApiServices/privateDocumentService.js
++++ after/admin/src/ApiServices/privateDocumentService.js
+@@ -0,0 +1,11 @@
++import api from './axiosConfig'
++
++export async function downloadVendorDocument(vendorId, documentId) {
++  const response = await api.get(`/vendors/documents/${encodeURIComponent(vendorId)}/${encodeURIComponent(documentId)}`, { responseType: 'blob' })
++  const url = URL.createObjectURL(response.data)
++  const link = document.createElement('a')
++  link.href = url
++  link.download = 'kyc-document'
++  link.click()
++  setTimeout(() => URL.revokeObjectURL(url), 1000)
++}
+--- before/admin/src/admin/Shops.jsx
++++ after/admin/src/admin/Shops.jsx
+@@ -1,3 +1,4 @@
++import { downloadVendorDocument } from '../ApiServices/privateDocumentService'
+ import { useState, useEffect, useRef } from 'react'
+ import { getAssetUrl } from '../ApiServices/axiosConfig'
+ import { 
+@@ -824,7 +825,7 @@
+                       selectedVendor.documents.map((doc, idx) => (
+                         <div key={idx} className="flex justify-between items-center p-2 bg-gray-50 rounded-lg border border-gray-100">
+                           <span className="flex items-center gap-2"><FileText className="w-3.5 h-3.5" /> {doc.documentType}</span>
+-                          <a href={getAssetUrl(doc.fileLocation)} target="_blank" rel="noreferrer" className="text-blue-600 hover:underline flex items-center gap-1">
++                          <a href={`/api/vendors/documents/${selectedVendor._id || selectedVendor.id}/${doc._id}`} onClick={(event) => { event.preventDefault(); downloadVendorDocument(selectedVendor._id || selectedVendor.id, doc._id).catch(() => toast.error('Unable to retrieve document. A legacy file may require migration.')) }} target="_blank" rel="noreferrer" className="text-blue-600 hover:underline flex items-center gap-1">
+                             <Download className="w-3.5 h-3.5" /> View
+                           </a>
+                         </div>
+--- before/admin/src/admin/VendorVerification.jsx
++++ after/admin/src/admin/VendorVerification.jsx
+@@ -1,3 +1,4 @@
++import { downloadVendorDocument } from '../ApiServices/privateDocumentService'
+ import { useState, useEffect } from 'react'
+ import { FileCheck, Search, ShieldCheck, CheckCircle, XCircle, FileText, Download, Building2, User, Phone, Mail, MapPin, CreditCard, AlertTriangle, Eye, Send } from 'lucide-react'
+ import toast from 'react-hot-toast'
+@@ -423,7 +424,7 @@
+                 {selectedVendor.documents?.length > 0 ? (
+                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                     {selectedVendor.documents.map((doc, idx) => {
+-                      const fileUrl = getAssetUrl(doc.fileLocation)
++                      const fileUrl = `/api/vendors/documents/${selectedVendor._id || selectedVendor.id}/${doc._id}`
+                       
+                       return (
+                         <div key={idx} className="flex items-center justify-between p-3.5 bg-white border border-gray-200 rounded-xl shadow-xs">
+@@ -437,7 +438,8 @@
+                             </div>
+                           </div>
+                           <a 
+-                            href={fileUrl} 
++                            href={fileUrl}
++                            onClick={(event) => { event.preventDefault(); downloadVendorDocument(selectedVendor._id || selectedVendor.id, doc._id).catch(() => toast.error('Unable to retrieve document. A legacy file may require migration.')) }} 
+                             target="_blank" 
+                             rel="noreferrer" 
+                             className="px-3 py-1.5 bg-blue-50 hover:bg-blue-600 hover:text-white text-blue-600 rounded-lg text-xs font-bold flex items-center gap-1 transition-all"
+--- before/backend/app.js
++++ after/backend/app.js
+@@ -1,5 +1,7 @@
+ const express = require("express");
+ const cors = require("cors");
++const { validateSecurityConfig, corsOptions, trustProxy } = require('./config/security');
++validateSecurityConfig();
+ const { sanitizeRequestMiddleware } = require("./utils/sanitize");
+ const authRoutes = require("./routes/authRoutes");
+ const adminRoutes = require("./routes/adminRoutes");
+@@ -16,7 +18,8 @@
+ const app = express();
+ 
+ // Middleware
+-app.use(cors());
++app.set('trust proxy', trustProxy());
++app.use(cors(corsOptions()));
+ app.use(express.json());
+ app.use(express.urlencoded({ extended: true }));
+ app.use(sanitizeRequestMiddleware);
+@@ -34,7 +37,11 @@
+ app.use("/api/wishlist", wishlistRoutes);
+ app.use("/api/orders", orderRoutes);
+ app.use("/api/reviews", reviewRoutes);
+-app.use("/uploads", express.static("uploads"));
++app.use('/uploads', (req, res, next) => {
++  // KYC files must never be delivered through the public static directory.
++  if (!req.path.startsWith('/news/')) return res.status(404).json({ success: false, message: 'Asset not found' });
++  next();
++}, express.static(require('path').join(__dirname, 'uploads')));
+ 
+ // Test Route
+ app.get("/", (req, res) => {
+@@ -47,11 +54,12 @@
+ // Global Error Handler
+ app.use((err, req, res, next) => {
+   console.error('GLOBAL ERROR:', err);
+-  res.status(err.status || 500).json({
++  const status = err.code?.startsWith('LIMIT_') ? 413 : err.status || 500;
++  res.status(status).json({
+     success: false,
+-    message: err.message || 'Internal Server Error',
++    message: status < 500 ? err.message : 'Internal Server Error',
+     ...(process.env.NODE_ENV !== 'production' ? { stack: err.stack } : {})
+   });
+ });
+ 
+-module.exports = app;+module.exports = app;
+--- before/backend/config/security.js
++++ after/backend/config/security.js
+@@ -0,0 +1,36 @@
++const localOrigins = ['localhost', '127.0.0.1'].flatMap(host => [5173, 5174, 5175].map(port => `http://${host}:${port}`));
++function getSigningSecret() {
++  const value = process.env.JWT_SECRET;
++  if (typeof value !== 'string' || Buffer.byteLength(value.trim()) < 32 || /^(secret|password|change.?me|example)/i.test(value.trim())) throw new Error('JWT_SECRET requires at least 32 bytes of non-placeholder secret material');
++  return value;
++}
++function allowedOrigins() {
++  const configured = (process.env.CORS_ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean);
++  if (process.env.NODE_ENV === 'production' && !configured.length) throw new Error('CORS_ALLOWED_ORIGINS is required in production');
++  const origins = configured.length ? configured : localOrigins;
++  for (const origin of origins) {
++    let url; try { url = new URL(origin); } catch { throw new Error('Invalid CORS_ALLOWED_ORIGINS entry'); }
++    if (!['http:', 'https:'].includes(url.protocol) || url.origin !== origin || url.username || url.password) throw new Error('CORS origins must be explicit HTTP(S) origins');
++  }
++  return origins;
++}
++function originAllowed(origin) { return !origin || allowedOrigins().includes(origin); }
++function corsOptions() {
++  return { credentials: true, origin(origin, callback) {
++    if (originAllowed(origin)) return callback(null, true);
++    callback(Object.assign(new Error('Origin is not allowed'), { status: 403 }));
++  }, allowedHeaders: ['Content-Type', 'Authorization', 'Idempotency-Key'], methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'] };
++}
++function trustProxy() {
++  const value = process.env.TRUST_PROXY;
++  if (!value || value === 'false') return false;
++  if (value === 'true' || /^\d+$/.test(value)) throw new Error('TRUST_PROXY must list trusted proxy IP addresses/CIDRs');
++  return value.split(',').map(s => s.trim()).filter(Boolean);
++}
++function positiveInteger(name, fallback, maximum = 100000000) {
++  const n = Number(process.env[name] || fallback);
++  if (!Number.isInteger(n) || n < 1 || n > maximum) throw new Error(`${name} must be a positive integer no greater than ${maximum}`);
++  return n;
++}
++function validateSecurityConfig() { getSigningSecret(); allowedOrigins(); trustProxy(); }
++module.exports = { getSigningSecret, allowedOrigins, originAllowed, corsOptions, trustProxy, positiveInteger, validateSecurityConfig };
+--- before/backend/controllers/adminController.js
++++ after/backend/controllers/adminController.js
+@@ -1,3 +1,4 @@
++const { getSigningSecret } = require('../config/security');
+ const mongoose = require('mongoose');
+ const WebsiteUser = require('../models/WebsiteUser');
+ const MobileUser = require('../models/MobileUser');
+@@ -246,7 +247,7 @@
+         success: true,
+         token: jwt.sign(
+           { id: admin._id, role: admin.role },
+-          process.env.JWT_SECRET || 'secret',
++          getSigningSecret(),
+           { expiresIn: '1d' }
+         ),
+         admin: {
+@@ -716,6 +717,7 @@
+     }
+ 
+     await vendor.save();
++    if (vendor.vendorStatus === 'SUSPENDED') req.app.get('io')?.in(String(vendor._id)).disconnectSockets(true);
+ 
+     res.json({
+       success: true,
+--- before/backend/controllers/authController.js
++++ after/backend/controllers/authController.js
+@@ -1,9 +1,10 @@
++const { getSigningSecret } = require('../config/security');
+ const WebsiteUser = require('../models/WebsiteUser');
+ const MobileUser = require('../models/MobileUser');
+ const { OAuth2Client } = require('google-auth-library');
+ 
+ const getModel = (platform) => platform === 'mobile' ? MobileUser : WebsiteUser;
+-const Otp = require('../models/Otp');
++const { issueChallenge, consumeChallenge } = require('../services/otpService');
+ const { sendEmail } = require('../utils/email');
+ const bcrypt = require('bcryptjs');
+ const jwt = require('jsonwebtoken');
+@@ -14,9 +15,6 @@
+ } = require('../utils/sanitize');
+ 
+ 
+-// Generate 6-digit OTP
+-const generateOtp = () => Math.floor(100000 + Math.random() * 900000).toString();
+-
+ const sendOtp = async (req, res) => {
+   try {
+     const { email, platform = 'website' } = req.body;
+@@ -24,6 +22,7 @@
+       return res.status(400).json({ success: false, message: 'Please enter a valid email address' });
+     }
+ 
++    if (!['website', 'mobile'].includes(platform)) return res.status(400).json({ success: false, message: 'Invalid platform' });
+     const cleanEmail = normalizeEmail(email);
+     const Model = getModel(platform);
+ 
+@@ -31,30 +30,10 @@
+     const existingUser = await Model.findOne({ email: cleanEmail });
+     if (existingUser) return res.status(400).json({ success: false, message: 'User already exists' });
+ 
+-    const otpCode = generateOtp();
+-    
+-    // Save or update OTP
+-    await Otp.findOneAndUpdate(
+-      { email: cleanEmail },
+-      { otp: otpCode, createdAt: new Date() },
+-      { upsert: true, returnDocument: 'after' }
+-    );
+-
+-    if (process.env.NODE_ENV !== 'production') {
+-      console.log(`\n🔑 GENERATED OTP for [ ${cleanEmail} ]: >>> ${otpCode} <<<\n`);
+-    }
+-
+-    // Send OTP email
+-    await sendEmail(cleanEmail, 'Your HealthOil Verification Code', `Your OTP is ${otpCode}. It is valid for 5 minutes.`);
+-
+-    res.json({
+-      success: true,
+-      message: 'OTP sent successfully to email',
+-      ...(process.env.NODE_ENV !== 'production' ? { devOtp: otpCode } : {})
+-    });
+-  } catch (error) {
+-    console.error('Send OTP error:', error);
+-    res.status(500).json({ success: false, message: 'Server error' });
++    await issueChallenge({ email: cleanEmail, platform, purpose: 'REGISTER' });
++    res.json({ success: true, message: 'Verification code sent to email' });
++  } catch (error) {
++    res.status(error.status || 500).json({ success: false, message: error.status ? error.message : 'Server error' });
+   }
+ };
+ 
+@@ -72,6 +51,7 @@
+ 
+     const cleanName = name.trim();
+     const cleanPhone = String(phone).trim();
++    if (!['website', 'mobile'].includes(platform)) return res.status(400).json({ success: false, message: 'Invalid platform' });
+     const cleanEmail = normalizeEmail(email);
+     const cleanOtp = String(otp).trim();
+     if (!/^\d{6}$/.test(cleanOtp)) {
+@@ -80,11 +60,7 @@
+ 
+     const Model = getModel(platform);
+ 
+-    // Verify OTP
+-    const validOtp = await Otp.findOne({ email: cleanEmail, otp: cleanOtp });
+-    if (!validOtp) {
+-      return res.status(400).json({ success: false, message: 'Invalid or expired OTP' });
+-    }
++    await consumeChallenge({ email: cleanEmail, platform, purpose: 'REGISTER' }, cleanOtp);
+ 
+     // Check again if user exists
+     const existingUser = await Model.findOne({ email: cleanEmail });
+@@ -104,13 +80,12 @@
+ 
+     await newUser.save();
+ 
+-    // Delete used OTP
+-    await Otp.deleteOne({ email: cleanEmail });
++    // Challenge was atomically consumed before account creation.
+ 
+     // Generate JWT
+     const token = jwt.sign(
+       { id: newUser._id, platform }, 
+-      process.env.JWT_SECRET || 'secret', 
++      getSigningSecret(), 
+       { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
+     );
+ 
+@@ -127,8 +102,7 @@
+     });
+ 
+   } catch (error) {
+-    console.error('Registration error:', error);
+-    res.status(500).json({ success: false, message: 'Server error' });
++    res.status(error.status || 500).json({ success: false, message: error.status ? error.message : 'Server error' });
+   }
+ };
+ 
+@@ -139,6 +113,7 @@
+       return res.status(400).json({ success: false, message: 'Please enter a valid email address' });
+     }
+ 
++    if (!['website', 'mobile'].includes(platform)) return res.status(400).json({ success: false, message: 'Invalid platform' });
+     const cleanEmail = normalizeEmail(email);
+     const Model = getModel(platform);
+ 
+@@ -153,28 +128,10 @@
+       });
+     }
+ 
+-    const otpCode = generateOtp();
+-    
+-    await Otp.findOneAndUpdate(
+-      { email: cleanEmail },
+-      { otp: otpCode, createdAt: new Date() },
+-      { upsert: true, returnDocument: 'after' }
+-    );
+-
+-    if (process.env.NODE_ENV !== 'production') {
+-      console.log(`\n🔑 FORGOT PASSWORD OTP for [ ${cleanEmail} ]: >>> ${otpCode} <<<\n`);
+-    }
+-
+-    await sendEmail(cleanEmail, 'Password Reset Code', `Your password reset OTP is ${otpCode}. It is valid for 5 minutes.`);
+-
+-    res.json({
+-      success: true,
+-      message: 'OTP sent successfully to email',
+-      ...(process.env.NODE_ENV !== 'production' ? { devOtp: otpCode } : {})
+-    });
+-  } catch (error) {
+-    console.error('Forgot password OTP error:', error);
+-    res.status(500).json({ success: false, message: 'Server error' });
++    await issueChallenge({ email: cleanEmail, platform, purpose: 'PASSWORD_RESET', accountId: existingUser._id });
++    res.json({ success: true, message: 'Password reset code sent to email' });
++  } catch (error) {
++    res.status(error.status || 500).json({ success: false, message: error.status ? error.message : 'Server error' });
+   }
+ };
+ 
+@@ -190,15 +147,14 @@
+       return res.status(400).json({ success: false, message: 'New password must be at least 6 characters long' });
+     }
+ 
++    if (!['website', 'mobile'].includes(platform)) return res.status(400).json({ success: false, message: 'Invalid platform' });
+     const cleanEmail = normalizeEmail(email);
+     const cleanOtp = String(otp).trim();
+     const Model = getModel(platform);
+ 
+-    // Verify OTP
+-    const validOtp = await Otp.findOne({ email: cleanEmail, otp: cleanOtp });
+-    if (!validOtp) {
+-      return res.status(400).json({ success: false, message: 'Invalid or expired OTP' });
+-    }
++    const account = await Model.findOne({ email: cleanEmail });
++    if (!account || account.status === 'suspended') return res.status(400).json({ success: false, message: 'Invalid or expired verification code' });
++    await consumeChallenge({ email: cleanEmail, platform, purpose: 'PASSWORD_RESET', accountId: account._id }, cleanOtp);
+ 
+     // Hash new password
+     const salt = await bcrypt.genSalt(10);
+@@ -207,14 +163,12 @@
+     // Update password
+     await Model.findOneAndUpdate({ email: cleanEmail }, { password: hashedPassword });
+ 
+-    // Delete used OTP
+-    await Otp.deleteOne({ email: cleanEmail });
++    // Challenge was atomically consumed before account creation.
+ 
+     res.json({ success: true, message: 'Password reset successfully' });
+ 
+   } catch (error) {
+-    console.error('Reset password error:', error);
+-    res.status(500).json({ success: false, message: 'Server error' });
++    res.status(error.status || 500).json({ success: false, message: error.status ? error.message : 'Server error' });
+   }
+ };
+ 
+@@ -248,6 +202,7 @@
+       return res.status(400).json({ success: false, message: 'Valid email and password are required' });
+     }
+ 
++    if (!['website', 'mobile'].includes(platform)) return res.status(400).json({ success: false, message: 'Invalid platform' });
+     const cleanEmail = normalizeEmail(email);
+     const Model = getModel(platform);
+     const user = await Model.findOne({ email: cleanEmail });
+@@ -268,7 +223,7 @@
+         success: true,
+         token: jwt.sign(
+           { id: user._id, platform }, 
+-          process.env.JWT_SECRET || 'secret', 
++          getSigningSecret(), 
+           { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
+         ),
+         user: { id: user._id, name: user.name, email: user.email, phone: user.phone, status: user.status }
+@@ -321,6 +276,7 @@
+ const googleLogin = async (req, res) => {
+   try {
+     const { idToken, platform = 'website' } = req.body;
++    if (!['website', 'mobile'].includes(platform)) return res.status(400).json({ success: false, message: 'Invalid platform' });
+     if (!idToken) {
+       return res.status(400).json({ success: false, message: 'Google ID token is required' });
+     }
+@@ -332,29 +288,19 @@
+ 
+     let payload;
+     try {
+-      const ticket = await googleClient.verifyIdToken({
+-        idToken,
+-        audience: envClientId,
+-        maxAllowedSkewInSeconds: 86400,
+-      });
++      const ticket = await googleClient.verifyIdToken({ idToken, audience: envClientId });
+       payload = ticket.getPayload();
+-    } catch (verifyError) {
+-      console.error('Google ID token verification warning:', verifyError.message || verifyError);
+-      
+-      // Fallback: decode JWT and verify audience against envClientId if clock skew occurred
+-      const decoded = jwt.decode(idToken);
+-      if (decoded && (decoded.aud === envClientId || decoded.azp === envClientId)) {
+-        console.log('Google token audience verified with clock skew fallback for:', decoded.aud);
+-        payload = decoded;
+-      } else {
+-        return res.status(401).json({ success: false, message: `Invalid Google Token: ${verifyError.message || 'Verification failed'}` });
+-      }
+-    }
+-
+-    const { sub: googleId, email, name, picture } = payload;
+-    const cleanEmail = email ? email.trim().toLowerCase() : '';
+-    if (!cleanEmail) {
+-      return res.status(400).json({ success: false, message: 'Email missing from Google account' });
++    } catch {
++      return res.status(401).json({ success: false, message: 'Google identity verification failed' });
++    }
++    const { sub: googleId, email, name, picture } = payload || {};
++    const cleanEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
++    const audiences = Array.isArray(payload?.aud) ? payload.aud : [payload?.aud];
++    if (!googleId || !isValidEmail(cleanEmail) || payload.email_verified !== true ||
++        !['accounts.google.com', 'https://accounts.google.com'].includes(payload.iss) ||
++        !audiences.includes(envClientId) || !Number.isFinite(payload.exp) || payload.exp <= Date.now() / 1000 ||
++        !Number.isFinite(payload.iat) || payload.iat > Date.now() / 1000 + 300) {
++      return res.status(401).json({ success: false, message: 'Google identity verification failed' });
+     }
+ 
+     const Model = getModel(platform);
+@@ -383,7 +329,7 @@
+ 
+     const token = jwt.sign(
+       { id: user._id, platform },
+-      process.env.JWT_SECRET || 'secret',
++      getSigningSecret(),
+       { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
+     );
+ 
+@@ -424,6 +370,7 @@
+     if (!isValidEmail(email)) {
+       return res.status(400).json({ success: false, message: 'Please enter a valid email address' });
+     }
++    if (!['website', 'mobile'].includes(platform)) return res.status(400).json({ success: false, message: 'Invalid platform' });
+     const cleanEmail = normalizeEmail(email);
+ 
+     const cleanPhone = typeof phone === 'string' || typeof phone === 'number'
+--- before/backend/controllers/contactController.js
++++ after/backend/controllers/contactController.js
+@@ -1,3 +1,4 @@
++const { getSigningSecret } = require('../config/security');
+ const jwt = require('jsonwebtoken');
+ const ContactMessage = require('../models/ContactMessage');
+ const { isValidEmail, normalizeEmail } = require('../utils/sanitize');
+@@ -26,7 +27,7 @@
+     if (req.headers.authorization && req.headers.authorization.startsWith('Bearer ')) {
+       try {
+         const token = req.headers.authorization.split(' ')[1];
+-        const decoded = jwt.verify(token, process.env.JWT_SECRET || 'secret');
++        const decoded = jwt.verify(token, getSigningSecret(), { algorithms: ['HS256'] });
+         if (decoded?.id) userId = decoded.id;
+       } catch {
+         // Guest or expired token still allowed to submit contact inquiry
+--- before/backend/controllers/privateDocumentController.js
++++ after/backend/controllers/privateDocumentController.js
+@@ -0,0 +1,23 @@
++const https = require('https');
++const cloudinary = require('cloudinary').v2;
++const Vendor = require('../models/Vendor');
++const { authenticateSession } = require('../services/sessionIdentity');
++exports.getPrivateDocument = async (req,res) => {
++  let identity;
++  try { identity = await authenticateSession(req.headers.authorization?.startsWith('Bearer ') ? req.headers.authorization.slice(7) : ''); }
++  catch { return res.status(401).json({success:false,message:'Authentication required'}); }
++  if(identity.role!=='ADMIN' && !(identity.role==='VENDOR' && identity.id===req.params.vendorId))return res.status(403).json({success:false,message:'Document access denied'});
++  try {
++    const vendor=await Vendor.findById(req.params.vendorId);
++    const document=vendor?.documents.id(req.params.documentId);
++    if(!document)return res.status(404).json({success:false,message:'Document not found'});
++    if(document.deliveryType!=='authenticated' || !document.cloudinaryPublicId)return res.status(409).json({success:false,message:'Legacy document requires private-storage migration'});
++    const url=cloudinary.utils.private_download_url(document.cloudinaryPublicId,document.cloudinaryFormat,{resource_type:document.cloudinaryResourceType,type:'authenticated',expires_at:Math.floor(Date.now()/1000)+60,attachment:true});
++    const upstream=https.get(url,response=>{
++      if(response.statusCode!==200){response.resume();return res.status(502).json({success:false,message:'Document delivery failed'});}
++      res.set({'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Disposition':'attachment; filename="kyc-document"','Content-Type':response.headers['content-type']||'application/octet-stream'});
++      response.on('error',()=>res.destroy());response.pipe(res);
++    });
++    upstream.setTimeout(15000,()=>upstream.destroy());upstream.on('error',()=>{if(!res.headersSent)res.status(502).json({success:false,message:'Document delivery failed'});else res.destroy();});
++  } catch {if(!res.headersSent)res.status(400).json({success:false,message:'Document unavailable'});}
++};
+--- before/backend/controllers/publicShopController.js
++++ after/backend/controllers/publicShopController.js
+@@ -21,6 +21,7 @@
+       : (parseInt(req.query.limit) || 15);
+ 
+     const filterQuery = {
++      vendorStatus: { $ne: 'SUSPENDED' },
+       $or: [
+         { onboardingStatus: 'APPROVED' },
+         { vendorStatus: 'ACTIVE' }
+@@ -128,7 +129,7 @@
+       return res.status(404).json({ success: false, message: 'Shop not found' });
+     }
+ 
+-    const vendor = await Vendor.findById(id);
++    const vendor = await Vendor.findOne({ _id: id, vendorStatus: { $ne: 'SUSPENDED' } });
+     if (!vendor) {
+       return res.status(404).json({ success: false, message: 'Shop not found' });
+     }
+@@ -219,7 +220,8 @@
+ 
+     // Fetch reviews
+     const reviews = await Review.find({ vendor: id, isFeatured: true })
+-      .populate('user', 'name')
++      .select('_id user productName rating comment isFeatured vendorReply createdAt')
++      .populate('user', 'name -_id')
+       .sort({ createdAt: -1 });
+ 
+     res.json({ success: true, shop, products, reviews });
+@@ -238,7 +240,9 @@
+       : (parseInt(req.query.limit) || 40);
+ 
+     // Fetch all APPROVED / ACTIVE products
++    const visibleVendors = await Vendor.find({ vendorStatus: { $ne: 'SUSPENDED' } }).distinct('_id');
+     const filterQuery = {
++      vendor: { $in: visibleVendors },
+       status: { $in: ['ACTIVE', 'APPROVED'] }
+     };
+ 
+@@ -333,10 +337,12 @@
+ 
+     let vendor = null;
+     if (vendorId && mongoose.Types.ObjectId.isValid(vendorId)) {
+-      vendor = await Vendor.findById(vendorId)
++      vendor = await Vendor.findOne({ _id: vendorId, vendorStatus: { $ne: 'SUSPENDED' } })
+         .select('business.storeName business.address pickupAddress vendorStatus onboardingStatus')
+         .lean();
+     }
++
++    if (vendorId && !vendor) return res.status(404).json({ success: false, serviceable: false, message: 'Shop not found' });
+ 
+     const vendorPin = String(
+       vendor?.business?.address?.pincode || vendor?.pickupAddress?.pincode || ''
+--- before/backend/controllers/rightSidebarNewsController.js
++++ after/backend/controllers/rightSidebarNewsController.js
+@@ -2,6 +2,7 @@
+ const SiteSetting = require('../models/SiteSetting');
+ const { escapeRegex } = require('../utils/sanitize');
+ const VendorProduct = require('../models/VendorProduct');
++const Vendor = require('../models/Vendor');
+ const { cloudinary } = require('../middleware/newsUpload');
+ 
+ // Seed default news if empty (ensures mockup visuals match immediately out-of-the-box)
+@@ -529,19 +530,22 @@
+       ]
+     };
+ 
++    const visibleVendorIds = await Vendor.find({ vendorStatus: { $ne: 'SUSPENDED' } }).distinct('_id');
+     const newsList = await RightSidebarNews.find(query)
+       .populate({
+         path: 'productId',
+-        select: 'basicDetails compliance nutrition variants images'
++        select: 'basicDetails compliance nutrition variants images',
++        match: { vendor: { $in: visibleVendorIds }, status: { $in: ['ACTIVE', 'APPROVED'] } }
+       })
+       .sort({ order: 1, createdAt: -1 })
+       .limit(10);
+ 
++    const visibleNews = newsList.filter(item => !item.populated('productId') || item.productId);
+     res.json({
+       success: true,
+       enabled: true,
+-      count: newsList.length,
+-      data: newsList
++      count: visibleNews.length,
++      data: visibleNews
+     });
+   } catch (error) {
+     console.error('Error in getPublicActiveNews:', error);
+--- before/backend/controllers/vendorAuthController.js
++++ after/backend/controllers/vendorAuthController.js
+@@ -1,3 +1,5 @@
++const { issueChallenge, consumeChallenge } = require('../services/otpService');
++const { getSigningSecret } = require('../config/security');
+ const Vendor = require('../models/Vendor');
+ const bcrypt = require('bcryptjs');
+ const jwt = require('jsonwebtoken');
+@@ -49,37 +51,26 @@
+ };
+ 
+ const sendOtp = async (req, res) => {
+-  // Mock sending OTP
+-  res.json({ success: true, message: 'OTP sent to mobile and email' });
+-};
+-
++  try {
++    const { vendorId, email } = req.body;
++    const vendor = vendorId ? await Vendor.findById(vendorId) : await Vendor.findOne({ email: normalizeEmail(email) });
++    if (!vendor || vendor.vendorStatus === 'SUSPENDED') return res.status(400).json({ success: false, message: 'Vendor is not eligible for verification' });
++    await issueChallenge({ email: normalizeEmail(vendor.email), platform: 'vendor', purpose: 'VENDOR_CONTACT', accountId: vendor._id });
++    res.json({ success: true, message: 'Verification code sent to the registered email' });
++  } catch (error) { res.status(error.status || 400).json({ success: false, message: error.status ? error.message : 'Unable to send verification code' }); }
++};
+ const verifyOtp = async (req, res) => {
+   try {
+-    const { vendorId, otp } = req.body;
+-    
+-    if (otp !== '123456') {
+-      return res.status(400).json({ success: false, message: 'Invalid OTP' });
+-    }
+-    
+-    const vendor = await Vendor.findById(vendorId);
+-    if (!vendor) return res.status(404).json({ success: false, message: 'Vendor not found' });
+-    
++    const vendor = await Vendor.findById(req.body.vendorId);
++    if (!vendor || vendor.vendorStatus === 'SUSPENDED') return res.status(400).json({ success: false, message: 'Vendor is not eligible for verification' });
++    await consumeChallenge({ email: normalizeEmail(vendor.email), platform: 'vendor', purpose: 'VENDOR_CONTACT', accountId: vendor._id }, req.body.otp);
+     if (vendor.onboardingStatus === 'CONTACT_VERIFICATION_PENDING') {
+       vendor.onboardingStatus = 'OTP_VERIFIED';
+       await vendor.save();
+     }
+-    
+-    const token = jwt.sign(
+-      { id: vendor._id, role: 'VENDOR' },
+-      process.env.JWT_SECRET || 'secret',
+-      { expiresIn: '30d' }
+-    );
+-    
++    const token = jwt.sign({ id: vendor._id, role: 'VENDOR' }, getSigningSecret(), { expiresIn: '30d' });
+     res.json({ success: true, message: 'OTP verified', token });
+-  } catch (error) {
+-    console.error('Vendor OTP verify error:', error);
+-    res.status(500).json({ success: false, message: 'Server error' });
+-  }
++  } catch (error) { res.status(error.status || 400).json({ success: false, message: error.status ? error.message : 'Unable to verify code' }); }
+ };
+ 
+ const loginVendor = async (req, res) => {
+@@ -91,9 +82,10 @@
+     const vendor = await Vendor.findOne({ email: normalizeEmail(email) });
+     
+     if (vendor && (await bcrypt.compare(password, vendor.password))) {
++      if (vendor.vendorStatus === 'SUSPENDED') return res.status(403).json({ success: false, message: 'Vendor account is suspended' });
+       const token = jwt.sign(
+         { id: vendor._id, role: 'VENDOR' },
+-        process.env.JWT_SECRET || 'secret',
++        getSigningSecret(),
+         { expiresIn: '30d' }
+       );
+       
+@@ -132,7 +124,7 @@
+     
+     const resetToken = jwt.sign(
+       { id: vendor._id, type: 'reset' },
+-      process.env.JWT_SECRET || 'secret',
++      getSigningSecret(),
+       { expiresIn: '1h' }
+     );
+     
+@@ -140,12 +132,11 @@
+     const resetLink = `${vendorBaseUrl}/vendor/reset-password?token=${resetToken}`;
+     const emailText = `Hello ${vendor.fullName},\n\nYou requested a password reset for your HealthOil Vendor account.\nClick the link below to reset your password:\n\n${resetLink}\n\nIf you did not request this, please ignore this email.`;
+     
+-    await sendEmail(cleanEmail, 'HealthOil Vendor - Password Reset', emailText);
++    await sendEmail(cleanEmail, 'HealthOil Vendor - Password Reset', emailText, { requireDelivery: true });
+     
+     res.json({ success: true, message: 'Password reset link sent to your email' });
+   } catch (error) {
+-    console.error('Vendor forgot password error:', error);
+-    res.status(500).json({ success: false, message: 'Server error' });
++    res.status(error.status || 500).json({ success: false, message: error.status ? error.message : 'Server error' });
+   }
+ };
+ 
+@@ -317,7 +308,7 @@
+ 
+     let decoded;
+     try {
+-      decoded = jwt.verify(token, process.env.JWT_SECRET || 'secret');
++      decoded = jwt.verify(token, getSigningSecret(), { algorithms: ['HS256'] });
+     } catch {
+       return res.status(400).json({ success: false, message: 'Reset link is invalid or has expired' });
+     }
+--- before/backend/controllers/vendorOnboardingController.js
++++ after/backend/controllers/vendorOnboardingController.js
+@@ -28,8 +28,14 @@
+     const { documentType } = req.body;
+     vendor.documents.push({
+       documentType,
+-      fileLocation: req.file.path
++      fileLocation: '',
++      cloudinaryPublicId: req.file.filename,
++      cloudinaryResourceType: req.file.cloudinaryResourceType,
++      cloudinaryFormat: req.file.cloudinaryFormat,
++      deliveryType: req.file.deliveryType
+     });
++    const savedDocument = vendor.documents[vendor.documents.length - 1];
++    savedDocument.fileLocation = `/api/vendors/documents/${vendor._id}/${savedDocument._id}`;
+     
+     vendor.onboardingStatus = 'DOCUMENTS_PENDING';
+     await vendor.save();
+--- before/backend/middleware/adminAuth.js
++++ after/backend/middleware/adminAuth.js
+@@ -1,3 +1,4 @@
++const { getSigningSecret } = require('../config/security');
+ const jwt = require('jsonwebtoken');
+ const Admin = require('../models/Admin');
+ 
+@@ -15,7 +16,7 @@
+   }
+ 
+   try {
+-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'secret');
++    const decoded = jwt.verify(token, getSigningSecret(), { algorithms: ['HS256'] });
+     const admin = await Admin.findById(decoded.id).select('-password');
+ 
+     if (!admin) {
+--- before/backend/middleware/authMiddleware.js
++++ after/backend/middleware/authMiddleware.js
+@@ -1,3 +1,4 @@
++const { getSigningSecret } = require('../config/security');
+ const jwt = require('jsonwebtoken');
+ const WebsiteUser = require('../models/WebsiteUser');
+ const MobileUser = require('../models/MobileUser');
+@@ -7,7 +8,7 @@
+   if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
+     try {
+       token = req.headers.authorization.split(' ')[1];
+-      const decoded = jwt.verify(token, process.env.JWT_SECRET || 'secret');
++      const decoded = jwt.verify(token, getSigningSecret(), { algorithms: ['HS256'] });
+       const Model = decoded.platform === 'mobile' ? MobileUser : WebsiteUser;
+       const user = await Model.findById(decoded.id).select('-password');
+       
+--- before/backend/middleware/authRateLimit.js
++++ after/backend/middleware/authRateLimit.js
+@@ -0,0 +1,34 @@
++const crypto = require('crypto');
++const net = require('net');
++const AuthRateLimit = require('../models/AuthRateLimit');
++const { getSigningSecret, positiveInteger } = require('../config/security');
++function networkKey(ip) { return net.isIP(ip) === 6 ? ip.split(':').slice(0, 4).join(':') : ip || 'unknown'; }
++function limitAuth(action) {
++  return async (req, res, next) => {
++    const seconds = positiveInteger('AUTH_RATE_WINDOW_SECONDS', 900, 86400);
++    const limit = positiveInteger(action === 'login' ? 'AUTH_LOGIN_LIMIT' : action === 'send' ? 'AUTH_SEND_LIMIT' : 'AUTH_VERIFY_LIMIT', action === 'login' ? 20 : action === 'send' ? 5 : 20, 1000);
++    const bucket = Math.floor(Date.now() / (seconds * 1000)), scope = `${req.baseUrl}${req.path}:${action}`;
++    const identity = String(req.body?.email || req.body?.vendorId || req.body?.token || '').trim().toLowerCase().slice(0, 512);
++    // Bound each network and network/account pair without a global account lockout.
++    const keys = [[networkKey(req.ip), limit * 5], [networkKey(req.ip) + ':' + identity, limit]];
++    try {
++      for (const [key, maximum] of keys) {
++        const hash = crypto.createHmac('sha256', getSigningSecret()).update(scope + ':' + key + ':' + bucket).digest('hex');
++        let counter;
++        try {
++          counter = await AuthRateLimit.findOneAndUpdate({ _id: hash }, { $inc: { count: 1 }, $setOnInsert: { expiresAt: new Date((bucket + 1) * seconds * 1000) } }, { upsert: true, returnDocument: 'after' });
++        } catch(error) {
++          if(error.code!==11000)throw error;
++          counter = await AuthRateLimit.findOneAndUpdate({ _id: hash }, { $inc: { count: 1 } }, { returnDocument: 'after' });
++          if(!counter)throw new Error('Rate limit persistence unavailable');
++        }
++        if (counter.count > maximum) {
++          res.set('Retry-After', String(Math.max(1, Math.ceil(((bucket + 1) * seconds * 1000 - Date.now()) / 1000))));
++          return res.status(429).json({ success: false, message: 'Too many authentication attempts. Please try again later.' });
++        }
++      }
++      next();
++    } catch { res.status(503).json({ success: false, message: 'Authentication temporarily unavailable' }); }
++  };
++}
++module.exports = { limitAuth };
+--- before/backend/middleware/secureUpload.js
++++ after/backend/middleware/secureUpload.js
+@@ -0,0 +1,67 @@
++const multer = require('multer');
++const path = require('path');
++const cloudinary = require('cloudinary').v2;
++const VendorProduct = require('../models/VendorProduct');
++const { positiveInteger } = require('../config/security');
++const fail = message => Object.assign(new Error(message), { status: 415 });
++function contentType(buffer) {
++  if (buffer.length >= 45 && buffer.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10]))) {
++    let offset=8, hasHeader=false, hasData=false;
++    while(offset+12<=buffer.length) {
++      const length=buffer.readUInt32BE(offset),type=buffer.toString('ascii',offset+4,offset+8);
++      if(length>buffer.length-offset-12)return null;
++      if(offset===8) {
++        if(type!=='IHDR'||length!==13)return null;
++        const width=buffer.readUInt32BE(offset+8),height=buffer.readUInt32BE(offset+12);
++        if(!width||!height||width*height>25000000)return null;
++        hasHeader=true;
++      }
++      if(type==='IDAT'&&length>0)hasData=true;
++      if(type==='IEND')return length===0&&offset+12===buffer.length&&hasHeader&&hasData?'image/png':null;
++      offset+=length+12;
++    }
++    return null;
++  }
++  if (buffer.length >= 16 && buffer[0]===255 && buffer[1]===216 && buffer[2]===255 && buffer[buffer.length-2]===255 && buffer[buffer.length-1]===217) return 'image/jpeg';
++  if (buffer.length >= 20 && buffer.toString('ascii',0,4)==='RIFF' && buffer.toString('ascii',8,12)==='WEBP' && buffer.readUInt32LE(4)+8===buffer.length) return 'image/webp';
++  if (buffer.length >= 16 && buffer.toString('ascii',0,5)==='%PDF-' && buffer.subarray(-1024).toString('latin1').includes('%%EOF')) return 'application/pdf';
++  return null;
++}
++const extensions = { 'image/png': ['.png'], 'image/jpeg': ['.jpg','.jpeg'], 'image/webp': ['.webp'], 'application/pdf': ['.pdf'] };
++function secureUpload(kind) {
++  const kyc = kind === 'kyc';
++  const allowed = kyc ? ['image/png','image/jpeg','application/pdf'] : ['image/png','image/jpeg','image/webp'];
++  const fields = kyc ? [{name:'document',maxCount:1}] : kind==='product' ? [{name:'mainImage',maxCount:1},{name:'gallery',maxCount:5}] : ['logo','image','banner','cover'].map(name=>({name,maxCount:1}));
++  const maxFiles = kyc ? 1 : kind==='product' ? 6 : 4;
++  const parser = multer({ storage: multer.memoryStorage(), limits: { fileSize: positiveInteger(kyc?'KYC_UPLOAD_MAX_BYTES':'IMAGE_UPLOAD_MAX_BYTES',5*1024*1024,10*1024*1024), files:maxFiles, fields:20, parts:maxFiles+20, fieldSize:64*1024 }, fileFilter(req,file,done) {
++    done(allowed.includes(file.mimetype) && extensions[file.mimetype].includes(path.extname(file.originalname).toLowerCase()) ? null : fail('Unsupported upload format'), allowed.includes(file.mimetype));
++  }}).fields(fields);
++  return (req,res,next) => parser(req,res,async err => {
++    if(err)return next(err.code || err.status ? err : Object.assign(new Error('Malformed multipart upload'), { status: 400 }));
++    const files=Object.values(req.files || {}).flat();
++    try {
++      if(!files.length)throw Object.assign(new Error('At least one file is required'),{status:400});
++      if(kyc && !['PAN_CARD','GST_CERTIFICATE','BUSINESS_PROOF','OWNER_ID'].includes(req.body.documentType)) throw Object.assign(new Error('Invalid document type'),{status:400});
++      // Validate every file before any network/storage call.
++      for(const file of files)if(contentType(file.buffer)!==file.mimetype)throw fail('Upload content does not match the declared file type');
++      if(files.length && !['CLOUDINARY_CLOUD_NAME','CLOUDINARY_API_KEY','CLOUDINARY_API_SECRET'].every(k=>process.env[k]))throw Object.assign(new Error('Upload service is not configured'),{status:503});
++      for(const file of files) {
++        const result=await new Promise((resolve,reject)=>{
++          const stream=cloudinary.uploader.upload_stream({folder:kyc?'HealthOil_KYC':kind==='product'?'HelthOil_Products':'HelthOil',resource_type:'auto',type:kyc?'authenticated':'upload'},(error,result)=>error?reject(error):resolve(result));
++          stream.end(file.buffer);
++        });
++        if(kyc && result.type!=='authenticated')throw new Error('Private upload policy was not applied');
++        Object.assign(file,{path:result.secure_url,filename:result.public_id,cloudinaryResourceType:result.resource_type,cloudinaryFormat:result.format,deliveryType:result.type});
++        delete file.buffer;
++      }
++      if(kyc)req.file=files[0];
++      if(kind==='profile')req.files=files;
++      next();
++    } catch(error){next(error.status?error:Object.assign(new Error('Upload service failed'),{status:502}));}
++  });
++}
++async function ownProductUpload(req,res,next) {
++  try { if(!await VendorProduct.exists({_id:req.params.id,vendor:req.user.id}))return res.status(404).json({success:false,message:'Product not found'});next(); }
++  catch {res.status(400).json({success:false,message:'Invalid product ID'});}
++}
++module.exports={secureUpload,contentType,ownProductUpload};
+--- before/backend/middleware/vendorAuth.js
++++ after/backend/middleware/vendorAuth.js
+@@ -1,6 +1,8 @@
++const { getSigningSecret } = require('../config/security');
+ const jwt = require('jsonwebtoken');
++const Vendor = require('../models/Vendor');
+ 
+-const protectVendor = (req, res, next) => {
++const protectVendor = async (req, res, next) => {
+   try {
+     let token;
+     if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
+@@ -11,12 +13,16 @@
+       return res.status(401).json({ success: false, message: 'Not authorized, no token' });
+     }
+     
+-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'secret');
++    const decoded = jwt.verify(token, getSigningSecret(), { algorithms: ['HS256'] });
+     if (decoded.role !== 'VENDOR') {
+       return res.status(403).json({ success: false, message: 'Not authorized as Vendor' });
+     }
++    const vendor = await Vendor.findById(decoded.id).select('-password');
++    if (!vendor) return res.status(401).json({ success: false, message: 'Vendor account not found' });
++    if (vendor.vendorStatus === 'SUSPENDED') return res.status(403).json({ success: false, message: 'Vendor account is suspended' });
+     
+     req.user = decoded;
++    req.vendor = vendor;
+     next();
+   } catch (error) {
+     console.error('Vendor auth middleware error:', error);
+--- before/backend/models/AuthRateLimit.js
++++ after/backend/models/AuthRateLimit.js
+@@ -0,0 +1,4 @@
++const mongoose = require('mongoose');
++const schema = new mongoose.Schema({ _id: String, count: { type: Number, default: 0 }, expiresAt: { type: Date, required: true } });
++schema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
++module.exports = mongoose.model('AuthRateLimit', schema);
+--- before/backend/models/Otp.js
++++ after/backend/models/Otp.js
+@@ -2,8 +2,20 @@
+ 
+ const otpSchema = new mongoose.Schema({
+   email: { type: String, required: true },
+-  otp: { type: String, required: true },
+-  createdAt: { type: Date, default: Date.now, expires: 300 } // Expires in 5 minutes
++  key: String,
++  platform: { type: String, enum: ['website', 'mobile', 'vendor'] },
++  purpose: { type: String, enum: ['REGISTER', 'PASSWORD_RESET', 'VENDOR_CONTACT'] },
++  accountId: mongoose.Schema.Types.ObjectId,
++  digest: { type: String, select: false },
++  nonce: String,
++  expiresAt: Date,
++  resendAfter: Date,
++  attemptsRemaining: { type: Number, default: 5 },
++  deliveryState: { type: String, enum: ['PENDING', 'SENT', 'FAILED'] },
++  consumedAt: { type: Date, default: null },
++  createdAt: { type: Date, default: Date.now }
+ });
+ 
++otpSchema.index({ key: 1 }, { unique: true, partialFilterExpression: { key: { $type: 'string' } } });
++otpSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
+ module.exports = mongoose.model('Otp', otpSchema);
+--- before/backend/models/Vendor.js
++++ after/backend/models/Vendor.js
+@@ -53,6 +53,10 @@
+       enum: ['PAN_CARD', 'GST_CERTIFICATE', 'BUSINESS_PROOF', 'OWNER_ID']
+     },
+     fileLocation: String,
++    cloudinaryPublicId: String,
++    cloudinaryResourceType: String,
++    cloudinaryFormat: String,
++    deliveryType: String,
+     verificationStatus: {
+       type: String,
+       enum: ['PENDING', 'VERIFIED', 'REJECTED'],
+--- before/backend/package.json
++++ after/backend/package.json
+@@ -6,7 +6,8 @@
+   "scripts": {
+     "start": "node server.js",
+     "test": "echo \"Error: no test specified\" && exit 1",
+-    "dev": "nodemon server.js"
++    "dev": "nodemon server.js",
++    "test:security": "node tests/security-phase15a.cjs"
+   },
+   "keywords": [],
+   "author": "",
+--- before/backend/routes/adminRoutes.js
++++ after/backend/routes/adminRoutes.js
+@@ -1,3 +1,4 @@
++const { limitAuth } = require('../middleware/authRateLimit');
+ const express = require('express');
+ const router = express.Router();
+ const { protectAdmin } = require('../middleware/adminAuth');
+@@ -45,7 +46,7 @@
+   deleteContactMessageAdmin
+ } = require('../controllers/contactController');
+ 
+-router.post('/login', loginAdmin);
++router.post('/login', limitAuth('login'), loginAdmin);
+ 
+ // All routes below require Super Admin authentication
+ router.use(protectAdmin);
+--- before/backend/routes/authRoutes.js
++++ after/backend/routes/authRoutes.js
+@@ -1,3 +1,4 @@
++const { limitAuth } = require('../middleware/authRateLimit');
+ const express = require('express');
+ const router = express.Router();
+ const { 
+@@ -15,12 +16,12 @@
+ } = require('../controllers/authController');
+ const { protect } = require('../middleware/authMiddleware');
+ 
+-router.post('/send-otp', sendOtp);
+-router.post('/register', registerUser);
+-router.post('/login', loginUser);
+-router.post('/google-login', googleLogin);
+-router.post('/forgot-password-otp', sendForgotPasswordOtp);
+-router.post('/reset-password', resetPassword);
++router.post('/send-otp', limitAuth('send'), sendOtp);
++router.post('/register', limitAuth('verify'), registerUser);
++router.post('/login', limitAuth('login'), loginUser);
++router.post('/google-login', limitAuth('login'), googleLogin);
++router.post('/forgot-password-otp', limitAuth('send'), sendForgotPasswordOtp);
++router.post('/reset-password', limitAuth('verify'), resetPassword);
+ router.get('/me', protect, getUserProfile);
+ router.put('/me', protect, updateUserProfile);
+ router.post('/addresses', protect, saveUserAddress);
+--- before/backend/routes/reviewRoutes.js
++++ after/backend/routes/reviewRoutes.js
+@@ -4,6 +4,7 @@
+ const Review = require('../models/Review');
+ const Order = require('../models/Order');
+ const VendorProduct = require('../models/VendorProduct');
++const Vendor = require('../models/Vendor');
+ const { protect } = require('../middleware/authMiddleware');
+ const { protectVendor } = require('../middleware/vendorAuth');
+ 
+@@ -60,9 +61,11 @@
+ // @desc    Get all reviews for a vendor (Vendor side)
+ router.get('/vendor/:vendorId', async (req, res) => {
+   try {
++    if (!await Vendor.exists({ _id: req.params.vendorId, vendorStatus: { $ne: 'SUSPENDED' } })) return res.status(404).json({ success: false, message: 'Shop not found' });
+     const [reviews, products] = await Promise.all([
+       Review.find({ vendor: req.params.vendorId })
+-        .populate('user', 'name email phone')
++        .select('_id user productName rating comment isFeatured vendorReply createdAt')
++        .populate('user', 'name -_id')
+         .sort({ createdAt: -1 }),
+       VendorProduct.find({ vendor: req.params.vendorId })
+     ]);
+@@ -103,7 +106,7 @@
+       { _id: req.params.id, vendor: req.user.id },
+       { isFeatured },
+       { new: true }
+-    ).populate('user', 'name email phone');
++    ).populate('user', 'name');
+     if (!review) {
+       return res.status(404).json({ success: false, message: 'Review not found' });
+     }
+@@ -131,7 +134,7 @@
+         }
+       },
+       { new: true }
+-    ).populate('user', 'name email phone');
++    ).populate('user', 'name');
+     if (!review) {
+       return res.status(404).json({ success: false, message: 'Review not found' });
+     }
+@@ -146,8 +149,10 @@
+ // @desc    Get reviews for shop / product details page (Public)
+ router.get('/shop/:vendorId', async (req, res) => {
+   try {
++    if (!await Vendor.exists({ _id: req.params.vendorId, vendorStatus: { $ne: 'SUSPENDED' } })) return res.status(404).json({ success: false, message: 'Shop not found' });
+     const reviews = await Review.find({ vendor: req.params.vendorId })
+-      .populate('user', 'name')
++      .select('_id user productName rating comment isFeatured vendorReply createdAt')
++      .populate('user', 'name -_id')
+       .sort({ isFeatured: -1, createdAt: -1 });
+     res.json({ success: true, reviews });
+   } catch (error) {
+--- before/backend/routes/vendorProductRoutes.js
++++ after/backend/routes/vendorProductRoutes.js
+@@ -21,7 +21,6 @@
+ } = require('../controllers/vendorProductController');
+ 
+ const multer = require('multer');
+-const { CloudinaryStorage } = require('multer-storage-cloudinary');
+ const cloudinary = require('cloudinary').v2;
+ 
+ cloudinary.config({
+@@ -30,16 +29,7 @@
+   api_secret: process.env.CLOUDINARY_API_SECRET
+ });
+ 
+-const storage = new CloudinaryStorage({
+-  cloudinary: cloudinary,
+-  params: {
+-    folder: 'HelthOil_Products',
+-    allowed_formats: ['jpg', 'png', 'jpeg', 'webp'],
+-    public_id: (req, file) => `product-${req.params.id}-${Date.now()}`
+-  }
+-});
+-
+-const upload = multer({ storage });
++const { secureUpload, ownProductUpload } = require('../middleware/secureUpload');
+ const memoryUpload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 * 1024 * 1024 } });
+ 
+ // Configuration Routes
+@@ -51,7 +41,7 @@
+ router.get('/products/:id', protectVendor, getProductById);
+ router.patch('/products/:id', protectVendor, updateProduct);
+ router.post('/products/:id/publish', protectVendor, publishProduct);
+-router.post('/products/:id/images', protectVendor, upload.fields([{ name: 'mainImage', maxCount: 1 }, { name: 'gallery', maxCount: 5 }]), uploadProductImages);
++router.post('/products/:id/images', protectVendor, ownProductUpload, secureUpload('product'), uploadProductImages);
+ router.get('/variants/check-sku', protectVendor, checkSku);
+ 
+ // Inventory Routes (Protected)
+--- before/backend/routes/vendorRoutes.js
++++ after/backend/routes/vendorRoutes.js
+@@ -1,7 +1,6 @@
++const { limitAuth } = require('../middleware/authRateLimit');
+ const express = require('express');
+ const router = express.Router();
+-const multer = require('multer');
+-const { CloudinaryStorage } = require('multer-storage-cloudinary');
+ const cloudinary = require('cloudinary').v2;
+ const { protectVendor } = require('../middleware/vendorAuth');
+ 
+@@ -23,28 +22,21 @@
+   api_secret: process.env.CLOUDINARY_API_SECRET
+ });
+ 
+-const storage = new CloudinaryStorage({
+-  cloudinary: cloudinary,
+-  params: {
+-    folder: 'HelthOil',
+-    allowed_formats: ['jpg', 'png', 'jpeg', 'pdf'],
+-    public_id: (req, file) => `vendor-${req.user.id}-${Date.now()}`
+-  }
+-});
+-
+-const upload = multer({ storage });
++const { secureUpload } = require('../middleware/secureUpload');
++const { getPrivateDocument } = require('../controllers/privateDocumentController');
++router.get('/documents/:vendorId/:documentId', getPrivateDocument);
+ 
+ // Auth Routes
+-router.post('/register', registerVendor);
+-router.post('/otp/send', sendOtp);
+-router.post('/otp/verify', verifyOtp);
+-router.post('/login', loginVendor);
+-router.post('/forgot-password', forgotPassword);
+-router.post('/reset-password', resetPassword);
++router.post('/register', limitAuth('login'), registerVendor);
++router.post('/otp/send', limitAuth('send'), sendOtp);
++router.post('/otp/verify', limitAuth('verify'), verifyOtp);
++router.post('/login', limitAuth('login'), loginVendor);
++router.post('/forgot-password', limitAuth('send'), forgotPassword);
++router.post('/reset-password', limitAuth('verify'), resetPassword);
+ 
+ // Onboarding Routes (Protected)
+ router.post('/onboarding/business', protectVendor, saveBusinessDetails);
+-router.post('/onboarding/documents', protectVendor, upload.single('document'), uploadDocument);
++router.post('/onboarding/documents', protectVendor, secureUpload('kyc'), uploadDocument);
+ router.post('/onboarding/pickup', protectVendor, savePickupAddress);
+ router.post('/onboarding/bank', protectVendor, saveBankDetails);
+ router.post('/onboarding/submit', protectVendor, submitApplication);
+@@ -58,7 +50,7 @@
+ // Shop Profile Routes
+ router.get('/shop/profile', protectVendor, getStoreProfile);
+ router.put('/shop/profile', protectVendor, updateStoreProfile);
+-router.post('/shop/profile/images', protectVendor, upload.any(), uploadStoreImages);
++router.post('/shop/profile/images', protectVendor, secureUpload('profile'), uploadStoreImages);
+ 
+ const { getVendorOrders, updateOrderStatus, getVendorDashboardStats } = require('../controllers/vendorOrderController');
+ const { getVendorAnalyticsReports } = require('../controllers/vendorAnalyticsController');
+--- before/backend/security.env.example
++++ after/backend/security.env.example
+@@ -0,0 +1,17 @@
++# Security settings only. Merge deliberately into existing deployment configuration.
++# Supply a securely generated secret (at least 32 bytes); no usable default is provided.
++JWT_SECRET=
++# Development examples only; production must list its actual authorized origins.
++CORS_ALLOWED_ORIGINS=http://localhost:5173,http://localhost:5174,http://localhost:5175
++# false for direct local access, or explicit trusted proxy IPs/CIDRs/named ranges.
++TRUST_PROXY=false
++OTP_TTL_SECONDS=300
++OTP_RESEND_SECONDS=60
++OTP_MAX_ATTEMPTS=5
++AUTH_RATE_WINDOW_SECONDS=900
++AUTH_LOGIN_LIMIT=20
++AUTH_SEND_LIMIT=5
++AUTH_VERIFY_LIMIT=20
++SOCKET_STATUS_INTERVAL_MS=15000
++KYC_UPLOAD_MAX_BYTES=5242880
++IMAGE_UPLOAD_MAX_BYTES=5242880
+--- before/backend/server.js
++++ after/backend/server.js
+@@ -1,7 +1,7 @@
+ require("dotenv").config();
+ 
+ const http = require('http');
+-const { Server } = require('socket.io');
++
+ 
+ const app = require("./app");
+ const connectDB = require("./config/db");
+@@ -12,37 +12,16 @@
+ // Create HTTP server
+ const server = http.createServer(app);
+ 
+-// Setup Socket.io
+-const io = new Server(server, {
+-  cors: {
+-    origin: "*", // allow frontend and vendor apps
+-    methods: ["GET", "POST"]
+-  }
+-});
+-
+-// Attach io to app so we can use it in routes
++// Shared authenticated Socket.io setup.
++const io = require('./services/socketServer').createSocketServer(server);
+ app.set('io', io);
+ 
+-io.on('connection', (socket) => {
+-  console.log(`Socket connected: ${socket.id}`);
+-  
+-  // Vendors can join a room identified by their vendorId
+-  socket.on('joinVendorRoom', (vendorId) => {
+-    socket.join(vendorId);
+-    console.log(`Vendor ${vendorId} joined room`);
+-  });
+-
+-  socket.on('disconnect', () => {
+-    console.log(`Socket disconnected: ${socket.id}`);
+-  });
++// Database Connection
++connectDB().then(async () => {
++  await Promise.all([require('./models/Otp').init(), require('./models/AuthRateLimit').init()]);
++  await seedAdmin();
++  server.listen(PORT, () => console.log(`Server running on port ${PORT}`));
++}).catch(() => {
++  console.error('Security persistence initialization failed');
++  process.exit(1);
+ });
+-
+-// Database Connection
+-connectDB().then(() => {
+-  seedAdmin();
+-});
+-
+-// Start Server
+-server.listen(PORT, () => {
+-  console.log(`🚀 Server running on http://localhost:${PORT}`);
+-});--- before/backend/services/otpService.js
++++ after/backend/services/otpService.js
+@@ -0,0 +1,42 @@
++const crypto = require('crypto');
++const Otp = require('../models/Otp');
++const { sendEmail } = require('../utils/email');
++const { getSigningSecret, positiveInteger } = require('../config/security');
++const error = (message, status) => Object.assign(new Error(message), { status });
++const keyFor = ({ email, platform, purpose, accountId }) => JSON.stringify([platform, purpose, email, String(accountId || '')]);
++const digestFor = (key, nonce, code) => crypto.createHmac('sha256', getSigningSecret()).update(JSON.stringify(['healthoil-otp-v1', key, nonce, String(code)])).digest('hex');
++async function issueChallenge(identity) {
++  const now = new Date(), key = keyFor(identity), nonce = crypto.randomUUID();
++  const code = String(crypto.randomInt(100000, 1000000)), digest = digestFor(key, nonce, code);
++  let challenge;
++  try {
++    challenge = await Otp.findOneAndUpdate({ key, $or: [{ resendAfter: { $lte: now } }, { resendAfter: { $exists: false } }] }, {
++      $set: { ...identity, key, nonce, digest, createdAt: now,
++        expiresAt: new Date(now.getTime() + positiveInteger('OTP_TTL_SECONDS', 300, 900) * 1000),
++        resendAfter: new Date(now.getTime() + positiveInteger('OTP_RESEND_SECONDS', 60, 3600) * 1000),
++        attemptsRemaining: positiveInteger('OTP_MAX_ATTEMPTS', 5, 10), consumedAt: null, deliveryState: 'PENDING' },
++      $unset: { otp: '' }
++    }, { upsert: true, returnDocument: 'after' });
++  } catch (e) { if (e.code === 11000) throw error('Please wait before requesting another code', 429); throw e; }
++  try {
++    await sendEmail(identity.email, 'HealthOil verification code', `Your verification code is ${code}. It expires in ${positiveInteger('OTP_TTL_SECONDS', 300, 900)} seconds.`, { requireDelivery: true });
++    await Otp.updateOne({ _id: challenge._id, nonce }, { $set: { deliveryState: 'SENT' } });
++  } catch {
++    await Otp.updateOne({ _id: challenge._id, nonce }, { $set: { deliveryState: 'FAILED', consumedAt: new Date() }, $unset: { digest: '' } });
++    throw error('Verification code could not be delivered. Please try again later.', 502);
++  }
++}
++async function consumeChallenge(identity, code) {
++  const key = keyFor(identity), now = new Date();
++  const eligible = { key, deliveryState: 'SENT', consumedAt: null, expiresAt: { $gt: now }, attemptsRemaining: { $gt: 0 } };
++  const current = await Otp.findOne(eligible).select('+digest');
++  if (!current) throw error('Invalid or expired verification code', 400);
++  const candidate = /^\d{6}$/.test(String(code)) ? digestFor(key, current.nonce, code) : 'invalid-format';
++  const used = await Otp.findOneAndUpdate({ ...eligible, nonce: current.nonce, digest: candidate }, { $set: { consumedAt: now }, $unset: { digest: '' } }, { returnDocument: 'after' });
++  if (!used) {
++    await Otp.updateOne({ ...eligible, nonce: current.nonce, digest: { $ne: candidate } }, { $inc: { attemptsRemaining: -1 } });
++    throw error('Invalid or expired verification code', 400);
++  }
++  return used;
++}
++module.exports = { issueChallenge, consumeChallenge };
+--- before/backend/services/sessionIdentity.js
++++ after/backend/services/sessionIdentity.js
+@@ -0,0 +1,19 @@
++const jwt = require('jsonwebtoken');
++const mongoose = require('mongoose');
++const Vendor = require('../models/Vendor');
++const Admin = require('../models/Admin');
++const WebsiteUser = require('../models/WebsiteUser');
++const MobileUser = require('../models/MobileUser');
++const { getSigningSecret } = require('../config/security');
++async function authenticateSession(token) {
++  if (typeof token !== 'string' || !token) throw new Error('Authentication required');
++  const claims = jwt.verify(token, getSigningSecret(), { algorithms: ['HS256'] });
++  if (!mongoose.Types.ObjectId.isValid(claims.id) || claims.type) throw new Error('Invalid session');
++  let account, role;
++  if (claims.role === 'VENDOR') { account = await Vendor.findById(claims.id).select('_id vendorStatus'); role = 'VENDOR'; }
++  else if (['website', 'mobile'].includes(claims.platform)) { account = await (claims.platform === 'mobile' ? MobileUser : WebsiteUser).findById(claims.id).select('_id status'); role = 'CUSTOMER'; }
++  else if (claims.role) { account = await Admin.findById(claims.id).select('_id role'); if (account && account.role !== claims.role) throw new Error('Invalid role'); role = 'ADMIN'; }
++  if (!account || account.vendorStatus === 'SUSPENDED' || account.status === 'suspended' || !Number.isFinite(claims.exp)) throw new Error('Account is unavailable');
++  return { id: String(account._id), role, expiresAt: claims.exp * 1000 };
++}
++module.exports = { authenticateSession };
+--- before/backend/services/socketServer.js
++++ after/backend/services/socketServer.js
+@@ -0,0 +1,37 @@
++const { Server } = require('socket.io');
++const { corsOptions, originAllowed, positiveInteger } = require('../config/security');
++const { authenticateSession } = require('./sessionIdentity');
++function createSocketServer(server) {
++  const io = new Server(server, { cors: corsOptions(), allowRequest: (req, done) => done(null, originAllowed(req.headers.origin)) });
++  io.use(async (socket, next) => {
++    try {
++      const header = socket.handshake.headers.authorization;
++      socket.data.token = socket.handshake.auth?.token || (header?.startsWith('Bearer ') ? header.slice(7) : '');
++      socket.data.identity = await authenticateSession(socket.data.token);
++      next();
++    } catch { next(new Error('Authentication required or account unavailable')); }
++  });
++  io.on('connection', socket => {
++    const identity = socket.data.identity;
++    socket.join(`${identity.role.toLowerCase()}:${identity.id}`);
++    if (identity.role === 'VENDOR') socket.join(identity.id); // Existing order emitters use this room.
++    const check = async () => {
++      try { await authenticateSession(socket.data.token); return true; }
++      catch { socket.disconnect(true); return false; }
++    };
++    const interval = setInterval(check, positiveInteger('SOCKET_STATUS_INTERVAL_MS', 15000, 60000));
++    interval.unref();
++    const expiry = setTimeout(() => socket.disconnect(true), Math.max(1, Math.min(identity.expiresAt - Date.now(), 2147483647)));
++    expiry.unref();
++    socket.use(async (packet, next) => { if (await check()) next(); else next(new Error('Session unavailable')); });
++    socket.on('joinVendorRoom', (vendorId, ack) => {
++      const allowed = identity.role === 'VENDOR' && typeof vendorId === 'string' && vendorId === identity.id;
++      if (allowed) socket.join(identity.id);
++      if (typeof ack === 'function') ack({ success: allowed, ...(allowed ? {} : { message: 'Room access denied' }) });
++      else if (!allowed) socket.emit('authorization-error', { message: 'Room access denied' });
++    });
++    socket.on('disconnect', () => { clearInterval(interval); clearTimeout(expiry); });
++  });
++  return io;
++}
++module.exports = { createSocketServer };
+--- before/backend/tests/security-phase15a.cjs
++++ after/backend/tests/security-phase15a.cjs
+@@ -0,0 +1,147 @@
++/* Targeted, permanent regression suite. No project .env or production database is loaded. */
++const fs=require('fs'),path=require('path'),net=require('net'),http=require('http'),assert=require('assert/strict'),crypto=require('crypto'),{createRequire}=require('module'),{spawnSync}=require('child_process');
++const root=path.resolve(__dirname,'../..'),out=path.join(root,'docs/testing/phase15a/evidence');fs.mkdirSync(out,{recursive:true});
++const tools=createRequire(path.join(root,'docs/testing/tools/package.json'));
++require(path.join(root,'docs/testing/scripts/egress-guard.cjs'));
++const {MongoMemoryReplSet}=tools('mongodb-memory-server'),supertest=tools('supertest'),{io:clientIO}=createRequire(path.join(root,'frontend/package.json'))('socket.io-client');
++const mongoose=require('mongoose'),bcrypt=require('bcryptjs'),jwt=require('jsonwebtoken');
++const originalEnv={...process.env};for(const name of ['JWT_SECRET','GOOGLE_CLIENT_ID','CLOUDINARY_CLOUD_NAME','CLOUDINARY_API_KEY','CLOUDINARY_API_SECRET','SMTP_USER','SMTP_PASS','SMTP_FROM','DEFAULT_ADMIN_EMAIL','MONGODB_URI'])delete process.env[name];
++Object.assign(process.env,{NODE_ENV:'production',JWT_SECRET:crypto.randomBytes(48).toString('hex'),CORS_ALLOWED_ORIGINS:'http://localhost:5173,http://localhost:5174,http://localhost:5175',TRUST_PROXY:'false',GOOGLE_CLIENT_ID:'phase15a-approved-unit-audience',RAZORPAY_KEY_ID:'rzp_test_phase15a_no_egress',RAZORPAY_KEY_SECRET:'not-a-provider-credential',SMTP_HOST:'127.0.0.1',SMTP_FROM:'audit@phase15a.invalid',SOCKET_STATUS_INTERVAL_MS:'100'});
++let repl,server,io,smtp;const sockets=[],messages=[],results=[],probes=[];
++const redact=x=>Array.isArray(x)?x.map(redact):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,/token|password|secret|digest|nonce|^otp$/i.test(k)?'[REDACTED]':redact(v)])):x;
++const flush=()=>{fs.writeFileSync(path.join(out,'regressions.json'),JSON.stringify(results,null,2));fs.writeFileSync(path.join(out,'http-evidence.json'),JSON.stringify(probes,null,2));};
++async function check(id,feature,fn,mode='real local integration'){const from=probes.length;try{const detail=await fn();results.push({id,feature,status:'PASS',mode,expected:'All stated assertions hold',actual:redact(detail||{}),evidence:probes.slice(from)});}catch(e){results.push({id,feature,status:'FAIL',mode,expected:'All stated assertions hold',actual:e.message,evidence:probes.slice(from)});}flush();}
++const wait=ms=>new Promise(r=>setTimeout(r,ms));
++function once(emitter,event,timeout=5000){return new Promise((resolve,reject)=>{const timer=setTimeout(()=>{emitter.off(event,done);reject(Error('Timed out waiting for '+event))},timeout);function done(...args){clearTimeout(timer);resolve(args)}emitter.once(event,done)});}
++async function startSMTP(){
++ smtp=net.createServer(socket=>{
++  socket.setEncoding('utf8');socket.write('220 phase15a local capture\r\n');let buffer='',data=false,body=[],recipient='';
++  socket.on('data',chunk=>{buffer+=chunk;let index;while((index=buffer.indexOf('\r\n'))>=0){const line=buffer.slice(0,index);buffer=buffer.slice(index+2);
++   if(data){if(line==='.') {messages.push({recipient,body:body.join('\n')});data=false;body=[];socket.write('250 captured locally\r\n');}else body.push(line);continue;}
++   if(/^EHLO|^HELO/i.test(line))socket.write('250-phase15a\r\n250 8BITMIME\r\n');
++   else if(/^RCPT TO:/i.test(line)){recipient=(line.match(/<([^>]+)>/)||[])[1]||'';socket.write(recipient==='reject@phase15a.invalid'?'550 rejected for delivery-failure regression\r\n':'250 recipient OK\r\n');}
++   else if(/^DATA/i.test(line)){data=true;socket.write('354 send content\r\n');}
++   else if(/^QUIT/i.test(line)){socket.end('221 bye\r\n');}else socket.write('250 OK\r\n');
++  }});
++ });await new Promise(r=>smtp.listen(0,'127.0.0.1',r));process.env.SMTP_PORT=String(smtp.address().port);
++}
++async function main(){
++ await startSMTP();repl=await MongoMemoryReplSet.create({binary:{version:'7.0.14'},replSet:{count:1},instanceOpts:[{ip:'127.0.0.1'}]});await mongoose.connect(repl.getUri('healthoil_phase15a_'+Date.now()));
++ const models={};for(const file of fs.readdirSync(path.join(root,'backend/models'))){const Model=require(path.join(root,'backend/models',file));models[Model.modelName]=Model;}await Promise.all(Object.values(models).map(m=>m.init()));
++ const password='Phase15aSynthetic!42',hash=await bcrypt.hash(password,10);
++ const customer=await models.WebsiteUser.create({name:'Phase Customer',email:'customer@phase15a.invalid',phone:'9000000001',password:hash,savedAddresses:[{id:'private',addressText:'Private test address'}]});
++ const other=await models.WebsiteUser.create({name:'Other Customer',email:'other@phase15a.invalid',password:hash});
++ const vendor=await models.Vendor.create({fullName:'Phase Vendor',email:'vendor@phase15a.invalid',mobile:'9000000002',password:hash,vendorStatus:'ACTIVE',onboardingStatus:'APPROVED',business:{storeName:'Phase Store',address:{pincode:'411001'}}});
++ const vendor2=await models.Vendor.create({fullName:'Other Vendor',email:'vendor2@phase15a.invalid',mobile:'9000000003',password:hash,vendorStatus:'ACTIVE',onboardingStatus:'APPROVED'});
++ const admin=await models.Admin.create({name:'Phase Admin',email:'admin@phase15a.invalid',password:hash,role:'ADMIN'});
++ const product=await models.VendorProduct.create({vendor:vendor._id,basicDetails:{name:'Phase Oil'},status:'ACTIVE',variants:[{size:'1',unit:'Litre',price:200,currentStock:5}]});
++ const order=await models.Order.create({orderId:'PHASE15A-REVIEW',user:customer._id,vendor:vendor._id,items:[],totalAmount:200,paymentStatus:'Success',status:'Delivered',deliveredAt:new Date()});
++ const app=require('../app');server=http.createServer(app);io=require('../services/socketServer').createSocketServer(server);app.set('io',io);await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port,request=supertest(server);
++ async function api(method,url,body,token,headers={}){let r=request[method.toLowerCase()](url);if(token)r=r.set('Authorization','Bearer '+token);for(const [k,v]of Object.entries(headers))r=r.set(k,v);if(body!==undefined)r=r.send(body);const res=await r;probes.push({request:{method,url,body:redact(body),authenticated:!!token,headers},status:res.status,response:redact(res.body)});return res;}
++ const codeFor=email=>{const message=messages.filter(m=>m.recipient===email).at(-1);assert(message,'Local capture received message');const match=message.body.match(/verification code is\s+(\d{6})/);assert(match,'Local message contains a verification code');return match[1];};
++ let ct,vt,vt2,at,ot;
++ await check('AUTH-LOGIN','Customer/vendor/admin login remains functional',async()=>{for(const [route,email,key]of [['auth',customer.email,'c'],['vendors',vendor.email,'v'],['vendors',vendor2.email,'v2'],['admin',admin.email,'a'],['auth',other.email,'o']]){const r=await api('POST','/api/'+route+'/login',{email,password});assert.equal(r.status,200);assert(r.body.token);if(key==='c')ct=r.body.token;if(key==='v')vt=r.body.token;if(key==='v2')vt2=r.body.token;if(key==='a')at=r.body.token;if(key==='o')ot=r.body.token;}return {roles:5};});
++ await check('AUTH-REGISTER','Customer registration through real local SMTP delivery',async()=>{const email='registration@phase15a.invalid';const sent=await api('POST','/api/auth/send-otp',{email});assert.equal(sent.status,200);assert(!('devOtp'in sent.body));const doc=await models.Otp.collection.findOne({email});assert(doc.digest&&!doc.otp);const r=await api('POST','/api/auth/register',{name:'Registered Phase',email,phone:'9000000004',password,otp:codeFor(email)});assert.equal(r.status,201);assert(r.body.token);return {delivery:'actual loopback SMTP capture',status:r.status,plaintextStored:false};});
++ await check('AUTH-VENDOR-OTP-SEND','Vendor OTP persists only verifier material and delivers truthfully',async()=>{const r=await api('POST','/api/vendors/otp/send',{vendorId:String(vendor2._id)});assert.equal(r.status,200);const code=codeFor(vendor2.email),doc=await models.Otp.collection.findOne({email:vendor2.email});assert(doc.digest&&!doc.otp);assert(!JSON.stringify(r.body).includes(code));return {deliveryState:doc.deliveryState,plaintextStored:false,productionResponseContainsCode:false};});
++ await check('STATIC-VENDOR-OTP','Vendor OTP generation and valid verification replace fixed-code behavior',async()=>{const r=await api('POST','/api/vendors/otp/verify',{vendorId:String(vendor2._id),otp:codeFor(vendor2.email)});assert.equal(r.status,200);const source=fs.readFileSync(path.join(root,'backend/controllers/vendorAuthController.js'),'utf8');assert(!source.includes("otp !== '123456'"));return {status:r.status};});
++ await check('OTP-REUSE','Verified vendor challenge is single use',async()=>{const r=await api('POST','/api/vendors/otp/verify',{vendorId:String(vendor2._id),otp:codeFor(vendor2.email)});assert.equal(r.status,400);});
++ const issue=async(email,purpose='REGISTER',platform='website',accountId)=>{await require('../services/otpService').issueChallenge({email,purpose,platform,...(accountId?{accountId}:{})});return codeFor(email);};
++ await check('OTP-INCORRECT-ATTEMPTS','Incorrect codes consume attempts and cannot be used after exhaustion',async()=>{const email='attempts@phase15a.invalid',code=await issue(email),identity={email,platform:'website',purpose:'REGISTER'};const wrong=code==='999999'?'999998':'999999';for(let i=0;i<5;i++)await assert.rejects(require('../services/otpService').consumeChallenge(identity,wrong));await assert.rejects(require('../services/otpService').consumeChallenge(identity,code));assert.equal((await models.Otp.findOne({email})).attemptsRemaining,0);return {attempts:5,acceptedAfterExhaustion:false};});
++ await check('AUTH-EXPIRED-OTP','Expired customer challenge rejected before asynchronous TTL cleanup',async()=>{const email='expired@phase15a.invalid',code=await issue(email);await models.Otp.updateOne({email},{$set:{expiresAt:new Date(Date.now()-1000)}});assert(await models.Otp.exists({email}));const r=await api('POST','/api/auth/register',{name:'Expired Phase',email,phone:'9000000005',password,otp:code});assert.equal(r.status,400);assert.equal(await models.WebsiteUser.countDocuments({email}),0);});
++ await check('OTP-COOLDOWN','Resending before cooldown returns 429 without replacing challenge',async()=>{const email='cooldown@phase15a.invalid';await api('POST','/api/auth/send-otp',{email});const before=await models.Otp.findOne({email}).select('+digest');const r=await api('POST','/api/auth/send-otp',{email});assert.equal(r.status,429);assert.equal((await models.Otp.findOne({email}).select('+digest')).digest,before.digest);});
++ await check('OTP-RESEND','Resend after cooldown invalidates previous challenge',async()=>{const email='resend@phase15a.invalid';const code=await issue(email);const first=await models.Otp.findOne({email}).select('+digest');await models.Otp.updateOne({email},{$set:{resendAfter:new Date(0)}});await issue(email);const next=await models.Otp.findOne({email}).select('+digest');assert.notEqual(first.nonce,next.nonce);assert.notEqual(first.digest,next.digest);return {freshChallenge:true,delivery:'actual local SMTP'};});
++ await check('OTP-PURPOSE','Registration challenge cannot reset password or cross platform',async()=>{const email='purpose@phase15a.invalid',code=await issue(email);await assert.rejects(require('../services/otpService').consumeChallenge({email,platform:'website',purpose:'PASSWORD_RESET'},code));await assert.rejects(require('../services/otpService').consumeChallenge({email,platform:'mobile',purpose:'REGISTER'},code));await require('../services/otpService').consumeChallenge({email,platform:'website',purpose:'REGISTER'},code);});
++ await check('OTP-CONCURRENT','Concurrent verification accepts exactly one challenge consumer',async()=>{const email='race@phase15a.invalid',code=await issue(email),identity={email,platform:'website',purpose:'REGISTER'};const rs=await Promise.allSettled(Array.from({length:8},()=>require('../services/otpService').consumeChallenge(identity,code)));assert.equal(rs.filter(r=>r.status==='fulfilled').length,1);return {requests:8,successfulConsumers:1};});
++ await check('OTP-DELIVERY-FAILURE','SMTP rejection returns truthful failure and revokes challenge',async()=>{const r=await api('POST','/api/auth/send-otp',{email:'reject@phase15a.invalid'});assert.equal(r.status,502);const doc=await models.Otp.collection.findOne({email:'reject@phase15a.invalid'});assert.equal(doc.deliveryState,'FAILED');assert(doc.consumedAt&&!doc.digest);return {httpStatus:r.status,revoked:true};});
++ await check('AUTH-RESET','Purpose-bound customer password reset through local delivery',async()=>{const sent=await api('POST','/api/auth/forgot-password-otp',{email:other.email});assert.equal(sent.status,200);const r=await api('POST','/api/auth/reset-password',{email:other.email,otp:codeFor(other.email),newPassword:'Phase15aReset!42'});assert.equal(r.status,200);assert(await bcrypt.compare('Phase15aReset!42',(await models.WebsiteUser.findById(other._id)).password));});
++ await check('AUTH-SUSPENDED-VENDOR','Suspended vendor login and existing protected session rejected',async()=>{await models.Vendor.updateOne({_id:vendor2._id},{$set:{vendorStatus:'SUSPENDED'}});assert.equal((await api('POST','/api/vendors/login',{email:vendor2.email,password})).status,403);assert.equal((await api('GET','/api/v1/vendor/products',undefined,vt2)).status,403);});
++ await check('PUBLIC-SUSPENDED-SHOP','Suspended vendor excluded from shop listing and details',async()=>{const list=await api('GET','/api/public/shops');assert(!JSON.stringify(list.body).includes(String(vendor2._id)));assert.equal((await api('GET','/api/public/shops/'+vendor2._id)).status,404);assert.equal((await api('GET','/api/public/shops/'+vendor._id)).status,200);});
++ await check('PUBLIC-SUSPENDED-PRODUCT','Suspended vendor products excluded before pagination/counting',async()=>{const p=await models.VendorProduct.create({vendor:vendor2._id,basicDetails:{name:'Suspended Oil'},status:'ACTIVE',variants:[{price:10}]});const r=await api('GET','/api/public/products');assert(!JSON.stringify(r.body).includes(String(p._id)));assert(JSON.stringify(r.body).includes(String(product._id)));assert.equal(r.body.total,1);});
++ await check('PUBLIC-SUSPENDED-RELATED','Suspended vendor pincode, reviews and linked sidebar product are excluded',async()=>{
++  const p=await models.VendorProduct.findOne({vendor:vendor2._id});
++  await models.RightSidebarNews.create({title:'Suspended linked product',image:'/test.png',productId:p._id,isActive:true,order:-1});
++  for(const url of ['/api/public/check-pincode?pincode=411001&vendorId='+vendor2._id,'/api/reviews/vendor/'+vendor2._id,'/api/reviews/shop/'+vendor2._id])assert.equal((await api('GET',url)).status,404);
++  const news=await api('GET','/api/public/right-sidebar-news');assert(!news.body.data.find(n=>n.title==='Suspended linked product'));
++  assert(await models.Order.exists({_id:order._id}));return {historicalOrderPreserved:true};
++ });
++ await check('VENDOR-REACTIVATE','Authorized admin reactivation restores vendor discovery and session access',async()=>{assert.equal((await api('PUT','/api/admin/vendors/'+vendor2._id+'/suspend',{},at)).status,200);assert.equal((await api('GET','/api/v1/vendor/products',undefined,vt2)).status,200);assert(JSON.stringify((await api('GET','/api/public/shops')).body).includes(String(vendor2._id)));});
++ await check('VENDOR-ISOLATION','Cross-vendor product read and inventory access remain denied',async()=>{assert.equal((await api('GET','/api/v1/vendor/products/'+product._id,undefined,vt2)).status,404);assert.equal((await api('PATCH','/api/v1/vendor/inventory/'+product.variants[0]._id+'/adjust',{mode:'ADD',quantity:1,reason:'isolation test'},vt2)).status,404);assert.equal((await models.VendorProduct.findById(product._id)).variants[0].currentStock,5);});
++ await check('ORDER-ISOLATION','Existing customer order ownership remains enforced',async()=>{assert.equal((await api('GET','/api/orders/'+order._id,undefined,ot)).status,404);assert.equal((await api('GET','/api/orders/'+order._id,undefined,ct)).status,200);});
++ let reviewId;
++ await check('REVIEW-AUTHORIZED','Verified buyer creates review and owning vendor features/replies',async()=>{const r=await api('POST','/api/reviews',{vendorId:String(vendor._id),orderId:String(order._id),productName:'Phase Oil',rating:5,comment:'Phase15a review'},ct);assert.equal(r.status,200);reviewId=r.body.review._id;assert.equal((await api('PUT','/api/reviews/'+reviewId+'/feature',{isFeatured:true},vt)).status,200);assert.equal((await api('PUT','/api/reviews/'+reviewId+'/reply',{message:'Thank you'},vt)).status,200);});
++ await check('PUBLIC-REVIEW-PRIVACY','Every public review serializer omits buyer contact, account and order metadata',async()=>{for(const url of ['/api/reviews/vendor/'+vendor._id,'/api/reviews/shop/'+vendor._id,'/api/public/shops/'+vendor._id]){const r=await api('GET',url);assert.equal(r.status,200);const text=JSON.stringify(r.body.reviews);for(const secret of [customer.email,customer.phone,'Private test address','walletBalance','savedAddresses',String(customer._id),String(order._id)])assert(!text.includes(secret));assert(text.includes('Phase Customer'));}assert.equal((await api('GET','/api/admin/users',undefined,at)).status,200);});
++ const connect=async(token,origin)=>{const c=clientIO(base,{auth:token?{token}:{},transports:['websocket'],reconnection:false,timeout:2000,...(origin?{extraHeaders:{Origin:origin}}:{})});sockets.push(c);const result=await Promise.race([once(c,'connect',3000).then(()=>true),once(c,'connect_error',3000).then(()=>false)]);return {client:c,accepted:result};};
++ await check('SOCKET-AUTH','Anonymous socket connection rejected',async()=>assert.equal((await connect()).accepted,false));
++ await check('SOCKET-INVALID','Malformed session rejected by normal verifier',async()=>assert.equal((await connect('invalid-session-text')).accepted,false));
++ await check('SOCKET-EXPIRED','Normally issued expired session rejected',async()=>{const token=jwt.sign({id:String(vendor._id),role:'VENDOR'},process.env.JWT_SECRET,{expiresIn:-1});assert.equal((await connect(token)).accepted,false);});
++ let activeSocket;
++ await check('SOCKET-AUTHORIZED','Authorized vendor connects and cannot join another vendor room',async()=>{const r=await connect(vt);assert(r.accepted);activeSocket=r.client;const ack=await new Promise(resolve=>activeSocket.emit('joinVendorRoom',String(vendor2._id),resolve));assert.equal(ack.success,false);assert(!io.sockets.sockets.get(activeSocket.id).rooms.has(String(vendor2._id)));});
++ await check('SOCKET-EVENT','Authorized room event delivery works',async()=>{const delivered=once(activeSocket,'new-order');io.to(String(vendor._id)).emit('new-order',{auditFixture:true});assert.equal((await delivered)[0].auditFixture,true);return {event:'new-order',payload:'synthetic transport fixture; no payment/order operation'};});
++ await check('SOCKET-CUSTOMER','Customer connects to own role room and cannot join vendor room',async()=>{const r=await connect(ct);assert(r.accepted);const ack=await new Promise(resolve=>r.client.emit('joinVendorRoom',String(vendor._id),resolve));assert.equal(ack.success,false);});
++ await check('SOCKET-ADMIN','Admin session accepted with role-specific room',async()=>{const r=await connect(at);assert(r.accepted);assert(io.sockets.sockets.get(r.client.id).rooms.has('admin:'+admin._id));});
++ await check('SOCKET-RECONNECT','Reconnect authenticates again and restores server-authorized room',async()=>{activeSocket.io.reconnection(true);const next=once(activeSocket,'connect',6000);io.sockets.sockets.get(activeSocket.id).conn.close();await next;assert(io.sockets.sockets.get(activeSocket.id).rooms.has(String(vendor._id)));});
++ await check('SOCKET-SUSPENDED','Admin suspension disconnects existing socket and blocks reconnect',async()=>{const disconnected=once(activeSocket,'disconnect');assert.equal((await api('PUT','/api/admin/vendors/'+vendor._id+'/suspend',{},at)).status,200);await disconnected;assert.equal((await connect(vt)).accepted,false);assert.equal((await api('PUT','/api/admin/vendors/'+vendor._id+'/suspend',{},at)).status,200);});
++ await check('STATIC-CORS','HTTP allowed/disallowed origins and native requests',async()=>{const yes=await api('GET','/',undefined,undefined,{Origin:'http://localhost:5173'});assert.equal(yes.status,200);assert.equal(yes.headers['access-control-allow-origin'],'http://localhost:5173');assert.equal(yes.headers['access-control-allow-credentials'],'true');assert.equal((await api('GET','/',undefined,undefined,{Origin:'https://unapproved.invalid'})).status,403);assert.equal((await api('GET','/')).status,200);});
++ await check('CORS-PREFLIGHT','Allowed preflight supports Authorization and credentials',async()=>{const r=await request.options('/api/auth/me').set('Origin','http://localhost:5173').set('Access-Control-Request-Method','GET').set('Access-Control-Request-Headers','authorization');assert.equal(r.status,204);assert(r.headers['access-control-allow-headers'].includes('Authorization'));});
++ await check('CORS-SOCKET','Websocket handshake also restricts disallowed origins',async()=>{assert.equal((await connect(vt,'https://unapproved.invalid')).accepted,false);assert.equal((await connect(vt,'http://localhost:5175')).accepted,true);});
++ await check('STATIC-SECRET','Missing, short and placeholder signing secrets fail configuration validation',async()=>{const {getSigningSecret,allowedOrigins}=require('../config/security');const valid=process.env.JWT_SECRET;for(const value of ['', 'short', 'secret'.repeat(8)]){process.env.JWT_SECRET=value;assert.throws(getSigningSecret);}process.env.JWT_SECRET=valid;assert.equal(getSigningSecret(),valid);const origins=process.env.CORS_ALLOWED_ORIGINS;process.env.CORS_ALLOWED_ORIGINS='*';assert.throws(allowedOrigins);process.env.CORS_ALLOWED_ORIGINS=origins;});
++ await check('STARTUP-SECRET','Actual backend process exits before connecting/listening without signing configuration',async()=>{const env={...process.env,JWT_SECRET:''};const r=spawnSync(process.execPath,[path.join(root,'backend/server.js')],{cwd:out,env,encoding:'utf8',timeout:5000,windowsHide:true});assert.notEqual(r.status,0);assert((r.stderr||'').includes('JWT_SECRET'));assert(!(r.stderr||'').includes(originalEnv.JWT_SECRET||'impossible-secret-substring'));return {exitCode:r.status};});
++ const {OAuth2Client}=require('google-auth-library'),verify=OAuth2Client.prototype.verifyIdToken;
++ let payload={sub:'phase-unit-sub',email:'google-contract@phase15a.invalid',name:'Google Contract',email_verified:true,iss:'https://accounts.google.com',aud:process.env.GOOGLE_CLIENT_ID,exp:Math.floor(Date.now()/1000)+300,iat:Math.floor(Date.now()/1000)};
++ try{
++  await check('STATIC-OAUTH','Provider verification error fails closed without creating user/session',async()=>{OAuth2Client.prototype.verifyIdToken=async()=>{throw Error('unit provider rejection')};const before=await models.WebsiteUser.countDocuments();const r=await api('POST','/api/auth/google-login',{idToken:'provider-contract-fixture'});assert.equal(r.status,401);assert(!r.body.token);assert.equal(await models.WebsiteUser.countDocuments(),before);},'mocked provider contract + real local API/database');
++  await check('GOOGLE-POSITIVE-CONTRACT','Verified provider payload preserves valid authentication flow',async()=>{OAuth2Client.prototype.verifyIdToken=async()=>({getPayload:()=>payload});const r=await api('POST','/api/auth/google-login',{idToken:'provider-contract-fixture'});assert.equal(r.status,200);assert(r.body.token);},'mocked provider contract + real local API/database');
++  for(const [name,changed]of [['issuer',{iss:'https://unapproved.invalid'}],['audience',{aud:'wrong-client'}],['expiry',{exp:1}],['email',{email_verified:false}],['issued-at',{iat:Math.floor(Date.now()/1000)+3600}]])await check('GOOGLE-CLAIM-'+name,'Reject invalid verified-payload '+name,async()=>{const valid=payload;payload={...valid,...changed};try{assert.equal((await api('POST','/api/auth/google-login',{idToken:'provider-contract-fixture'})).status,401);}finally{payload=valid;}},'mocked provider contract + real local API/database');
++ }finally{OAuth2Client.prototype.verifyIdToken=verify;}
++ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aVV8AAAAASUVORK5CYII=','base64');
++ const uploads=[['kyc','/api/vendors/onboarding/documents','document'],['product','/api/v1/vendor/products/'+product._id+'/images','mainImage'],['profile','/api/vendors/shop/profile/images','logo']];
++ for(const [kind,url,field]of uploads){
++  await check('UPLOAD-TYPE-'+kind,'Unsupported '+kind+' upload rejected',async()=>{let r=request.post(url).set('Authorization','Bearer '+vt);if(kind==='kyc')r=r.field('documentType','PAN_CARD');const res=await r.attach(field,Buffer.from('unsupported'),{filename:'test.exe',contentType:'application/octet-stream'});assert.equal(res.status,415);});
++  await check('UPLOAD-CONTENT-'+kind,'Disguised '+kind+' file rejected by content check',async()=>{let r=request.post(url).set('Authorization','Bearer '+vt);if(kind==='kyc')r=r.field('documentType','PAN_CARD');const res=await r.attach(field,Buffer.from('not a PNG file'),{filename:'test.png',contentType:'image/png'});assert.equal(res.status,415);});
++  await check('UPLOAD-SIZE-'+kind,'Oversized '+kind+' file rejected before provider access',async()=>{let r=request.post(url).set('Authorization','Bearer '+vt);if(kind==='kyc')r=r.field('documentType','PAN_CARD');const res=await r.attach(field,Buffer.alloc(5*1024*1024+1),{filename:'test.png',contentType:'image/png'});assert.equal(res.status,413);});
++ }
++ await check('UPLOAD-COUNT','KYC file count limited to one',async()=>{const r=await request.post('/api/vendors/onboarding/documents').set('Authorization','Bearer '+vt).field('documentType','PAN_CARD').attach('document',png,'one.png').attach('document',png,'two.png');assert.equal(r.status,413);});
++ await check('UPLOAD-OWNERSHIP','Foreign product rejected before parsing/upload',async()=>{const r=await request.post('/api/v1/vendor/products/'+product._id+'/images').set('Authorization','Bearer '+vt2).attach('mainImage',png,'test.png');assert.equal(r.status,404);});
++ const cloudinary=require('cloudinary').v2,originalUpload=cloudinary.uploader.upload_stream,uploadCalls=[];
++ try{
++  for(const k of ['CLOUDINARY_CLOUD_NAME','CLOUDINARY_API_KEY','CLOUDINARY_API_SECRET'])process.env[k]='unit-boundary-only';
++  cloudinary.uploader.upload_stream=(options,callback)=>{uploadCalls.push(options);return {end(){callback(null,{public_id:'phase-unit-document',secure_url:'https://unit.invalid/private',resource_type:'image',format:'png',type:options.type})}}};
++  await check('STATIC-UPLOAD','Valid upload boundary keeps KYC authenticated while preserving images',async()=>{for(const [kind,url,field]of uploads){let r=request.post(url).set('Authorization','Bearer '+vt);if(kind==='kyc')r=r.field('documentType','PAN_CARD');const res=await r.attach(field,png,{filename:'valid.png',contentType:'image/png'});assert.equal(res.status,200);}assert.equal(uploadCalls[0].type,'authenticated');const v=await models.Vendor.findById(vendor._id);assert.equal(v.documents[0].deliveryType,'authenticated');assert(v.documents[0].fileLocation.startsWith('/api/vendors/documents/'));return {providerCalls:uploadCalls,realCloudinary:false};},'mocked Cloudinary storage boundary + real multipart/API/database');
++ }finally{cloudinary.uploader.upload_stream=originalUpload;for(const k of ['CLOUDINARY_CLOUD_NAME','CLOUDINARY_API_KEY','CLOUDINARY_API_SECRET'])delete process.env[k];}
++ await check('UPLOAD-KYC-ACCESS','Private KYC route requires owner/admin and public static path is denied',async()=>{const v=await models.Vendor.findById(vendor._id),url='/api/vendors/documents/'+vendor._id+'/'+v.documents[0]._id;assert.equal((await api('GET',url)).status,401);assert.equal((await api('GET',url,undefined,vt2)).status,403);assert.equal((await api('GET',url,undefined,ct)).status,403);assert.equal((await api('GET','/uploads/kyc/test.pdf')).status,404);});
++ await check('UPLOAD-LEGACY','Legacy public document is never redirected or proxied without migration',async()=>{await models.Vendor.updateOne({_id:vendor._id},{$push:{documents:{documentType:'OWNER_ID',fileLocation:'https://legacy.invalid/public.png'}}});const v=await models.Vendor.findById(vendor._id),url='/api/vendors/documents/'+vendor._id+'/'+v.documents.at(-1)._id;assert.equal((await api('GET',url,undefined,at)).status,409);});
++ await check('OTP-ACCOUNT-BINDING','Vendor challenge cannot be consumed for another account',async()=>{await models.Otp.updateMany({email:vendor2.email},{$set:{resendAfter:new Date(0)}});await issue(vendor2.email,'VENDOR_CONTACT','vendor',vendor2._id);await assert.rejects(require('../services/otpService').consumeChallenge({email:vendor2.email,platform:'vendor',purpose:'VENDOR_CONTACT',accountId:vendor._id},codeFor(vendor2.email)));});
++ await check('OTP-LEGACY','Legacy plaintext challenge is never accepted',async()=>{await models.Otp.collection.insertOne({email:'legacy@phase15a.invalid',otp:'456789',createdAt:new Date()});const r=await api('POST','/api/auth/register',{name:'Legacy Test',email:'legacy@phase15a.invalid',phone:'9000000008',password,otp:'456789'});assert.equal(r.status,400);});
++ await check('OTP-CONCURRENT-SEND','Concurrent resend issues only one locally delivered challenge',async()=>{const before=messages.length,identity={email:'sendrace@phase15a.invalid',platform:'website',purpose:'REGISTER'};const rs=await Promise.allSettled(Array.from({length:6},()=>require('../services/otpService').issueChallenge(identity)));assert.equal(rs.filter(r=>r.status==='fulfilled').length,1);assert.equal(messages.length-before,1);});
++ await check('AUTH-RESET-EXPIRED','Expired password reset challenge rejected explicitly',async()=>{const email=customer.email,code=await issue(email,'PASSWORD_RESET','website',customer._id);await models.Otp.updateOne({email,purpose:'PASSWORD_RESET'},{$set:{expiresAt:new Date(Date.now()-1000)}});const r=await api('POST','/api/auth/reset-password',{email,otp:code,newPassword:'ShouldNotApply!42'});assert.equal(r.status,400);assert(await bcrypt.compare(password,(await models.WebsiteUser.findById(customer._id)).password));});
++ await check('UPLOAD-STRUCTURE','Malformed PNG container is rejected before Cloudinary',async()=>{const broken=Buffer.alloc(45);png.copy(broken,0,0,33);broken.write('IEND',37);assert.equal(require('../middleware/secureUpload').contentType(broken),null);});
++ await check('UPLOAD-MISSING','Image endpoints reject empty submissions',async()=>{for(const url of ['/api/v1/vendor/products/'+product._id+'/images','/api/vendors/shop/profile/images'])assert.equal((await api('POST',url,{},vt)).status,400);});
++ await check('GOOGLE-OFFICIAL-REJECTION','Unmocked Google verifier rejects malformed input without session creation',async()=>{const r=await api('POST','/api/auth/google-login',{idToken:'invalid-session-text'});assert.equal(r.status,401);assert(!r.body.token);});
++ await check('PRIVATE-DOWNLOAD-CONTRACT','Owner/admin receive private bytes through authorized proxy',async()=>{
++  const https=require('https'),oldGet=https.get,oldConfig={...cloudinary.config()};
++  cloudinary.config({cloud_name:'phase-unit',api_key:'unit-key',api_secret:'unit-noncredential'});
++  https.get=(url,callback)=>{const {Readable}=require('stream'),{EventEmitter}=require('events');const upstream=new EventEmitter();upstream.setTimeout=()=>upstream;upstream.destroy=()=>{};process.nextTick(()=>{const response=Readable.from([png]);response.statusCode=200;response.headers={'content-type':'image/png'};callback(response);});return upstream;};
++  try{const v=await models.Vendor.findById(vendor._id),url='/api/vendors/documents/'+vendor._id+'/'+v.documents[0]._id;for(const token of [vt,at]){const r=await request.get(url).set('Authorization','Bearer '+token);assert.equal(r.status,200);assert.equal(r.headers['cache-control'],'no-store');assert(r.body.equals(png));}return {realCloudinary:false,authorization:'actual owner/admin session checks'};}
++  finally{https.get=oldGet;cloudinary.config(oldConfig);}
++ },'mocked Cloudinary download boundary + real local authorization');
++ for(const [id,url,body,attempts]of [
++  ['OTP-SEND','/api/auth/send-otp',{email:'sendlimit@phase15a.invalid'},6],
++  ['VENDOR-OTP-VERIFY','/api/vendors/otp/verify',{vendorId:'000000000000000000000001',otp:'000000'},21],
++  ['CUSTOMER-RECOVERY','/api/auth/forgot-password-otp',{email:'recovery-limit@phase15a.invalid'},6],
++  ['VENDOR-RECOVERY','/api/vendors/forgot-password',{email:'recovery-limit@phase15a.invalid'},6],
++  ['CUSTOMER-RESET','/api/auth/reset-password',{email:'reset-limit@phase15a.invalid',otp:'000000',newPassword:'ResetLimit!42'},21],
++  ['VENDOR-RESET','/api/vendors/reset-password',{token:'invalid-session-text',newPassword:'ResetLimit!42'},21]
++ ])await check('RATE-'+id,'Bounded requests for '+url,async()=>{let last;for(let i=0;i<attempts;i++)last=await api('POST',url,body);assert.equal(last.status,429);assert(Number(last.headers['retry-after'])>0);return {attempts,status:last.status};});
++ await check('RATE-CONCURRENT','Concurrent first-use limiter increments are atomic',async()=>{const rs=await Promise.all(Array.from({length:25},()=>api('POST','/api/auth/login',{email:'concurrent-limit@phase15a.invalid',password:'incorrect'})));assert.equal(rs.filter(r=>r.status===401).length,20);assert.equal(rs.filter(r=>r.status===429).length,5);return {allowed:20,limited:5};});
++ await check('PROTECTED-ROUTES','Previously protected endpoints remain protected',async()=>{const inventory=JSON.parse(fs.readFileSync(path.join(root,'docs/testing/evidence/inventory.json')));let count=0;for(const ep of inventory.endpoints.filter(e=>e.role!=='public')){const r=await api(ep.method,ep.endpoint.replace(/:\w+/g,'000000000000000000000001'),ep.method==='GET'?undefined:{});assert.equal(r.status,401,ep.method+' '+ep.endpoint);count++;}return {endpoints:count};});
++ await check('SECURITY-RATE-LIMIT','Customer login finite burst returns 429 with Retry-After',async()=>{let last;for(let i=0;i<21;i++)last=await api('POST','/api/auth/login',{email:'rate-customer@phase15a.invalid',password:'incorrect'});assert.equal(last.status,429);assert(Number(last.headers['retry-after'])>0);return {requests:21,status:last.status};});
++ for(const role of ['vendors','admin'])await check('RATE-'+role,'Rate limit on '+role+' login',async()=>{let last;for(let i=0;i<21;i++)last=await api('POST','/api/'+role+'/login',{email:'rate-'+role+'@phase15a.invalid',password:'incorrect'});assert.equal(last.status,429);});
++ await check('PROXY-SPOOF','Untrusted X-Forwarded-For cannot reset login quota',async()=>{const r=await api('POST','/api/auth/login',{email:'rate-customer@phase15a.invalid',password:'incorrect'},undefined,{'X-Forwarded-For':'198.51.100.123'});assert.equal(r.status,429);});
++ await check('PROXY-TRUSTED','Explicit trusted proxy resolves a different client quota',async()=>{app.set('trust proxy',['loopback']);try{const r=await api('POST','/api/auth/login',{email:'rate-customer@phase15a.invalid',password:'incorrect'},undefined,{'X-Forwarded-For':'198.51.100.124'});assert.equal(r.status,401);}finally{app.set('trust proxy',false);}});
++ await check('PROXY-CONFIG','Blanket proxy trust is rejected while explicit subnets are supported',async()=>{const old=process.env.TRUST_PROXY;process.env.TRUST_PROXY='true';assert.throws(require('../config/security').trustProxy);process.env.TRUST_PROXY='loopback';assert.deepEqual(require('../config/security').trustProxy(),['loopback']);process.env.TRUST_PROXY=old;});
++ results.push({id:'GOOGLE-REAL-PROVIDER',feature:'Real approved Google test identity',status:'BLOCKED',mode:'real provider',actual:'Approved Google identity/session not supplied; mocked contract tests do not establish provider login'});
++ results.push({id:'CLOUDINARY-REAL-PROVIDER',feature:'Real private KYC upload/download and legacy asset migration',status:'BLOCKED',mode:'real provider',actual:'No approved nonproduction Cloudinary project; no upload or deletion attempted; existing public assets require operator migration'});
++ flush();console.log(JSON.stringify({executed:results.filter(r=>r.status!=='BLOCKED').length,pass:results.filter(r=>r.status==='PASS').length,fail:results.filter(r=>r.status==='FAIL').length,blocked:results.filter(r=>r.status==='BLOCKED').length}));
++ if(results.some(r=>r.status==='FAIL'))process.exitCode=1;
++}
++main().catch(e=>{fs.writeFileSync(path.join(out,'test-blocker.log'),e.stack);console.error(e.message);process.exitCode=1;}).finally(async()=>{sockets.forEach(s=>s.disconnect());if(io)await new Promise(r=>io.close(r));if(server?.listening)await new Promise(r=>server.close(r));if(smtp)await new Promise(r=>smtp.close(r));await mongoose.disconnect();if(repl)await repl.stop();});
+--- before/backend/utils/email.js
++++ after/backend/utils/email.js
+@@ -4,10 +4,8 @@
+   host: process.env.SMTP_HOST,
+   port: process.env.SMTP_PORT,
+   secure: process.env.SMTP_PORT === '465',
+-  auth: {
+-    user: process.env.SMTP_USER,
+-    pass: process.env.SMTP_PASS,
+-  },
++  auth: process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } : undefined,
++  connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 15000,
+ });
+ 
+ const escapeHtml = (str = '') =>
+@@ -133,10 +131,13 @@
+       text,
+       html,
+     };
+-    await transporter.sendMail(mailOptions);
+-    console.log(`Email sent to ${to}`);
++    const result = await transporter.sendMail(mailOptions);
++    if (options.requireDelivery && result.rejected?.length) throw new Error('Recipient rejected');
++    return result;
++
+   } catch (error) {
+-    console.error(`Error sending email to ${to}:`, error);
++    if (options.requireDelivery) throw Object.assign(new Error('Email delivery failed'), { status: 502 });
++    console.error('Email delivery failed');
+   }
+ };
+ 
+--- before/vendor/src/vendor/components/VendorNavbar.jsx
++++ after/vendor/src/vendor/components/VendorNavbar.jsx
+@@ -19,7 +19,7 @@
+         const payload = JSON.parse(atob(token.split('.')[1]))
+         const vendorId = payload.id
+         
+-        const socket = io(API_ORIGIN || undefined)
++        const socket = io(API_ORIGIN || undefined, { auth: { token } })
+         socket.emit('joinVendorRoom', vendorId)
+         
+         // Fetch profile
+--- before/vendor/src/vendor/pages/Orders.jsx
++++ after/vendor/src/vendor/pages/Orders.jsx
+@@ -90,7 +90,7 @@
+         const payload = JSON.parse(atob(token.split('.')[1]))
+         const vendorId = payload.id
+ 
+-        const socket = io(API_ORIGIN || undefined)
++        const socket = io(API_ORIGIN || undefined, { auth: { token } })
+         socket.emit('joinVendorRoom', vendorId)
+ 
+         socket.on('new-order', () => {

@@ -43,3 +43,8 @@ export const fetchNewsResources = async () => {
   const response = await api.get('/admin/right-sidebar-news/resources');
   return response.data;
 };
+
+export const updateSidebarSettings = async (enabled) => {
+  const response = await api.put('/admin/right-sidebar-news/settings', { enabled });
+  return response.data;
+};

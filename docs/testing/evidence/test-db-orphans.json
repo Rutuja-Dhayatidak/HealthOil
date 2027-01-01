@@ -1,0 +1,7 @@
+{
+  "Order.user": [],
+  "Order.vendor": [],
+  "VendorProduct.vendor": [],
+  "Review.order": [],
+  "InventoryLedger.productId": []
+}

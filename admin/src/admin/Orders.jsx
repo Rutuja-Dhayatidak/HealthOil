@@ -13,18 +13,28 @@ import {
   Package, 
   ChevronDown, 
   Download, 
-  Loader2 
+  Loader2,
+  Trash2
 } from 'lucide-react'
-import { getAllOrders, updateOrderStatusAdminApi } from '../ApiServices/adminService'
+import { getAllOrders, updateOrderStatusAdminApi, processOrderReturnAdminApi, deleteOrderAdminApi } from '../ApiServices/adminService'
 import toast from 'react-hot-toast'
+import ConfirmDeleteModal from './ConfirmDeleteModal'
 
-function Orders() {
+function Orders({ initialStatusFilter = 'ALL' }) {
   const [rawOrdersList, setRawOrdersList] = useState([])
   const [ordersList, setOrdersList] = useState([])
   const [loading, setLoading] = useState(true)
   const [searchQuery, setSearchQuery] = useState('')
-  const [statusFilter, setStatusFilter] = useState('ALL')
+  const [statusFilter, setStatusFilter] = useState(initialStatusFilter)
   const [filterDropdownOpen, setFilterDropdownOpen] = useState(false)
+  const [deleteTargetOrder, setDeleteTargetOrder] = useState(null)
+  const [returnNote, setReturnNote] = useState('')
+  const [processingReturn, setProcessingReturn] = useState(false)
+  const [deletingOrder, setDeletingOrder] = useState(false)
+
+  useEffect(() => {
+    setStatusFilter(initialStatusFilter)
+  }, [initialStatusFilter])
 
   // Modal State
   const [modalOpen, setModalOpen] = useState(false)
@@ -69,7 +79,29 @@ function Orders() {
   const handleOpenDetails = (orderItem) => {
     setSelectedOrder(orderItem.raw || orderItem)
     setNewStatusValue(orderItem.raw?.status || orderItem.status || 'Pending')
+    setReturnNote('')
     setModalOpen(true)
+  }
+
+  const handleProcessReturn = async (action) => {
+    if (!selectedOrder || processingReturn) return
+    try {
+      setProcessingReturn(true)
+      const res = await processOrderReturnAdminApi(selectedOrder._id || selectedOrder.orderId, {
+        action,
+        adminNote: returnNote.trim()
+      })
+      if (res?.success) {
+        toast.success(res.message || (action === 'APPROVE' ? 'Return approved & refunded' : 'Return rejected'))
+        setSelectedOrder(res.order)
+        setReturnNote('')
+        fetchOrders()
+      }
+    } catch (err) {
+      toast.error(err?.message || 'Failed to process return request')
+    } finally {
+      setProcessingReturn(false)
+    }
   }
 
   const handleUpdateStatus = async (orderId, statusToUpdate) => {
@@ -166,7 +198,7 @@ function Orders() {
 
               {filterDropdownOpen && (
                 <div className="absolute right-0 top-11 w-44 bg-white border border-gray-200 rounded-xl shadow-xl py-1 z-30 font-semibold text-xs text-left">
-                  {['ALL', 'New', 'Packed', 'In Transit', 'Delivered', 'Cancelled', 'Pending'].map((st) => (
+                  {['ALL', 'Accepted', 'Packed', 'Shipped', 'Delivered', 'Return Requested', 'Returned', 'Cancelled'].map((st) => (
                     <button
                       key={st}
                       onClick={() => {
@@ -229,8 +261,10 @@ function Orders() {
                       <span className={`px-2.5 py-0.5 rounded-full text-[9px] font-bold ${
                         order.status === 'Delivered' 
                           ? 'bg-emerald-500/10 text-emerald-600' 
-                          : order.status === 'In Transit' || order.status === 'Packed'
+                          : order.status === 'Shipped' || order.status === 'In Transit' || order.status === 'Packed'
                           ? 'bg-amber-500/10 text-amber-600'
+                          : order.status === 'Accepted'
+                          ? 'bg-blue-500/10 text-blue-600'
                           : order.status === 'Cancelled'
                           ? 'bg-rose-500/10 text-rose-600'
                           : 'bg-yellow-500/10 text-yellow-700'
@@ -239,13 +273,23 @@ function Orders() {
                       </span>
                     </td>
                     <td className="py-3.5 text-right">
-                      <button 
-                        onClick={() => handleOpenDetails(order)}
-                        title="View Full Order Details"
-                        className="p-1.5 hover:bg-[#031d13]/10 text-gray-500 hover:text-[#031d13] rounded-lg transition-colors cursor-pointer"
-                      >
-                        <Eye className="w-4 h-4" />
-                      </button>
+                      <div className="inline-flex items-center gap-1">
+                        <button 
+                          onClick={() => handleOpenDetails(order)}
+                          title="View Full Order Details"
+                          className="p-1.5 hover:bg-[#031d13]/10 text-gray-500 hover:text-[#031d13] rounded-lg transition-colors cursor-pointer"
+                        >
+                          <Eye className="w-4 h-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setDeleteTargetOrder(order.raw || order)}
+                          title="Delete Order"
+                          className="p-1.5 hover:bg-rose-50 text-gray-400 hover:text-rose-600 rounded-lg transition-colors cursor-pointer"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 )) : (
@@ -433,31 +477,106 @@ function Orders() {
                 </div>
               </div>
 
+              {/* Return Request Review Section */}
+              {(selectedOrder.status === 'Return Requested' || selectedOrder.status === 'Returned' || selectedOrder.returnRequest?.status === 'REJECTED') && (
+                <div className={`rounded-2xl p-4 border space-y-3 ${
+                  selectedOrder.status === 'Return Requested'
+                    ? 'bg-amber-50/70 border-amber-200'
+                    : selectedOrder.status === 'Returned'
+                      ? 'bg-emerald-50/70 border-emerald-200'
+                      : 'bg-rose-50/70 border-rose-200'
+                }`}>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-gray-800">
+                      7-Day Return Request ({selectedOrder.returnRequest?.status || selectedOrder.status})
+                    </span>
+                    {selectedOrder.returnRequest?.requestedAt && (
+                      <span className="text-[11px] font-semibold text-gray-500">
+                        Requested: {new Date(selectedOrder.returnRequest.requestedAt).toLocaleDateString('en-IN')}
+                      </span>
+                    )}
+                  </div>
+                  <div className="text-xs text-gray-700 space-y-1">
+                    <p><span className="font-bold">Reason:</span> {selectedOrder.returnRequest?.reason || 'N/A'}</p>
+                    {selectedOrder.returnRequest?.details && (
+                      <p><span className="font-bold">Customer Details:</span> {selectedOrder.returnRequest.details}</p>
+                    )}
+                    {selectedOrder.status === 'Returned' && (
+                      <p className="text-emerald-700 font-bold">
+                        Refunded ₹{selectedOrder.returnRequest?.refundAmount || selectedOrder.totalAmount} to Customer Wallet
+                      </p>
+                    )}
+                    {selectedOrder.returnRequest?.adminNote && (
+                      <p><span className="font-bold">Admin Note:</span> {selectedOrder.returnRequest.adminNote}</p>
+                    )}
+                  </div>
+
+                  {selectedOrder.status === 'Return Requested' && (
+                    <div className="space-y-2.5 pt-1">
+                      <input
+                        type="text"
+                        value={returnNote}
+                        onChange={(e) => setReturnNote(e.target.value)}
+                        placeholder="Optional admin note (e.g. Pickup scheduled / Reason for rejection)..."
+                        className="w-full bg-white border border-gray-300 rounded-xl px-3 py-2 text-xs outline-none focus:border-emerald-600"
+                      />
+                      <div className="flex flex-wrap gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleProcessReturn('APPROVE')}
+                          disabled={processingReturn}
+                          className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold cursor-pointer disabled:opacity-50"
+                        >
+                          {processingReturn ? 'Processing...' : `Approve Return & Refund ₹${selectedOrder.totalAmount} to Wallet`}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleProcessReturn('REJECT')}
+                          disabled={processingReturn}
+                          className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold cursor-pointer disabled:opacity-50"
+                        >
+                          Reject Return
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
               {/* Update Status Admin Controls */}
               <div className="bg-gray-50 border border-gray-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div>
                   <label className="block text-[10px] font-bold text-gray-500 uppercase mb-1">Update Order Status</label>
-                  <div className="flex items-center gap-2">
-                    <select
-                      value={newStatusValue}
-                      onChange={(e) => setNewStatusValue(e.target.value)}
-                      className="bg-white border border-gray-300 rounded-xl px-3 py-2 text-xs font-bold outline-none text-gray-800 focus:border-blue-500"
-                    >
-                      <option value="New">New</option>
-                      <option value="Packed">Packed</option>
-                      <option value="In Transit">In Transit</option>
-                      <option value="Delivered">Delivered</option>
-                      <option value="Cancelled">Cancelled</option>
-                    </select>
+                  {['New', 'Pending'].includes(selectedOrder.status) ? (
+                    <p className="text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
+                      Waiting for vendor to accept or reject this order before updating status.
+                    </p>
+                  ) : selectedOrder.status === 'Cancelled' ? (
+                    <p className="text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
+                      Order was rejected/cancelled by the vendor.
+                    </p>
+                  ) : (
+                    <div className="flex items-center gap-2">
+                      <select
+                        value={newStatusValue}
+                        onChange={(e) => setNewStatusValue(e.target.value)}
+                        className="bg-white border border-gray-300 rounded-xl px-3 py-2 text-xs font-bold outline-none text-gray-800 focus:border-blue-500"
+                      >
+                        <option value="Accepted">Accepted</option>
+                        <option value="Packed">Packed</option>
+                        <option value="Shipped">Shipped</option>
+                        <option value="Delivered">Delivered</option>
+                      </select>
 
-                    <button
-                      onClick={() => handleUpdateStatus(selectedOrder.orderId || selectedOrder._id, newStatusValue)}
-                      disabled={updatingStatus}
-                      className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-all cursor-pointer disabled:opacity-50"
-                    >
-                      {updatingStatus ? 'Updating...' : 'Update Status'}
-                    </button>
-                  </div>
+                      <button
+                        onClick={() => handleUpdateStatus(selectedOrder._id || selectedOrder.orderId, newStatusValue)}
+                        disabled={updatingStatus}
+                        className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-all cursor-pointer disabled:opacity-50"
+                      >
+                        {updatingStatus ? 'Updating...' : 'Update Status'}
+                      </button>
+                    </div>
+                  )}
                 </div>
 
                 <button
@@ -473,6 +592,31 @@ function Orders() {
         </div>
       )}
 
+      <ConfirmDeleteModal
+        isOpen={!!deleteTargetOrder}
+        title="Delete Order"
+        itemName={deleteTargetOrder?.orderId || deleteTargetOrder?._id}
+        loading={deletingOrder}
+        onCancel={() => setDeleteTargetOrder(null)}
+        onConfirm={async () => {
+          if (!deleteTargetOrder) return
+          setDeletingOrder(true)
+          try {
+            const id = deleteTargetOrder._id || deleteTargetOrder.orderId
+            const res = await deleteOrderAdminApi(id)
+            if (res?.success) {
+              toast.success('Order deleted successfully')
+              setDeleteTargetOrder(null)
+              setModalOpen(false)
+              fetchOrders()
+            }
+          } catch (err) {
+            toast.error(err?.message || 'Failed to delete order')
+          } finally {
+            setDeletingOrder(false)
+          }
+        }}
+      />
     </div>
   )
 }

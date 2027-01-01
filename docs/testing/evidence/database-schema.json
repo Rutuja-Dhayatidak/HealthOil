@@ -1,0 +1,2437 @@
+{
+  "Admin": {
+    "collection": "admins",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "email": 1
+        },
+        "name": "email_1",
+        "unique": true
+      }
+    ],
+    "paths": {
+      "name": {
+        "type": "String",
+        "required": true,
+        "enum": []
+      },
+      "email": {
+        "type": "String",
+        "required": true,
+        "enum": []
+      },
+      "password": {
+        "type": "String",
+        "required": true,
+        "enum": []
+      },
+      "role": {
+        "type": "String",
+        "required": false,
+        "enum": [],
+        "default": "ADMIN"
+      },
+      "_id": {
+        "type": "ObjectId",
+        "required": false,
+        "default": "[function]"
+      },
+      "createdAt": {
+        "type": "Date",
+        "required": false
+      },
+      "updatedAt": {
+        "type": "Date",
+        "required": false
+      },
+      "__v": {
+        "type": "Number",
+        "required": false,
+        "enum": []
+      }
+    }
+  },
+  "Cart": {
+    "collection": "cart",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "user": 1
+        },
+        "name": "user_1",
+        "unique": true
+      }
+    ],
+    "paths": {
+      "user": {
+        "type": "ObjectId",
+        "required": true,
+        "ref": "WebsiteUser"
+      },
+      "items": {
+        "type": "Array",
+        "required": false,
+        "default": "[function]",
+        "children": {
+          "id": {
+            "type": "String",
+            "required": true,
+            "enum": []
+          },
+          "name": {
+            "type": "String",
+            "required": true,
+            "enum": []
+          },
+          "brand": {
+            "type": "String",
+            "required": true,
+            "enum": []
+          },
+          "variant": {
+            "type": "String",
+            "required": true,
+            "enum": []
+          },
+          "price": {
+            "type": "Number",
+            "required": true,
+            "enum": []
+          },
+          "qty": {
+            "type": "Number",
+            "required": true,
+            "enum": []
+          },
+          "image": {
+            "type": "String",
+            "required": false,
+            "enum": []
+          },
+          "_id": {
+            "type": "ObjectId",
+            "required": false
+          }
+        }
+      },
+      "_id": {
+        "type": "ObjectId",
+        "required": false,
+        "default": "[function]"
+      },
+      "createdAt": {
+        "type": "Date",
+        "required": false
+      },
+      "updatedAt": {
+        "type": "Date",
+        "required": false
+      },
+      "__v": {
+        "type": "Number",
+        "required": false,
+        "enum": []
+      }
+    }
+  },
+  "City": {
+    "collection": "cities",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "name": 1
+        },
+        "name": "name_1"
+      },
+      {
+        "v": 2,
+        "key": {
+          "displayOrder": 1,
+          "createdAt": -1
+        },
+        "name": "displayOrder_1_createdAt_-1"
+      }
+    ],
+    "paths": {
+      "name": {
+        "type": "String",
+        "required": true,
+        "enum": []
+      },
+      "state": {
+        "type": "String",
+        "required": false,
+        "enum": [],
+        "default": ""
+      },
+      "image": {
+        "type": "String",
+        "required": false,
+        "enum": [],
+        "default": ""
+      },
+      "displayOrder": {
+        "type": "Number",
+        "required": false,
+        "enum": [],
+        "default": 0
+      },
+      "isActive": {
+        "type": "Boolean",
+        "required": false,
+        "default": true
+      },
+      "areas": {
+        "type": "Array",
+        "required": false,
+        "default": "[function]",
+        "children": {
+          "name": {
+            "type": "String",
+            "required": true,
+            "enum": []
+          },
+          "pincode": {
+            "type": "String",
+            "required": false,
+            "enum": []
+          },
+          "displayOrder": {
+            "type": "Number",
+            "required": false,
+            "enum": []
+          },
+          "isActive": {
+            "type": "Boolean",
+            "required": false
+          },
+          "_id": {
+            "type": "ObjectId",
+            "required": false
+          },
+          "createdAt": {
+            "type": "Date",
+            "required": false
+          },
+          "updatedAt": {
+            "type": "Date",
+            "required": false
+          }
+        }
+      },
+      "_id": {
+        "type": "ObjectId",
+        "required": false,
+        "default": "[function]"
+      },
+      "createdAt": {
+        "type": "Date",
+        "required": false
+      },
+      "updatedAt": {
+        "type": "Date",
+        "required": false
+      },
+      "__v": {
+        "type": "Number",
+        "required": false,
+        "enum": []
+      }
+    }
+  },
+  "ContactMessage": {
+    "collection": "contactmessages",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    ],
+    "paths": {
+      "user": {
+        "type": "ObjectId",
+        "required": false,
+        "ref": "WebsiteUser",
+        "default": null
+      },
+      "name": {
+        "type": "String",
+        "required": true,
+        "enum": []
+      },
+      "email": {
+        "type": "String",
+        "required": true,
+        "enum": []
+      },
+      "subject": {
+        "type": "String",
+        "required": false,
+        "enum": [],
+        "default": "General Inquiry"
+      },
+      "message": {
+        "type": "String",
+        "required": true,
+        "enum": []
+      },
+      "status": {
+        "type": "String",
+        "required": false,
+        "enum": [
+          "NEW",
+          "IN_PROGRESS",
+          "RESOLVED"
+        ],
+        "default": "NEW"
+      },
+      "_id": {
+        "type": "ObjectId",
+        "required": false,
+        "default": "[function]"
+      },
+      "createdAt": {
+        "type": "Date",
+        "required": false
+      },
+      "updatedAt": {
+        "type": "Date",
+        "required": false
+      },
+      "__v": {
+        "type": "Number",
+        "required": false,
+        "enum": []
+      }
+    }
+  },
+  "InventoryLedger": {
+    "collection": "inventoryledgers",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "orderId": 1
+        },
+        "name": "orderId_1"
+      }
+    ],
+    "paths": {
+      "vendorId": {
+        "type": "ObjectId",
+        "required": true,
+        "ref": "Vendor"
+      },
+      "productId": {
+        "type": "ObjectId",
+        "required": true,
+        "ref": "VendorProduct"
+      },
+      "variantId": {
+        "type": "ObjectId",
+        "required": true
+      },
+      "orderId": {
+        "type": "String",
+        "required": false,
+        "enum": [],
+        "default": null
+      },
+      "type": {
+        "type": "String",
+        "required": true,
+        "enum": [
+          "MANUAL_ADJUSTMENT",
+          "RESTOCK",
+          "ORDER_RESERVE",
+          "ORDER_FULFILLED",
+          "RETURN_RESTOCK",
+          "ORDER_CANCELLED"
+        ]
+      },
+      "delta": {
+        "type": "Number",
+        "required": true,
+        "enum": []
+      },
+      "before": {
+        "type": "Number",
+        "required": true,
+        "enum": []
+      },
+      "after": {
+        "type": "Number",
+        "required": true,
+        "enum": []
+      },
+      "reason": {
+        "type": "String",
+        "required": false,
+        "enum": [],
+        "default": ""
+      },
+      "actor": {
+        "type": "String",
+        "required": false,
+        "enum": [],
+        "default": "System"
+      },
+      "_id": {
+        "type": "ObjectId",
+        "required": false,
+        "default": "[function]"
+      },
+      "createdAt": {
+        "type": "Date",
+        "required": false
+      },
+      "updatedAt": {
+        "type": "Date",
+        "required": false
+      },
+      "__v": {
+        "type": "Number",
+        "required": false,
+        "enum": []
+      }
+    }
+  },
+  "MobileUser": {
+    "collection": "mobileUser",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "email": 1
+        },
+        "name": "email_1",
+        "unique": true
+      }
+    ],
+    "paths": {
+      "name": {
+        "type": "String",
+        "required": true,
+        "enum": []
+      },
+      "email": {
+        "type": "String",
+        "required": true,
+        "enum": []
+      },
+      "phone": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "password": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "googleId": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "avatar": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "status": {
+        "type": "String",
+        "required": false,
+        "enum": [
+          "active",
+          "suspended"
+        ],
+        "default": "active"
+      },
+      "_id": {
+        "type": "ObjectId",
+        "required": false,
+        "default": "[function]"
+      },
+      "createdAt": {
+        "type": "Date",
+        "required": false
+      },
+      "updatedAt": {
+        "type": "Date",
+        "required": false
+      },
+      "__v": {
+        "type": "Number",
+        "required": false,
+        "enum": []
+      }
+    }
+  },
+  "NewsletterSubscriber": {
+    "collection": "newslettersubscribers",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "email": 1
+        },
+        "name": "email_1",
+        "unique": true
+      }
+    ],
+    "paths": {
+      "email": {
+        "type": "String",
+        "required": true,
+        "enum": []
+      },
+      "source": {
+        "type": "String",
+        "required": false,
+        "enum": [],
+        "default": "footer"
+      },
+      "isActive": {
+        "type": "Boolean",
+        "required": false,
+        "default": true
+      },
+      "_id": {
+        "type": "ObjectId",
+        "required": false,
+        "default": "[function]"
+      },
+      "createdAt": {
+        "type": "Date",
+        "required": false
+      },
+      "updatedAt": {
+        "type": "Date",
+        "required": false
+      },
+      "__v": {
+        "type": "Number",
+        "required": false,
+        "enum": []
+      }
+    }
+  },
+  "Notification": {
+    "collection": "notifications",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "recipient": 1
+        },
+        "name": "recipient_1"
+      },
+      {
+        "v": 2,
+        "key": {
+          "unread": 1
+        },
+        "name": "unread_1"
+      }
+    ],
+    "paths": {
+      "recipient": {
+        "type": "String",
+        "required": false,
+        "enum": [],
+        "default": "admin"
+      },
+      "type": {
+        "type": "String",
+        "required": false,
+        "enum": [
+          "approval",
+          "verification",
+          "orders",
+          "returns",
+          "system",
+          "users"
+        ],
+        "default": "system"
+      },
+      "title": {
+        "type": "String",
+        "required": true,
+        "enum": []
+      },
+      "message": {
+        "type": "String",
+        "required": true,
+        "enum": []
+      },
+      "link": {
+        "type": "String",
+        "required": false,
+        "enum": [],
+        "default": "/admin/dashboard"
+      },
+      "unread": {
+        "type": "Boolean",
+        "required": false,
+        "default": true
+      },
+      "data": {
+        "type": "Mixed",
+        "required": false,
+        "default": "[function]"
+      },
+      "_id": {
+        "type": "ObjectId",
+        "required": false,
+        "default": "[function]"
+      },
+      "createdAt": {
+        "type": "Date",
+        "required": false
+      },
+      "updatedAt": {
+        "type": "Date",
+        "required": false
+      },
+      "__v": {
+        "type": "Number",
+        "required": false,
+        "enum": []
+      }
+    }
+  },
+  "Offer": {
+    "collection": "offers",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    ],
+    "paths": {
+      "vendor": {
+        "type": "ObjectId",
+        "required": true,
+        "ref": "Vendor"
+      },
+      "title": {
+        "type": "String",
+        "required": true,
+        "enum": []
+      },
+      "code": {
+        "type": "String",
+        "required": true,
+        "enum": []
+      },
+      "discountType": {
+        "type": "String",
+        "required": false,
+        "enum": [
+          "PERCENTAGE",
+          "FLAT",
+          "BOGO"
+        ],
+        "default": "PERCENTAGE"
+      },
+      "discountValue": {
+        "type": "Number",
+        "required": true,
+        "enum": [],
+        "default": 0
+      },
+      "applicableTo": {
+        "type": "String",
+        "required": false,
+        "enum": [
+          "ALL_PRODUCTS",
+          "SPECIFIC_PRODUCTS"
+        ],
+        "default": "SPECIFIC_PRODUCTS"
+      },
+      "applicableProducts": {
+        "type": "Array",
+        "required": false,
+        "default": "[function]"
+      },
+      "minOrderValue": {
+        "type": "Number",
+        "required": false,
+        "enum": [],
+        "default": 0
+      },
+      "maxDiscountAmount": {
+        "type": "Number",
+        "required": false,
+        "enum": [],
+        "default": null
+      },
+      "startDate": {
+        "type": "Date",
+        "required": false,
+        "default": "[function]"
+      },
+      "endDate": {
+        "type": "Date",
+        "required": true
+      },
+      "usageLimit": {
+        "type": "Number",
+        "required": false,
+        "enum": [],
+        "default": null
+      },
+      "usedCount": {
+        "type": "Number",
+        "required": false,
+        "enum": [],
+        "default": 0
+      },
+      "status": {
+        "type": "String",
+        "required": false,
+        "enum": [
+          "ACTIVE",
+          "PAUSED",
+          "EXPIRED"
+        ],
+        "default": "ACTIVE"
+      },
+      "description": {
+        "type": "String",
+        "required": false,
+        "enum": [],
+        "default": ""
+      },
+      "_id": {
+        "type": "ObjectId",
+        "required": false,
+        "default": "[function]"
+      },
+      "createdAt": {
+        "type": "Date",
+        "required": false
+      },
+      "updatedAt": {
+        "type": "Date",
+        "required": false
+      },
+      "__v": {
+        "type": "Number",
+        "required": false,
+        "enum": []
+      }
+    }
+  },
+  "Order": {
+    "collection": "orders",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "orderId": 1
+        },
+        "name": "orderId_1",
+        "unique": true
+      },
+      {
+        "v": 2,
+        "key": {
+          "razorpayOrderId": 1
+        },
+        "name": "razorpayOrderId_1"
+      },
+      {
+        "v": 2,
+        "key": {
+          "razorpayPaymentId": 1
+        },
+        "name": "razorpayPaymentId_1"
+      }
+    ],
+    "paths": {
+      "orderId": {
+        "type": "String",
+        "required": true,
+        "enum": []
+      },
+      "user": {
+        "type": "ObjectId",
+        "required": true,
+        "ref": "WebsiteUser"
+      },
+      "vendor": {
+        "type": "ObjectId",
+        "required": true,
+        "ref": "Vendor"
+      },
+      "items": {
+        "type": "Array",
+        "required": false,
+        "default": "[function]",
+        "children": {
+          "productName": {
+            "type": "String",
+            "required": true,
+            "enum": []
+          },
+          "productId": {
+            "type": "String",
+            "required": true,
+            "enum": []
+          },
+          "vendorId": {
+            "type": "ObjectId",
+            "required": true,
+            "ref": "Vendor"
+          },
+          "price": {
+            "type": "Number",
+            "required": true,
+            "enum": []
+          },
+          "variant": {
+            "type": "String",
+            "required": false,
+            "enum": []
+          },
+          "qty": {
+            "type": "Number",
+            "required": true,
+            "enum": []
+          },
+          "image": {
+            "type": "String",
+            "required": false,
+            "enum": []
+          },
+          "_id": {
+            "type": "ObjectId",
+            "required": false
+          }
+        }
+      },
+      "totalAmount": {
+        "type": "Number",
+        "required": true,
+        "enum": []
+      },
+      "deliveryAddress.name": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "deliveryAddress.phone": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "deliveryAddress.addressText": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "deliveryAddress.lat": {
+        "type": "Number",
+        "required": false,
+        "enum": []
+      },
+      "deliveryAddress.lng": {
+        "type": "Number",
+        "required": false,
+        "enum": []
+      },
+      "paymentMethod": {
+        "type": "String",
+        "required": false,
+        "enum": [
+          "Online",
+          "COD"
+        ],
+        "default": "Online"
+      },
+      "paymentStatus": {
+        "type": "String",
+        "required": false,
+        "enum": [
+          "Pending",
+          "Success",
+          "Failed"
+        ],
+        "default": "Pending"
+      },
+      "status": {
+        "type": "String",
+        "required": false,
+        "enum": [
+          "New",
+          "Pending",
+          "Accepted",
+          "Preparing",
+          "Packed",
+          "Ready for Pickup",
+          "Picked Up",
+          "Shipped",
+          "Out for Delivery",
+          "In Transit",
+          "Delivered",
+          "Cancelled",
+          "Return Requested",
+          "Returned"
+        ],
+        "default": "New"
+      },
+      "deliveredAt": {
+        "type": "Date",
+        "required": false
+      },
+      "returnRequest.status": {
+        "type": "String",
+        "required": false,
+        "enum": [
+          "NONE",
+          "REQUESTED",
+          "APPROVED",
+          "REJECTED",
+          "COMPLETED"
+        ],
+        "default": "NONE"
+      },
+      "returnRequest.reason": {
+        "type": "String",
+        "required": false,
+        "enum": [],
+        "default": ""
+      },
+      "returnRequest.details": {
+        "type": "String",
+        "required": false,
+        "enum": [],
+        "default": ""
+      },
+      "returnRequest.requestedAt": {
+        "type": "Date",
+        "required": false
+      },
+      "returnRequest.resolvedAt": {
+        "type": "Date",
+        "required": false
+      },
+      "returnRequest.resolvedBy": {
+        "type": "String",
+        "required": false,
+        "enum": [],
+        "default": ""
+      },
+      "returnRequest.adminNote": {
+        "type": "String",
+        "required": false,
+        "enum": [],
+        "default": ""
+      },
+      "returnRequest.refundAmount": {
+        "type": "Number",
+        "required": false,
+        "enum": [],
+        "default": 0
+      },
+      "returnRequest.refundMethod": {
+        "type": "String",
+        "required": false,
+        "enum": [],
+        "default": "WALLET"
+      },
+      "returnRequest.refundedAt": {
+        "type": "Date",
+        "required": false
+      },
+      "couponCode": {
+        "type": "String",
+        "required": false,
+        "enum": [],
+        "default": ""
+      },
+      "discountAmount": {
+        "type": "Number",
+        "required": false,
+        "enum": [],
+        "default": 0
+      },
+      "walletUsed": {
+        "type": "Number",
+        "required": false,
+        "enum": [],
+        "default": 0
+      },
+      "coinsUsed": {
+        "type": "Number",
+        "required": false,
+        "enum": [],
+        "default": 0
+      },
+      "coinsEarned": {
+        "type": "Number",
+        "required": false,
+        "enum": [],
+        "default": 0
+      },
+      "deliveryCharge": {
+        "type": "Number",
+        "required": false,
+        "enum": [],
+        "default": 0
+      },
+      "platformFee": {
+        "type": "Number",
+        "required": false,
+        "enum": [],
+        "default": 0
+      },
+      "razorpayOrderId": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "razorpayPaymentId": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "razorpaySignature": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "_id": {
+        "type": "ObjectId",
+        "required": false,
+        "default": "[function]"
+      },
+      "createdAt": {
+        "type": "Date",
+        "required": false
+      },
+      "updatedAt": {
+        "type": "Date",
+        "required": false
+      },
+      "__v": {
+        "type": "Number",
+        "required": false,
+        "enum": []
+      }
+    }
+  },
+  "Otp": {
+    "collection": "otps",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "createdAt": 1
+        },
+        "name": "createdAt_1",
+        "expireAfterSeconds": 300
+      }
+    ],
+    "paths": {
+      "email": {
+        "type": "String",
+        "required": true,
+        "enum": []
+      },
+      "otp": {
+        "type": "String",
+        "required": true,
+        "enum": []
+      },
+      "createdAt": {
+        "type": "Date",
+        "required": false,
+        "default": "[function]"
+      },
+      "_id": {
+        "type": "ObjectId",
+        "required": false,
+        "default": "[function]"
+      },
+      "__v": {
+        "type": "Number",
+        "required": false,
+        "enum": []
+      }
+    }
+  },
+  "PaymentReconciliation": {
+    "collection": "paymentreconciliations",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "razorpayOrderId": 1
+        },
+        "name": "razorpayOrderId_1"
+      },
+      {
+        "v": 2,
+        "key": {
+          "razorpayPaymentId": 1
+        },
+        "name": "razorpayPaymentId_1",
+        "unique": true
+      }
+    ],
+    "paths": {
+      "userId": {
+        "type": "ObjectId",
+        "required": true,
+        "ref": "WebsiteUser"
+      },
+      "razorpayOrderId": {
+        "type": "String",
+        "required": true,
+        "enum": []
+      },
+      "razorpayPaymentId": {
+        "type": "String",
+        "required": true,
+        "enum": []
+      },
+      "amountPaise": {
+        "type": "Number",
+        "required": true,
+        "enum": []
+      },
+      "status": {
+        "type": "String",
+        "required": false,
+        "enum": [
+          "PENDING_RECONCILIATION",
+          "REFUNDED",
+          "REFUND_FAILED",
+          "RESOLVED"
+        ],
+        "default": "PENDING_RECONCILIATION"
+      },
+      "refundId": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "reason": {
+        "type": "String",
+        "required": true,
+        "enum": []
+      },
+      "cartSnapshot": {
+        "type": "Array",
+        "required": false,
+        "default": "[function]"
+      },
+      "_id": {
+        "type": "ObjectId",
+        "required": false,
+        "default": "[function]"
+      },
+      "createdAt": {
+        "type": "Date",
+        "required": false
+      },
+      "updatedAt": {
+        "type": "Date",
+        "required": false
+      },
+      "__v": {
+        "type": "Number",
+        "required": false,
+        "enum": []
+      }
+    }
+  },
+  "Review": {
+    "collection": "reviews",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    ],
+    "paths": {
+      "user": {
+        "type": "ObjectId",
+        "required": true,
+        "ref": "WebsiteUser"
+      },
+      "vendor": {
+        "type": "ObjectId",
+        "required": true,
+        "ref": "Vendor"
+      },
+      "order": {
+        "type": "ObjectId",
+        "required": false,
+        "ref": "Order"
+      },
+      "productName": {
+        "type": "String",
+        "required": true,
+        "enum": []
+      },
+      "rating": {
+        "type": "Number",
+        "required": true,
+        "enum": [],
+        "min": 1
+      },
+      "comment": {
+        "type": "String",
+        "required": true,
+        "enum": []
+      },
+      "isFeatured": {
+        "type": "Boolean",
+        "required": false,
+        "default": false
+      },
+      "vendorReply.message": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "vendorReply.repliedAt": {
+        "type": "Date",
+        "required": false
+      },
+      "_id": {
+        "type": "ObjectId",
+        "required": false,
+        "default": "[function]"
+      },
+      "createdAt": {
+        "type": "Date",
+        "required": false
+      },
+      "updatedAt": {
+        "type": "Date",
+        "required": false
+      },
+      "__v": {
+        "type": "Number",
+        "required": false,
+        "enum": []
+      }
+    }
+  },
+  "RightSidebarNews": {
+    "collection": "rightsidebarnews",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "order": 1,
+          "isActive": 1
+        },
+        "name": "order_1_isActive_1"
+      }
+    ],
+    "paths": {
+      "title": {
+        "type": "String",
+        "required": true,
+        "enum": []
+      },
+      "description": {
+        "type": "String",
+        "required": false,
+        "enum": [],
+        "default": ""
+      },
+      "badgeText": {
+        "type": "String",
+        "required": false,
+        "enum": [],
+        "default": ""
+      },
+      "image": {
+        "type": "String",
+        "required": true,
+        "enum": []
+      },
+      "cloudinaryId": {
+        "type": "String",
+        "required": false,
+        "enum": [],
+        "default": ""
+      },
+      "linkType": {
+        "type": "String",
+        "required": false,
+        "enum": [
+          "Product",
+          "Offer",
+          "Blog",
+          "Custom URL"
+        ],
+        "default": "Product"
+      },
+      "productId": {
+        "type": "ObjectId",
+        "required": false,
+        "ref": "VendorProduct",
+        "default": null
+      },
+      "blogId": {
+        "type": "String",
+        "required": false,
+        "enum": [],
+        "default": ""
+      },
+      "customUrl": {
+        "type": "String",
+        "required": false,
+        "enum": [],
+        "default": ""
+      },
+      "benefits": {
+        "type": "Array",
+        "required": false,
+        "default": "[function]"
+      },
+      "order": {
+        "type": "Number",
+        "required": false,
+        "enum": [],
+        "default": 0
+      },
+      "isActive": {
+        "type": "Boolean",
+        "required": false,
+        "default": true
+      },
+      "startDate": {
+        "type": "Date",
+        "required": false,
+        "default": null
+      },
+      "endDate": {
+        "type": "Date",
+        "required": false,
+        "default": null
+      },
+      "createdBy": {
+        "type": "ObjectId",
+        "required": false,
+        "ref": "Admin",
+        "default": null
+      },
+      "_id": {
+        "type": "ObjectId",
+        "required": false,
+        "default": "[function]"
+      },
+      "createdAt": {
+        "type": "Date",
+        "required": false
+      },
+      "updatedAt": {
+        "type": "Date",
+        "required": false
+      },
+      "__v": {
+        "type": "Number",
+        "required": false,
+        "enum": []
+      }
+    }
+  },
+  "SiteSetting": {
+    "collection": "sitesettings",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "key": 1
+        },
+        "name": "key_1",
+        "unique": true
+      }
+    ],
+    "paths": {
+      "key": {
+        "type": "String",
+        "required": true,
+        "enum": []
+      },
+      "value": {
+        "type": "Mixed",
+        "required": true
+      },
+      "_id": {
+        "type": "ObjectId",
+        "required": false,
+        "default": "[function]"
+      },
+      "createdAt": {
+        "type": "Date",
+        "required": false
+      },
+      "updatedAt": {
+        "type": "Date",
+        "required": false
+      },
+      "__v": {
+        "type": "Number",
+        "required": false,
+        "enum": []
+      }
+    }
+  },
+  "Vendor": {
+    "collection": "vendors",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "email": 1
+        },
+        "name": "email_1",
+        "unique": true
+      },
+      {
+        "v": 2,
+        "key": {
+          "mobile": 1
+        },
+        "name": "mobile_1",
+        "unique": true
+      }
+    ],
+    "paths": {
+      "fullName": {
+        "type": "String",
+        "required": true,
+        "enum": []
+      },
+      "email": {
+        "type": "String",
+        "required": true,
+        "enum": []
+      },
+      "mobile": {
+        "type": "String",
+        "required": true,
+        "enum": []
+      },
+      "password": {
+        "type": "String",
+        "required": true,
+        "enum": []
+      },
+      "vendorStatus": {
+        "type": "String",
+        "required": false,
+        "enum": [
+          "ACTIVE",
+          "INACTIVE",
+          "SUSPENDED"
+        ],
+        "default": "INACTIVE"
+      },
+      "onboardingStatus": {
+        "type": "String",
+        "required": false,
+        "enum": [
+          "CONTACT_VERIFICATION_PENDING",
+          "OTP_VERIFIED",
+          "BUSINESS_DETAILS_PENDING",
+          "DOCUMENTS_PENDING",
+          "PICKUP_DETAILS_PENDING",
+          "BANK_DETAILS_PENDING",
+          "UNDER_REVIEW",
+          "APPROVED",
+          "REJECTED"
+        ],
+        "default": "CONTACT_VERIFICATION_PENDING"
+      },
+      "business.storeName": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "business.legalBusinessName": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "business.businessType": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "business.gstNumber": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "business.panNumber": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "business.businessEmail": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "business.businessPhone": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "business.address.addressLine1": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "business.address.addressLine2": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "business.address.landmark": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "business.address.subCity": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "business.address.city": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "business.address.state": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "business.address.pincode": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "documents": {
+        "type": "Array",
+        "required": false,
+        "default": "[function]",
+        "children": {
+          "documentType": {
+            "type": "String",
+            "required": false,
+            "enum": [
+              "PAN_CARD",
+              "GST_CERTIFICATE",
+              "BUSINESS_PROOF",
+              "OWNER_ID"
+            ]
+          },
+          "fileLocation": {
+            "type": "String",
+            "required": false,
+            "enum": []
+          },
+          "verificationStatus": {
+            "type": "String",
+            "required": false,
+            "enum": [
+              "PENDING",
+              "VERIFIED",
+              "REJECTED"
+            ]
+          },
+          "uploadedAt": {
+            "type": "Date",
+            "required": false
+          },
+          "_id": {
+            "type": "ObjectId",
+            "required": false
+          }
+        }
+      },
+      "pickupAddress.contactName": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "pickupAddress.mobile": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "pickupAddress.addressLine1": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "pickupAddress.addressLine2": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "pickupAddress.landmark": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "pickupAddress.subCity": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "pickupAddress.city": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "pickupAddress.state": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "pickupAddress.pincode": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "bank.accountHolderName": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "bank.bankName": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "bank.accountNumber": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "bank.accountNumberLast4": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "bank.ifscCode": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "bank.accountType": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "storeProfile.logo": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "storeProfile.banner": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "storeProfile.description": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "storeProfile.businessCategory": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "storeProfile.openTime": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "storeProfile.closeTime": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "storeProfile.operatingDays": {
+        "type": "Array",
+        "required": false,
+        "default": "[function]"
+      },
+      "storeProfile.socialLinks.facebook": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "storeProfile.socialLinks.instagram": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "storeProfile.socialLinks.website": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "submittedAt": {
+        "type": "Date",
+        "required": false
+      },
+      "approvedAt": {
+        "type": "Date",
+        "required": false
+      },
+      "rejectionReason": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "suspendedAt": {
+        "type": "Date",
+        "required": false
+      },
+      "lastLoginAt": {
+        "type": "Date",
+        "required": false
+      },
+      "communicationHistory": {
+        "type": "Array",
+        "required": false,
+        "default": "[function]",
+        "children": {
+          "type": {
+            "type": "String",
+            "required": false,
+            "enum": [
+              "EMAIL",
+              "WHATSAPP"
+            ]
+          },
+          "subject": {
+            "type": "String",
+            "required": false,
+            "enum": []
+          },
+          "message": {
+            "type": "String",
+            "required": false,
+            "enum": []
+          },
+          "sentTo": {
+            "type": "String",
+            "required": false,
+            "enum": []
+          },
+          "sentAt": {
+            "type": "Date",
+            "required": false
+          },
+          "status": {
+            "type": "String",
+            "required": false,
+            "enum": []
+          },
+          "_id": {
+            "type": "ObjectId",
+            "required": false
+          }
+        }
+      },
+      "_id": {
+        "type": "ObjectId",
+        "required": false,
+        "default": "[function]"
+      },
+      "createdAt": {
+        "type": "Date",
+        "required": false
+      },
+      "updatedAt": {
+        "type": "Date",
+        "required": false
+      },
+      "__v": {
+        "type": "Number",
+        "required": false,
+        "enum": []
+      }
+    }
+  },
+  "VendorProduct": {
+    "collection": "vendorproducts",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    ],
+    "paths": {
+      "vendor": {
+        "type": "ObjectId",
+        "required": true,
+        "ref": "Vendor"
+      },
+      "basicDetails.name": {
+        "type": "String",
+        "required": true,
+        "enum": []
+      },
+      "basicDetails.brandName": {
+        "type": "String",
+        "required": false,
+        "enum": [],
+        "default": ""
+      },
+      "basicDetails.description": {
+        "type": "String",
+        "required": false,
+        "enum": [],
+        "default": ""
+      },
+      "basicDetails.highlights": {
+        "type": "Array",
+        "required": false,
+        "default": "[function]",
+        "children": {
+          "text": {
+            "type": "String",
+            "required": false,
+            "enum": []
+          },
+          "_id": {
+            "type": "ObjectId",
+            "required": false
+          }
+        }
+      },
+      "compliance.oilType": {
+        "type": "String",
+        "required": false,
+        "enum": [],
+        "default": ""
+      },
+      "compliance.refiningType": {
+        "type": "String",
+        "required": false,
+        "enum": [],
+        "default": ""
+      },
+      "compliance.extractionMethod": {
+        "type": "String",
+        "required": false,
+        "enum": [],
+        "default": ""
+      },
+      "compliance.packagingType": {
+        "type": "String",
+        "required": false,
+        "enum": [],
+        "default": ""
+      },
+      "compliance.hexCode": {
+        "type": "String",
+        "required": false,
+        "enum": [],
+        "default": ""
+      },
+      "compliance.isOrganic": {
+        "type": "Boolean",
+        "required": false,
+        "default": false
+      },
+      "compliance.fssaiLicenseNo": {
+        "type": "String",
+        "required": false,
+        "enum": [],
+        "default": ""
+      },
+      "compliance.hsnCode": {
+        "type": "String",
+        "required": false,
+        "enum": [],
+        "default": ""
+      },
+      "compliance.shelfLifeDays": {
+        "type": "Number",
+        "required": false,
+        "enum": [],
+        "default": 180
+      },
+      "nutrition.energy": {
+        "type": "Number",
+        "required": false,
+        "enum": [],
+        "default": 0
+      },
+      "nutrition.totalFat": {
+        "type": "Number",
+        "required": false,
+        "enum": [],
+        "default": 0
+      },
+      "nutrition.saturatedFat": {
+        "type": "Number",
+        "required": false,
+        "enum": [],
+        "default": 0
+      },
+      "nutrition.transFat": {
+        "type": "Number",
+        "required": false,
+        "enum": [],
+        "default": 0
+      },
+      "nutrition.mufa": {
+        "type": "Number",
+        "required": false,
+        "enum": [],
+        "default": 0
+      },
+      "nutrition.pufa": {
+        "type": "Number",
+        "required": false,
+        "enum": [],
+        "default": 0
+      },
+      "nutrition.cholesterol": {
+        "type": "Number",
+        "required": false,
+        "enum": [],
+        "default": 0
+      },
+      "variants": {
+        "type": "Array",
+        "required": false,
+        "default": "[function]",
+        "children": {
+          "size": {
+            "type": "String",
+            "required": false,
+            "enum": []
+          },
+          "unit": {
+            "type": "String",
+            "required": false,
+            "enum": []
+          },
+          "sku": {
+            "type": "String",
+            "required": false,
+            "enum": []
+          },
+          "price": {
+            "type": "Number",
+            "required": false,
+            "enum": []
+          },
+          "mrp": {
+            "type": "Number",
+            "required": false,
+            "enum": []
+          },
+          "initialStock": {
+            "type": "Number",
+            "required": false,
+            "enum": []
+          },
+          "currentStock": {
+            "type": "Number",
+            "required": false,
+            "enum": []
+          },
+          "lowStockThreshold": {
+            "type": "Number",
+            "required": false,
+            "enum": []
+          },
+          "_id": {
+            "type": "ObjectId",
+            "required": false
+          }
+        }
+      },
+      "images.mainImage": {
+        "type": "Mixed",
+        "required": false
+      },
+      "images.gallery": {
+        "type": "Array",
+        "required": false,
+        "default": "[function]"
+      },
+      "status": {
+        "type": "String",
+        "required": false,
+        "enum": [
+          "DRAFT",
+          "PENDING_APPROVAL",
+          "ACTIVE",
+          "REJECTED"
+        ],
+        "default": "PENDING_APPROVAL"
+      },
+      "approvedAt": {
+        "type": "Date",
+        "required": false
+      },
+      "rejectedAt": {
+        "type": "Date",
+        "required": false
+      },
+      "rejectionReason": {
+        "type": "String",
+        "required": false,
+        "enum": [],
+        "default": ""
+      },
+      "_id": {
+        "type": "ObjectId",
+        "required": false,
+        "default": "[function]"
+      },
+      "createdAt": {
+        "type": "Date",
+        "required": false
+      },
+      "updatedAt": {
+        "type": "Date",
+        "required": false
+      },
+      "__v": {
+        "type": "Number",
+        "required": false,
+        "enum": []
+      }
+    }
+  },
+  "WebsiteUser": {
+    "collection": "websiteUser",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "email": 1
+        },
+        "name": "email_1",
+        "unique": true
+      }
+    ],
+    "paths": {
+      "name": {
+        "type": "String",
+        "required": true,
+        "enum": []
+      },
+      "email": {
+        "type": "String",
+        "required": true,
+        "enum": []
+      },
+      "phone": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "password": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "googleId": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "avatar": {
+        "type": "String",
+        "required": false,
+        "enum": []
+      },
+      "walletBalance": {
+        "type": "Number",
+        "required": false,
+        "enum": [],
+        "min": 0,
+        "default": 0
+      },
+      "coins": {
+        "type": "Number",
+        "required": false,
+        "enum": [],
+        "min": 0,
+        "default": 0
+      },
+      "walletTransactions": {
+        "type": "Array",
+        "required": false,
+        "default": "[function]",
+        "children": {
+          "type": {
+            "type": "String",
+            "required": true,
+            "enum": [
+              "CREDIT",
+              "DEBIT"
+            ]
+          },
+          "amount": {
+            "type": "Number",
+            "required": false,
+            "enum": []
+          },
+          "coinsDelta": {
+            "type": "Number",
+            "required": false,
+            "enum": []
+          },
+          "description": {
+            "type": "String",
+            "required": false,
+            "enum": []
+          },
+          "orderId": {
+            "type": "String",
+            "required": false,
+            "enum": []
+          },
+          "createdAt": {
+            "type": "Date",
+            "required": false
+          }
+        }
+      },
+      "savedAddresses": {
+        "type": "Array",
+        "required": false,
+        "default": "[function]",
+        "children": {
+          "id": {
+            "type": "String",
+            "required": true,
+            "enum": []
+          },
+          "label": {
+            "type": "String",
+            "required": false,
+            "enum": []
+          },
+          "name": {
+            "type": "String",
+            "required": false,
+            "enum": []
+          },
+          "phone": {
+            "type": "String",
+            "required": false,
+            "enum": []
+          },
+          "alternatePhone": {
+            "type": "String",
+            "required": false,
+            "enum": []
+          },
+          "houseNo": {
+            "type": "String",
+            "required": false,
+            "enum": []
+          },
+          "roadArea": {
+            "type": "String",
+            "required": false,
+            "enum": []
+          },
+          "landmark": {
+            "type": "String",
+            "required": false,
+            "enum": []
+          },
+          "city": {
+            "type": "String",
+            "required": false,
+            "enum": []
+          },
+          "state": {
+            "type": "String",
+            "required": false,
+            "enum": []
+          },
+          "pincode": {
+            "type": "String",
+            "required": false,
+            "enum": []
+          },
+          "addressText": {
+            "type": "String",
+            "required": true,
+            "enum": []
+          },
+          "line1": {
+            "type": "String",
+            "required": false,
+            "enum": []
+          },
+          "line2": {
+            "type": "String",
+            "required": false,
+            "enum": []
+          },
+          "lat": {
+            "type": "Number",
+            "required": false,
+            "enum": []
+          },
+          "lng": {
+            "type": "Number",
+            "required": false,
+            "enum": []
+          },
+          "isPrimary": {
+            "type": "Boolean",
+            "required": false
+          }
+        }
+      },
+      "status": {
+        "type": "String",
+        "required": false,
+        "enum": [
+          "active",
+          "suspended"
+        ],
+        "default": "active"
+      },
+      "_id": {
+        "type": "ObjectId",
+        "required": false,
+        "default": "[function]"
+      },
+      "createdAt": {
+        "type": "Date",
+        "required": false
+      },
+      "updatedAt": {
+        "type": "Date",
+        "required": false
+      },
+      "__v": {
+        "type": "Number",
+        "required": false,
+        "enum": []
+      }
+    }
+  },
+  "Wishlist": {
+    "collection": "wishlists",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "user": 1
+        },
+        "name": "user_1",
+        "unique": true
+      }
+    ],
+    "paths": {
+      "user": {
+        "type": "ObjectId",
+        "required": true
+      },
+      "items": {
+        "type": "Array",
+        "required": false,
+        "default": "[function]",
+        "children": {
+          "id": {
+            "type": "String",
+            "required": true,
+            "enum": []
+          },
+          "name": {
+            "type": "String",
+            "required": true,
+            "enum": []
+          },
+          "brand": {
+            "type": "String",
+            "required": false,
+            "enum": []
+          },
+          "variant": {
+            "type": "String",
+            "required": false,
+            "enum": []
+          },
+          "price": {
+            "type": "Number",
+            "required": true,
+            "enum": []
+          },
+          "image": {
+            "type": "String",
+            "required": false,
+            "enum": []
+          },
+          "_id": {
+            "type": "ObjectId",
+            "required": false
+          }
+        }
+      },
+      "_id": {
+        "type": "ObjectId",
+        "required": false,
+        "default": "[function]"
+      },
+      "createdAt": {
+        "type": "Date",
+        "required": false
+      },
+      "updatedAt": {
+        "type": "Date",
+        "required": false
+      },
+      "__v": {
+        "type": "Number",
+        "required": false,
+        "enum": []
+      }
+    }
+  }
+}

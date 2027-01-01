@@ -1,0 +1,13 @@
+{
+  "numbered_reports": 15,
+  "total_cases": 2267,
+  "unique_case_ids": 2267,
+  "missing_required_fields": [],
+  "invalid_statuses": [],
+  "broken_internal_links": [],
+  "changed_original_files": [],
+  "secret_value_matches": [],
+  "counts_agree": true,
+  "screenshots": 120,
+  "pass": true
+}

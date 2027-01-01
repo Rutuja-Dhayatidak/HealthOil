@@ -1,9 +1,9 @@
 import React, { useEffect, useRef } from 'react';
-import { View, StyleSheet, TouchableOpacity, Text, Dimensions, SafeAreaView, Image, Animated } from 'react-native';
-
-const { width, height } = Dimensions.get('window');
+import { View, StyleSheet, TouchableOpacity, Text, useWindowDimensions, Image, Animated } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const OnboardingScreen = ({ onNavigateToLogin, onNavigateToHome }: { onNavigateToLogin: () => void, onNavigateToHome: () => void }) => {
+  const { width, height } = useWindowDimensions();
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const slideAnim = useRef(new Animated.Value(50)).current;
   const scaleAnim = useRef(new Animated.Value(0.95)).current;
@@ -37,6 +37,8 @@ const OnboardingScreen = ({ onNavigateToLogin, onNavigateToHome }: { onNavigateT
         style={[
           styles.image, 
           { 
+            width,
+            height,
             opacity: fadeAnim, 
             transform: [{ scale: scaleAnim }] 
           }
@@ -72,8 +74,6 @@ const styles = StyleSheet.create({
     backgroundColor: '#FAF5EA', // matching the beige background roughly
   },
   image: {
-    width: width,
-    height: height,
     position: 'absolute',
     top: 0,
     left: 0,
@@ -93,6 +93,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 40,
     borderRadius: 30,
     width: '85%',
+    maxWidth: 420,
     alignItems: 'center',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },

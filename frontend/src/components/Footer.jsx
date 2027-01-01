@@ -1,43 +1,142 @@
+import { useState } from 'react'
+import { useNavigate, useLocation } from 'react-router-dom'
 import logo from '../assets/download.png'
-import sunflowerImg from '../assets/footer_sunflower.png'
+import api from '../ApiServices/axiosConfig'
 
 function Footer() {
+  const navigate = useNavigate()
+  const location = useLocation()
+  const [email, setEmail] = useState('')
+  const [subscribed, setSubscribed] = useState(false)
+  const [subscribing, setSubscribing] = useState(false)
+  const [subscribeMsg, setSubscribeMsg] = useState('')
+  const [subscribeError, setSubscribeError] = useState('')
+
+  const goTo = (path, sectionId) => {
+    if (sectionId) {
+      if (location.pathname !== '/') {
+        navigate('/')
+        setTimeout(() => {
+          document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' })
+        }, 120)
+      } else {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' })
+      }
+      return
+    }
+    navigate(path)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const isLoggedIn = Boolean(localStorage.getItem('token'))
+
+  const goProtected = (path) => {
+    if (!localStorage.getItem('token')) {
+      navigate('/login', { state: { redirectTo: path } })
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
+    }
+    goTo(path)
+  }
+
+  const handleLogout = () => {
+    localStorage.removeItem('token')
+    localStorage.removeItem('user')
+    sessionStorage.removeItem('pendingBuyNowItem')
+    navigate('/login')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const handleSubscribe = async (e) => {
+    e.preventDefault()
+    setSubscribeMsg('')
+    setSubscribeError('')
+    const cleanEmail = email.trim().toLowerCase()
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setSubscribeError('Please enter a valid email address.')
+      return
+    }
+
+    setSubscribing(true)
+    try {
+      const res = await api.post('/public/newsletter/subscribe', { email: cleanEmail, source: 'footer' })
+      if (res?.success) {
+        setSubscribed(true)
+        setSubscribeMsg(res.message || 'Subscribed successfully!')
+        setEmail('')
+      } else {
+        setSubscribeError(res?.message || 'Could not subscribe right now.')
+      }
+    } catch (err) {
+      setSubscribeError(err?.message || 'Failed to subscribe. Please try again.')
+    } finally {
+      setSubscribing(false)
+    }
+  }
+
   return (
-    <footer className="relative bg-[#FAF4E8] text-[#02120b] border-t border-[#b89547]/20 pt-16">
-      
-      {/* Footer Top Grid */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 relative z-10">
+    <footer className="bg-[#143320] text-[#FAF7F0] border-t border-[#D49B35]/20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 text-left">
-          
-          {/* Logo & About Column */}
-          <div className="lg:col-span-3">
-            <div className="flex items-center mb-6">
-              <img src={logo} alt="HealthOil" className="h-28 w-auto object-contain" />
+          {/* Brand */}
+          <div className="lg:col-span-4 space-y-4">
+            <div className="flex items-center gap-2.5">
+              <img src={logo} alt="HealthOil" className="h-11 w-auto object-contain brightness-110" />
+              <div>
+                <span className="font-serif text-2xl font-bold text-white block leading-none">
+                  Health<span className="text-[#E3AE3D]">Oil</span>
+                </span>
+                <span className="text-[10px] uppercase tracking-widest text-[#A8C2B1]">
+                  Pure Goodness. Better Life.
+                </span>
+              </div>
             </div>
-            <p className="text-xs text-gray-600 leading-relaxed mb-6 max-w-xs">
-              We bring you the finest cooking oils from trusted local shops, delivered fresh to your doorstep.
+            <p className="text-xs text-[#C7D8CD] leading-relaxed max-w-xs">
+              Pure, natural, wood-pressed and cold-pressed cooking oils from trusted local shops within 15 KM, delivered fresh to your kitchen.
             </p>
-            {/* Social Links */}
-            <div className="flex gap-2.5">
-              <a href="#" className="w-8 h-8 rounded-full bg-[#faf4e8] border border-[#b89547]/35 flex items-center justify-center text-[#02120b] hover:bg-[#031d13] hover:text-[#FAF4E8] hover:border-[#031d13] transition-all duration-300">
+            <div className="flex gap-2.5 pt-1">
+              <a
+                href="https://facebook.com"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Facebook"
+                className="w-8 h-8 rounded-full bg-white text-[#143320] hover:bg-[#E3AE3D] flex items-center justify-center transition-colors"
+              >
                 <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z" />
                 </svg>
               </a>
-              <a href="#" className="w-8 h-8 rounded-full bg-[#faf4e8] border border-[#b89547]/35 flex items-center justify-center text-[#02120b] hover:bg-[#031d13] hover:text-[#FAF4E8] hover:border-[#031d13] transition-all duration-300">
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+                className="w-8 h-8 rounded-full bg-white text-[#143320] hover:bg-[#E3AE3D] flex items-center justify-center transition-colors"
+              >
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
                   <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
                   <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                   <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
                 </svg>
               </a>
-              <a href="#" className="w-8 h-8 rounded-full bg-[#faf4e8] border border-[#b89547]/35 flex items-center justify-center text-[#02120b] hover:bg-[#031d13] hover:text-[#FAF4E8] hover:border-[#031d13] transition-all duration-300">
-                {/* Whatsapp SVG */}
+              <a
+                href="https://wa.me/911234567890"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="WhatsApp"
+                className="w-8 h-8 rounded-full bg-white text-[#143320] hover:bg-[#E3AE3D] flex items-center justify-center transition-colors"
+              >
                 <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.003 5.324 5.328 0 11.859 0c3.166.001 6.141 1.233 8.377 3.469 2.235 2.237 3.465 5.214 3.464 8.384-.003 6.525-5.329 11.849-11.86 11.849-2.006 0-3.978-.512-5.713-1.486L0 24zm6.59-4.846c1.6.95 3.197 1.451 4.793 1.452 5.275 0 9.57-4.29 9.573-9.563a9.5 9.5 0 0 0-2.778-6.762A9.444 9.444 0 0 0 11.86 1.547C6.59 1.547 2.296 5.84 2.293 11.115c-.001 1.705.452 3.364 1.31 4.814L2.68 20.315l4.132-1.084z" />
                 </svg>
               </a>
-              <a href="#" className="w-8 h-8 rounded-full bg-[#faf4e8] border border-[#b89547]/35 flex items-center justify-center text-[#02120b] hover:bg-[#031d13] hover:text-[#FAF4E8] hover:border-[#031d13] transition-all duration-300">
+              <a
+                href="https://youtube.com"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="YouTube"
+                className="w-8 h-8 rounded-full bg-white text-[#143320] hover:bg-[#E3AE3D] flex items-center justify-center transition-colors"
+              >
                 <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.108C19.52 3.545 12 3.545 12 3.545s-7.52 0-9.388.51a3.002 3.002 0 0 0-2.11 2.108C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.108c1.868.51 9.388.51 9.388.51s7.52 0 9.388-.51a3.002 3.002 0 0 0 2.11-2.108c.502-1.87.502-5.837.502-5.837s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
                 </svg>
@@ -46,127 +145,88 @@ function Footer() {
           </div>
 
           {/* Quick Links */}
-          <div className="lg:col-span-2 md:pl-4">
-            <h4 className="text-xs font-bold text-[#031d13] tracking-widest uppercase mb-4">Quick Links</h4>
-            <ul className="space-y-2 text-xs text-gray-600">
-              <li><a href="#" className="hover:text-[#b89547] transition-colors duration-200">Home</a></li>
-              <li><a href="#" className="hover:text-[#b89547] transition-colors duration-200">About Us</a></li>
-              <li><a href="#" className="hover:text-[#b89547] transition-colors duration-200">Shop Oils</a></li>
-              <li><a href="#" className="hover:text-[#b89547] transition-colors duration-200">All Categories</a></li>
-              <li><a href="#" className="hover:text-[#b89547] transition-colors duration-200">Offers & Deals</a></li>
-              <li><a href="#" className="hover:text-[#b89547] transition-colors duration-200">Contact Us</a></li>
-            </ul>
-          </div>
-
-          {/* Customer Service */}
           <div className="lg:col-span-2">
-            <h4 className="text-xs font-bold text-[#031d13] tracking-widest uppercase mb-4">Customer Service</h4>
-            <ul className="space-y-2 text-xs text-gray-600">
-              <li><a href="#" className="hover:text-[#b89547] transition-colors duration-200">How It Works</a></li>
-              <li><a href="#" className="hover:text-[#b89547] transition-colors duration-200">Delivery Information</a></li>
-              <li><a href="#" className="hover:text-[#b89547] transition-colors duration-200">Returns & Refunds</a></li>
-              <li><a href="#" className="hover:text-[#b89547] transition-colors duration-200">FAQs</a></li>
-              <li><a href="#" className="hover:text-[#b89547] transition-colors duration-200">Terms & Conditions</a></li>
-              <li><a href="#" className="hover:text-[#b89547] transition-colors duration-200">Privacy Policy</a></li>
+            <h4 className="text-[11px] font-bold text-[#E3AE3D] tracking-widest uppercase mb-3.5">
+              Quick Links
+            </h4>
+            <ul className="space-y-2 text-xs text-[#C7D8CD]">
+              <li><button type="button" onClick={() => goTo('/', 'home')} className="hover:text-white cursor-pointer">Home</button></li>
+              <li><button type="button" onClick={() => goTo('/about')} className="hover:text-white cursor-pointer">About Us</button></li>
+              <li><button type="button" onClick={() => goTo('/products')} className="hover:text-white cursor-pointer">Shop Oils</button></li>
+              <li><button type="button" onClick={() => goTo('/offers')} className="hover:text-white cursor-pointer">Offers &amp; Deals</button></li>
+              <li><button type="button" onClick={() => goTo('/contact')} className="hover:text-white cursor-pointer">Contact Us</button></li>
             </ul>
           </div>
 
-          {/* My Account */}
+          {/* Policies & Support */}
           <div className="lg:col-span-2">
-            <h4 className="text-xs font-bold text-[#031d13] tracking-widest uppercase mb-4">My Account</h4>
-            <ul className="space-y-2 text-xs text-gray-600">
-              <li><a href="#" className="hover:text-[#b89547] transition-colors duration-200">My Orders</a></li>
-              <li><a href="#" className="hover:text-[#b89547] transition-colors duration-200">Wishlist</a></li>
-              <li><a href="#" className="hover:text-[#b89547] transition-colors duration-200">Track Order</a></li>
-              <li><a href="#" className="hover:text-[#b89547] transition-colors duration-200">Profile</a></li>
-              <li><a href="#" className="hover:text-[#b89547] transition-colors duration-200">Logout</a></li>
+            <h4 className="text-[11px] font-bold text-[#E3AE3D] tracking-widest uppercase mb-3.5">
+              Customer Care
+            </h4>
+            <ul className="space-y-2 text-xs text-[#C7D8CD]">
+              <li><button type="button" onClick={() => goTo('/delivery-info')} className="hover:text-white cursor-pointer">Shipping Policy</button></li>
+              <li><button type="button" onClick={() => goTo('/returns')} className="hover:text-white cursor-pointer">Return Policy</button></li>
+              <li><button type="button" onClick={() => goTo('/faqs')} className="hover:text-white cursor-pointer">FAQs</button></li>
+              <li><button type="button" onClick={() => goTo('/terms')} className="hover:text-white cursor-pointer">Terms &amp; Conditions</button></li>
+              <li><button type="button" onClick={() => goTo('/privacy')} className="hover:text-white cursor-pointer">Privacy Policy</button></li>
             </ul>
           </div>
 
-          {/* Stay Updated */}
-          <div className="lg:col-span-3">
-            <h4 className="text-xs font-bold text-[#031d13] tracking-widest uppercase mb-4">Stay Updated</h4>
-            <p className="text-xs text-gray-600 leading-normal mb-3">
-              Subscribe to get special offers, latest updates and healthy tips.
+          {/* My Account & Newsletter */}
+          <div className="lg:col-span-4 space-y-4">
+            <h4 className="text-[11px] font-bold text-[#E3AE3D] tracking-widest uppercase">
+              Stay Updated
+            </h4>
+            <p className="text-xs text-[#C7D8CD]">
+              Subscribe for seasonal cold-pressed batches, offers, and healthy recipes.
             </p>
-            {/* Input Subscription Form */}
-            <div className="flex items-stretch rounded-xl border border-[#b89547]/30 bg-white overflow-hidden p-1 shadow-sm max-w-sm mb-4">
-              <input 
-                type="email" 
-                placeholder="Enter your email" 
-                className="flex-1 bg-transparent px-3 text-xs outline-none text-[#02120b]"
+            <form onSubmit={handleSubscribe} noValidate className="flex items-center bg-[#0D2316] border border-white/15 focus-within:border-[#E3AE3D]/60 rounded-full p-1 transition-colors">
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value)
+                  if (subscribeError) setSubscribeError('')
+                  if (subscribed) setSubscribed(false)
+                }}
+                placeholder="Enter your email"
+                className="bg-transparent text-xs text-white placeholder-[#8AA695] px-3.5 py-2 outline-none flex-1 min-w-0"
               />
-              <button className="bg-[#031d13] hover:bg-[#b89547] text-white hover:text-[#02120b] px-4 py-2 rounded-lg text-xs font-bold transition-all duration-300">
-                Subscribe
+              <button
+                type="submit"
+                disabled={subscribing}
+                className="bg-[#E3AE3D] hover:bg-[#D49B35] text-[#143320] font-bold text-xs px-4 py-2 rounded-full transition-colors cursor-pointer shrink-0 disabled:opacity-60"
+              >
+                {subscribing ? 'Saving...' : subscribed ? 'Subscribed' : 'Subscribe'}
               </button>
+            </form>
+            {subscribeMsg && (
+              <p className="text-[11px] font-semibold text-emerald-300">{subscribeMsg}</p>
+            )}
+            {subscribeError && (
+              <p className="text-[11px] font-semibold text-rose-300">{subscribeError}</p>
+            )}
+            <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[#A8C2B1] pt-1">
+              <button type="button" onClick={() => goProtected('/profile?tab=orders')} className="hover:text-white cursor-pointer">My Orders</button>
+              <button type="button" onClick={() => goProtected('/profile')} className="hover:text-white cursor-pointer">Profile</button>
+              {isLoggedIn ? (
+                <button type="button" onClick={handleLogout} className="hover:text-white cursor-pointer">Logout</button>
+              ) : (
+                <button type="button" onClick={() => goTo('/login')} className="hover:text-white cursor-pointer">Login</button>
+              )}
             </div>
-          </div>
-
-        </div>
-
-        {/* Sunflower Overlap Image */}
-        <div className="absolute right-0 bottom-0 pointer-events-none hidden lg:block w-48 h-36 z-0" style={{ mixBlendMode: 'multiply' }}>
-          <img src={sunflowerImg} alt="Sunflower Illustration" className="w-full h-full object-contain object-bottom" style={{ mixBlendMode: 'multiply' }} />
-        </div>
-
-      </div>
-
-      {/* Footer Bottom Strip (Dark Green) */}
-      <div className="bg-[#031d13] text-[#FAF4E8] py-6 border-t border-white/5 relative z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-6 text-center lg:text-left">
-            
-            {/* Left/Center Details */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-gray-300">
-              
-              {/* Item 1: Delivering Area */}
-              <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-full bg-white/5 flex items-center justify-center text-[#b89547]">
-                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                    <circle cx="12" cy="10" r="3" />
-                  </svg>
-                </div>
-                <span>Delivering within 15 KM (from your selected shop)</span>
-              </div>
-
-              {/* Item 2: Customer Help */}
-              <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-full bg-white/5 flex items-center justify-center text-[#b89547]">
-                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                  </svg>
-                </div>
-                <span>Need Help? Call Us <span className="font-bold text-white">+91 12345 67890</span></span>
-              </div>
-
-              {/* Item 3: Safety promise */}
-              <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-full bg-white/5 flex items-center justify-center text-[#b89547]">
-                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                    <path d="m9 11 2 2 4-4" />
-                  </svg>
-                </div>
-                <span>Secure Payments (100% safe & secure)</span>
-              </div>
-
-            </div>
-
-            {/* Right Copyright & Payment tags */}
-            <div className="flex flex-col sm:flex-row items-center gap-4">
-              <span className="text-[11px] text-gray-400">© 2025 PureOil. All rights reserved.</span>
-              <div className="flex gap-1.5">
-                <span className="px-2 py-0.5 rounded bg-white/5 text-white/70 font-mono font-bold text-[9px] border border-white/10 select-none">VISA</span>
-                <span className="px-2 py-0.5 rounded bg-white/5 text-white/70 font-mono font-bold text-[9px] border border-white/10 select-none">MC</span>
-                <span className="px-2 py-0.5 rounded bg-white/5 text-white/70 font-mono font-bold text-[9px] border border-white/10 select-none">UPI</span>
-              </div>
-            </div>
-
           </div>
         </div>
       </div>
 
+      {/* Bottom Legal Bar */}
+      <div className="bg-[#0D2316] border-t border-white/10 py-3.5 px-4">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#A8C2B1]">
+          <p>© {new Date().getFullYear()} HealthOil. All rights reserved.</p>
+          <p>Delivering within 15 KM from verified local shops • 100% Secure Razorpay Payments</p>
+        </div>
+      </div>
     </footer>
   )
 }

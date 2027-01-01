@@ -25,7 +25,13 @@ export default function AdjustStockDrawer({ isOpen, onClose, variantId, type, fi
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    if (reason.length < 3) {
+    const numericQty = Number(quantity)
+    if (!Number.isInteger(numericQty) || numericQty <= 0) {
+      toast.error('Quantity must be a positive whole number')
+      return
+    }
+    const cleanReason = reason.trim()
+    if (cleanReason.length < 3) {
       toast.error('Reason must be at least 3 characters')
       return
     }
@@ -33,8 +39,8 @@ export default function AdjustStockDrawer({ isOpen, onClose, variantId, type, fi
     const idempotencyKey = generateIdempotencyKey()
     const payload = {
       mode: type === 'add' ? 'ADD' : 'SUBTRACT',
-      quantity: Number(quantity),
-      reason
+      quantity: numericQty,
+      reason: cleanReason
     }
 
     adjustStockMutation.mutate(

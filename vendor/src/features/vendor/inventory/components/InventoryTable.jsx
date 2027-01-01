@@ -3,6 +3,7 @@ import { Package } from 'lucide-react'
 import StatusPill from './StatusPill'
 import AdjustStockPopover from './AdjustStockPopover'
 import { Table } from '../../../../components/ui/Primitives'
+import { getAssetUrl } from '../../../../ApiServices/vendorAuthService'
 
 // Helper to format image URL
 const getProductImageUrl = (img) => {
@@ -15,11 +16,7 @@ const getProductImageUrl = (img) => {
   }
 
   if (!rawUrl) return null
-  if (rawUrl.startsWith('http') || rawUrl.startsWith('data:') || rawUrl.startsWith('blob:')) {
-    return rawUrl
-  }
-  const cleanPath = rawUrl.startsWith('/') ? rawUrl : `/${rawUrl.replace(/\\/g, '/')}`
-  return `http://localhost:5006${cleanPath}`
+  return getAssetUrl(rawUrl)
 }
 
 export default function InventoryTable({ rows, filters, onRowClick, onAdjustClick }) {

@@ -56,33 +56,72 @@ exports.updateStoreProfile = async (req, res) => {
       return res.status(404).json({ success: false, message: 'Vendor not found' });
     }
 
-    // Update specific fields
-    if (storeName) {
-      vendor.set('business.storeName', storeName);
-    }
-    
-    if (address) {
-      const currentAddress = vendor.business ? vendor.business.address : {};
-      vendor.set('business.address', { ...currentAddress, ...address });
+    const trimStringsInObj = (obj) => {
+      if (!obj || typeof obj !== 'object') return {};
+      const out = {};
+      for (const [k, v] of Object.entries(obj)) {
+        out[k] = typeof v === 'string' ? v.trim() : v;
+      }
+      return out;
+    };
+
+    // Update specific fields with validation & sanitization
+    if (storeName !== undefined) {
+      const cleanStoreName = String(storeName).trim();
+      if (cleanStoreName.length < 2) {
+        return res.status(400).json({ success: false, message: 'Store name must be at least 2 characters.' });
+      }
+      vendor.set('business.storeName', cleanStoreName);
     }
 
-    if (pickupAddress) {
-      const currentPickup = vendor.pickupAddress || {};
-      vendor.set('pickupAddress', { ...currentPickup, ...pickupAddress });
+    if (address && typeof address === 'object') {
+      const cleanAddress = trimStringsInObj(address);
+      if (cleanAddress.pincode && !/^\d{6}$/.test(cleanAddress.pincode)) {
+        return res.status(400).json({ success: false, message: 'Business address pincode must be 6 digits.' });
+      }
+      const currentAddress = vendor.business?.address?.toObject?.() || vendor.business?.address || {};
+      vendor.set('business.address', { ...currentAddress, ...cleanAddress });
     }
 
-    if (description !== undefined) vendor.set('storeProfile.description', description);
-    if (businessCategory !== undefined) vendor.set('storeProfile.businessCategory', businessCategory);
-    if (socialLinks !== undefined) vendor.set('storeProfile.socialLinks', socialLinks);
-    if (openTime !== undefined) vendor.set('storeProfile.openTime', openTime);
-    if (closeTime !== undefined) vendor.set('storeProfile.closeTime', closeTime);
-    if (operatingDays !== undefined) vendor.set('storeProfile.operatingDays', operatingDays);
+    if (pickupAddress && typeof pickupAddress === 'object') {
+      const cleanPickup = trimStringsInObj(pickupAddress);
+      if (cleanPickup.pincode && !/^\d{6}$/.test(cleanPickup.pincode)) {
+        return res.status(400).json({ success: false, message: 'Pickup address pincode must be 6 digits.' });
+      }
+      if (cleanPickup.mobile && !/^\d{10}$/.test(cleanPickup.mobile)) {
+        return res.status(400).json({ success: false, message: 'Pickup mobile number must be 10 digits.' });
+      }
+      const currentPickup = vendor.pickupAddress?.toObject?.() || vendor.pickupAddress || {};
+      vendor.set('pickupAddress', { ...currentPickup, ...cleanPickup });
+    }
+
+    if (description !== undefined) {
+      const cleanDesc = String(description).trim();
+      if (cleanDesc.length > 2000) {
+        return res.status(400).json({ success: false, message: 'Store description cannot exceed 2000 characters.' });
+      }
+      vendor.set('storeProfile.description', cleanDesc);
+    }
+    if (businessCategory !== undefined) vendor.set('storeProfile.businessCategory', String(businessCategory).trim());
+    if (socialLinks !== undefined && typeof socialLinks === 'object') {
+      const cleanSocial = trimStringsInObj(socialLinks);
+      for (const [platform, url] of Object.entries(cleanSocial)) {
+        if (url && !/^https?:\/\/.+/i.test(url)) {
+          return res.status(400).json({ success: false, message: `Invalid URL for ${platform}. Must start with http:// or https://.` });
+        }
+      }
+      vendor.set('storeProfile.socialLinks', cleanSocial);
+    }
+    if (openTime !== undefined) vendor.set('storeProfile.openTime', String(openTime).trim());
+    if (closeTime !== undefined) vendor.set('storeProfile.closeTime', String(closeTime).trim());
+    if (operatingDays !== undefined && Array.isArray(operatingDays)) vendor.set('storeProfile.operatingDays', operatingDays);
     if (logo !== undefined && logo !== null) {
-      vendor.set('storeProfile.logo', logo);
-      vendor.set('business.logo', logo);
+      const cleanLogo = String(logo).trim();
+      vendor.set('storeProfile.logo', cleanLogo);
+      vendor.set('business.logo', cleanLogo);
     }
     if (banner !== undefined && banner !== null) {
-      vendor.set('storeProfile.banner', banner);
+      vendor.set('storeProfile.banner', String(banner).trim());
     }
 
     await vendor.save();

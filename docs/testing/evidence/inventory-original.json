@@ -1,0 +1,4453 @@
+{
+  "endpoints": [
+    {
+      "method": "GET",
+      "endpoint": "/",
+      "source": "backend/app.js",
+      "line": 40,
+      "role": "public",
+      "handler": "health",
+      "models": []
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/auth/send-otp",
+      "source": "backend/routes/authRoutes.js",
+      "line": 18,
+      "role": "public",
+      "handler": "sendOtp);",
+      "controllers": [
+        "backend/controllers/authController.js"
+      ],
+      "models": [
+        "Cart",
+        "MobileUser",
+        "Otp",
+        "WebsiteUser",
+        "Wishlist"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/auth/register",
+      "source": "backend/routes/authRoutes.js",
+      "line": 19,
+      "role": "public",
+      "handler": "registerUser);",
+      "controllers": [
+        "backend/controllers/authController.js"
+      ],
+      "models": [
+        "Cart",
+        "MobileUser",
+        "Otp",
+        "WebsiteUser",
+        "Wishlist"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/auth/login",
+      "source": "backend/routes/authRoutes.js",
+      "line": 20,
+      "role": "public",
+      "handler": "loginUser);",
+      "controllers": [
+        "backend/controllers/authController.js"
+      ],
+      "models": [
+        "Cart",
+        "MobileUser",
+        "Otp",
+        "WebsiteUser",
+        "Wishlist"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/auth/google-login",
+      "source": "backend/routes/authRoutes.js",
+      "line": 21,
+      "role": "public",
+      "handler": "googleLogin);",
+      "controllers": [
+        "backend/controllers/authController.js"
+      ],
+      "models": [
+        "Cart",
+        "MobileUser",
+        "Otp",
+        "WebsiteUser",
+        "Wishlist"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/auth/forgot-password-otp",
+      "source": "backend/routes/authRoutes.js",
+      "line": 22,
+      "role": "public",
+      "handler": "sendForgotPasswordOtp);",
+      "controllers": [
+        "backend/controllers/authController.js"
+      ],
+      "models": [
+        "Cart",
+        "MobileUser",
+        "Otp",
+        "WebsiteUser",
+        "Wishlist"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/auth/reset-password",
+      "source": "backend/routes/authRoutes.js",
+      "line": 23,
+      "role": "public",
+      "handler": "resetPassword);",
+      "controllers": [
+        "backend/controllers/authController.js"
+      ],
+      "models": [
+        "Cart",
+        "MobileUser",
+        "Otp",
+        "WebsiteUser",
+        "Wishlist"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/auth/me",
+      "source": "backend/routes/authRoutes.js",
+      "line": 24,
+      "role": "customer",
+      "handler": "protect, getUserProfile);",
+      "controllers": [
+        "backend/controllers/authController.js"
+      ],
+      "models": [
+        "Cart",
+        "MobileUser",
+        "Otp",
+        "WebsiteUser",
+        "Wishlist"
+      ]
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/auth/me",
+      "source": "backend/routes/authRoutes.js",
+      "line": 25,
+      "role": "customer",
+      "handler": "protect, updateUserProfile);",
+      "controllers": [
+        "backend/controllers/authController.js"
+      ],
+      "models": [
+        "Cart",
+        "MobileUser",
+        "Otp",
+        "WebsiteUser",
+        "Wishlist"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/auth/addresses",
+      "source": "backend/routes/authRoutes.js",
+      "line": 26,
+      "role": "customer",
+      "handler": "protect, saveUserAddress);",
+      "controllers": [
+        "backend/controllers/authController.js"
+      ],
+      "models": [
+        "Cart",
+        "MobileUser",
+        "Otp",
+        "WebsiteUser",
+        "Wishlist"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "/api/auth/addresses/:id",
+      "source": "backend/routes/authRoutes.js",
+      "line": 27,
+      "role": "customer",
+      "handler": "protect, deleteUserAddress);",
+      "controllers": [
+        "backend/controllers/authController.js"
+      ],
+      "models": [
+        "Cart",
+        "MobileUser",
+        "Otp",
+        "WebsiteUser",
+        "Wishlist"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "/api/auth/delete-account",
+      "source": "backend/routes/authRoutes.js",
+      "line": 28,
+      "role": "customer",
+      "handler": "protect, deleteAccount);",
+      "controllers": [
+        "backend/controllers/authController.js"
+      ],
+      "models": [
+        "Cart",
+        "MobileUser",
+        "Otp",
+        "WebsiteUser",
+        "Wishlist"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "/api/auth/me",
+      "source": "backend/routes/authRoutes.js",
+      "line": 29,
+      "role": "customer",
+      "handler": "protect, deleteAccount);",
+      "controllers": [
+        "backend/controllers/authController.js"
+      ],
+      "models": [
+        "Cart",
+        "MobileUser",
+        "Otp",
+        "WebsiteUser",
+        "Wishlist"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/admin/login",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 48,
+      "role": "public",
+      "handler": "loginAdmin);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/admin/stats",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 53,
+      "role": "admin",
+      "handler": "getAdminStats);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/admin/users",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 54,
+      "role": "admin",
+      "handler": "getAllUsers);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/admin/users",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 55,
+      "role": "admin",
+      "handler": "createUserAdmin);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/admin/users/:id",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 56,
+      "role": "admin",
+      "handler": "updateUserAdmin);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "/api/admin/users/:id",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 57,
+      "role": "admin",
+      "handler": "deleteUser);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/admin/users/:id/suspend",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 58,
+      "role": "admin",
+      "handler": "toggleUserStatus);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/admin/vendors",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 60,
+      "role": "admin",
+      "handler": "getVendorsAdmin);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/admin/vendors/export-excel",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 61,
+      "role": "admin",
+      "handler": "exportVendorsExcel);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/admin/vendors/pending",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 62,
+      "role": "admin",
+      "handler": "getPendingVendors);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/admin/vendors/approved",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 63,
+      "role": "admin",
+      "handler": "getApprovedVendors);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "endpoint": "/api/admin/vendors/:id/approve",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 64,
+      "role": "admin",
+      "handler": "approveVendor);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "endpoint": "/api/admin/vendors/:id/reject",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 65,
+      "role": "admin",
+      "handler": "rejectVendor);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/admin/vendors/:id/suspend",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 66,
+      "role": "admin",
+      "handler": "toggleVendorSuspendStatus);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/admin/vendors/:id/communication",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 67,
+      "role": "admin",
+      "handler": "sendVendorCommunication);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/admin/vendors/:id",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 68,
+      "role": "admin",
+      "handler": "updateVendor);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "/api/admin/vendors/:id",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 69,
+      "role": "admin",
+      "handler": "deleteVendor);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/admin/products",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 71,
+      "role": "admin",
+      "handler": "getAllProducts);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "endpoint": "/api/admin/products/:id/approve",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 72,
+      "role": "admin",
+      "handler": "approveProduct);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "endpoint": "/api/admin/products/:id/reject",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 73,
+      "role": "admin",
+      "handler": "rejectProduct);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/admin/products/:id",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 74,
+      "role": "admin",
+      "handler": "updateProduct);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "/api/admin/products/:id",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 75,
+      "role": "admin",
+      "handler": "deleteProduct);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/admin/orders",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 77,
+      "role": "admin",
+      "handler": "getAllOrders);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/admin/orders/:id/status",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 78,
+      "role": "admin",
+      "handler": "updateOrderStatusAdmin);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/admin/orders/:id/return",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 79,
+      "role": "admin",
+      "handler": "handleReturnAdmin);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "/api/admin/orders/:id",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 80,
+      "role": "admin",
+      "handler": "deleteOrderAdmin);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/admin/payments",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 81,
+      "role": "admin",
+      "handler": "getAdminPayments);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/admin/notifications",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 84,
+      "role": "admin",
+      "handler": "getNotifications);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "endpoint": "/api/admin/notifications/mark-all-read",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 85,
+      "role": "admin",
+      "handler": "markAllNotificationsAsRead);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "endpoint": "/api/admin/notifications/:id/read",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 86,
+      "role": "admin",
+      "handler": "markNotificationAsRead);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "/api/admin/notifications/:id",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 87,
+      "role": "admin",
+      "handler": "deleteNotification);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "/api/admin/notifications",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 88,
+      "role": "admin",
+      "handler": "clearAllNotifications);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/admin/contacts",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 91,
+      "role": "admin",
+      "handler": "getAllContactMessagesAdmin);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "endpoint": "/api/admin/contacts/:id",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 92,
+      "role": "admin",
+      "handler": "updateContactStatusAdmin);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "/api/admin/contacts/:id",
+      "source": "backend/routes/adminRoutes.js",
+      "line": 93,
+      "role": "admin",
+      "handler": "deleteContactMessageAdmin);",
+      "controllers": [
+        "backend/controllers/adminController.js",
+        "backend/controllers/notificationController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "Admin",
+        "ContactMessage",
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/admin/cities/active",
+      "source": "backend/routes/cityRoutes.js",
+      "line": 44,
+      "role": "public",
+      "handler": "getActiveCities);",
+      "controllers": [
+        "backend/controllers/cityController.js"
+      ],
+      "models": [
+        "City",
+        "Vendor"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/admin/cities",
+      "source": "backend/routes/cityRoutes.js",
+      "line": 48,
+      "role": "admin",
+      "handler": "getAllCities);",
+      "controllers": [
+        "backend/controllers/cityController.js"
+      ],
+      "models": [
+        "City",
+        "Vendor"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/admin/cities/vendor-distribution",
+      "source": "backend/routes/cityRoutes.js",
+      "line": 49,
+      "role": "admin",
+      "handler": "getCityVendorDistribution);",
+      "controllers": [
+        "backend/controllers/cityController.js"
+      ],
+      "models": [
+        "City",
+        "Vendor"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/admin/cities",
+      "source": "backend/routes/cityRoutes.js",
+      "line": 50,
+      "role": "admin",
+      "handler": "upload.single('image'), createCity);",
+      "controllers": [
+        "backend/controllers/cityController.js"
+      ],
+      "models": [
+        "City",
+        "Vendor"
+      ]
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/admin/cities/:id",
+      "source": "backend/routes/cityRoutes.js",
+      "line": 51,
+      "role": "admin",
+      "handler": "upload.single('image'), updateCity);",
+      "controllers": [
+        "backend/controllers/cityController.js"
+      ],
+      "models": [
+        "City",
+        "Vendor"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "/api/admin/cities/:id",
+      "source": "backend/routes/cityRoutes.js",
+      "line": 52,
+      "role": "admin",
+      "handler": "deleteCity);",
+      "controllers": [
+        "backend/controllers/cityController.js"
+      ],
+      "models": [
+        "City",
+        "Vendor"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "endpoint": "/api/admin/cities/:id/toggle",
+      "source": "backend/routes/cityRoutes.js",
+      "line": 53,
+      "role": "admin",
+      "handler": "toggleCityStatus);",
+      "controllers": [
+        "backend/controllers/cityController.js"
+      ],
+      "models": [
+        "City",
+        "Vendor"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/admin/cities/:cityId/areas",
+      "source": "backend/routes/cityRoutes.js",
+      "line": 56,
+      "role": "admin",
+      "handler": "addArea);",
+      "controllers": [
+        "backend/controllers/cityController.js"
+      ],
+      "models": [
+        "City",
+        "Vendor"
+      ]
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/admin/cities/:cityId/areas/:areaId",
+      "source": "backend/routes/cityRoutes.js",
+      "line": 57,
+      "role": "admin",
+      "handler": "updateArea);",
+      "controllers": [
+        "backend/controllers/cityController.js"
+      ],
+      "models": [
+        "City",
+        "Vendor"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "/api/admin/cities/:cityId/areas/:areaId",
+      "source": "backend/routes/cityRoutes.js",
+      "line": 58,
+      "role": "admin",
+      "handler": "deleteArea);",
+      "controllers": [
+        "backend/controllers/cityController.js"
+      ],
+      "models": [
+        "City",
+        "Vendor"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "endpoint": "/api/admin/cities/:cityId/areas/:areaId/toggle",
+      "source": "backend/routes/cityRoutes.js",
+      "line": 59,
+      "role": "admin",
+      "handler": "toggleAreaStatus);",
+      "controllers": [
+        "backend/controllers/cityController.js"
+      ],
+      "models": [
+        "City",
+        "Vendor"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/admin/right-sidebar-news/resources",
+      "source": "backend/routes/rightSidebarNewsRoutes.js",
+      "line": 21,
+      "role": "admin",
+      "handler": "getNewsResources);",
+      "controllers": [
+        "backend/controllers/rightSidebarNewsController.js"
+      ],
+      "models": [
+        "RightSidebarNews",
+        "SiteSetting",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/admin/right-sidebar-news/settings",
+      "source": "backend/routes/rightSidebarNewsRoutes.js",
+      "line": 24,
+      "role": "admin",
+      "handler": "updateSidebarSettings);",
+      "controllers": [
+        "backend/controllers/rightSidebarNewsController.js"
+      ],
+      "models": [
+        "RightSidebarNews",
+        "SiteSetting",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/admin/right-sidebar-news/reorder",
+      "source": "backend/routes/rightSidebarNewsRoutes.js",
+      "line": 27,
+      "role": "admin",
+      "handler": "reorderNews);",
+      "controllers": [
+        "backend/controllers/rightSidebarNewsController.js"
+      ],
+      "models": [
+        "RightSidebarNews",
+        "SiteSetting",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/admin/right-sidebar-news",
+      "source": "backend/routes/rightSidebarNewsRoutes.js",
+      "line": 30,
+      "role": "admin",
+      "handler": "getAllNewsAdmin);",
+      "controllers": [
+        "backend/controllers/rightSidebarNewsController.js"
+      ],
+      "models": [
+        "RightSidebarNews",
+        "SiteSetting",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/admin/right-sidebar-news",
+      "source": "backend/routes/rightSidebarNewsRoutes.js",
+      "line": 33,
+      "role": "admin",
+      "handler": "uploadNewsImage.single('image'), createNews);",
+      "controllers": [
+        "backend/controllers/rightSidebarNewsController.js"
+      ],
+      "models": [
+        "RightSidebarNews",
+        "SiteSetting",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/admin/right-sidebar-news/:id",
+      "source": "backend/routes/rightSidebarNewsRoutes.js",
+      "line": 36,
+      "role": "admin",
+      "handler": "getNewsById);",
+      "controllers": [
+        "backend/controllers/rightSidebarNewsController.js"
+      ],
+      "models": [
+        "RightSidebarNews",
+        "SiteSetting",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/admin/right-sidebar-news/:id",
+      "source": "backend/routes/rightSidebarNewsRoutes.js",
+      "line": 39,
+      "role": "admin",
+      "handler": "uploadNewsImage.single('image'), updateNews);",
+      "controllers": [
+        "backend/controllers/rightSidebarNewsController.js"
+      ],
+      "models": [
+        "RightSidebarNews",
+        "SiteSetting",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "endpoint": "/api/admin/right-sidebar-news/:id/status",
+      "source": "backend/routes/rightSidebarNewsRoutes.js",
+      "line": 42,
+      "role": "admin",
+      "handler": "toggleNewsStatus);",
+      "controllers": [
+        "backend/controllers/rightSidebarNewsController.js"
+      ],
+      "models": [
+        "RightSidebarNews",
+        "SiteSetting",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "/api/admin/right-sidebar-news/:id",
+      "source": "backend/routes/rightSidebarNewsRoutes.js",
+      "line": 45,
+      "role": "admin",
+      "handler": "deleteNews);",
+      "controllers": [
+        "backend/controllers/rightSidebarNewsController.js"
+      ],
+      "models": [
+        "RightSidebarNews",
+        "SiteSetting",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/cities/active",
+      "source": "backend/routes/cityRoutes.js",
+      "line": 44,
+      "role": "public",
+      "handler": "getActiveCities);",
+      "controllers": [
+        "backend/controllers/cityController.js"
+      ],
+      "models": [
+        "City",
+        "Vendor"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/cities",
+      "source": "backend/routes/cityRoutes.js",
+      "line": 48,
+      "role": "admin",
+      "handler": "getAllCities);",
+      "controllers": [
+        "backend/controllers/cityController.js"
+      ],
+      "models": [
+        "City",
+        "Vendor"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/cities/vendor-distribution",
+      "source": "backend/routes/cityRoutes.js",
+      "line": 49,
+      "role": "admin",
+      "handler": "getCityVendorDistribution);",
+      "controllers": [
+        "backend/controllers/cityController.js"
+      ],
+      "models": [
+        "City",
+        "Vendor"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/cities",
+      "source": "backend/routes/cityRoutes.js",
+      "line": 50,
+      "role": "admin",
+      "handler": "upload.single('image'), createCity);",
+      "controllers": [
+        "backend/controllers/cityController.js"
+      ],
+      "models": [
+        "City",
+        "Vendor"
+      ]
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/cities/:id",
+      "source": "backend/routes/cityRoutes.js",
+      "line": 51,
+      "role": "admin",
+      "handler": "upload.single('image'), updateCity);",
+      "controllers": [
+        "backend/controllers/cityController.js"
+      ],
+      "models": [
+        "City",
+        "Vendor"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "/api/cities/:id",
+      "source": "backend/routes/cityRoutes.js",
+      "line": 52,
+      "role": "admin",
+      "handler": "deleteCity);",
+      "controllers": [
+        "backend/controllers/cityController.js"
+      ],
+      "models": [
+        "City",
+        "Vendor"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "endpoint": "/api/cities/:id/toggle",
+      "source": "backend/routes/cityRoutes.js",
+      "line": 53,
+      "role": "admin",
+      "handler": "toggleCityStatus);",
+      "controllers": [
+        "backend/controllers/cityController.js"
+      ],
+      "models": [
+        "City",
+        "Vendor"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/cities/:cityId/areas",
+      "source": "backend/routes/cityRoutes.js",
+      "line": 56,
+      "role": "admin",
+      "handler": "addArea);",
+      "controllers": [
+        "backend/controllers/cityController.js"
+      ],
+      "models": [
+        "City",
+        "Vendor"
+      ]
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/cities/:cityId/areas/:areaId",
+      "source": "backend/routes/cityRoutes.js",
+      "line": 57,
+      "role": "admin",
+      "handler": "updateArea);",
+      "controllers": [
+        "backend/controllers/cityController.js"
+      ],
+      "models": [
+        "City",
+        "Vendor"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "/api/cities/:cityId/areas/:areaId",
+      "source": "backend/routes/cityRoutes.js",
+      "line": 58,
+      "role": "admin",
+      "handler": "deleteArea);",
+      "controllers": [
+        "backend/controllers/cityController.js"
+      ],
+      "models": [
+        "City",
+        "Vendor"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "endpoint": "/api/cities/:cityId/areas/:areaId/toggle",
+      "source": "backend/routes/cityRoutes.js",
+      "line": 59,
+      "role": "admin",
+      "handler": "toggleAreaStatus);",
+      "controllers": [
+        "backend/controllers/cityController.js"
+      ],
+      "models": [
+        "City",
+        "Vendor"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/vendors/register",
+      "source": "backend/routes/vendorRoutes.js",
+      "line": 38,
+      "role": "public",
+      "handler": "registerVendor);",
+      "controllers": [
+        "backend/controllers/vendorAuthController.js",
+        "backend/controllers/vendorOnboardingController.js",
+        "backend/controllers/vendorShopController.js",
+        "backend/controllers/vendorOrderController.js",
+        "backend/controllers/vendorAnalyticsController.js",
+        "backend/controllers/vendorOfferController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Offer",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/vendors/otp/send",
+      "source": "backend/routes/vendorRoutes.js",
+      "line": 39,
+      "role": "public",
+      "handler": "sendOtp);",
+      "controllers": [
+        "backend/controllers/vendorAuthController.js",
+        "backend/controllers/vendorOnboardingController.js",
+        "backend/controllers/vendorShopController.js",
+        "backend/controllers/vendorOrderController.js",
+        "backend/controllers/vendorAnalyticsController.js",
+        "backend/controllers/vendorOfferController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Offer",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/vendors/otp/verify",
+      "source": "backend/routes/vendorRoutes.js",
+      "line": 40,
+      "role": "public",
+      "handler": "verifyOtp);",
+      "controllers": [
+        "backend/controllers/vendorAuthController.js",
+        "backend/controllers/vendorOnboardingController.js",
+        "backend/controllers/vendorShopController.js",
+        "backend/controllers/vendorOrderController.js",
+        "backend/controllers/vendorAnalyticsController.js",
+        "backend/controllers/vendorOfferController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Offer",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/vendors/login",
+      "source": "backend/routes/vendorRoutes.js",
+      "line": 41,
+      "role": "public",
+      "handler": "loginVendor);",
+      "controllers": [
+        "backend/controllers/vendorAuthController.js",
+        "backend/controllers/vendorOnboardingController.js",
+        "backend/controllers/vendorShopController.js",
+        "backend/controllers/vendorOrderController.js",
+        "backend/controllers/vendorAnalyticsController.js",
+        "backend/controllers/vendorOfferController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Offer",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/vendors/forgot-password",
+      "source": "backend/routes/vendorRoutes.js",
+      "line": 42,
+      "role": "public",
+      "handler": "forgotPassword);",
+      "controllers": [
+        "backend/controllers/vendorAuthController.js",
+        "backend/controllers/vendorOnboardingController.js",
+        "backend/controllers/vendorShopController.js",
+        "backend/controllers/vendorOrderController.js",
+        "backend/controllers/vendorAnalyticsController.js",
+        "backend/controllers/vendorOfferController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Offer",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/vendors/reset-password",
+      "source": "backend/routes/vendorRoutes.js",
+      "line": 43,
+      "role": "public",
+      "handler": "resetPassword);",
+      "controllers": [
+        "backend/controllers/vendorAuthController.js",
+        "backend/controllers/vendorOnboardingController.js",
+        "backend/controllers/vendorShopController.js",
+        "backend/controllers/vendorOrderController.js",
+        "backend/controllers/vendorAnalyticsController.js",
+        "backend/controllers/vendorOfferController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Offer",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/vendors/onboarding/business",
+      "source": "backend/routes/vendorRoutes.js",
+      "line": 46,
+      "role": "vendor",
+      "handler": "protectVendor, saveBusinessDetails);",
+      "controllers": [
+        "backend/controllers/vendorAuthController.js",
+        "backend/controllers/vendorOnboardingController.js",
+        "backend/controllers/vendorShopController.js",
+        "backend/controllers/vendorOrderController.js",
+        "backend/controllers/vendorAnalyticsController.js",
+        "backend/controllers/vendorOfferController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Offer",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/vendors/onboarding/documents",
+      "source": "backend/routes/vendorRoutes.js",
+      "line": 47,
+      "role": "vendor",
+      "handler": "protectVendor, upload.single('document'), uploadDocument);",
+      "controllers": [
+        "backend/controllers/vendorAuthController.js",
+        "backend/controllers/vendorOnboardingController.js",
+        "backend/controllers/vendorShopController.js",
+        "backend/controllers/vendorOrderController.js",
+        "backend/controllers/vendorAnalyticsController.js",
+        "backend/controllers/vendorOfferController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Offer",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/vendors/onboarding/pickup",
+      "source": "backend/routes/vendorRoutes.js",
+      "line": 48,
+      "role": "vendor",
+      "handler": "protectVendor, savePickupAddress);",
+      "controllers": [
+        "backend/controllers/vendorAuthController.js",
+        "backend/controllers/vendorOnboardingController.js",
+        "backend/controllers/vendorShopController.js",
+        "backend/controllers/vendorOrderController.js",
+        "backend/controllers/vendorAnalyticsController.js",
+        "backend/controllers/vendorOfferController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Offer",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/vendors/onboarding/bank",
+      "source": "backend/routes/vendorRoutes.js",
+      "line": 49,
+      "role": "vendor",
+      "handler": "protectVendor, saveBankDetails);",
+      "controllers": [
+        "backend/controllers/vendorAuthController.js",
+        "backend/controllers/vendorOnboardingController.js",
+        "backend/controllers/vendorShopController.js",
+        "backend/controllers/vendorOrderController.js",
+        "backend/controllers/vendorAnalyticsController.js",
+        "backend/controllers/vendorOfferController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Offer",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/vendors/onboarding/submit",
+      "source": "backend/routes/vendorRoutes.js",
+      "line": 50,
+      "role": "vendor",
+      "handler": "protectVendor, submitApplication);",
+      "controllers": [
+        "backend/controllers/vendorAuthController.js",
+        "backend/controllers/vendorOnboardingController.js",
+        "backend/controllers/vendorShopController.js",
+        "backend/controllers/vendorOrderController.js",
+        "backend/controllers/vendorAnalyticsController.js",
+        "backend/controllers/vendorOfferController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Offer",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/vendors/registration-details",
+      "source": "backend/routes/vendorRoutes.js",
+      "line": 53,
+      "role": "vendor",
+      "handler": "protectVendor, getVendorRegistrationDetails);",
+      "controllers": [
+        "backend/controllers/vendorAuthController.js",
+        "backend/controllers/vendorOnboardingController.js",
+        "backend/controllers/vendorShopController.js",
+        "backend/controllers/vendorOrderController.js",
+        "backend/controllers/vendorAnalyticsController.js",
+        "backend/controllers/vendorOfferController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Offer",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/vendors/registration-details",
+      "source": "backend/routes/vendorRoutes.js",
+      "line": 54,
+      "role": "vendor",
+      "handler": "protectVendor, updateVendorRegistrationDetails);",
+      "controllers": [
+        "backend/controllers/vendorAuthController.js",
+        "backend/controllers/vendorOnboardingController.js",
+        "backend/controllers/vendorShopController.js",
+        "backend/controllers/vendorOrderController.js",
+        "backend/controllers/vendorAnalyticsController.js",
+        "backend/controllers/vendorOfferController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Offer",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/vendors/shop/profile",
+      "source": "backend/routes/vendorRoutes.js",
+      "line": 59,
+      "role": "vendor",
+      "handler": "protectVendor, getStoreProfile);",
+      "controllers": [
+        "backend/controllers/vendorAuthController.js",
+        "backend/controllers/vendorOnboardingController.js",
+        "backend/controllers/vendorShopController.js",
+        "backend/controllers/vendorOrderController.js",
+        "backend/controllers/vendorAnalyticsController.js",
+        "backend/controllers/vendorOfferController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Offer",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/vendors/shop/profile",
+      "source": "backend/routes/vendorRoutes.js",
+      "line": 60,
+      "role": "vendor",
+      "handler": "protectVendor, updateStoreProfile);",
+      "controllers": [
+        "backend/controllers/vendorAuthController.js",
+        "backend/controllers/vendorOnboardingController.js",
+        "backend/controllers/vendorShopController.js",
+        "backend/controllers/vendorOrderController.js",
+        "backend/controllers/vendorAnalyticsController.js",
+        "backend/controllers/vendorOfferController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Offer",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/vendors/shop/profile/images",
+      "source": "backend/routes/vendorRoutes.js",
+      "line": 61,
+      "role": "vendor",
+      "handler": "protectVendor, upload.any(), uploadStoreImages);",
+      "controllers": [
+        "backend/controllers/vendorAuthController.js",
+        "backend/controllers/vendorOnboardingController.js",
+        "backend/controllers/vendorShopController.js",
+        "backend/controllers/vendorOrderController.js",
+        "backend/controllers/vendorAnalyticsController.js",
+        "backend/controllers/vendorOfferController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Offer",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/vendors/dashboard/stats",
+      "source": "backend/routes/vendorRoutes.js",
+      "line": 67,
+      "role": "vendor",
+      "handler": "protectVendor, getVendorDashboardStats);",
+      "controllers": [
+        "backend/controllers/vendorAuthController.js",
+        "backend/controllers/vendorOnboardingController.js",
+        "backend/controllers/vendorShopController.js",
+        "backend/controllers/vendorOrderController.js",
+        "backend/controllers/vendorAnalyticsController.js",
+        "backend/controllers/vendorOfferController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Offer",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/vendors/orders",
+      "source": "backend/routes/vendorRoutes.js",
+      "line": 68,
+      "role": "vendor",
+      "handler": "protectVendor, getVendorOrders);",
+      "controllers": [
+        "backend/controllers/vendorAuthController.js",
+        "backend/controllers/vendorOnboardingController.js",
+        "backend/controllers/vendorShopController.js",
+        "backend/controllers/vendorOrderController.js",
+        "backend/controllers/vendorAnalyticsController.js",
+        "backend/controllers/vendorOfferController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Offer",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/vendors/orders/:orderId/status",
+      "source": "backend/routes/vendorRoutes.js",
+      "line": 69,
+      "role": "vendor",
+      "handler": "protectVendor, updateOrderStatus);",
+      "controllers": [
+        "backend/controllers/vendorAuthController.js",
+        "backend/controllers/vendorOnboardingController.js",
+        "backend/controllers/vendorShopController.js",
+        "backend/controllers/vendorOrderController.js",
+        "backend/controllers/vendorAnalyticsController.js",
+        "backend/controllers/vendorOfferController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Offer",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/vendors/analytics/reports",
+      "source": "backend/routes/vendorRoutes.js",
+      "line": 70,
+      "role": "vendor",
+      "handler": "protectVendor, getVendorAnalyticsReports);",
+      "controllers": [
+        "backend/controllers/vendorAuthController.js",
+        "backend/controllers/vendorOnboardingController.js",
+        "backend/controllers/vendorShopController.js",
+        "backend/controllers/vendorOrderController.js",
+        "backend/controllers/vendorAnalyticsController.js",
+        "backend/controllers/vendorOfferController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Offer",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/vendors/offers",
+      "source": "backend/routes/vendorRoutes.js",
+      "line": 81,
+      "role": "vendor",
+      "handler": "protectVendor, getVendorOffers);",
+      "controllers": [
+        "backend/controllers/vendorAuthController.js",
+        "backend/controllers/vendorOnboardingController.js",
+        "backend/controllers/vendorShopController.js",
+        "backend/controllers/vendorOrderController.js",
+        "backend/controllers/vendorAnalyticsController.js",
+        "backend/controllers/vendorOfferController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Offer",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/vendors/offers",
+      "source": "backend/routes/vendorRoutes.js",
+      "line": 82,
+      "role": "vendor",
+      "handler": "protectVendor, createVendorOffer);",
+      "controllers": [
+        "backend/controllers/vendorAuthController.js",
+        "backend/controllers/vendorOnboardingController.js",
+        "backend/controllers/vendorShopController.js",
+        "backend/controllers/vendorOrderController.js",
+        "backend/controllers/vendorAnalyticsController.js",
+        "backend/controllers/vendorOfferController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Offer",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/vendors/offers/:id",
+      "source": "backend/routes/vendorRoutes.js",
+      "line": 83,
+      "role": "vendor",
+      "handler": "protectVendor, updateVendorOffer);",
+      "controllers": [
+        "backend/controllers/vendorAuthController.js",
+        "backend/controllers/vendorOnboardingController.js",
+        "backend/controllers/vendorShopController.js",
+        "backend/controllers/vendorOrderController.js",
+        "backend/controllers/vendorAnalyticsController.js",
+        "backend/controllers/vendorOfferController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Offer",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "endpoint": "/api/vendors/offers/:id/status",
+      "source": "backend/routes/vendorRoutes.js",
+      "line": 84,
+      "role": "vendor",
+      "handler": "protectVendor, toggleOfferStatus);",
+      "controllers": [
+        "backend/controllers/vendorAuthController.js",
+        "backend/controllers/vendorOnboardingController.js",
+        "backend/controllers/vendorShopController.js",
+        "backend/controllers/vendorOrderController.js",
+        "backend/controllers/vendorAnalyticsController.js",
+        "backend/controllers/vendorOfferController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Offer",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "/api/vendors/offers/:id",
+      "source": "backend/routes/vendorRoutes.js",
+      "line": 85,
+      "role": "vendor",
+      "handler": "protectVendor, deleteVendorOffer);",
+      "controllers": [
+        "backend/controllers/vendorAuthController.js",
+        "backend/controllers/vendorOnboardingController.js",
+        "backend/controllers/vendorShopController.js",
+        "backend/controllers/vendorOrderController.js",
+        "backend/controllers/vendorAnalyticsController.js",
+        "backend/controllers/vendorOfferController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "MobileUser",
+        "Notification",
+        "Offer",
+        "Order",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/vendor/config/oil-options",
+      "source": "backend/routes/vendorProductRoutes.js",
+      "line": 46,
+      "role": "public",
+      "handler": "getOilConfig);",
+      "controllers": [
+        "backend/controllers/vendorProductController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/v1/vendor/products",
+      "source": "backend/routes/vendorProductRoutes.js",
+      "line": 49,
+      "role": "vendor",
+      "handler": "protectVendor, createProduct);",
+      "controllers": [
+        "backend/controllers/vendorProductController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/vendor/products",
+      "source": "backend/routes/vendorProductRoutes.js",
+      "line": 50,
+      "role": "vendor",
+      "handler": "protectVendor, getProducts);",
+      "controllers": [
+        "backend/controllers/vendorProductController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/vendor/products/:id",
+      "source": "backend/routes/vendorProductRoutes.js",
+      "line": 51,
+      "role": "vendor",
+      "handler": "protectVendor, getProductById);",
+      "controllers": [
+        "backend/controllers/vendorProductController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "endpoint": "/api/v1/vendor/products/:id",
+      "source": "backend/routes/vendorProductRoutes.js",
+      "line": 52,
+      "role": "vendor",
+      "handler": "protectVendor, updateProduct);",
+      "controllers": [
+        "backend/controllers/vendorProductController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/v1/vendor/products/:id/publish",
+      "source": "backend/routes/vendorProductRoutes.js",
+      "line": 53,
+      "role": "vendor",
+      "handler": "protectVendor, publishProduct);",
+      "controllers": [
+        "backend/controllers/vendorProductController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/v1/vendor/products/:id/images",
+      "source": "backend/routes/vendorProductRoutes.js",
+      "line": 54,
+      "role": "vendor",
+      "handler": "protectVendor, upload.fields([{ name: 'mainImage', maxCount: 1 }, { name: 'gallery', maxCount: 5 }]), uploadProductImages);",
+      "controllers": [
+        "backend/controllers/vendorProductController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/vendor/variants/check-sku",
+      "source": "backend/routes/vendorProductRoutes.js",
+      "line": 55,
+      "role": "vendor",
+      "handler": "protectVendor, checkSku);",
+      "controllers": [
+        "backend/controllers/vendorProductController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/vendor/inventory",
+      "source": "backend/routes/vendorProductRoutes.js",
+      "line": 58,
+      "role": "vendor",
+      "handler": "protectVendor, getInventory);",
+      "controllers": [
+        "backend/controllers/vendorProductController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "endpoint": "/api/v1/vendor/inventory/:variantId/adjust",
+      "source": "backend/routes/vendorProductRoutes.js",
+      "line": 59,
+      "role": "vendor",
+      "handler": "protectVendor, adjustVariantStock);",
+      "controllers": [
+        "backend/controllers/vendorProductController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "endpoint": "/api/v1/vendor/inventory/:variantId/threshold",
+      "source": "backend/routes/vendorProductRoutes.js",
+      "line": 60,
+      "role": "vendor",
+      "handler": "protectVendor, updateThreshold);",
+      "controllers": [
+        "backend/controllers/vendorProductController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/vendor/inventory/ledger",
+      "source": "backend/routes/vendorProductRoutes.js",
+      "line": 61,
+      "role": "vendor",
+      "handler": "protectVendor, getLedger);",
+      "controllers": [
+        "backend/controllers/vendorProductController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/vendor/inventory/export",
+      "source": "backend/routes/vendorProductRoutes.js",
+      "line": 62,
+      "role": "vendor",
+      "handler": "protectVendor, exportInventory);",
+      "controllers": [
+        "backend/controllers/vendorProductController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/v1/vendor/inventory/import",
+      "source": "backend/routes/vendorProductRoutes.js",
+      "line": 63,
+      "role": "vendor",
+      "handler": "protectVendor, memoryUpload.single('file'), importInventory);",
+      "controllers": [
+        "backend/controllers/vendorProductController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/vendor/inventory/import/:jobId",
+      "source": "backend/routes/vendorProductRoutes.js",
+      "line": 64,
+      "role": "vendor",
+      "handler": "protectVendor, getImportStatus);",
+      "controllers": [
+        "backend/controllers/vendorProductController.js"
+      ],
+      "models": [
+        "InventoryLedger",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/public/shops",
+      "source": "backend/routes/publicShopRoutes.js",
+      "line": 7,
+      "role": "public",
+      "handler": "getPublicShops);",
+      "controllers": [
+        "backend/controllers/publicShopController.js",
+        "backend/controllers/rightSidebarNewsController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "City",
+        "ContactMessage",
+        "NewsletterSubscriber",
+        "Offer",
+        "Review",
+        "RightSidebarNews",
+        "SiteSetting",
+        "Vendor",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/public/shops/:id",
+      "source": "backend/routes/publicShopRoutes.js",
+      "line": 8,
+      "role": "public",
+      "handler": "getPublicShopDetails);",
+      "controllers": [
+        "backend/controllers/publicShopController.js",
+        "backend/controllers/rightSidebarNewsController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "City",
+        "ContactMessage",
+        "NewsletterSubscriber",
+        "Offer",
+        "Review",
+        "RightSidebarNews",
+        "SiteSetting",
+        "Vendor",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/public/products",
+      "source": "backend/routes/publicShopRoutes.js",
+      "line": 9,
+      "role": "public",
+      "handler": "getPublicProducts);",
+      "controllers": [
+        "backend/controllers/publicShopController.js",
+        "backend/controllers/rightSidebarNewsController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "City",
+        "ContactMessage",
+        "NewsletterSubscriber",
+        "Offer",
+        "Review",
+        "RightSidebarNews",
+        "SiteSetting",
+        "Vendor",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/public/check-pincode",
+      "source": "backend/routes/publicShopRoutes.js",
+      "line": 10,
+      "role": "public",
+      "handler": "checkPincodeServiceability);",
+      "controllers": [
+        "backend/controllers/publicShopController.js",
+        "backend/controllers/rightSidebarNewsController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "City",
+        "ContactMessage",
+        "NewsletterSubscriber",
+        "Offer",
+        "Review",
+        "RightSidebarNews",
+        "SiteSetting",
+        "Vendor",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/public/validate-coupon",
+      "source": "backend/routes/publicShopRoutes.js",
+      "line": 11,
+      "role": "public",
+      "handler": "validateCouponCode);",
+      "controllers": [
+        "backend/controllers/publicShopController.js",
+        "backend/controllers/rightSidebarNewsController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "City",
+        "ContactMessage",
+        "NewsletterSubscriber",
+        "Offer",
+        "Review",
+        "RightSidebarNews",
+        "SiteSetting",
+        "Vendor",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/public/newsletter/subscribe",
+      "source": "backend/routes/publicShopRoutes.js",
+      "line": 12,
+      "role": "public",
+      "handler": "subscribeNewsletter);",
+      "controllers": [
+        "backend/controllers/publicShopController.js",
+        "backend/controllers/rightSidebarNewsController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "City",
+        "ContactMessage",
+        "NewsletterSubscriber",
+        "Offer",
+        "Review",
+        "RightSidebarNews",
+        "SiteSetting",
+        "Vendor",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/public/right-sidebar-news",
+      "source": "backend/routes/publicShopRoutes.js",
+      "line": 13,
+      "role": "public",
+      "handler": "getPublicActiveNews);",
+      "controllers": [
+        "backend/controllers/publicShopController.js",
+        "backend/controllers/rightSidebarNewsController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "City",
+        "ContactMessage",
+        "NewsletterSubscriber",
+        "Offer",
+        "Review",
+        "RightSidebarNews",
+        "SiteSetting",
+        "Vendor",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/public/contact",
+      "source": "backend/routes/publicShopRoutes.js",
+      "line": 14,
+      "role": "public",
+      "handler": "submitContactMessage);",
+      "controllers": [
+        "backend/controllers/publicShopController.js",
+        "backend/controllers/rightSidebarNewsController.js",
+        "backend/controllers/contactController.js"
+      ],
+      "models": [
+        "City",
+        "ContactMessage",
+        "NewsletterSubscriber",
+        "Offer",
+        "Review",
+        "RightSidebarNews",
+        "SiteSetting",
+        "Vendor",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/cart",
+      "source": "backend/routes/cartRoutes.js",
+      "line": 9,
+      "role": "customer",
+      "handler": "cartController.getCart);",
+      "controllers": [
+        "backend/controllers/cartController.js"
+      ],
+      "models": [
+        "Cart"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/cart/add",
+      "source": "backend/routes/cartRoutes.js",
+      "line": 10,
+      "role": "customer",
+      "handler": "cartController.addToCart);",
+      "controllers": [
+        "backend/controllers/cartController.js"
+      ],
+      "models": [
+        "Cart"
+      ]
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/cart/update",
+      "source": "backend/routes/cartRoutes.js",
+      "line": 11,
+      "role": "customer",
+      "handler": "cartController.updateCartItem);",
+      "controllers": [
+        "backend/controllers/cartController.js"
+      ],
+      "models": [
+        "Cart"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "/api/cart/remove",
+      "source": "backend/routes/cartRoutes.js",
+      "line": 12,
+      "role": "customer",
+      "handler": "cartController.removeFromCart);",
+      "controllers": [
+        "backend/controllers/cartController.js"
+      ],
+      "models": [
+        "Cart"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/cart/merge",
+      "source": "backend/routes/cartRoutes.js",
+      "line": 13,
+      "role": "customer",
+      "handler": "cartController.mergeCart);",
+      "controllers": [
+        "backend/controllers/cartController.js"
+      ],
+      "models": [
+        "Cart"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/wishlist",
+      "source": "backend/routes/wishlistRoutes.js",
+      "line": 8,
+      "role": "customer",
+      "handler": "wishlistController.getWishlist);",
+      "controllers": [
+        "backend/controllers/wishlistController.js"
+      ],
+      "models": [
+        "Wishlist"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/wishlist/add",
+      "source": "backend/routes/wishlistRoutes.js",
+      "line": 9,
+      "role": "customer",
+      "handler": "wishlistController.addToWishlist);",
+      "controllers": [
+        "backend/controllers/wishlistController.js"
+      ],
+      "models": [
+        "Wishlist"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/wishlist/remove",
+      "source": "backend/routes/wishlistRoutes.js",
+      "line": 10,
+      "role": "customer",
+      "handler": "wishlistController.removeFromWishlist);",
+      "controllers": [
+        "backend/controllers/wishlistController.js"
+      ],
+      "models": [
+        "Wishlist"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "/api/wishlist/remove",
+      "source": "backend/routes/wishlistRoutes.js",
+      "line": 11,
+      "role": "customer",
+      "handler": "wishlistController.removeFromWishlist);",
+      "controllers": [
+        "backend/controllers/wishlistController.js"
+      ],
+      "models": [
+        "Wishlist"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "/api/wishlist/:id",
+      "source": "backend/routes/wishlistRoutes.js",
+      "line": 12,
+      "role": "customer",
+      "handler": "wishlistController.removeFromWishlist);",
+      "controllers": [
+        "backend/controllers/wishlistController.js"
+      ],
+      "models": [
+        "Wishlist"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/orders/create-razorpay-order",
+      "source": "backend/routes/orderRoutes.js",
+      "line": 6,
+      "role": "customer",
+      "handler": "protect, orderController.createRazorpayOrder);",
+      "controllers": [
+        "backend/controllers/orderController.js"
+      ],
+      "models": [
+        "Cart",
+        "InventoryLedger",
+        "Order",
+        "PaymentReconciliation",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/orders/verify-payment",
+      "source": "backend/routes/orderRoutes.js",
+      "line": 7,
+      "role": "customer",
+      "handler": "protect, orderController.verifyPaymentAndCreateOrders);",
+      "controllers": [
+        "backend/controllers/orderController.js"
+      ],
+      "models": [
+        "Cart",
+        "InventoryLedger",
+        "Order",
+        "PaymentReconciliation",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/orders/:id/return",
+      "source": "backend/routes/orderRoutes.js",
+      "line": 8,
+      "role": "customer",
+      "handler": "protect, orderController.requestOrderReturn);",
+      "controllers": [
+        "backend/controllers/orderController.js"
+      ],
+      "models": [
+        "Cart",
+        "InventoryLedger",
+        "Order",
+        "PaymentReconciliation",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/orders/:id/cancel",
+      "source": "backend/routes/orderRoutes.js",
+      "line": 9,
+      "role": "customer",
+      "handler": "protect, orderController.cancelOrder);",
+      "controllers": [
+        "backend/controllers/orderController.js"
+      ],
+      "models": [
+        "Cart",
+        "InventoryLedger",
+        "Order",
+        "PaymentReconciliation",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/orders/my-orders",
+      "source": "backend/routes/orderRoutes.js",
+      "line": 10,
+      "role": "customer",
+      "handler": "protect, orderController.getUserOrders);",
+      "controllers": [
+        "backend/controllers/orderController.js"
+      ],
+      "models": [
+        "Cart",
+        "InventoryLedger",
+        "Order",
+        "PaymentReconciliation",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/orders/track/:id",
+      "source": "backend/routes/orderRoutes.js",
+      "line": 11,
+      "role": "customer",
+      "handler": "protect, orderController.trackOrder);",
+      "controllers": [
+        "backend/controllers/orderController.js"
+      ],
+      "models": [
+        "Cart",
+        "InventoryLedger",
+        "Order",
+        "PaymentReconciliation",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/orders",
+      "source": "backend/routes/orderRoutes.js",
+      "line": 12,
+      "role": "customer",
+      "handler": "protect, orderController.getUserOrders);",
+      "controllers": [
+        "backend/controllers/orderController.js"
+      ],
+      "models": [
+        "Cart",
+        "InventoryLedger",
+        "Order",
+        "PaymentReconciliation",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/orders/:id",
+      "source": "backend/routes/orderRoutes.js",
+      "line": 13,
+      "role": "customer",
+      "handler": "protect, orderController.trackOrder);",
+      "controllers": [
+        "backend/controllers/orderController.js"
+      ],
+      "models": [
+        "Cart",
+        "InventoryLedger",
+        "Order",
+        "PaymentReconciliation",
+        "Vendor",
+        "VendorProduct",
+        "WebsiteUser"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/reviews",
+      "source": "backend/routes/reviewRoutes.js",
+      "line": 12,
+      "role": "customer",
+      "handler": "protect, async (req, res) => {",
+      "controllers": [],
+      "models": [
+        "Order",
+        "Review",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/reviews/vendor/:vendorId",
+      "source": "backend/routes/reviewRoutes.js",
+      "line": 61,
+      "role": "public",
+      "handler": "async (req, res) => {",
+      "controllers": [],
+      "models": [
+        "Order",
+        "Review",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/reviews/:id/feature",
+      "source": "backend/routes/reviewRoutes.js",
+      "line": 99,
+      "role": "vendor",
+      "handler": "protectVendor, async (req, res) => {",
+      "controllers": [],
+      "models": [
+        "Order",
+        "Review",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/reviews/:id/reply",
+      "source": "backend/routes/reviewRoutes.js",
+      "line": 119,
+      "role": "vendor",
+      "handler": "protectVendor, async (req, res) => {",
+      "controllers": [],
+      "models": [
+        "Order",
+        "Review",
+        "VendorProduct"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/reviews/shop/:vendorId",
+      "source": "backend/routes/reviewRoutes.js",
+      "line": 147,
+      "role": "public",
+      "handler": "async (req, res) => {",
+      "controllers": [],
+      "models": [
+        "Order",
+        "Review",
+        "VendorProduct"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "application": "frontend",
+      "path": "/",
+      "source": "frontend/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "frontend",
+      "path": "/products",
+      "source": "frontend/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "frontend",
+      "path": "/nearby-shops",
+      "source": "frontend/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "frontend",
+      "path": "/shop-details",
+      "source": "frontend/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "frontend",
+      "path": "/profile",
+      "source": "frontend/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "frontend",
+      "path": "/login",
+      "source": "frontend/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "frontend",
+      "path": "/register",
+      "source": "frontend/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "frontend",
+      "path": "/forgot-password",
+      "source": "frontend/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "frontend",
+      "path": "/offers",
+      "source": "frontend/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "frontend",
+      "path": "*",
+      "source": "frontend/src/App.jsx",
+      "kind": "wildcard"
+    },
+    {
+      "application": "frontend",
+      "path": "/cart",
+      "source": "frontend/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "frontend",
+      "path": "/checkout",
+      "source": "frontend/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "frontend",
+      "path": "/about",
+      "source": "frontend/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "frontend",
+      "path": "/contact",
+      "source": "frontend/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "frontend",
+      "path": "/delivery-info",
+      "source": "frontend/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "frontend",
+      "path": "/returns",
+      "source": "frontend/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "frontend",
+      "path": "/faqs",
+      "source": "frontend/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "frontend",
+      "path": "/terms",
+      "source": "frontend/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "frontend",
+      "path": "/privacy",
+      "source": "frontend/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "admin",
+      "path": "/admin/login",
+      "source": "admin/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "admin",
+      "path": "/admin",
+      "source": "admin/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "admin",
+      "path": "/",
+      "source": "admin/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "admin",
+      "path": "/admin/:tab",
+      "source": "admin/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "admin",
+      "path": "/admin/dashboard",
+      "source": "admin/src/admin/AdminPanel.jsx",
+      "kind": "resolved tab"
+    },
+    {
+      "application": "admin",
+      "path": "/admin/products",
+      "source": "admin/src/admin/AdminPanel.jsx",
+      "kind": "resolved tab"
+    },
+    {
+      "application": "admin",
+      "path": "/admin/orders",
+      "source": "admin/src/admin/AdminPanel.jsx",
+      "kind": "resolved tab"
+    },
+    {
+      "application": "admin",
+      "path": "/admin/users",
+      "source": "admin/src/admin/AdminPanel.jsx",
+      "kind": "resolved tab"
+    },
+    {
+      "application": "admin",
+      "path": "/admin/shops",
+      "source": "admin/src/admin/AdminPanel.jsx",
+      "kind": "resolved tab"
+    },
+    {
+      "application": "admin",
+      "path": "/admin/right-sidebar-news",
+      "source": "admin/src/admin/AdminPanel.jsx",
+      "kind": "resolved tab"
+    },
+    {
+      "application": "admin",
+      "path": "/admin/cities",
+      "source": "admin/src/admin/AdminPanel.jsx",
+      "kind": "resolved tab"
+    },
+    {
+      "application": "admin",
+      "path": "/admin/verification",
+      "source": "admin/src/admin/AdminPanel.jsx",
+      "kind": "resolved tab"
+    },
+    {
+      "application": "admin",
+      "path": "/admin/approval",
+      "source": "admin/src/admin/AdminPanel.jsx",
+      "kind": "resolved tab"
+    },
+    {
+      "application": "admin",
+      "path": "/admin/returns",
+      "source": "admin/src/admin/AdminPanel.jsx",
+      "kind": "resolved tab"
+    },
+    {
+      "application": "admin",
+      "path": "/admin/payments",
+      "source": "admin/src/admin/AdminPanel.jsx",
+      "kind": "resolved tab"
+    },
+    {
+      "application": "admin",
+      "path": "/admin/support",
+      "source": "admin/src/admin/AdminPanel.jsx",
+      "kind": "resolved tab"
+    },
+    {
+      "application": "admin",
+      "path": "/admin/settings",
+      "source": "admin/src/admin/AdminPanel.jsx",
+      "kind": "resolved tab"
+    },
+    {
+      "application": "vendor",
+      "path": "/vendor/login",
+      "source": "vendor/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "vendor",
+      "path": "/vendor/forgot-password",
+      "source": "vendor/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "vendor",
+      "path": "/vendor/reset-password",
+      "source": "vendor/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "vendor",
+      "path": "/vendor/register",
+      "source": "vendor/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "vendor",
+      "path": "/vendor/kyc",
+      "source": "vendor/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "vendor",
+      "path": "/",
+      "source": "vendor/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "vendor",
+      "path": "/vendor/dashboard",
+      "source": "vendor/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "vendor",
+      "path": "/vendor/orders",
+      "source": "vendor/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "vendor",
+      "path": "/vendor/products",
+      "source": "vendor/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "vendor",
+      "path": "/vendor/products/add",
+      "source": "vendor/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "vendor",
+      "path": "/vendor/products/edit/:id",
+      "source": "vendor/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "vendor",
+      "path": "/vendor/inventory",
+      "source": "vendor/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "vendor",
+      "path": "/vendor/shop",
+      "source": "vendor/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "vendor",
+      "path": "/vendor/offers",
+      "source": "vendor/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "vendor",
+      "path": "/vendor/promotions",
+      "source": "vendor/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "vendor",
+      "path": "/vendor/settlements",
+      "source": "vendor/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "vendor",
+      "path": "/vendor/returns",
+      "source": "vendor/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "vendor",
+      "path": "/vendor/reviews",
+      "source": "vendor/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "vendor",
+      "path": "/vendor/reports",
+      "source": "vendor/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "vendor",
+      "path": "/vendor/analytics",
+      "source": "vendor/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "vendor",
+      "path": "/vendor/notifications",
+      "source": "vendor/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "vendor",
+      "path": "/vendor/staff",
+      "source": "vendor/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "vendor",
+      "path": "/vendor/support",
+      "source": "vendor/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "vendor",
+      "path": "/vendor/help",
+      "source": "vendor/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "vendor",
+      "path": "/vendor/contact-support",
+      "source": "vendor/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "vendor",
+      "path": "/vendor/settings",
+      "source": "vendor/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "vendor",
+      "path": "/vendor/registration-details",
+      "source": "vendor/src/App.jsx",
+      "kind": "declared"
+    },
+    {
+      "application": "vendor",
+      "path": "*",
+      "source": "vendor/src/App.jsx",
+      "kind": "wildcard"
+    }
+  ],
+  "models": [
+    "backend/models/Admin.js",
+    "backend/models/Cart.js",
+    "backend/models/City.js",
+    "backend/models/ContactMessage.js",
+    "backend/models/InventoryLedger.js",
+    "backend/models/MobileUser.js",
+    "backend/models/NewsletterSubscriber.js",
+    "backend/models/Notification.js",
+    "backend/models/Offer.js",
+    "backend/models/Order.js",
+    "backend/models/Otp.js",
+    "backend/models/PaymentReconciliation.js",
+    "backend/models/Review.js",
+    "backend/models/RightSidebarNews.js",
+    "backend/models/SiteSetting.js",
+    "backend/models/Vendor.js",
+    "backend/models/VendorProduct.js",
+    "backend/models/WebsiteUser.js",
+    "backend/models/Wishlist.js"
+  ],
+  "files": [
+    ".gitignore",
+    "docker-compose.yml",
+    "render.yaml",
+    "setup-vps.sh",
+    "admin/.dockerignore",
+    "admin/.gitignore",
+    "admin/.oxlintrc.json",
+    "admin/Dockerfile",
+    "admin/index.html",
+    "admin/nginx.conf",
+    "admin/package-lock.json",
+    "admin/package.json",
+    "admin/README.md",
+    "admin/vercel.json",
+    "admin/vite.config.js",
+    "backend/.dockerignore",
+    "backend/app.js",
+    "backend/Dockerfile",
+    "backend/fix.js",
+    "backend/package-lock.json",
+    "backend/package.json",
+    "backend/server.js",
+    "backend/test-registration.js",
+    "frontend/.dockerignore",
+    "frontend/Dockerfile",
+    "frontend/index.html",
+    "frontend/nginx.conf",
+    "frontend/package-lock.json",
+    "frontend/package.json",
+    "frontend/README.md",
+    "frontend/vercel.json",
+    "frontend/vite.config.js",
+    "OilFrontend/.eslintrc.js",
+    "OilFrontend/.gitignore",
+    "OilFrontend/.prettierrc.js",
+    "OilFrontend/.watchmanconfig",
+    "OilFrontend/app.json",
+    "OilFrontend/App.tsx",
+    "OilFrontend/babel.config.js",
+    "OilFrontend/Gemfile",
+    "OilFrontend/index.js",
+    "OilFrontend/jest.config.js",
+    "OilFrontend/metro.config.js",
+    "OilFrontend/package-lock.json",
+    "OilFrontend/package.json",
+    "OilFrontend/README.md",
+    "OilFrontend/rn-config.json",
+    "OilFrontend/tsconfig.json",
+    "vendor/.dockerignore",
+    "vendor/.gitignore",
+    "vendor/.oxlintrc.json",
+    "vendor/Dockerfile",
+    "vendor/index.html",
+    "vendor/nginx.conf",
+    "vendor/package-lock.json",
+    "vendor/package.json",
+    "vendor/README.md",
+    "vendor/vercel.json",
+    "vendor/vite.config.js",
+    "vendor/public/favicon.svg",
+    "vendor/public/icons.svg",
+    "vendor/src/App.css",
+    "vendor/src/App.jsx",
+    "vendor/src/index.css",
+    "vendor/src/main.jsx",
+    "vendor/src/api/client.js",
+    "vendor/src/ApiServices/vendorAuthService.js",
+    "vendor/src/assets/hero.png",
+    "vendor/src/assets/react.svg",
+    "vendor/src/assets/vite.svg",
+    "vendor/src/lib/idempotency.js",
+    "vendor/src/vendor/Dashboard.jsx",
+    "vendor/src/vendor/components/MobileSidebar.jsx",
+    "vendor/src/vendor/components/VendorComponents.jsx",
+    "vendor/src/vendor/components/VendorNavbar.jsx",
+    "vendor/src/vendor/components/VendorSidebar.jsx",
+    "vendor/src/vendor/layouts/VendorLayout.jsx",
+    "vendor/src/vendor/pages/AdditionalPages.jsx",
+    "vendor/src/vendor/pages/Dashboard.jsx",
+    "vendor/src/vendor/pages/ForgotPassword.jsx",
+    "vendor/src/vendor/pages/Inventory.jsx",
+    "vendor/src/vendor/pages/KYC.jsx",
+    "vendor/src/vendor/pages/Login.jsx",
+    "vendor/src/vendor/pages/OffersPage.jsx",
+    "vendor/src/vendor/pages/Orders.jsx",
+    "vendor/src/vendor/pages/Products.jsx",
+    "vendor/src/vendor/pages/Register.jsx",
+    "vendor/src/vendor/pages/ResetPassword.jsx",
+    "vendor/src/vendor/pages/ReviewsPage.jsx",
+    "vendor/src/vendor/pages/Shop.jsx",
+    "vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "vendor/src/lib/schemas/productSchemas.js",
+    "vendor/src/features/vendor/inventory/InventoryPage.jsx",
+    "vendor/src/features/vendor/products/AddProductWizard.jsx",
+    "vendor/src/features/vendor/products/steps/Step1Basic.jsx",
+    "vendor/src/features/vendor/products/steps/Step2OilDetails.jsx",
+    "vendor/src/features/vendor/products/steps/Step3Variants.jsx",
+    "vendor/src/features/vendor/products/steps/Step4Images.jsx",
+    "vendor/src/features/vendor/inventory/components/AdjustStockDrawer.jsx",
+    "vendor/src/features/vendor/inventory/components/AdjustStockPopover.jsx",
+    "vendor/src/features/vendor/inventory/components/CsvUploadModal.jsx",
+    "vendor/src/features/vendor/inventory/components/FilterChips.jsx",
+    "vendor/src/features/vendor/inventory/components/InventoryTable.jsx",
+    "vendor/src/features/vendor/inventory/components/LedgerDrawer.jsx",
+    "vendor/src/features/vendor/inventory/components/LedgerPanel.jsx",
+    "vendor/src/features/vendor/inventory/components/LedgerTable.jsx",
+    "vendor/src/features/vendor/inventory/components/StatusPill.jsx",
+    "vendor/src/components/ui/Drawer.jsx",
+    "vendor/src/components/ui/Primitives.jsx",
+    "vendor/src/api/hooks/useCsvJob.js",
+    "vendor/src/api/hooks/useInventory.js",
+    "vendor/src/api/hooks/useLedger.js",
+    "vendor/src/api/hooks/useOilConfig.js",
+    "vendor/src/api/hooks/useProducts.js",
+    "OilFrontend/.bundle/config",
+    "OilFrontend/android/build.gradle",
+    "OilFrontend/android/gradle.properties",
+    "OilFrontend/android/gradlew",
+    "OilFrontend/android/gradlew.bat",
+    "OilFrontend/android/settings.gradle",
+    "OilFrontend/ios/Podfile",
+    "OilFrontend/src/config.ts",
+    "OilFrontend/__tests__/App.test.tsx",
+    "OilFrontend/src/assets/AppLogo.png",
+    "OilFrontend/src/assets/AppLogo_cropped.png",
+    "OilFrontend/src/assets/ChatGPT Image Oct 7, 2026, 05_57_27 PM.png",
+    "OilFrontend/src/assets/CoconutOil.png",
+    "OilFrontend/src/assets/download.png",
+    "OilFrontend/src/assets/footer_sunflower.png",
+    "OilFrontend/src/assets/GroundnutOil.png",
+    "OilFrontend/src/assets/how_it_works_basket.png",
+    "OilFrontend/src/assets/how_it_works_delivery.png",
+    "OilFrontend/src/assets/how_it_works_map.png",
+    "OilFrontend/src/assets/how_it_works_payment.png",
+    "OilFrontend/src/assets/image copy 2.png",
+    "OilFrontend/src/assets/image copy 3.png",
+    "OilFrontend/src/assets/image copy.png",
+    "OilFrontend/src/assets/image.png",
+    "OilFrontend/src/assets/Login.png",
+    "OilFrontend/src/assets/logo.png",
+    "OilFrontend/src/assets/MustardOil.png",
+    "OilFrontend/src/assets/mustard_oil_bottle.jpg",
+    "OilFrontend/src/assets/oils_podium.png",
+    "OilFrontend/src/assets/OliveOil.png",
+    "OilFrontend/src/assets/RiceBrainOil.png",
+    "OilFrontend/src/assets/scooter_podium.png",
+    "OilFrontend/src/assets/sunflowerOil.png",
+    "OilFrontend/src/assets/sunflower_oil_bottle.jpg",
+    "OilFrontend/src/components/BottomNavBar.tsx",
+    "OilFrontend/src/components/ForgotPasswordScreen.tsx",
+    "OilFrontend/src/components/LatestNewsWidget.tsx",
+    "OilFrontend/src/components/LoginScreen.tsx",
+    "OilFrontend/src/components/OnboardingScreen.tsx",
+    "OilFrontend/src/components/ProductActions.tsx",
+    "OilFrontend/src/components/RegisterScreen.tsx",
+    "OilFrontend/src/screens/CartScreen.tsx",
+    "OilFrontend/src/screens/CheckoutScreen.tsx",
+    "OilFrontend/src/screens/HomeScreen.tsx",
+    "OilFrontend/src/screens/MyOrdersScreen.tsx",
+    "OilFrontend/src/screens/NearbyStoresScreen.tsx",
+    "OilFrontend/src/screens/OrderSuccessScreen.tsx",
+    "OilFrontend/src/screens/OrderTrackingScreen.tsx",
+    "OilFrontend/src/screens/ProductDetailsScreen.tsx",
+    "OilFrontend/src/screens/ProfileScreen.tsx",
+    "OilFrontend/src/screens/SearchResultsScreen.tsx",
+    "OilFrontend/src/screens/StoreDetailsScreen.tsx",
+    "OilFrontend/src/screens/WishlistScreen.tsx",
+    "OilFrontend/src/services/api.ts",
+    "OilFrontend/src/services/cartService.ts",
+    "OilFrontend/src/services/orderService.ts",
+    "OilFrontend/src/services/shopService.ts",
+    "OilFrontend/src/services/userService.ts",
+    "OilFrontend/src/services/wishlistService.ts",
+    "OilFrontend/src/types/env.d.ts",
+    "OilFrontend/src/types/react-native-razorpay.d.ts",
+    "OilFrontend/ios/OilFrontend/AppDelegate.swift",
+    "OilFrontend/ios/OilFrontend/Info.plist",
+    "OilFrontend/ios/OilFrontend/LaunchScreen.storyboard.xml",
+    "OilFrontend/ios/OilFrontend/PrivacyInfo.xcprivacy.xml",
+    "OilFrontend/ios/OilFrontend.xcodeproj/project.pbxproj",
+    "OilFrontend/ios/OilFrontend.xcodeproj/xcshareddata/xcschemes/OilFrontend.xcscheme.xml",
+    "OilFrontend/ios/OilFrontend/Images.xcassets/Contents.json",
+    "OilFrontend/ios/OilFrontend/Images.xcassets/AppIcon.appiconset/Contents.json",
+    "OilFrontend/ios/OilFrontend/Images.xcassets/AppIcon.appiconset/Icon-1024.png",
+    "OilFrontend/ios/OilFrontend/Images.xcassets/AppIcon.appiconset/Icon-20@2x.png",
+    "OilFrontend/ios/OilFrontend/Images.xcassets/AppIcon.appiconset/Icon-20@3x.png",
+    "OilFrontend/ios/OilFrontend/Images.xcassets/AppIcon.appiconset/Icon-29@2x.png",
+    "OilFrontend/ios/OilFrontend/Images.xcassets/AppIcon.appiconset/Icon-29@3x.png",
+    "OilFrontend/ios/OilFrontend/Images.xcassets/AppIcon.appiconset/Icon-40@2x.png",
+    "OilFrontend/ios/OilFrontend/Images.xcassets/AppIcon.appiconset/Icon-40@3x.png",
+    "OilFrontend/ios/OilFrontend/Images.xcassets/AppIcon.appiconset/Icon-60@2x.png",
+    "OilFrontend/ios/OilFrontend/Images.xcassets/AppIcon.appiconset/Icon-60@3x.png",
+    "OilFrontend/android/app/build.gradle",
+    "OilFrontend/android/app/debug.keystore",
+    "OilFrontend/android/app/proguard-rules.pro",
+    "OilFrontend/android/gradle/wrapper/gradle-wrapper.jar",
+    "OilFrontend/android/gradle/wrapper/gradle-wrapper.properties",
+    "OilFrontend/android/app/src/main/AndroidManifest.xml",
+    "OilFrontend/android/app/src/main/res/drawable/rn_edit_text_material.xml",
+    "OilFrontend/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+    "OilFrontend/android/app/src/main/res/mipmap-hdpi/ic_launcher_round.png",
+    "OilFrontend/android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+    "OilFrontend/android/app/src/main/res/mipmap-mdpi/ic_launcher_round.png",
+    "OilFrontend/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+    "OilFrontend/android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png",
+    "OilFrontend/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+    "OilFrontend/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png",
+    "OilFrontend/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+    "OilFrontend/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
+    "OilFrontend/android/app/src/main/res/values/strings.xml",
+    "OilFrontend/android/app/src/main/res/values/styles.xml",
+    "OilFrontend/android/app/src/main/java/com/healthyfood/cafe/MainActivity.kt",
+    "OilFrontend/android/app/src/main/java/com/healthyfood/cafe/MainApplication.kt",
+    "nginx/conf.d/app.conf",
+    "frontend/public/favicon.svg",
+    "frontend/public/icons.svg",
+    "frontend/src/App.css",
+    "frontend/src/App.jsx",
+    "frontend/src/index.css",
+    "frontend/src/main.jsx",
+    "frontend/src/ApiServices/axiosConfig.js",
+    "frontend/src/ApiServices/cartService.js",
+    "frontend/src/ApiServices/newsService.js",
+    "frontend/src/ApiServices/orderService.js",
+    "frontend/src/ApiServices/publicShopService.js",
+    "frontend/src/ApiServices/reviewService.js",
+    "frontend/src/ApiServices/userService.js",
+    "frontend/src/assets/ChatGPT Image Oct 7, 2026, 05_34_17 PM.png",
+    "frontend/src/assets/CoconutOil.png",
+    "frontend/src/assets/download.png",
+    "frontend/src/assets/footer_sunflower.png",
+    "frontend/src/assets/GroundnutOil.png",
+    "frontend/src/assets/hero.png",
+    "frontend/src/assets/how_it_works_basket.png",
+    "frontend/src/assets/how_it_works_delivery.png",
+    "frontend/src/assets/how_it_works_map.png",
+    "frontend/src/assets/how_it_works_payment.png",
+    "frontend/src/assets/image copy 2.png",
+    "frontend/src/assets/image copy.png",
+    "frontend/src/assets/image.png",
+    "frontend/src/assets/logo.png",
+    "frontend/src/assets/MustardOil.png",
+    "frontend/src/assets/oils_podium.png",
+    "frontend/src/assets/OliveOil.png",
+    "frontend/src/assets/react.svg",
+    "frontend/src/assets/RiceBrainOil.png",
+    "frontend/src/assets/scooter_podium.png",
+    "frontend/src/assets/sunflowerOil.png",
+    "frontend/src/assets/vite.svg",
+    "frontend/src/components/AddressMapPicker.jsx",
+    "frontend/src/components/Footer.jsx",
+    "frontend/src/components/Homepage.jsx",
+    "frontend/src/components/Navbar.jsx",
+    "frontend/src/components/NewsDetailModal.jsx",
+    "frontend/src/components/ProductDetailsDrawer.jsx",
+    "frontend/src/components/ProductSearchInput.jsx",
+    "frontend/src/components/RightSidebarNewsWidget.jsx",
+    "frontend/src/pages/Cart.jsx",
+    "frontend/src/pages/ForgotPassword.jsx",
+    "frontend/src/pages/InfoPage.jsx",
+    "frontend/src/pages/Login.jsx",
+    "frontend/src/pages/NearbyShops.jsx",
+    "frontend/src/pages/Offers.jsx",
+    "frontend/src/pages/Products.jsx",
+    "frontend/src/pages/Profile.jsx",
+    "frontend/src/pages/Register.jsx",
+    "frontend/src/pages/ShopDetailsPage.jsx",
+    "backend/config/db.js",
+    "backend/controllers/adminController.js",
+    "backend/controllers/authController.js",
+    "backend/controllers/cartController.js",
+    "backend/controllers/cityController.js",
+    "backend/controllers/contactController.js",
+    "backend/controllers/notificationController.js",
+    "backend/controllers/orderController.js",
+    "backend/controllers/publicShopController.js",
+    "backend/controllers/rightSidebarNewsController.js",
+    "backend/controllers/vendorAnalyticsController.js",
+    "backend/controllers/vendorAuthController.js",
+    "backend/controllers/vendorOfferController.js",
+    "backend/controllers/vendorOnboardingController.js",
+    "backend/controllers/vendorOrderController.js",
+    "backend/controllers/vendorProductController.js",
+    "backend/controllers/vendorShopController.js",
+    "backend/controllers/wishlistController.js",
+    "backend/middleware/adminAuth.js",
+    "backend/middleware/authMiddleware.js",
+    "backend/middleware/newsUpload.js",
+    "backend/middleware/vendorAuth.js",
+    "backend/models/Admin.js",
+    "backend/models/Cart.js",
+    "backend/models/City.js",
+    "backend/models/ContactMessage.js",
+    "backend/models/InventoryLedger.js",
+    "backend/models/MobileUser.js",
+    "backend/models/NewsletterSubscriber.js",
+    "backend/models/Notification.js",
+    "backend/models/Offer.js",
+    "backend/models/Order.js",
+    "backend/models/Otp.js",
+    "backend/models/PaymentReconciliation.js",
+    "backend/models/Review.js",
+    "backend/models/RightSidebarNews.js",
+    "backend/models/SiteSetting.js",
+    "backend/models/Vendor.js",
+    "backend/models/VendorProduct.js",
+    "backend/models/WebsiteUser.js",
+    "backend/models/Wishlist.js",
+    "backend/routes/adminRoutes.js",
+    "backend/routes/authRoutes.js",
+    "backend/routes/cartRoutes.js",
+    "backend/routes/cityRoutes.js",
+    "backend/routes/orderRoutes.js",
+    "backend/routes/publicShopRoutes.js",
+    "backend/routes/reviewRoutes.js",
+    "backend/routes/rightSidebarNewsRoutes.js",
+    "backend/routes/vendorProductRoutes.js",
+    "backend/routes/vendorRoutes.js",
+    "backend/routes/wishlistRoutes.js",
+    "backend/utils/email.js",
+    "backend/utils/logger.js",
+    "backend/utils/sanitize.js",
+    "backend/utils/seedAdmin.js",
+    "admin/public/favicon.svg",
+    "admin/public/icons.svg",
+    "admin/src/App.css",
+    "admin/src/App.jsx",
+    "admin/src/index.css",
+    "admin/src/main.jsx",
+    "admin/src/admin/AdminPanel.jsx",
+    "admin/src/admin/AreaManagementModal.jsx",
+    "admin/src/admin/CityManagement.jsx",
+    "admin/src/admin/CityModal.jsx",
+    "admin/src/admin/ConfirmDeleteModal.jsx",
+    "admin/src/admin/Dashboard.jsx",
+    "admin/src/admin/NewsModalPreview.jsx",
+    "admin/src/admin/NotificationsPanel.jsx",
+    "admin/src/admin/Orders.jsx",
+    "admin/src/admin/Payments.jsx",
+    "admin/src/admin/ProductApproval.jsx",
+    "admin/src/admin/ProductDetailsDrawer.jsx",
+    "admin/src/admin/ProductEditDrawer.jsx",
+    "admin/src/admin/Products.jsx",
+    "admin/src/admin/RightSidebarNews.jsx",
+    "admin/src/admin/SendVendorLinkModal.jsx",
+    "admin/src/admin/Settings.jsx",
+    "admin/src/admin/Shops.jsx",
+    "admin/src/admin/StateModal.jsx",
+    "admin/src/admin/Support.jsx",
+    "admin/src/admin/Users.jsx",
+    "admin/src/admin/VendorEditDrawer.jsx",
+    "admin/src/admin/VendorVerification.jsx",
+    "admin/src/ApiServices/adminService.js",
+    "admin/src/ApiServices/axiosConfig.js",
+    "admin/src/ApiServices/cityService.js",
+    "admin/src/ApiServices/newsService.js",
+    "admin/src/assets/hero.png",
+    "admin/src/assets/react.svg",
+    "admin/src/assets/vite.svg",
+    "admin/src/pages/Login.jsx",
+    ".github/workflows/deploy.yml"
+  ],
+  "env_files": [
+    {
+      "file": "admin/.env",
+      "keys": [
+        "VITE_VENDOR_URL"
+      ]
+    },
+    {
+      "file": "backend/.env",
+      "keys": [
+        "PORT",
+        "MONGODB_URI",
+        "JWT_SECRET",
+        "JWT_EXPIRES_IN",
+        "DEFAULT_ADMIN_NAME",
+        "DEFAULT_ADMIN_EMAIL",
+        "DEFAULT_ADMIN_PASSWORD",
+        "DEFAULT_ADMIN_ROLE",
+        "SMTP_HOST",
+        "SMTP_PORT",
+        "SMTP_USER",
+        "SMTP_PASS",
+        "CLOUDINARY_CLOUD_NAME",
+        "CLOUDINARY_API_KEY",
+        "CLOUDINARY_API_SECRET",
+        "RAZORPAY_KEY_ID",
+        "RAZORPAY_KEY_SECRET",
+        "GOOGLE_CLIENT_ID"
+      ]
+    }
+  ],
+  "env_references": {
+    "NODE_ENV": [
+      "backend/app.js",
+      "backend/controllers/authController.js",
+      "backend/controllers/authController.js",
+      "backend/controllers/authController.js",
+      "backend/controllers/authController.js",
+      "backend/utils/logger.js"
+    ],
+    "PORT": [
+      "backend/server.js"
+    ],
+    "VITE_API_URL": [
+      "vendor/src/ApiServices/vendorAuthService.js",
+      "frontend/src/ApiServices/orderService.js",
+      "admin/src/ApiServices/axiosConfig.js"
+    ],
+    "VITE_API_BASE_URL": [
+      "frontend/src/ApiServices/axiosConfig.js",
+      "frontend/src/ApiServices/orderService.js"
+    ],
+    "MONGODB_URI": [
+      "backend/config/db.js"
+    ],
+    "JWT_SECRET": [
+      "backend/controllers/adminController.js",
+      "backend/controllers/authController.js",
+      "backend/controllers/authController.js",
+      "backend/controllers/authController.js",
+      "backend/controllers/contactController.js",
+      "backend/controllers/vendorAuthController.js",
+      "backend/controllers/vendorAuthController.js",
+      "backend/controllers/vendorAuthController.js",
+      "backend/controllers/vendorAuthController.js",
+      "backend/middleware/adminAuth.js",
+      "backend/middleware/authMiddleware.js",
+      "backend/middleware/vendorAuth.js"
+    ],
+    "JWT_EXPIRES_IN": [
+      "backend/controllers/authController.js",
+      "backend/controllers/authController.js",
+      "backend/controllers/authController.js"
+    ],
+    "GOOGLE_CLIENT_ID": [
+      "backend/controllers/authController.js",
+      "backend/controllers/authController.js"
+    ],
+    "RAZORPAY_KEY_ID": [
+      "backend/controllers/orderController.js",
+      "backend/controllers/orderController.js"
+    ],
+    "RAZORPAY_KEY_SECRET": [
+      "backend/controllers/orderController.js",
+      "backend/controllers/orderController.js"
+    ],
+    "FRONTEND_URL": [
+      "backend/controllers/publicShopController.js"
+    ],
+    "VENDOR_PORTAL_URL": [
+      "backend/controllers/vendorAuthController.js"
+    ],
+    "CLOUDINARY_CLOUD_NAME": [
+      "backend/middleware/newsUpload.js",
+      "backend/middleware/newsUpload.js",
+      "backend/routes/cityRoutes.js",
+      "backend/routes/vendorProductRoutes.js",
+      "backend/routes/vendorRoutes.js"
+    ],
+    "CLOUDINARY_API_KEY": [
+      "backend/middleware/newsUpload.js",
+      "backend/middleware/newsUpload.js",
+      "backend/routes/cityRoutes.js",
+      "backend/routes/vendorProductRoutes.js",
+      "backend/routes/vendorRoutes.js"
+    ],
+    "CLOUDINARY_API_SECRET": [
+      "backend/middleware/newsUpload.js",
+      "backend/middleware/newsUpload.js",
+      "backend/routes/cityRoutes.js",
+      "backend/routes/vendorProductRoutes.js",
+      "backend/routes/vendorRoutes.js"
+    ],
+    "SMTP_HOST": [
+      "backend/utils/email.js"
+    ],
+    "SMTP_PORT": [
+      "backend/utils/email.js",
+      "backend/utils/email.js"
+    ],
+    "SMTP_USER": [
+      "backend/utils/email.js",
+      "backend/utils/email.js"
+    ],
+    "SMTP_PASS": [
+      "backend/utils/email.js"
+    ],
+    "SMTP_FROM": [
+      "backend/utils/email.js"
+    ],
+    "LOG_LEVEL": [
+      "backend/utils/logger.js"
+    ],
+    "DEFAULT_ADMIN_EMAIL": [
+      "backend/utils/seedAdmin.js"
+    ],
+    "DEFAULT_ADMIN_PASSWORD": [
+      "backend/utils/seedAdmin.js"
+    ],
+    "DEFAULT_ADMIN_NAME": [
+      "backend/utils/seedAdmin.js"
+    ],
+    "DEFAULT_ADMIN_ROLE": [
+      "backend/utils/seedAdmin.js"
+    ],
+    "VITE_VENDOR_URL": [
+      "admin/src/admin/SendVendorLinkModal.jsx",
+      "admin/src/admin/SendVendorLinkModal.jsx"
+    ]
+  },
+  "source_hashes": {
+    ".gitignore": "ee0c072370d481d98af9484d91fff166df7c49665f86d87f2f4a98ca0bc3163b",
+    "docker-compose.yml": "890c4f8ea5db8d7f7ab77acff81dae1b2e43c224261f547aad81b7c7eea36e0c",
+    "render.yaml": "1a3a547684b90e623b90fa65c910688d613ad3fdbe0c07912a2589552cb4f4cd",
+    "setup-vps.sh": "b4f5d05dc7ef28fadb6c74430b705419b67f3eeb399bb76e6b930f7276b6872b",
+    "admin/.dockerignore": "322a289a79588f2e1b23ac9c90a86116e0618f300535d62b02859352601f1e22",
+    "admin/.gitignore": "fe718e7babb14f3cbad2d97f08889b9ce5215ed3fe0e43b2b8cfbfb3b9b844e8",
+    "admin/.oxlintrc.json": "1be899e45c49b2a2edc715bc3bfb31d8ed8e866ed7ebab2065ff6e55e88c2396",
+    "admin/Dockerfile": "fe23661345e50ae74e9fbbe4ad626526897c72b33e2ee10229417230bbf8f9d2",
+    "admin/index.html": "ef06d88e2ecdf36e6a818287d26a5374c6790718aef8bce0778402d6f55f1f0b",
+    "admin/nginx.conf": "7ac219bf032da71f602a87e45bd0e6bddcc0d02e6128bb9df68d0d5877968086",
+    "admin/package-lock.json": "e19d1a820ff75046b24299d8d4415255bd2c16f7f5572ca04712c7a80f8594bc",
+    "admin/package.json": "620a7fc1bb4b4eff316e4f98f642d6a78cfd72340bd974dc2a96f3ff2196ca89",
+    "admin/README.md": "1f8fa46483b514305f44e34a47e85e88428c3a667c9494e1583628ef18d7bc79",
+    "admin/vercel.json": "0ecff71cc2ad5da02ba9cdae5333431044f59c4b7f9376e50356e856fec2e20a",
+    "admin/vite.config.js": "9fac2788cf1cb04582d14605ad3b9186e91914dc57bf3488131f2c92a251a197",
+    "backend/.dockerignore": "7352b77f33c724eca9e69d39a9cc1571af2831113faf6a44db01baf1d83f4ea1",
+    "backend/app.js": "581b049161567f725d5fac97762cfc016920f6452155d8b97d53c76193d55c67",
+    "backend/Dockerfile": "102cf26b2172c8895f3398e9f9e3acd038676a0f1c748c0cef35ddb36d4b77fb",
+    "backend/fix.js": "c101d8783d27639e8fabf82eaf591a6f4badf99ca982647d23d1837547501203",
+    "backend/package-lock.json": "d74398f70d4806ee5cd5a232039c4ca384445bef59546c29d1f9d0cf544ac5cd",
+    "backend/package.json": "91dc8ca1d91236012db579d042335f6c249244bf13abb67878254f32e089a27d",
+    "backend/server.js": "282a4d0e982bb2e31fb2e376dfe902586a2d392d33bbb412aaa908b81d1e8bdd",
+    "backend/test-registration.js": "da13ddf15fba7ae7c5f03375830c358979e05b5a5f72af66aab16bd33d7eecc5",
+    "frontend/.dockerignore": "322a289a79588f2e1b23ac9c90a86116e0618f300535d62b02859352601f1e22",
+    "frontend/Dockerfile": "3357ac3efb48c491a2f85478b27d6e26e413a888e1951c973ff3034dc61185d4",
+    "frontend/index.html": "b7ad9a5bcf1d38c834ccff4ba0ceb14b2df163db821a2a08edf577db0d1f6d28",
+    "frontend/nginx.conf": "7ac219bf032da71f602a87e45bd0e6bddcc0d02e6128bb9df68d0d5877968086",
+    "frontend/package-lock.json": "aea4c9e2846a6fb9a8db4330b7838c74c6b869e73e7d4a49fb0ebed8891065e5",
+    "frontend/package.json": "97fef4564ef2fd5ed3c39f36f0f94e78a749a7846e9fa2ea88a9b4c3cb1ce11d",
+    "frontend/README.md": "a460b4dc7e6392e76aa54d844c9261b8db0adb7f967ba8300526456f1dcf5fb4",
+    "frontend/vercel.json": "0ecff71cc2ad5da02ba9cdae5333431044f59c4b7f9376e50356e856fec2e20a",
+    "frontend/vite.config.js": "63c72c3656178117b07b25362a8b53bc54a3f38ebeff9280f80cf516f20f4bad",
+    "OilFrontend/.eslintrc.js": "6b5a39f38bf0097d86394ed81cdc52560fee480a1fe1b237bb14cf199c564a97",
+    "OilFrontend/.gitignore": "dac21ed1af4b7e742151d04f7975ed02e520619be7a7505b0b118876396181d0",
+    "OilFrontend/.prettierrc.js": "ed7c5f7f2f0f21950c2acbb7425d212bbcf0d7ecd3bdd440af42c67cbb8d6851",
+    "OilFrontend/.watchmanconfig": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "OilFrontend/app.json": "332a64ec1c9e8ad26a59faee4f1499665825690d01039ea72ce9e64b08defb14",
+    "OilFrontend/App.tsx": "52cbef5324b68aee0981a21bc43ab2aa6af3a8d798f08a776e065914415ef637",
+    "OilFrontend/babel.config.js": "9e2f325e5b01b420fb72e4c1f550978c531ad1745522e45ff2ad9015f9ffdc81",
+    "OilFrontend/Gemfile": "731cb657e8b565a302671772c6cde455dfa19f7c4015b778afec9b7e67da5200",
+    "OilFrontend/index.js": "923f6db3c2996730bcab029422c7b4fe80b3060e5321bba97b7816b783015ddd",
+    "OilFrontend/jest.config.js": "342ee3a20712659d38591de2800e8d5eeee84c0feb693ef21dd2347fef4d9108",
+    "OilFrontend/metro.config.js": "aaf6a75e73476ef1513fee03ff44c91c30da0c5296e21f7e58484cdbb54e93fc",
+    "OilFrontend/package-lock.json": "dbe0b552099020fad398561d590adec569a5a7d3b5ed6c81dcc25ce356eba764",
+    "OilFrontend/package.json": "e87b73e7fe98904695e0aa93532b312f30ac56bb033ec09d71fa1fd1223537f4",
+    "OilFrontend/README.md": "c42a08a4345f688509695c400ebd47cbe6642a5c5d0d8c8ba777a024d0656039",
+    "OilFrontend/rn-config.json": "c9bc079fdbde695c1ccf06a2ff96a8a764a0aa99acabe78b92a3a67447fc95e3",
+    "OilFrontend/tsconfig.json": "14bd3ce830fee99d8435ab3ed905be194cf89b848eb295701a04f5113a432a2f",
+    "vendor/.dockerignore": "322a289a79588f2e1b23ac9c90a86116e0618f300535d62b02859352601f1e22",
+    "vendor/.gitignore": "fe718e7babb14f3cbad2d97f08889b9ce5215ed3fe0e43b2b8cfbfb3b9b844e8",
+    "vendor/.oxlintrc.json": "1be899e45c49b2a2edc715bc3bfb31d8ed8e866ed7ebab2065ff6e55e88c2396",
+    "vendor/Dockerfile": "fe23661345e50ae74e9fbbe4ad626526897c72b33e2ee10229417230bbf8f9d2",
+    "vendor/index.html": "c27e4e63957cee73e7d84544ee3e4a1f234a62cac71a13bddce9b8835a7fb09d",
+    "vendor/nginx.conf": "7ac219bf032da71f602a87e45bd0e6bddcc0d02e6128bb9df68d0d5877968086",
+    "vendor/package-lock.json": "c3f9cc4e3614e85d2915e095ddf84bb0d6286e11947e5ad03d8f86dffec4a992",
+    "vendor/package.json": "610a32add2df16f1719a1d6b8d2444b8239c8a3fb3fbeb9a9663620fa0379f19",
+    "vendor/README.md": "1f8fa46483b514305f44e34a47e85e88428c3a667c9494e1583628ef18d7bc79",
+    "vendor/vercel.json": "0ecff71cc2ad5da02ba9cdae5333431044f59c4b7f9376e50356e856fec2e20a",
+    "vendor/vite.config.js": "b2df16137af332258136cb93733a835406207219abf0b794fc587040cf8c9cd7",
+    "vendor/public/favicon.svg": "77268345ad28f3d28578a3b0d409dfeb0db6157af1ac529d7953a1033ec2d3a9",
+    "vendor/public/icons.svg": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a",
+    "vendor/src/App.css": "58d8a9e738b50ed038f73ae9d91a916feb2559ae0987c9c0d9792a8837ad2d6b",
+    "vendor/src/App.jsx": "fdf08573a1cbabaa939dcd482920fdcb28df2b6b110aa971debe14b5b2059bab",
+    "vendor/src/index.css": "4f240cd0ca8ed8eba25082791e022ea7fb42818d737868d0657aab2af2821e58",
+    "vendor/src/main.jsx": "0a0e8786bfa253ff5dadd1db80980393f4ccc365aeca6a8be649ce4168f370f4",
+    "vendor/src/api/client.js": "29909f700dd892a6d542584b85b4508162344843d9b374587c94d9eebf09309b",
+    "vendor/src/ApiServices/vendorAuthService.js": "8851cc9178fa14ef7fa0706753f18a304844d82771ede1806d785d73dbb73fb4",
+    "vendor/src/assets/hero.png": "881ffbcaafc212e49addad08846a5b82761355fa20624253af3477ba33262c5c",
+    "vendor/src/assets/react.svg": "35ef61ed53b323ae94a16a8ec659b3d0af3880698791133f23b084085ab1c2e5",
+    "vendor/src/assets/vite.svg": "5be21acd42eb7b896e517f4e0f0f11eb5c5d9e54fbbcebe9453f033008fcca6f",
+    "vendor/src/lib/idempotency.js": "f8498e6c5a54fa7f17239df71db2178e56e644ab6dee2a8490a912f46de084d1",
+    "vendor/src/vendor/Dashboard.jsx": "9f81c5acda5fd8ab7004fc53bb0815450199daed014b5fd614d311118a3c48fe",
+    "vendor/src/vendor/components/MobileSidebar.jsx": "c131fabf11e14a77d41ac5c2f839a9f2c7603c01366080691083255a1fb31b8c",
+    "vendor/src/vendor/components/VendorComponents.jsx": "0484a28946a4bd6019c1827098a744f39a605034fa300764802c4617ca0cffed",
+    "vendor/src/vendor/components/VendorNavbar.jsx": "288eca040822910acf1f54807718b146bdfa93ae218f0ae921214fc32b5ea706",
+    "vendor/src/vendor/components/VendorSidebar.jsx": "6103987aa6dbc51f7965ff619d5b8107d497b9020c9e7d8fba31022c896ef2c7",
+    "vendor/src/vendor/layouts/VendorLayout.jsx": "11e9d435545e6c960b4d87f5b3c0adbe1da49b2039a741238363c05b45c93522",
+    "vendor/src/vendor/pages/AdditionalPages.jsx": "99d74b2fd3b7c354a78dd3418ec26d9e546fe5e86fb9fc4f39e344f3e405f230",
+    "vendor/src/vendor/pages/Dashboard.jsx": "dc37e9eb0cde8cf60b4e451aa792d56cf71ac288d7b9ef1efd8b31552bc11b20",
+    "vendor/src/vendor/pages/ForgotPassword.jsx": "d05815a4281e33f81e89fad3206a30014e1bd27d3e983a82f1a7127033da1b88",
+    "vendor/src/vendor/pages/Inventory.jsx": "b54266a3cb8b4b67ed87e099f98676f6b367b2b86abe045902125f51de63412d",
+    "vendor/src/vendor/pages/KYC.jsx": "96eb2c4ff167d987fb60f731c95faba1ba83098e668eab034dd2b2812d59c04c",
+    "vendor/src/vendor/pages/Login.jsx": "e59059f352c0e06c80c9ada6810df7be11eb63a3e403ca30e11350b769a6677b",
+    "vendor/src/vendor/pages/OffersPage.jsx": "b5d71b18a11d5da9e35adb16ffe3202576fd2f254a664f44d0099de2208ddf25",
+    "vendor/src/vendor/pages/Orders.jsx": "73f7c70136c0468b106933f02bbca99e142c383c9566334857aa82d30f9ca61f",
+    "vendor/src/vendor/pages/Products.jsx": "2ef07e8b880222b21fddb767e91e7bdae4860b235d0a1b6c3b531a75c93aa7f0",
+    "vendor/src/vendor/pages/Register.jsx": "f8862388f09c6f9e3a614df4ce2354fdc7ec7aebccfb47bd1c13d3e801403c27",
+    "vendor/src/vendor/pages/ResetPassword.jsx": "fa7bfc3725179cce1d05b9243d775564a5fb1f5c884c4172842d752d75b4668a",
+    "vendor/src/vendor/pages/ReviewsPage.jsx": "deee8f33538e3dbc4e8bf58fd21027e7d9a6d4be36e119c9ed2b4ab73d622490",
+    "vendor/src/vendor/pages/Shop.jsx": "f7481cbf0a39e8642b31027c0bfc3b06f2b0f8c35b6ba633628c05544e12d05a",
+    "vendor/src/vendor/pages/VendorRegistrationDetails.jsx": "dc91b28eaf7162eadd496af54bc4032ecb04b75c12422daa6e1ccb66ae1d8da2",
+    "vendor/src/lib/schemas/productSchemas.js": "271acf009f33c097329dfe9a414b60abaa5fc22f3fafba1aad99193b1226609d",
+    "vendor/src/features/vendor/inventory/InventoryPage.jsx": "d712f6a03f633df684ec77bd1bed9cfede5083d7151bc71e8089e2bc4d0e9497",
+    "vendor/src/features/vendor/products/AddProductWizard.jsx": "809f9d64c2316f8a2f2051853e71a3908977d9dcf2f57ef3b62bd3793b219810",
+    "vendor/src/features/vendor/products/steps/Step1Basic.jsx": "0b77616efe06d9a7afa9ffd31046d9e6b68e76edfec6f42aea5ecc5156702fed",
+    "vendor/src/features/vendor/products/steps/Step2OilDetails.jsx": "7253b71b40f3af387706c2a2daceb55e55acab56bacc1c34275c4bfa954d8b23",
+    "vendor/src/features/vendor/products/steps/Step3Variants.jsx": "fd169f5fbe9eee1c1842b1efd46afc28bb328f501aaf97e61b20a8c7da9813c1",
+    "vendor/src/features/vendor/products/steps/Step4Images.jsx": "608f6f0bc780830850dbb291e012d9a4c7dc7cefff0dab112e42e2b8a3afc521",
+    "vendor/src/features/vendor/inventory/components/AdjustStockDrawer.jsx": "850fe0867e57f997f285192b3b7f450dc5bf628cc8a6d259166e8db89d22155b",
+    "vendor/src/features/vendor/inventory/components/AdjustStockPopover.jsx": "2b130d37d325b987809fa5ef4c72e7a57a455b2145d710dff8d8ef38872ddf06",
+    "vendor/src/features/vendor/inventory/components/CsvUploadModal.jsx": "24b50f3777b87c90061f50ce6f531087a14f66adb4a841d56d67e96196013aeb",
+    "vendor/src/features/vendor/inventory/components/FilterChips.jsx": "23b494f180f884396d1fb0b48fc2cda41f8336825aad83f60ffbf54bced77c51",
+    "vendor/src/features/vendor/inventory/components/InventoryTable.jsx": "b3f2f870a5874ff2be9660429e659551ec1c3cb9088b304ed40c862f002dea2f",
+    "vendor/src/features/vendor/inventory/components/LedgerDrawer.jsx": "1520ff3bf33c7b9d32d0465d4ba0ab403072939ad90bbee310b01d989b1439eb",
+    "vendor/src/features/vendor/inventory/components/LedgerPanel.jsx": "1d914eb52c711d2de8e6900aa05256747aa76e821a9ad67d6badb5863e850ad0",
+    "vendor/src/features/vendor/inventory/components/LedgerTable.jsx": "3da671e667da7dbfbfb62a423fa8cbc1623a8a9f58e1d384b24eac4b9a7efbfb",
+    "vendor/src/features/vendor/inventory/components/StatusPill.jsx": "ce1413b07db581108d3cbe9c9d39933c5ec9c5f29231c77449ee8c3ee3f2b69e",
+    "vendor/src/components/ui/Drawer.jsx": "951d0178001cf523a1ad5fcb8b9bee189e4dd8fdb19eab121c36840a7e1f1036",
+    "vendor/src/components/ui/Primitives.jsx": "945a6fafbe34e16af9a371796400b6476010f2c4ca12ccb83862fe83e170c678",
+    "vendor/src/api/hooks/useCsvJob.js": "4c30fc016ab11eee46fa9428d49a308e7fe31245eee56d02757af2b708b53f3b",
+    "vendor/src/api/hooks/useInventory.js": "a881ed953f2b5065f304c3921dc7bf5dfb7480a66261a95ea65186789dcdd5e9",
+    "vendor/src/api/hooks/useLedger.js": "a3f0b39068bb3399b24e5eec70187ab02be8973f7ab4db3f42661fafaa4cfb7e",
+    "vendor/src/api/hooks/useOilConfig.js": "026d1faaaa4c2d937240010a74a9bb67a470a7935e00596872e9fc0016eec817",
+    "vendor/src/api/hooks/useProducts.js": "0612377f600b69e01d916655a56e3e78fb8522a5f9482db6a052c64715959a0b",
+    "OilFrontend/.bundle/config": "1bb9cb652452ff64fc047171561f9d7310319496a03d667703b953a716b3e589",
+    "OilFrontend/android/build.gradle": "0e23d433bd6be8444f78dee6b1e789d3c45fa6377307de94b4dba85a08eea801",
+    "OilFrontend/android/gradle.properties": "47ffe1d89eb15670153f848d8ae1775b0ea64a0e82ec9bc4ef0a9848fbb0b892",
+    "OilFrontend/android/gradlew": "aed171fb114f82e6eaea4970a245a200e0582a7dcc8ec0891ca41b6e4a62b754",
+    "OilFrontend/android/gradlew.bat": "753400fb02ea31346d7f89b0b1de6659850fc008d68cdb49e1c783fe70013dd6",
+    "OilFrontend/android/settings.gradle": "9f861fbfb5e0ac43e319f7665a48574dd611c1b06d0280616ec2a6bf9b2d4c9b",
+    "OilFrontend/ios/Podfile": "702fb891b6b502a9395ee4aaf0e2ac573412b09f38d592009f16b939e84b57a8",
+    "OilFrontend/src/config.ts": "0a31d69515227b889b9cc3c32b0ab8466d278b7c12ad12fa2411a97161484191",
+    "OilFrontend/__tests__/App.test.tsx": "5e79b515bee1084a619e349b6b2876dd7481a597e26ea462975a1ba64ff546de",
+    "OilFrontend/src/assets/AppLogo.png": "93a99d5b1e52a4bcfd4498983bed5db6be5b08260a98aad4e2eb3e6d443eee72",
+    "OilFrontend/src/assets/AppLogo_cropped.png": "93a99d5b1e52a4bcfd4498983bed5db6be5b08260a98aad4e2eb3e6d443eee72",
+    "OilFrontend/src/assets/ChatGPT Image Oct 7, 2026, 05_57_27 PM.png": "e302dee88088f227bcd891c6b271fcff14dc1f2aeaafb4575a2e0463ee2feb4b",
+    "OilFrontend/src/assets/CoconutOil.png": "1365d5674402aae0db54ab5253a5eef1ba8ab346edb32cd11269aa2ee329fdee",
+    "OilFrontend/src/assets/download.png": "c28e5ca81d97ae174325e6ba09d3e788557dfe2388969213c05cfe70f5f54953",
+    "OilFrontend/src/assets/footer_sunflower.png": "be480e11765429774ae69fefe034cb43b5632322a9484c84ae318d219ac0b831",
+    "OilFrontend/src/assets/GroundnutOil.png": "b8b8550285fa3a5f3f0f7b7a08b31a6c678ce13a3b52981b14409dff01589847",
+    "OilFrontend/src/assets/how_it_works_basket.png": "bbc529b2b81b1916b2fe57592f08b404a9b0d93bbdee1bf649c391d53d8a8fe9",
+    "OilFrontend/src/assets/how_it_works_delivery.png": "af2304b412e0f65b792ac63d4d31097c5f7a30eef9ca6bb59a5ed3f1fd34eda7",
+    "OilFrontend/src/assets/how_it_works_map.png": "1fad299e8e4581f4108f1f6547593db3ac21509ee6ac92646be0cb2f7e23b322",
+    "OilFrontend/src/assets/how_it_works_payment.png": "ca74681ad9dd0285b213c0b60d98989baaf5bdf3bf34711ba045b64246dcf692",
+    "OilFrontend/src/assets/image copy 2.png": "7e9bdf62ecb59acd25f906d4c2a53b86f9885e845cb248f41e4c873fcaa19081",
+    "OilFrontend/src/assets/image copy 3.png": "e2fdc79dfe2857d1ad03d68ff370715b8f018744e163a16d5cc343bb1569f0e6",
+    "OilFrontend/src/assets/image copy.png": "8258072c55a2870f32fa0df030d64ea5a6ec96a116e3a99e14a541b2e4b3a867",
+    "OilFrontend/src/assets/image.png": "03f9a469a1c4789e731745873f6f7d6eb0eb986f8172ea8fa8c4f44319a82ba7",
+    "OilFrontend/src/assets/Login.png": "fb6d44bf8839173d684ee0cff2166ccfb7ea8abc3962fde0632c70d1fc4e4fd2",
+    "OilFrontend/src/assets/logo.png": "93a99d5b1e52a4bcfd4498983bed5db6be5b08260a98aad4e2eb3e6d443eee72",
+    "OilFrontend/src/assets/MustardOil.png": "74df65c2f28cd130f12d5f81e2f3b18c49c6ccdb6b3899050dc4c30680825a5d",
+    "OilFrontend/src/assets/mustard_oil_bottle.jpg": "05d990f48426a1a0958c55d24e6104c24f11b1b47e55d4d76d748b7b9ac596c7",
+    "OilFrontend/src/assets/oils_podium.png": "e8f6fd571181a97b223de8a06f5fe35dfecc519a535f92af4cb1429b4e9517c7",
+    "OilFrontend/src/assets/OliveOil.png": "c121072607417209af1ea353a369a8a5014fe9e1df9fb74f96fe9bd10e6d6d64",
+    "OilFrontend/src/assets/RiceBrainOil.png": "ceceb498b3b7544fa52bbb6df00bbcf28fd06604d7035d9e58548b5aa013a707",
+    "OilFrontend/src/assets/scooter_podium.png": "8ad70ac9a9e0e11d9a81d8a0cd996049428f77fe1d18799f1843286aa8dd9866",
+    "OilFrontend/src/assets/sunflowerOil.png": "88b07e6c7f8942a93a9a9967e4cfff3939aeb9385d870952807e6c5de216fd43",
+    "OilFrontend/src/assets/sunflower_oil_bottle.jpg": "5a997d5e44030ff9ba78376010cac7868a484fb7e4c2569cc2362509d8368d07",
+    "OilFrontend/src/components/BottomNavBar.tsx": "362563dd92ebb36df34088e3d5dec0f1945b15feeb1c19908b698ced5e6c4733",
+    "OilFrontend/src/components/ForgotPasswordScreen.tsx": "65e2a7854e993d68f061bd4cdcb59270a8e09876399fd8bc82c49760b69ec79f",
+    "OilFrontend/src/components/LatestNewsWidget.tsx": "233c3ed83ee46dee5e15f35a555f160fc2435319ca3b021c99746bde68995656",
+    "OilFrontend/src/components/LoginScreen.tsx": "ac277f33f8a75ec9a69de066f1e6c0f2460c48a15edca9f5b448bcb9cbac5f80",
+    "OilFrontend/src/components/OnboardingScreen.tsx": "b36aa594883d4a38d5d9fb37b01866b08314a0429304a27ea62911e6912b6ba6",
+    "OilFrontend/src/components/ProductActions.tsx": "0fcc12c94feb3da606b9dd3c471c9bb1093c09fc0f875aaab050ba00fafcc797",
+    "OilFrontend/src/components/RegisterScreen.tsx": "957698b07edf007e9cab10ebcb79c8aa8ef437779361d720717a1a630e43aa3c",
+    "OilFrontend/src/screens/CartScreen.tsx": "f37ea06321812b9e416660b9b2136c1d8b4a96f08c86570e60889aaace3c486e",
+    "OilFrontend/src/screens/CheckoutScreen.tsx": "2def3c592ee1a9ece1aa6b3fd86d681885c9e0b29516f9fe8e5d70e350bcd004",
+    "OilFrontend/src/screens/HomeScreen.tsx": "fc2790e15d994da6f721bcf1842ab070f7e6ac060ebdc64f3fe13011681fca57",
+    "OilFrontend/src/screens/MyOrdersScreen.tsx": "02a40755d0f36597e68ef1621660ab2ee926492b0bba0dd48f8574175478d171",
+    "OilFrontend/src/screens/NearbyStoresScreen.tsx": "92ead283e3129c3a5997be9c2e7d2a0120717461c40bcf8a2ba9cd7a1e01b135",
+    "OilFrontend/src/screens/OrderSuccessScreen.tsx": "17c8682b928cdea53b250cb082949e36c8464f1af3f63edbb75f6a51767feccc",
+    "OilFrontend/src/screens/OrderTrackingScreen.tsx": "c24372530ed7fbfee5c897720777ac9de3770cf15b1ef5f8d7e53bbac90be45a",
+    "OilFrontend/src/screens/ProductDetailsScreen.tsx": "4cb86013a0f971b166b7c60a8424d961b66976b20bc931547f9bbe51c072d0c3",
+    "OilFrontend/src/screens/ProfileScreen.tsx": "b9d14b8c66fb694e97188ea6d4a791b8733511628323a9d5145ffe02f011c9d3",
+    "OilFrontend/src/screens/SearchResultsScreen.tsx": "4ab1643360f7b98b7a776b3fc750f9c650d5be35289455bee5c3c512994725f3",
+    "OilFrontend/src/screens/StoreDetailsScreen.tsx": "f80ecdef84724f5df2db278474af4b4bb20636501d863ce9f5282d6a6237e43f",
+    "OilFrontend/src/screens/WishlistScreen.tsx": "6c2812763cfa2b716c5550ba41f452f93f9ca24d1c267cc71b4057c9ff449b9e",
+    "OilFrontend/src/services/api.ts": "c83a138c9c3fdd67217497f2a362c6c9035f771a5b796a28ac3997968dc8e339",
+    "OilFrontend/src/services/cartService.ts": "d56536f8bbdcf92bc07817118ea00b4ce7b4dc573a9ff8b164cb6399fab53af7",
+    "OilFrontend/src/services/orderService.ts": "c6bc077e1690a9251abc280721c00913d610fbb63e5d01844b16b2562ffe3941",
+    "OilFrontend/src/services/shopService.ts": "bc1c0073d67fb23f67875c3c05f658b8d62f17bf94dbcfb25041837be96043a2",
+    "OilFrontend/src/services/userService.ts": "2ff26d48962dc846b41bb1bf06a70b0e00475c71241d22158557d76f6a2a6ec2",
+    "OilFrontend/src/services/wishlistService.ts": "4120f08a813913ba685e7076b7b8a87bdf9f349736b6a57d58deb279e60b41b4",
+    "OilFrontend/src/types/env.d.ts": "a239a631c34ea73db8e0fbccb83b1dad96ed232bfa82cd6bdaed94fb1c7efd32",
+    "OilFrontend/src/types/react-native-razorpay.d.ts": "fc0ebc7c012fb3c3ee171dd0a994f05b2e41a517f0e139e2e80e2d96e7be7a37",
+    "OilFrontend/ios/OilFrontend/AppDelegate.swift": "511ec5e0ceed3d7cbaeb772209882395b7cb15e47e1224b3fb7209090cb4389b",
+    "OilFrontend/ios/OilFrontend/Info.plist": "fe9e1f8fe4399be0dd01116ab7ba551f150d52678a6243285a04cce9dca3db13",
+    "OilFrontend/ios/OilFrontend/LaunchScreen.storyboard.xml": "f6b424be81fcc6d3072e95b720dd5deb204faed80f08be391138905dde7291e9",
+    "OilFrontend/ios/OilFrontend/PrivacyInfo.xcprivacy.xml": "b9289ecfec677540a293fba948db7268c02b1d44943fa66b1e7a85ba0c31a252",
+    "OilFrontend/ios/OilFrontend.xcodeproj/project.pbxproj": "229c6c8fec72741875f183209ae0a200431aed08712475873174b4d03f3fe415",
+    "OilFrontend/ios/OilFrontend.xcodeproj/xcshareddata/xcschemes/OilFrontend.xcscheme.xml": "a632b7fb5086ae04ba5aa81535e2898279ca088f522d579ff1a5e63262e696ba",
+    "OilFrontend/ios/OilFrontend/Images.xcassets/Contents.json": "991ae939fbd598450a066b66404e06c5ae9b7d37e9aa0026de9e318443ba46fb",
+    "OilFrontend/ios/OilFrontend/Images.xcassets/AppIcon.appiconset/Contents.json": "1dbb810c797c4eaa99036deb154c3239e35c6707ad9355784bae7629557a1662",
+    "OilFrontend/ios/OilFrontend/Images.xcassets/AppIcon.appiconset/Icon-1024.png": "93a99d5b1e52a4bcfd4498983bed5db6be5b08260a98aad4e2eb3e6d443eee72",
+    "OilFrontend/ios/OilFrontend/Images.xcassets/AppIcon.appiconset/Icon-20@2x.png": "dfae985bf7ded0203a1fd607742033abbf38c2a567d31e3f5f9df72e84e218dc",
+    "OilFrontend/ios/OilFrontend/Images.xcassets/AppIcon.appiconset/Icon-20@3x.png": "1a9f19fcfbfc8b859d5c6e83b36f7da14a2cba563c58c55d5448f015e9f2e9eb",
+    "OilFrontend/ios/OilFrontend/Images.xcassets/AppIcon.appiconset/Icon-29@2x.png": "877b05e905ba338875029a64de757d5069c730d23162e9a7c4fa77dd89df4de7",
+    "OilFrontend/ios/OilFrontend/Images.xcassets/AppIcon.appiconset/Icon-29@3x.png": "daf21a20c1093ee24d0ca7b74744ca94823ba33ca8362bc4fab397b52ae82d71",
+    "OilFrontend/ios/OilFrontend/Images.xcassets/AppIcon.appiconset/Icon-40@2x.png": "bd00e97c76673de674cc98c0beb4aff22033f6f6457a81131f71fe56ad1eab0c",
+    "OilFrontend/ios/OilFrontend/Images.xcassets/AppIcon.appiconset/Icon-40@3x.png": "9a41d25cfc555bc983127233d78aea8c490caa60573933fe880ad7fac7362a9b",
+    "OilFrontend/ios/OilFrontend/Images.xcassets/AppIcon.appiconset/Icon-60@2x.png": "9a41d25cfc555bc983127233d78aea8c490caa60573933fe880ad7fac7362a9b",
+    "OilFrontend/ios/OilFrontend/Images.xcassets/AppIcon.appiconset/Icon-60@3x.png": "d5fda34c65d28222f4b9de809ffa8cc4fc9d5a1f8803946797d8f761abc81ed4",
+    "OilFrontend/android/app/build.gradle": "a9521826c7665c6245555d73085850724f8b34146db03ab4dc3ffe5dc2191d5c",
+    "OilFrontend/android/app/debug.keystore": "221e0a3106aa4c3ccc154e0a418b55020b3f9ea6e84f92e8749cd9e2f39f5e58",
+    "OilFrontend/android/app/proguard-rules.pro": "426b908d7c5dac3db6648e2b21e3762ad9639e4976f7a2eb4e72d60d51b08ef2",
+    "OilFrontend/android/gradle/wrapper/gradle-wrapper.jar": "55243ef57851f12b070ad14f7f5bb8302daceeebc5bce5ece5fa6edb23e1145c",
+    "OilFrontend/android/gradle/wrapper/gradle-wrapper.properties": "70fa201501995e6f45c0c475def71093f8115849344c48322ca997cfddba8534",
+    "OilFrontend/android/app/src/main/AndroidManifest.xml": "4cd6dd84e987d51a9a9aecd9039aa65e260eaacd34faa99bbb24bc21f3a6c1e2",
+    "OilFrontend/android/app/src/main/res/drawable/rn_edit_text_material.xml": "738e3aaad53180caba1419a6d5db8465a0742662fe59a4bbaf05f1061cbc3390",
+    "OilFrontend/android/app/src/main/res/mipmap-hdpi/ic_launcher.png": "82ba52a69182fab388462e1cccaa483ecac25a8c555c62577181d5111bd1da15",
+    "OilFrontend/android/app/src/main/res/mipmap-hdpi/ic_launcher_round.png": "82ba52a69182fab388462e1cccaa483ecac25a8c555c62577181d5111bd1da15",
+    "OilFrontend/android/app/src/main/res/mipmap-mdpi/ic_launcher.png": "a5d679041277b48e4f84d3ae0c363b42be0d1f3d9c0cc9ae5bbc688bcd73090d",
+    "OilFrontend/android/app/src/main/res/mipmap-mdpi/ic_launcher_round.png": "a5d679041277b48e4f84d3ae0c363b42be0d1f3d9c0cc9ae5bbc688bcd73090d",
+    "OilFrontend/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png": "b21cea64d79b35ac6c8670ca1bd0b390fe6dc3cffcb8eb7afc16ff6d45751466",
+    "OilFrontend/android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png": "b21cea64d79b35ac6c8670ca1bd0b390fe6dc3cffcb8eb7afc16ff6d45751466",
+    "OilFrontend/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png": "3e0cec85ea5edc3a3383d2d4f6044e62b07b3f7c69eb149cc0cbe47bb1922c6c",
+    "OilFrontend/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png": "3e0cec85ea5edc3a3383d2d4f6044e62b07b3f7c69eb149cc0cbe47bb1922c6c",
+    "OilFrontend/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png": "d4231759977f70402b4145365fbd53316e39abdaf9909e78738127228f10a9aa",
+    "OilFrontend/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png": "d4231759977f70402b4145365fbd53316e39abdaf9909e78738127228f10a9aa",
+    "OilFrontend/android/app/src/main/res/values/strings.xml": "e1dc80574f7b8226f2efbbbf44d1d34d43f302624da56456d1d06357a05aee31",
+    "OilFrontend/android/app/src/main/res/values/styles.xml": "0f421dd24b8de63f7b73b98be3d51d841d024f5452ac1f70e4c2b33a62b64f68",
+    "OilFrontend/android/app/src/main/java/com/healthyfood/cafe/MainActivity.kt": "e2d629c609aae706db2cdac72eb06c63a427ef6c41b047578788bc5ba16a979a",
+    "OilFrontend/android/app/src/main/java/com/healthyfood/cafe/MainApplication.kt": "7b7ec5c82ceccf995d3435cda968576805712e662193ea275d1d69a1cead1dee",
+    "nginx/conf.d/app.conf": "69a1952dc5aebdc492ac4cf549dbc321e7460cfdc52db2ef61a7694179ad2684",
+    "frontend/public/favicon.svg": "77268345ad28f3d28578a3b0d409dfeb0db6157af1ac529d7953a1033ec2d3a9",
+    "frontend/public/icons.svg": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a",
+    "frontend/src/App.css": "1c8a0a7601c1c879080ca758690d85f8851d5aad9898d83457c62bca9dd27f7c",
+    "frontend/src/App.jsx": "f439324862477fe6cad29b10fd89ecc5c2c5d771207827898911769836af2091",
+    "frontend/src/index.css": "9a9443decfb2441a160c9798a950a792005764ab4b29fc95cdd637eae065ea94",
+    "frontend/src/main.jsx": "f36e67a8f206f19a89fffe418f0a0a7c4defa59283c27ce288fc10576d7fcdd4",
+    "frontend/src/ApiServices/axiosConfig.js": "27bc5bcbb68032a86a2ebd3bd43d33b2f02b04888c3e01288285b5f953795673",
+    "frontend/src/ApiServices/cartService.js": "254f22be1f8afc5499d4a7168f4792375516d137361900643909ccd8594b7bf2",
+    "frontend/src/ApiServices/newsService.js": "4e458e434554cd99e90bad5ddc83a4a0614208e951f33fb00bc2648127fb2f73",
+    "frontend/src/ApiServices/orderService.js": "ac5e4eaf6934bb4fba8f52f66c3c239b4d0ec19d75fd797b6448a78daca0ad35",
+    "frontend/src/ApiServices/publicShopService.js": "52a7f1168277832e54b6d30665036196d2c307854f7ff12b493f5469425ab742",
+    "frontend/src/ApiServices/reviewService.js": "e07332b41b39166cb494473c5970ce87d76c2f6a44a3657c2e980e5900be3ba4",
+    "frontend/src/ApiServices/userService.js": "e10085479676d51ac69420e7444679ca03671899930f2b9dc328765adc526b07",
+    "frontend/src/assets/ChatGPT Image Oct 7, 2026, 05_34_17 PM.png": "e302dee88088f227bcd891c6b271fcff14dc1f2aeaafb4575a2e0463ee2feb4b",
+    "frontend/src/assets/CoconutOil.png": "1365d5674402aae0db54ab5253a5eef1ba8ab346edb32cd11269aa2ee329fdee",
+    "frontend/src/assets/download.png": "c28e5ca81d97ae174325e6ba09d3e788557dfe2388969213c05cfe70f5f54953",
+    "frontend/src/assets/footer_sunflower.png": "be480e11765429774ae69fefe034cb43b5632322a9484c84ae318d219ac0b831",
+    "frontend/src/assets/GroundnutOil.png": "b8b8550285fa3a5f3f0f7b7a08b31a6c678ce13a3b52981b14409dff01589847",
+    "frontend/src/assets/hero.png": "881ffbcaafc212e49addad08846a5b82761355fa20624253af3477ba33262c5c",
+    "frontend/src/assets/how_it_works_basket.png": "bbc529b2b81b1916b2fe57592f08b404a9b0d93bbdee1bf649c391d53d8a8fe9",
+    "frontend/src/assets/how_it_works_delivery.png": "af2304b412e0f65b792ac63d4d31097c5f7a30eef9ca6bb59a5ed3f1fd34eda7",
+    "frontend/src/assets/how_it_works_map.png": "1fad299e8e4581f4108f1f6547593db3ac21509ee6ac92646be0cb2f7e23b322",
+    "frontend/src/assets/how_it_works_payment.png": "ca74681ad9dd0285b213c0b60d98989baaf5bdf3bf34711ba045b64246dcf692",
+    "frontend/src/assets/image copy 2.png": "7e9bdf62ecb59acd25f906d4c2a53b86f9885e845cb248f41e4c873fcaa19081",
+    "frontend/src/assets/image copy.png": "8258072c55a2870f32fa0df030d64ea5a6ec96a116e3a99e14a541b2e4b3a867",
+    "frontend/src/assets/image.png": "b3db942420e6305322770add613189410ac354f922ccb72882b5c83b20ece751",
+    "frontend/src/assets/logo.png": "6d5475cd176e19ef819043e7091945ed9817f13381c402e1d851034bba3511a7",
+    "frontend/src/assets/MustardOil.png": "74df65c2f28cd130f12d5f81e2f3b18c49c6ccdb6b3899050dc4c30680825a5d",
+    "frontend/src/assets/oils_podium.png": "e8f6fd571181a97b223de8a06f5fe35dfecc519a535f92af4cb1429b4e9517c7",
+    "frontend/src/assets/OliveOil.png": "c121072607417209af1ea353a369a8a5014fe9e1df9fb74f96fe9bd10e6d6d64",
+    "frontend/src/assets/react.svg": "35ef61ed53b323ae94a16a8ec659b3d0af3880698791133f23b084085ab1c2e5",
+    "frontend/src/assets/RiceBrainOil.png": "ceceb498b3b7544fa52bbb6df00bbcf28fd06604d7035d9e58548b5aa013a707",
+    "frontend/src/assets/scooter_podium.png": "8ad70ac9a9e0e11d9a81d8a0cd996049428f77fe1d18799f1843286aa8dd9866",
+    "frontend/src/assets/sunflowerOil.png": "88b07e6c7f8942a93a9a9967e4cfff3939aeb9385d870952807e6c5de216fd43",
+    "frontend/src/assets/vite.svg": "5be21acd42eb7b896e517f4e0f0f11eb5c5d9e54fbbcebe9453f033008fcca6f",
+    "frontend/src/components/AddressMapPicker.jsx": "e60ce892fb0a5b0b895e1324c4b4dc7d3fc89cdf2ede34c2ee2ce7e7080a53d7",
+    "frontend/src/components/Footer.jsx": "eea227fbef2dd04e5c44f98f9e69e1eea42c3b02e560675d272434931a8a0427",
+    "frontend/src/components/Homepage.jsx": "67a2f966c55bc75d0129b4a7d1b93f3e431ef2c13c0494c364f1a2536b1fae33",
+    "frontend/src/components/Navbar.jsx": "0c6e57a592b38803072e6fd1a053f4cc5c2208b91850006a727d0f3e523f9ded",
+    "frontend/src/components/NewsDetailModal.jsx": "82eb1f0d58d35cc5cb5024ad92780f8ca640338390d8d0cb5bfad5f4e016a94b",
+    "frontend/src/components/ProductDetailsDrawer.jsx": "8937024fa82b434964c593ae82c8812f3bb876374f92b992caac14b9a00290f1",
+    "frontend/src/components/ProductSearchInput.jsx": "d605fca335ca96865b156290ea0a3c58372f67c67e4370c8d72575f7ad58a4ad",
+    "frontend/src/components/RightSidebarNewsWidget.jsx": "e59b1d8db8b450ea49d656557940555e321dfba290b0da7fb125492376fd789e",
+    "frontend/src/pages/Cart.jsx": "b377bb5d4c9a79e61aee80da5aa316e0714ddfb7cf1a186e4d06210b157f578f",
+    "frontend/src/pages/ForgotPassword.jsx": "a3b7a59d555a70ed0c1621d5704f0ceff0b70984b48c368a3867af335383cfc4",
+    "frontend/src/pages/InfoPage.jsx": "b90b4e00cab264e8a729524479bd2a704f474cdf384068a55d85120e5f03d7b6",
+    "frontend/src/pages/Login.jsx": "9530e6396c72d3f463828bdaf4bfee1835dddab658fcade955633918b5960032",
+    "frontend/src/pages/NearbyShops.jsx": "55e6dbf89fac4f092b3453767e8132c996136c2f6699d07acbb8b59d015eca41",
+    "frontend/src/pages/Offers.jsx": "b40e0ff4d315072606bc06dd8fb69dfa65326deed760e08e28a1f0a1a2495e6f",
+    "frontend/src/pages/Products.jsx": "3128f6150b2da510cbd41aa9d4883012a3cd83f30cdc3a7f6eda128ee619a81e",
+    "frontend/src/pages/Profile.jsx": "e33b3f6e315fe0b0c378e93e710683d9e12f27f74d18c747d7347b4a3d3a8619",
+    "frontend/src/pages/Register.jsx": "839001a76cc9023dbe6159b15d59eab90a200081ea9b1a010a42dba13a4485f8",
+    "frontend/src/pages/ShopDetailsPage.jsx": "8379bbc657753006cae9d8ddd2dc6c1f1d88c4e7a5fc597adea740fd6d746db9",
+    "backend/config/db.js": "d246727fd7b16036a892eedff0cbdeb1c1c7ba4f77074658805dd93116a111ab",
+    "backend/controllers/adminController.js": "b5cf86e6eb1caa9cdde3a810b393790260d0e9f73182799f1486927b681fa0e6",
+    "backend/controllers/authController.js": "4a837320fa95b4117d8d0df16e2cd9a227b5d7f4746a80864a2114d9b6850117",
+    "backend/controllers/cartController.js": "5a4410f91b5474a5dbca980da368ac2b95043e67bebc4a6508239144de20caa1",
+    "backend/controllers/cityController.js": "2828a8cf81c97234aa23b1451b7f7d223feee5b82a5b47471ce23bb138263f7d",
+    "backend/controllers/contactController.js": "154fa12112efc1536dfa57d30daebd37e74c795dd5c381848c52828fb816cd19",
+    "backend/controllers/notificationController.js": "789c47ae2e5de7ec298e6da078197d6592a75b9252cceadc8520ea9ee2fc3c41",
+    "backend/controllers/orderController.js": "48fda3a4f6b8bd813f2b1432420d54af5a8b5259463c35c85d579dd55ef9c1c2",
+    "backend/controllers/publicShopController.js": "36d4dc86bd72782c02f5c4c21a0419732592b6f1bb6613aaecf9a110e563fc29",
+    "backend/controllers/rightSidebarNewsController.js": "b414283ff0e9f5d25808659d6fdc66362e0e85b1e7221a5151a987c3860c451d",
+    "backend/controllers/vendorAnalyticsController.js": "db5ab6611d9d67c754cc7495a19d6d90faae78c98738416fcb9cf52768d2823a",
+    "backend/controllers/vendorAuthController.js": "c44cb29ea53dd290ec562ddb86eaf5b431f788092d93c505cd772a4dcee84c62",
+    "backend/controllers/vendorOfferController.js": "8c440db78ee85c06019e77a3f174298ac91c1471d7f1d20dc49215f7d489aa97",
+    "backend/controllers/vendorOnboardingController.js": "235e7c73cb4b5ba6ec692be5ba40c5101fb34bc05bac24de8a83e4c0801bb6bf",
+    "backend/controllers/vendorOrderController.js": "cf5e1ceef9e51dd27fcee28bd12ec81c01bb26c977a9439cdbf3a438507b65b2",
+    "backend/controllers/vendorProductController.js": "4894ca64479ec2bdbaac99f426d728bd3db582d56712a445591f98f70d86310d",
+    "backend/controllers/vendorShopController.js": "be7292f04cd9b74a51c0f8b7646b9de3b74c615b6b2c605fc4123387191b27f3",
+    "backend/controllers/wishlistController.js": "44243ad0d2f8fa5a448713bb8039bcfaaf066e9c4c669b4fb47487ae405db879",
+    "backend/middleware/adminAuth.js": "68e523418ea47954c189408e7a81f057706ba2f8e10a5bedd6a503feb8eb44d0",
+    "backend/middleware/authMiddleware.js": "9f8b2b737ecdba7248639c4984330f20d31551d91640bd9133e377e5120e3172",
+    "backend/middleware/newsUpload.js": "950864746bd1da7ecdd3a14ffa289796d8d800158c00f072da17227850bbda62",
+    "backend/middleware/vendorAuth.js": "d82526e5c5581b30c1840d5586a6ebbd119ca36023eceee9e00ba406b87d25c7",
+    "backend/models/Admin.js": "acf3e44d56b9490cf3c4f57c06ba1bb29a14d1899b78cea645b638ef249f813a",
+    "backend/models/Cart.js": "1b21505d4897bd99fd0271d9a2b6988835db9ab65f697b27195e3fccecc7e82f",
+    "backend/models/City.js": "c7d6e30bd883a976e5177484ea8782672e0d5954cf22d145c883fbeb0f7ca68d",
+    "backend/models/ContactMessage.js": "b8effda3bdd1be87f30204903dd00e9c1a9900bf00c2cff15c01b0b9f288d4f7",
+    "backend/models/InventoryLedger.js": "78288ee98ffaebcb0e1236fcfde8121739e599e77cd15f939ff3f10bf48b5788",
+    "backend/models/MobileUser.js": "f8c5d59a208ff7172012f7fe0ca04c5bd5080ad91875f387be8641edf694913a",
+    "backend/models/NewsletterSubscriber.js": "4c3313cccdef5c51725a9a22ec921ff86b617ba4d1f64533c39b625a75691e2f",
+    "backend/models/Notification.js": "f9f6e1e82772716f7865b5bd63f74b974da448733088f1be80819c4b80a24819",
+    "backend/models/Offer.js": "31e1cb2b637c3917c6f8ab951ca7b2f7f0a9b9368268a7753ccdb5c63e95c128",
+    "backend/models/Order.js": "a4c6711dd89a2f0008e5571412359f4951cb36b1b1ac0df015f6eb3a4fefa94c",
+    "backend/models/Otp.js": "2414b67d1fac896288e6c3733867a4f2c2dc4429016397530132ed86b303faee",
+    "backend/models/PaymentReconciliation.js": "beafd9e992c84eb076e8528528c872be12a93125af5dd1c19d329690145b5ee9",
+    "backend/models/Review.js": "db5ad45f4463e31c46002cc87565aee62e341becc0f631d95e44288a6a55e11e",
+    "backend/models/RightSidebarNews.js": "832ec6f9a81dabc4bfae32878fb8eb52c26a7bba6a876a75b9026d513c9bcc85",
+    "backend/models/SiteSetting.js": "38dd9dfc07e32ca6625928b72ff7e65fc4567b7fe9d48775176520310e737f61",
+    "backend/models/Vendor.js": "481324272855e0439184f5360c21d7ed8aae036e39efb1494330806d4e3c9f07",
+    "backend/models/VendorProduct.js": "b7839986bec112a66244800228a4016bf38f931f57c7f4f9c87a4d933ca5c4a6",
+    "backend/models/WebsiteUser.js": "f2190906539cffb3ea932a1144782ca2097fc8541d1751b9df6f7cd57a9d8aa0",
+    "backend/models/Wishlist.js": "1f81c2108d151384a702e80007400507e7ed03b08697524a46698877f91c3c7c",
+    "backend/routes/adminRoutes.js": "cd30f81716d3623dde5729b9526ed80adc97ba1966ced60b8f8a132d1d15dded",
+    "backend/routes/authRoutes.js": "561b2194b2e4b0365b7419c5355a58923cc6df8c98771c7329b43860f7835014",
+    "backend/routes/cartRoutes.js": "4606dd1b3b49ab3ee1261d311b151b12286ff88e399ac459db29f6df2acdd739",
+    "backend/routes/cityRoutes.js": "95cd83a51c534bce4781a65ef2055780bf415ffe7cc2934ef9a67f5ad010c398",
+    "backend/routes/orderRoutes.js": "fc249901ad6d643bd1f79ab577188a22e9a0eeb594d9ed1de32fb1bebcb89ec1",
+    "backend/routes/publicShopRoutes.js": "82ace4f0876aedd3df957df8dcbee760ab00d636a27d8731baa27a13509e74d2",
+    "backend/routes/reviewRoutes.js": "e56bd99147b5ca70a24d761358e998a1739f4f898ab5b91a103f3eeea495f266",
+    "backend/routes/rightSidebarNewsRoutes.js": "5e0acdfe4ffa7e7109ab130d25c96ac86876ad8e205b4d808984765a6dc68384",
+    "backend/routes/vendorProductRoutes.js": "163dccb203529f6a1f05bf8677318a4dbe40a6cd267a2c147d7ef1625df92fcc",
+    "backend/routes/vendorRoutes.js": "6bb4f676e577a041ad37ffe7bcce15a5f0a701b34b4b4470483c1164499f68ca",
+    "backend/routes/wishlistRoutes.js": "15cc1ad9e01facd88d00173367264a24c68fcd1e22c073159e1bb74ddf54b1a9",
+    "backend/utils/email.js": "3738baf8785cfbfc66fe452f5d1c98885eb5ef742d7794d9bfb001d1df53d2b9",
+    "backend/utils/logger.js": "26bb1bf2ab40690e5b374f17a920f25502fd4e8c5ea75cdf5ffbb63612907f7a",
+    "backend/utils/sanitize.js": "5b7d87198f3f4ec363f46269d511a93ab709b908fc6b875ad84709b54c19bd2d",
+    "backend/utils/seedAdmin.js": "a5a7cd817179cfae44387fb466be3f5243f2de3667d7408379c1f6b653b3083a",
+    "admin/public/favicon.svg": "77268345ad28f3d28578a3b0d409dfeb0db6157af1ac529d7953a1033ec2d3a9",
+    "admin/public/icons.svg": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a",
+    "admin/src/App.css": "58d8a9e738b50ed038f73ae9d91a916feb2559ae0987c9c0d9792a8837ad2d6b",
+    "admin/src/App.jsx": "c1f0a5722b098698a10193ca4129b2b883a9f3d3ce7efd094b2eecce932d75dd",
+    "admin/src/index.css": "4f240cd0ca8ed8eba25082791e022ea7fb42818d737868d0657aab2af2821e58",
+    "admin/src/main.jsx": "5e7aff51c18b9e1a6f047668a0c3e3fe362bc2c7ad990149e51f030593b7c476",
+    "admin/src/admin/AdminPanel.jsx": "cf84cda1d274b7beead908fd8338cd3e24be22ace02c4a1f0abacd0fdf411246",
+    "admin/src/admin/AreaManagementModal.jsx": "1164b0273d6d3af11ee3ad65f898fc032351a8714daafba6a7d17978b245f18b",
+    "admin/src/admin/CityManagement.jsx": "3f69a9db3719765fadb5edb49a0bd71c89d8cfee46187f58257d6218d604e164",
+    "admin/src/admin/CityModal.jsx": "b03015eb8ccb3261b8a5aefde792c166312ddb48e887b75a11c87a998cd24510",
+    "admin/src/admin/ConfirmDeleteModal.jsx": "6a7551632061c5da7b94aba38e742dead69f70c38d414b01189f6e72c817af8c",
+    "admin/src/admin/Dashboard.jsx": "266443b4655f3bafd684c3a447a83ab38165ba4a396fdf789f011843d027d6ff",
+    "admin/src/admin/NewsModalPreview.jsx": "fbd11dc99bfff6afe526e8290bd13115abf0340f269a8c8e9774deb81cadd9bb",
+    "admin/src/admin/NotificationsPanel.jsx": "67ed419b23ff2ef38849b254517673e6ecb4a311d1df2bd60b612b506529d6f0",
+    "admin/src/admin/Orders.jsx": "d5b67a906a9931472817c6252d04edd36d0852c59804c68c842018e55b15d4e6",
+    "admin/src/admin/Payments.jsx": "3e51cb95681e23e3f72b02f93bd846ad34a44bb8b9a09094431eda1cf6f0e86e",
+    "admin/src/admin/ProductApproval.jsx": "209001060dac2d18b6b7ef79e1882f3a3509dcb7e6d1c0fcb03499990390400e",
+    "admin/src/admin/ProductDetailsDrawer.jsx": "fbb6a405e72871a54c8fb9ce22b04424aab2e08065e21171594cb1e9cf93317c",
+    "admin/src/admin/ProductEditDrawer.jsx": "de6d37d287ae0860ae08e0ac15c0fda4772520482f3fab03394e02c42f405c5c",
+    "admin/src/admin/Products.jsx": "7b124915026404626e34771ae37e6bacbd8ed837aa67c1cb8f6ffd92faccbf4a",
+    "admin/src/admin/RightSidebarNews.jsx": "13c71705d1ef78f0cfdfe7fc14e55a8c0150e709077a500a1d8a8a40618c5944",
+    "admin/src/admin/SendVendorLinkModal.jsx": "3c14c8d548389c55eae4c9842a638ac142a15d9847ca1470ad8735205f7c854b",
+    "admin/src/admin/Settings.jsx": "8e86e3e48c200e608c8c6e5a930e81cd7891379cfd3554545475af04d0d10946",
+    "admin/src/admin/Shops.jsx": "1092967804f240dd824a10e1aaccfda64aa7f0aac71af7b2f8b9f2428a83d5ec",
+    "admin/src/admin/StateModal.jsx": "337d2e19ea917d5fcfa7c862e623cecb86e2aef8ad1fdf20a34e16995f6a2b4d",
+    "admin/src/admin/Support.jsx": "82c95bba8cd34620be2afaad882c74663f23bf4f2619bbe9e4a908dabef4ec2a",
+    "admin/src/admin/Users.jsx": "05e22c519bc59847b952090f49745718c51ff0c9de4394e7ab52de7cd5c382db",
+    "admin/src/admin/VendorEditDrawer.jsx": "bc4052f6fe4ab83d4d1971963029f686367fd694a253d07c8c7bd4d25051a332",
+    "admin/src/admin/VendorVerification.jsx": "281c0be6079647d2b40e01d13d1d52d26d30455fedb7aedf9bed3ab1d60e2064",
+    "admin/src/ApiServices/adminService.js": "f3f9d90ee138e658c7996d6b9233d0f06c314ac1f8febf30721daa74f24ea979",
+    "admin/src/ApiServices/axiosConfig.js": "a94dbc97167a78a79f7da25ecc80fee52c06571c4a792bd68154848f0a39fd2d",
+    "admin/src/ApiServices/cityService.js": "def6372025368ce4e2c8f60c6a4381a13e8ae0746857ebebab493bdf7ec6be84",
+    "admin/src/ApiServices/newsService.js": "cbe1047284ec2577675cb0a2233b1536d218dd43338c96f0c99714de1683506a",
+    "admin/src/assets/hero.png": "881ffbcaafc212e49addad08846a5b82761355fa20624253af3477ba33262c5c",
+    "admin/src/assets/react.svg": "35ef61ed53b323ae94a16a8ec659b3d0af3880698791133f23b084085ab1c2e5",
+    "admin/src/assets/vite.svg": "5be21acd42eb7b896e517f4e0f0f11eb5c5d9e54fbbcebe9453f033008fcca6f",
+    "admin/src/pages/Login.jsx": "8a0f9fb19866362cd0af11e017dece751747832cc0caf88e7ce753194332af8a",
+    ".github/workflows/deploy.yml": "e4a059839b0a02aa4274a95bc86ff23330920f94fd00e21c9b76a55c03ffcb59"
+  },
+  "packages": {
+    "backend": {
+      "name": "backend",
+      "version": "1.0.0",
+      "description": "",
+      "main": "index.js",
+      "scripts": {
+        "start": "node server.js",
+        "test": "echo \"Error: no test specified\" && exit 1",
+        "dev": "nodemon server.js"
+      },
+      "keywords": [],
+      "author": "",
+      "license": "ISC",
+      "type": "commonjs",
+      "dependencies": {
+        "bcryptjs": "^3.0.3",
+        "cloudinary": "^1.41.3",
+        "cors": "^2.8.6",
+        "dotenv": "^17.4.2",
+        "express": "^5.2.1",
+        "google-auth-library": "^11.1.0",
+        "jsonwebtoken": "^9.0.3",
+        "mongoose": "^9.9.1",
+        "multer": "^2.2.0",
+        "multer-storage-cloudinary": "^4.0.0",
+        "nodemailer": "^9.0.5",
+        "pino": "^10.4.0",
+        "razorpay": "^2.9.8",
+        "socket.io": "^4.8.3",
+        "xlsx": "^0.18.5"
+      },
+      "devDependencies": {
+        "nodemon": "^3.1.14"
+      }
+    },
+    "frontend": {
+      "name": "frontend",
+      "private": true,
+      "version": "0.0.0",
+      "type": "module",
+      "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "lint": "eslint .",
+        "preview": "vite preview"
+      },
+      "dependencies": {
+        "@tailwindcss/vite": "^4.3.3",
+        "axios": "^1.19.0",
+        "gsap": "^3.15.0",
+        "leaflet": "^1.9.4",
+        "lucide-react": "^1.28.0",
+        "react": "^19.2.8",
+        "react-dom": "^19.2.8",
+        "react-leaflet": "^5.0.0",
+        "react-router-dom": "^7.18.2",
+        "socket.io-client": "^4.8.3",
+        "tailwindcss": "^4.3.3"
+      },
+      "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@types/react": "^19.2.17",
+        "@types/react-dom": "^19.2.3",
+        "@vitejs/plugin-react": "^6.0.4",
+        "eslint": "^10.8.0",
+        "eslint-plugin-react-hooks": "^7.1.1",
+        "eslint-plugin-react-refresh": "^0.5.3",
+        "globals": "^17.7.0",
+        "vite": "^8.2.0"
+      }
+    },
+    "admin": {
+      "name": "admin",
+      "private": true,
+      "version": "0.0.0",
+      "type": "module",
+      "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "lint": "oxlint",
+        "preview": "vite preview"
+      },
+      "dependencies": {
+        "@tailwindcss/vite": "^4.3.3",
+        "axios": "^1.19.0",
+        "gsap": "^3.15.0",
+        "lucide-react": "^1.28.0",
+        "react": "^19.2.8",
+        "react-dom": "^19.2.8",
+        "react-hot-toast": "^2.6.0",
+        "react-router-dom": "^7.18.2",
+        "recharts": "^3.10.1",
+        "tailwindcss": "^4.3.3",
+        "xlsx": "^0.18.5"
+      },
+      "devDependencies": {
+        "@types/react": "^19.2.17",
+        "@types/react-dom": "^19.2.3",
+        "@vitejs/plugin-react": "^6.0.4",
+        "oxlint": "^1.75.0",
+        "vite": "^8.2.0"
+      }
+    },
+    "vendor": {
+      "name": "vendor",
+      "private": true,
+      "version": "0.0.0",
+      "type": "module",
+      "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "lint": "oxlint",
+        "preview": "vite preview"
+      },
+      "dependencies": {
+        "@hookform/resolvers": "^5.9.1",
+        "@tailwindcss/vite": "^4.3.3",
+        "@tanstack/react-query": "^5.101.4",
+        "axios": "^1.19.0",
+        "lucide-react": "^1.28.0",
+        "react": "^19.2.8",
+        "react-dom": "^19.2.8",
+        "react-hook-form": "^7.85.0",
+        "react-hot-toast": "^2.6.0",
+        "react-router-dom": "^7.18.2",
+        "recharts": "^3.10.1",
+        "socket.io-client": "^4.8.3",
+        "tailwindcss": "^4.3.3",
+        "zod": "^3.25.76"
+      },
+      "devDependencies": {
+        "@types/react": "^19.2.17",
+        "@types/react-dom": "^19.2.3",
+        "@vitejs/plugin-react": "^6.0.4",
+        "oxlint": "^1.75.0",
+        "vite": "^8.2.0"
+      }
+    },
+    "OilFrontend": {
+      "name": "healthyfoodcafe",
+      "version": "1.0.1",
+      "private": true,
+      "scripts": {
+        "android": "react-native run-android",
+        "ios": "react-native run-ios",
+        "lint": "eslint .",
+        "start": "react-native start",
+        "test": "jest"
+      },
+      "dependencies": {
+        "@react-native-async-storage/async-storage": "^3.1.1",
+        "@react-native-community/geolocation": "^3.4.0",
+        "@react-native-google-signin/google-signin": "^16.1.5",
+        "@react-native/new-app-screen": "0.87.0",
+        "axios": "^1.19.0",
+        "react": "19.2.3",
+        "react-native": "0.87.0",
+        "react-native-dotenv": "^4.1.1",
+        "react-native-maps": "^1.29.0",
+        "react-native-razorpay": "^3.0.0",
+        "react-native-safe-area-context": "^5.5.2",
+        "react-native-svg": "^15.15.5"
+      },
+      "devDependencies": {
+        "@babel/core": "^7.25.2",
+        "@babel/preset-env": "^7.25.3",
+        "@babel/runtime": "^7.25.0",
+        "@react-native-community/cli": "20.2.0",
+        "@react-native-community/cli-platform-android": "20.2.0",
+        "@react-native-community/cli-platform-ios": "20.2.0",
+        "@react-native/babel-preset": "0.87.0",
+        "@react-native/eslint-config": "0.87.0",
+        "@react-native/jest-preset": "0.87.0",
+        "@react-native/metro-config": "0.87.0",
+        "@react-native/typescript-config": "0.87.0",
+        "@types/jest": "^29.5.13",
+        "@types/react": "^19.2.0",
+        "@types/react-test-renderer": "^19.1.0",
+        "eslint": "^8.19.0",
+        "jest": "^29.6.3",
+        "prettier": "2.8.8",
+        "react-test-renderer": "19.2.3",
+        "typescript": "^6.0.3"
+      },
+      "engines": {
+        "node": ">= 22.11.0"
+      }
+    }
+  }
+}

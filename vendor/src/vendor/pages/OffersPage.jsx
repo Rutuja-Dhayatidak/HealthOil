@@ -1,4 +1,5 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
+import { getAssetUrl } from '../../ApiServices/vendorAuthService'
 import { 
   Tag, 
   Plus, 
@@ -58,11 +59,7 @@ const getProductImageUrl = (product) => {
   }
 
   if (!rawUrl) return null
-  if (rawUrl.startsWith('http') || rawUrl.startsWith('data:') || rawUrl.startsWith('blob:')) {
-    return rawUrl
-  }
-  const cleanPath = rawUrl.startsWith('/') ? rawUrl : `/${rawUrl.replace(/\\/g, '/')}`
-  return `http://localhost:5006${cleanPath}`
+  return getAssetUrl(rawUrl)
 }
 
 export default function OffersPage() {
@@ -162,8 +159,14 @@ export default function OffersPage() {
     fetchVendorProducts()
   }, [])
 
+  const isFirstSearchRender = useRef(true)
+
   // Live search debounce
   useEffect(() => {
+    if (isFirstSearchRender.current) {
+      isFirstSearchRender.current = false
+      return
+    }
     const handler = setTimeout(() => {
       setCurrentPage(1)
       fetchOffers(1, statusFilter, searchTerm)
@@ -248,8 +251,12 @@ export default function OffersPage() {
     if (!formData.code.trim()) {
       return toast.error('Please enter coupon code')
     }
-    if (!formData.discountValue || Number(formData.discountValue) <= 0) {
+    const discountVal = Number(formData.discountValue)
+    if (!formData.discountValue || Number.isNaN(discountVal) || discountVal <= 0) {
       return toast.error('Please enter valid discount value')
+    }
+    if (formData.discountType === 'PERCENTAGE' && discountVal > 100) {
+      return toast.error('Percentage discount cannot exceed 100%')
     }
     if (formData.applicableTo === 'SPECIFIC_PRODUCTS' && formData.applicableProducts.length === 0) {
       return toast.error('Please select at least one product for this offer')
@@ -257,18 +264,28 @@ export default function OffersPage() {
     if (!formData.endDate) {
       return toast.error('Please select expiry date')
     }
+    if (formData.startDate && new Date(formData.endDate) < new Date(formData.startDate)) {
+      return toast.error('Expiry date must be on or after the start date')
+    }
+
+    const sanitizedPayload = {
+      ...formData,
+      title: formData.title.trim(),
+      code: formData.code.trim().toUpperCase(),
+      description: (formData.description || '').trim(),
+    }
 
     try {
       setIsSaving(true)
       if (editingOffer) {
-        const res = await updateVendorOffer(editingOffer._id, formData)
+        const res = await updateVendorOffer(editingOffer._id, sanitizedPayload)
         if (res.success) {
           toast.success('Offer updated successfully!')
           setIsModalOpen(false)
           fetchOffers(currentPage, statusFilter, searchTerm)
         }
       } else {
-        const res = await createVendorOffer(formData)
+        const res = await createVendorOffer(sanitizedPayload)
         if (res.success) {
           toast.success('New offer created and active!')
           setIsModalOpen(false)

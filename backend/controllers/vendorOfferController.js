@@ -1,5 +1,6 @@
 const Offer = require('../models/Offer');
 const VendorProduct = require('../models/VendorProduct');
+const { validatePlainText, validateNumber, validateSearchQuery } = require('../utils/validators');
 
 // Get all offers for current vendor with pagination and search
 exports.getVendorOffers = async (req, res) => {
@@ -9,12 +10,13 @@ exports.getVendorOffers = async (req, res) => {
 
     const query = { vendor: vendorId };
 
-    if (status && status !== 'ALL') {
+    if (typeof status === 'string' && status && status !== 'ALL') {
       query.status = status;
     }
 
-    if (search && search.trim()) {
-      const searchRegex = { $regex: search.trim(), $options: 'i' };
+    const { escaped } = validateSearchQuery(search);
+    if (escaped) {
+      const searchRegex = { $regex: escaped, $options: 'i' };
       query.$or = [
         { title: searchRegex },
         { code: searchRegex },
@@ -127,20 +129,39 @@ exports.createVendorOffer = async (req, res) => {
       description = ''
     } = req.body;
 
-    if (!title || !title.trim()) {
-      return res.status(400).json({ success: false, message: 'Offer title is required' });
+    const titleCheck = validatePlainText(title, 'Offer title', { required: true, min: 2, max: 120 });
+    if (!titleCheck.ok) {
+      return res.status(400).json({ success: false, message: titleCheck.error });
     }
-    if (!code || !code.trim()) {
-      return res.status(400).json({ success: false, message: 'Offer coupon code is required' });
+    const codeCheck = validatePlainText(code, 'Offer coupon code', { required: true, min: 2, max: 30 });
+    if (!codeCheck.ok) {
+      return res.status(400).json({ success: false, message: codeCheck.error });
     }
-    if (discountValue === undefined || discountValue === null || Number(discountValue) <= 0) {
-      return res.status(400).json({ success: false, message: 'Valid discount value is required' });
+    const descCheck = validatePlainText(description, 'Description', { required: false, max: 500, allowNewlines: true });
+    if (!descCheck.ok) {
+      return res.status(400).json({ success: false, message: descCheck.error });
+    }
+    const discountCheck = validateNumber(discountValue, 'Discount value', { required: true, min: 0.01, max: discountType === 'PERCENTAGE' ? 100 : 100000 });
+    if (!discountCheck.ok) {
+      return res.status(400).json({ success: false, message: discountCheck.error });
+    }
+    const minOrderCheck = validateNumber(minOrderValue, 'Minimum order value', { required: false, min: 0, max: 1000000 });
+    if (!minOrderCheck.ok) {
+      return res.status(400).json({ success: false, message: minOrderCheck.error });
     }
     if (!endDate) {
       return res.status(400).json({ success: false, message: 'Offer expiry date is required' });
     }
+    const parsedStartDate = new Date(startDate);
+    const parsedEndDate = new Date(endDate);
+    if (Number.isNaN(parsedStartDate.getTime()) || Number.isNaN(parsedEndDate.getTime())) {
+      return res.status(400).json({ success: false, message: 'Invalid start or expiry date' });
+    }
+    if (parsedEndDate < parsedStartDate) {
+      return res.status(400).json({ success: false, message: 'Expiry date must be on or after the start date' });
+    }
 
-    const cleanCode = code.trim().toUpperCase();
+    const cleanCode = codeCheck.value.replace(/\s+/g, '').toUpperCase();
 
     // Check code duplication for this vendor
     const existing = await Offer.findOne({ vendor: vendorId, code: cleanCode, status: { $ne: 'EXPIRED' } });
@@ -184,10 +205,27 @@ exports.updateVendorOffer = async (req, res) => {
   try {
     const { id } = req.params;
     const vendorId = req.user.id;
-    const updates = req.body;
+    const updates = { ...req.body };
+
+    const currentOffer = await Offer.findOne({ _id: id, vendor: vendorId });
+    if (!currentOffer) {
+      return res.status(404).json({ success: false, message: 'Offer not found or unauthorized' });
+    }
+
+    if (updates.title !== undefined) {
+      const cleanTitle = String(updates.title).trim();
+      if (!cleanTitle) {
+        return res.status(400).json({ success: false, message: 'Offer title cannot be empty' });
+      }
+      updates.title = cleanTitle;
+    }
+
+    if (updates.description !== undefined) {
+      updates.description = String(updates.description).trim();
+    }
 
     if (updates.code) {
-      updates.code = updates.code.trim().toUpperCase();
+      updates.code = String(updates.code).trim().toUpperCase();
       const existing = await Offer.findOne({
         _id: { $ne: id },
         vendor: vendorId,
@@ -196,6 +234,47 @@ exports.updateVendorOffer = async (req, res) => {
       });
       if (existing) {
         return res.status(400).json({ success: false, message: `Offer code "${updates.code}" is already in use.` });
+      }
+    }
+
+    const effectiveDiscountType = updates.discountType || currentOffer.discountType;
+    if (updates.discountValue !== undefined) {
+      const numericDiscount = Number(updates.discountValue);
+      if (Number.isNaN(numericDiscount) || numericDiscount <= 0) {
+        return res.status(400).json({ success: false, message: 'Valid discount value is required' });
+      }
+      if (effectiveDiscountType === 'PERCENTAGE' && numericDiscount > 100) {
+        return res.status(400).json({ success: false, message: 'Percentage discount cannot exceed 100%' });
+      }
+      updates.discountValue = numericDiscount;
+    }
+    if (updates.minOrderValue !== undefined) {
+      updates.minOrderValue = updates.minOrderValue === '' ? 0 : Math.max(0, Number(updates.minOrderValue) || 0);
+    }
+    if (updates.maxDiscountAmount !== undefined) {
+      updates.maxDiscountAmount = updates.maxDiscountAmount === '' || updates.maxDiscountAmount === null
+        ? null
+        : Number(updates.maxDiscountAmount) || null;
+    }
+    if (updates.applicableTo === 'ALL_PRODUCTS') {
+      updates.applicableProducts = [];
+    }
+
+    const effectiveStartDate = updates.startDate ? new Date(updates.startDate) : new Date(currentOffer.startDate);
+    const effectiveEndDate = updates.endDate ? new Date(updates.endDate) : new Date(currentOffer.endDate);
+    if (Number.isNaN(effectiveStartDate.getTime()) || Number.isNaN(effectiveEndDate.getTime())) {
+      return res.status(400).json({ success: false, message: 'Invalid start or expiry date' });
+    }
+    if (effectiveEndDate < effectiveStartDate) {
+      return res.status(400).json({ success: false, message: 'Expiry date must be on or after the start date' });
+    }
+
+    if (updates.endDate) {
+      const endDt = new Date(updates.endDate);
+      if (endDt >= new Date() && currentOffer.status === 'EXPIRED') {
+        updates.status = 'ACTIVE';
+      } else if (endDt < new Date()) {
+        updates.status = 'EXPIRED';
       }
     }
 

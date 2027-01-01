@@ -136,7 +136,7 @@ export default function AddProductWizard() {
     toast.loading(isEditMode ? 'Updating product...' : 'Submitting product for Admin review...', { id: 'publish' })
     
     // We send data without File objects in JSON to createProduct first
-    const productData = { ...data, mainImage: undefined, gallery: undefined }
+    const productData = { ...data, mainImage: undefined, gallery: undefined, status: 'PENDING_APPROVAL' }
     
     const mutation = isEditMode ? updateMutation : createMutation;
 
@@ -177,8 +177,50 @@ export default function AddProductWizard() {
 
   const handleSaveDraft = () => {
     if (isSubmitting) return
-    localStorage.setItem('vendor_product_draft', JSON.stringify(methods.getValues()))
-    toast.success('Draft saved successfully! You can safely close this page.')
+    const raw = methods.getValues()
+    const draftPayload = {
+      ...raw,
+      mainImage: undefined,
+      gallery: undefined,
+      status: 'DRAFT'
+    }
+    toast.loading('Saving draft to database...', { id: 'draft' })
+    const mutation = isEditMode ? updateMutation : createMutation
+    mutation.mutate(draftPayload, {
+      onSuccess: (res) => {
+        const productId = res?.data?._id || res?.data?.id || id
+        const hasNewFiles =
+          (raw.mainImage && raw.mainImage instanceof File) ||
+          (Array.isArray(raw.gallery) && raw.gallery.some(f => f instanceof File))
+
+        if (productId && hasNewFiles) {
+          const formData = new FormData()
+          if (raw.mainImage instanceof File) formData.append('mainImage', raw.mainImage)
+          if (Array.isArray(raw.gallery)) {
+            raw.gallery.forEach(file => {
+              if (file instanceof File) formData.append('gallery', file)
+            })
+          }
+          uploadMutation.mutate(
+            { id: productId, formData },
+            {
+              onSettled: () => {
+                localStorage.removeItem('vendor_product_draft')
+                toast.success('Draft saved to database!', { id: 'draft' })
+                navigate('/vendor/products?tab=DRAFT')
+              }
+            }
+          )
+        } else {
+          localStorage.removeItem('vendor_product_draft')
+          toast.success('Draft saved to database!', { id: 'draft' })
+          navigate('/vendor/products?tab=DRAFT')
+        }
+      },
+      onError: (err) => {
+        toast.error(err?.message || 'Failed to save draft', { id: 'draft' })
+      }
+    })
   }
 
   if (isEditMode && isFetchingProduct) {

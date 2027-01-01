@@ -33,25 +33,47 @@ const createProduct = async (req, res) => {
       nutrition = {}, 
       variants = [], 
       mainImage = null, 
-      gallery = [] 
+      gallery = [],
+      status = 'PENDING_APPROVAL'
     } = req.body || {};
 
     const vendorId = req.user.id;
+    const isDraft = status === 'DRAFT';
 
-    if (!name) {
-      return res.status(400).json({ success: false, message: 'Product name is required' });
+    const rawName = typeof name === 'string' ? name.trim() : '';
+    const cleanName = isDraft && !rawName ? 'Untitled Draft' : rawName;
+    const cleanBrandName = typeof brandName === 'string' ? brandName.trim() : '';
+    const cleanDescription = typeof description === 'string' ? description.trim() : '';
+    const cleanHexCode = typeof hexCode === 'string' ? hexCode.trim() : '';
+    const cleanFssai = typeof fssaiLicenseNo === 'string' ? fssaiLicenseNo.trim() : '';
+    const cleanHsn = typeof hsnCode === 'string' ? hsnCode.trim() : '';
+
+    if (!isDraft && (!cleanName || cleanName.length < 2)) {
+      return res.status(400).json({ success: false, message: 'Product name must be at least 2 characters' });
     }
 
     // Validate HEX code if provided
-    if (hexCode && !/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/.test(hexCode)) {
+    if (cleanHexCode && !/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/.test(cleanHexCode)) {
       return res.status(400).json({ success: false, message: 'Enter a valid HEX color code.' });
     }
 
-    // Validate variants low stock alert threshold
-    if (Array.isArray(variants)) {
+    if (cleanFssai && !/^\d{14}$/.test(cleanFssai)) {
+      return res.status(400).json({ success: false, message: 'FSSAI License No must be 14 digits.' });
+    }
+
+    // Validate variants low stock alert threshold and prices (strict on publish)
+    if (Array.isArray(variants) && !isDraft) {
       for (const v of variants) {
+        const price = Number(v.price);
+        const mrp = Number(v.mrp);
+        if (Number.isNaN(price) || price < 1 || Number.isNaN(mrp) || mrp < 1) {
+          return res.status(400).json({ success: false, message: 'Variant price and MRP must be at least 1.' });
+        }
         const initial = Number(v.initialStock) || 0;
         const threshold = Number(v.lowStockThreshold) || 0;
+        if (initial < 0 || threshold < 0) {
+          return res.status(400).json({ success: false, message: 'Stock and Low Stock Alert cannot be negative.' });
+        }
         if (threshold > initial) {
           return res.status(400).json({ success: false, message: 'Low Stock Alert cannot exceed Initial Stock.' });
         }
@@ -60,15 +82,17 @@ const createProduct = async (req, res) => {
 
     // Sanitize highlights
     const sanitizedHighlights = Array.isArray(highlights) 
-      ? highlights.map(h => typeof h === 'string' ? { text: h } : { text: h?.text || '' }).filter(h => h.text.trim())
+      ? highlights
+          .map(h => typeof h === 'string' ? { text: h.trim() } : { text: String(h?.text || '').trim() })
+          .filter(h => h.text.length > 0)
       : [];
 
     // Sanitize variants
     const sanitizedVariants = Array.isArray(variants) && variants.length > 0
       ? variants.map((v, i) => ({
-          size: String(v.size || '1'),
-          unit: String(v.unit || 'Litre'),
-          sku: String(v.sku || `SKU-${Date.now()}-${i + 1}`),
+          size: String(v.size || '1').trim(),
+          unit: String(v.unit || 'Litre').trim(),
+          sku: String(v.sku || `SKU-${Date.now()}-${i + 1}`).trim(),
           price: Number(v.price) || 0,
           mrp: Number(v.mrp) || 0,
           initialStock: Number(v.initialStock) || 0,
@@ -90,20 +114,20 @@ const createProduct = async (req, res) => {
     const newProduct = new VendorProduct({
       vendor: vendorId,
       basicDetails: {
-        name,
-        brandName,
-        description,
+        name: cleanName,
+        brandName: cleanBrandName,
+        description: cleanDescription,
         highlights: sanitizedHighlights
       },
       compliance: {
-        oilType,
-        refiningType,
-        extractionMethod,
-        packagingType,
-        hexCode,
+        oilType: typeof oilType === 'string' ? oilType.trim() : '',
+        refiningType: typeof refiningType === 'string' ? refiningType.trim() : '',
+        extractionMethod: typeof extractionMethod === 'string' ? extractionMethod.trim() : '',
+        packagingType: typeof packagingType === 'string' ? packagingType.trim() : '',
+        hexCode: cleanHexCode,
         isOrganic: Boolean(isOrganic),
-        fssaiLicenseNo,
-        hsnCode,
+        fssaiLicenseNo: cleanFssai,
+        hsnCode: cleanHsn,
         shelfLifeDays: Number(shelfLifeDays) || 180
       },
       nutrition: {
@@ -120,24 +144,26 @@ const createProduct = async (req, res) => {
         mainImage,
         gallery
       },
-      status: 'PENDING_APPROVAL'
+      status: isDraft ? 'DRAFT' : 'PENDING_APPROVAL'
     });
 
     await newProduct.save();
 
-    // Trigger Admin Notification for Product Approval
-    createNotificationHelper({
-      recipient: 'admin',
-      type: 'approval',
-      title: 'Product Approval Required',
-      message: `Product "${newProduct.basicDetails?.name || 'New Product'}" submitted for catalog verification.`,
-      link: '/admin/approval',
-      data: { productId: newProduct._id }
-    });
+    // Trigger Admin Notification for Product Approval only when published
+    if (!isDraft) {
+      createNotificationHelper({
+        recipient: 'admin',
+        type: 'approval',
+        title: 'Product Approval Required',
+        message: `Product "${newProduct.basicDetails?.name || 'New Product'}" submitted for catalog verification.`,
+        link: '/admin/approval',
+        data: { productId: newProduct._id }
+      });
+    }
 
     res.status(201).json({
       success: true,
-      message: 'Product created and pending approval',
+      message: isDraft ? 'Draft saved to database' : 'Product created and pending approval',
       data: newProduct
     });
   } catch (error) {
@@ -151,15 +177,17 @@ const getProducts = async (req, res) => {
     const vendorId = req.user.id;
     const { q, status, page, limit = 15 } = req.query;
 
+    const { validateSearchQuery } = require('../utils/validators');
     const query = { vendor: vendorId };
-    if (q && q.trim()) {
+    const { escaped } = validateSearchQuery(q);
+    if (escaped) {
       query.$or = [
-        { 'basicDetails.name': { $regex: q.trim(), $options: 'i' } },
-        { 'basicDetails.brandName': { $regex: q.trim(), $options: 'i' } },
-        { 'compliance.oilType': { $regex: q.trim(), $options: 'i' } }
+        { 'basicDetails.name': { $regex: escaped, $options: 'i' } },
+        { 'basicDetails.brandName': { $regex: escaped, $options: 'i' } },
+        { 'compliance.oilType': { $regex: escaped, $options: 'i' } }
       ];
     }
-    if (status && status !== 'ALL') {
+    if (typeof status === 'string' && status && status !== 'ALL') {
       query.status = status;
     }
 
@@ -232,15 +260,26 @@ const updateProduct = async (req, res) => {
     const { 
       name, brandName, description, highlights, 
       oilType, refiningType, extractionMethod, packagingType, hexCode, isOrganic, fssaiLicenseNo, hsnCode, shelfLifeDays, 
-      nutrition, variants 
+      nutrition, variants, status 
     } = req.body;
 
     const product = await VendorProduct.findOne({ _id: id, vendor: vendorId });
     if (!product) return res.status(404).json({ success: false, message: 'Product not found' });
 
+    const wasDraft = product.status === 'DRAFT';
+    const nextIsDraft = status === 'DRAFT';
+    const publishingDraft = wasDraft && status === 'PENDING_APPROVAL';
+
+    const cleanHexCode = hexCode !== undefined ? String(hexCode).trim() : undefined;
+    const cleanFssai = fssaiLicenseNo !== undefined ? String(fssaiLicenseNo).trim() : undefined;
+
     // Validate HEX code if provided
-    if (hexCode !== undefined && hexCode !== '' && !/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/.test(hexCode)) {
+    if (cleanHexCode !== undefined && cleanHexCode !== '' && !/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/.test(cleanHexCode)) {
       return res.status(400).json({ success: false, message: 'Enter a valid HEX color code.' });
+    }
+
+    if (cleanFssai !== undefined && cleanFssai !== '' && !/^\d{14}$/.test(cleanFssai)) {
+      return res.status(400).json({ success: false, message: 'FSSAI License No must be 14 digits.' });
     }
 
     // Validate variants low stock alert threshold
@@ -255,24 +294,30 @@ const updateProduct = async (req, res) => {
     }
 
     // Update Basic Details
-    if (name !== undefined) product.set('basicDetails.name', name);
-    if (brandName !== undefined) product.set('basicDetails.brandName', brandName);
-    if (description !== undefined) product.set('basicDetails.description', description);
+    if (name !== undefined) {
+      const cleanName = String(name).trim();
+      if (!nextIsDraft && cleanName.length < 2) {
+        return res.status(400).json({ success: false, message: 'Product name must be at least 2 characters.' });
+      }
+      product.set('basicDetails.name', cleanName || 'Untitled Draft');
+    }
+    if (brandName !== undefined) product.set('basicDetails.brandName', String(brandName).trim());
+    if (description !== undefined) product.set('basicDetails.description', String(description).trim());
     if (highlights) {
       const sanitizedHighlights = Array.isArray(highlights) 
-        ? highlights.map(h => typeof h === 'string' ? { text: h } : { text: h?.text || '' }).filter(h => h.text.trim())
+        ? highlights.map(h => typeof h === 'string' ? { text: h.trim() } : { text: String(h?.text || '').trim() }).filter(h => h.text.length > 0)
         : [];
       product.set('basicDetails.highlights', sanitizedHighlights);
     }
 
     // Update Compliance
-    if (oilType !== undefined) product.set('compliance.oilType', oilType);
-    if (refiningType !== undefined) product.set('compliance.refiningType', refiningType);
-    if (extractionMethod !== undefined) product.set('compliance.extractionMethod', extractionMethod);
-    if (packagingType !== undefined) product.set('compliance.packagingType', packagingType);
-    if (hexCode !== undefined) product.set('compliance.hexCode', hexCode);
+    if (oilType !== undefined) product.set('compliance.oilType', String(oilType).trim());
+    if (refiningType !== undefined) product.set('compliance.refiningType', String(refiningType).trim());
+    if (extractionMethod !== undefined) product.set('compliance.extractionMethod', String(extractionMethod).trim());
+    if (packagingType !== undefined) product.set('compliance.packagingType', String(packagingType).trim());
+    if (cleanHexCode !== undefined) product.set('compliance.hexCode', cleanHexCode);
     if (isOrganic !== undefined) product.set('compliance.isOrganic', Boolean(isOrganic));
-    if (fssaiLicenseNo !== undefined) product.set('compliance.fssaiLicenseNo', fssaiLicenseNo);
+    if (cleanFssai !== undefined) product.set('compliance.fssaiLicenseNo', cleanFssai);
     if (hsnCode !== undefined) product.set('compliance.hsnCode', hsnCode);
     if (shelfLifeDays !== undefined) product.set('compliance.shelfLifeDays', Number(shelfLifeDays));
 
@@ -302,8 +347,26 @@ const updateProduct = async (req, res) => {
       product.set('variants', sanitizedVariants);
     }
 
+    if (nextIsDraft) {
+      product.status = 'DRAFT';
+    } else if (publishingDraft) {
+      product.status = 'PENDING_APPROVAL';
+    }
+
     await product.save();
-    res.json({ success: true, message: 'Product updated successfully', data: product });
+
+    if (publishingDraft) {
+      createNotificationHelper({
+        recipient: 'admin',
+        type: 'approval',
+        title: 'Product Approval Required',
+        message: `Product "${product.basicDetails?.name || 'New Product'}" submitted for catalog verification.`,
+        link: '/admin/approval',
+        data: { productId: product._id }
+      });
+    }
+
+    res.json({ success: true, message: nextIsDraft ? 'Draft updated' : 'Product updated successfully', data: product });
   } catch (error) {
     console.error('Update product error:', error);
     res.status(500).json({ success: false, message: error.message || 'Server Error' });
@@ -315,11 +378,13 @@ const getInventory = async (req, res) => {
     const vendorId = req.user.id;
     const { q, status, page = 1, limit = 15 } = req.query;
 
+    const { validateSearchQuery } = require('../utils/validators');
     const query = { vendor: vendorId };
-    if (q) {
+    const { escaped } = validateSearchQuery(q);
+    if (escaped) {
       query.$or = [
-        { 'basicDetails.name': { $regex: q, $options: 'i' } },
-        { 'variants.sku': { $regex: q, $options: 'i' } }
+        { 'basicDetails.name': { $regex: escaped, $options: 'i' } },
+        { 'variants.sku': { $regex: escaped, $options: 'i' } }
       ];
     }
 
@@ -414,6 +479,20 @@ const adjustVariantStock = async (req, res) => {
     const { mode, quantity, reason } = req.body;
     const vendorId = req.user.id;
 
+    if (mode !== 'ADD' && mode !== 'SUBTRACT') {
+      return res.status(400).json({ success: false, message: 'Invalid adjustment mode. Must be ADD or SUBTRACT.' });
+    }
+
+    const qty = Number(quantity);
+    if (!Number.isInteger(qty) || qty <= 0) {
+      return res.status(400).json({ success: false, message: 'Quantity must be a positive whole number.' });
+    }
+
+    const cleanReason = typeof reason === 'string' ? reason.trim() : '';
+    if (cleanReason.length < 3) {
+      return res.status(400).json({ success: false, message: 'Reason must be at least 3 characters.' });
+    }
+
     const product = await VendorProduct.findOne({ 
       vendor: vendorId, 
       'variants._id': variantId 
@@ -424,7 +503,6 @@ const adjustVariantStock = async (req, res) => {
     }
 
     const variant = product.variants.id(variantId);
-    const qty = Number(quantity) || 0;
     const beforeStock = variant.currentStock;
 
     if (mode === 'ADD') {
@@ -444,7 +522,7 @@ const adjustVariantStock = async (req, res) => {
       delta: mode === 'ADD' ? qty : -Math.min(qty, beforeStock),
       before: beforeStock,
       after: variant.currentStock,
-      reason: reason || 'Manual stock adjustment',
+      reason: cleanReason,
       actor: 'Vendor'
     });
 
@@ -588,7 +666,19 @@ const exportInventory = async (req, res) => {
         if (available <= 0) status = 'OUT_OF_STOCK';
         else if (available <= threshold) status = 'LOW_STOCK';
         
-        csv += `"${p.name}","${p.category}","${v.skuCode}","${v.size}","${physical}","${reserved}","${available}","${status}"\n`;
+        const { escapeCsvCell } = require('../utils/validators');
+        csv += [
+          p.basicDetails?.name || p.name || '',
+          p.basicDetails?.category || p.category || '',
+          v.sku || v.skuCode || '',
+          v.size || '',
+          physical,
+          reserved,
+          available,
+          status
+        ]
+          .map(escapeCsvCell)
+          .join(',') + '\n';
       });
     });
 
@@ -604,6 +694,10 @@ const uploadProductImages = async (req, res) => {
   try {
     const { id } = req.params;
     const vendorId = req.user.id;
+    const { validateObjectId } = require('../utils/validators');
+    if (!validateObjectId(id, 'Product ID').ok) {
+      return res.status(400).json({ success: false, message: 'Invalid product ID' });
+    }
 
     const product = await VendorProduct.findOne({ _id: id, vendor: vendorId });
     if (!product) {
@@ -644,16 +738,129 @@ const uploadProductImages = async (req, res) => {
   }
 };
 
+const publishProduct = async (req, res) => {
+  try {
+    const product = await VendorProduct.findOne({ _id: req.params.id, vendor: req.user.id });
+    if (!product) {
+      return res.status(404).json({ success: false, message: 'Product not found' });
+    }
+    product.status = 'PENDING_APPROVAL';
+    await product.save();
+    res.json({ success: true, message: 'Product submitted for approval', data: product });
+  } catch (error) {
+    console.error('Publish product error:', error);
+    res.status(500).json({ success: false, message: error.message || 'Server Error' });
+  }
+};
+
+const checkSku = async (req, res) => {
+  try {
+    const skuCode = (req.query.skuCode || '').trim();
+    if (!skuCode) {
+      return res.status(400).json({ success: false, message: 'skuCode query parameter is required' });
+    }
+    const existing = await VendorProduct.findOne({
+      vendor: req.user.id,
+      'variants.sku': skuCode
+    }).select('_id');
+    res.json({ success: true, available: !existing, exists: !!existing });
+  } catch (error) {
+    console.error('Check SKU error:', error);
+    res.status(500).json({ success: false, message: error.message || 'Server Error' });
+  }
+};
+
+const csvImportJobs = new Map();
+
+const importInventory = async (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({ success: false, message: 'CSV file is required' });
+    }
+    const jobId = `job-${Date.now()}-${Math.round(Math.random() * 1e6)}`;
+    const content = req.file.buffer.toString('utf8');
+    const lines = content.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+
+    let updatedCount = 0;
+    const errors = [];
+
+    for (let i = 1; i < lines.length; i++) {
+      const [sku, stockStr] = lines[i].split(',').map((c) => c.trim().replace(/^"|"$/g, ''));
+      const newStock = Number(stockStr);
+      if (!sku || Number.isNaN(newStock) || newStock < 0) {
+        errors.push({ row: i + 1, message: 'Invalid SKU or stock quantity' });
+        continue;
+      }
+      const product = await VendorProduct.findOne({ vendor: req.user.id, 'variants.sku': sku });
+      if (!product) {
+        errors.push({ row: i + 1, message: `SKU not found: ${sku}` });
+        continue;
+      }
+      const variant = product.variants.find((v) => v.sku === sku);
+      if (variant) {
+        variant.currentStock = newStock;
+        await product.save();
+        updatedCount++;
+      }
+    }
+
+    const jobResult = {
+      jobId,
+      vendorId: req.user.id,
+      status: 'COMPLETED',
+      updatedCount,
+      errors
+    };
+    csvImportJobs.set(jobId, jobResult);
+    res.json({ success: true, data: jobResult });
+  } catch (error) {
+    console.error('Import inventory error:', error);
+    res.status(500).json({ success: false, message: error.message || 'Server Error' });
+  }
+};
+
+const getImportStatus = async (req, res) => {
+  const job = csvImportJobs.get(req.params.jobId);
+  if (!job || String(job.vendorId) !== String(req.user.id)) {
+    return res.status(404).json({ success: false, message: 'Import job not found' });
+  }
+  res.json({ success: true, data: job });
+};
+
+const deleteProduct = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const vendorId = req.user.id;
+    const { validateObjectId } = require('../utils/validators');
+    if (!validateObjectId(id, 'Product ID').ok) {
+      return res.status(400).json({ success: false, message: 'Invalid product ID' });
+    }
+    const deleted = await VendorProduct.findOneAndDelete({ _id: id, vendor: vendorId });
+    if (!deleted) {
+      return res.status(404).json({ success: false, message: 'Product not found' });
+    }
+    res.json({ success: true, message: 'Product deleted successfully' });
+  } catch (error) {
+    console.error('Delete product error:', error);
+    res.status(500).json({ success: false, message: error.message || 'Server Error' });
+  }
+};
+
 module.exports = {
   getOilConfig,
   createProduct,
   getProducts,
   getProductById,
   updateProduct,
+  deleteProduct,
+  publishProduct,
+  checkSku,
   getInventory,
   adjustVariantStock,
   updateThreshold,
   getLedger,
   exportInventory,
+  importInventory,
+  getImportStatus,
   uploadProductImages
 };

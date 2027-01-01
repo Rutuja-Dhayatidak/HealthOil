@@ -1,5 +1,6 @@
 const City = require('../models/City');
 const Vendor = require('../models/Vendor');
+const { escapeRegex } = require('../utils/sanitize');
 
 // Admin: Get all cities with search, filter, and sorting (with vendor counts)
 const getAllCities = async (req, res) => {
@@ -8,7 +9,7 @@ const getAllCities = async (req, res) => {
     let query = {};
 
     if (search && search.trim()) {
-      const searchRegex = new RegExp(search.trim(), 'i');
+      const searchRegex = new RegExp(escapeRegex(search.trim()), 'i');
       query.$or = [
         { name: searchRegex },
         { state: searchRegex },
@@ -30,14 +31,14 @@ const getAllCities = async (req, res) => {
 
     // Attach vendor counts to cities and areas
     const citiesWithVendorCounts = cities.map(city => {
-      const cityRegex = new RegExp('^' + city.name.trim() + '$', 'i');
+      const cityRegex = new RegExp('^' + escapeRegex(city.name.trim()) + '$', 'i');
       const cityVendors = vendors.filter(v => {
         const vCity = (v.business?.address?.city || '').trim();
         return cityRegex.test(vCity) || vCity.toLowerCase().includes(city.name.toLowerCase());
       });
 
       const areasWithCounts = (city.areas || []).map(area => {
-        const areaRegex = new RegExp('^' + area.name.trim() + '$', 'i');
+        const areaRegex = new RegExp('^' + escapeRegex(area.name.trim()) + '$', 'i');
         const areaVendors = cityVendors.filter(v => {
           const vSub = (v.business?.address?.subCity || '').trim();
           const vPin = (v.business?.address?.pincode || '').trim();
@@ -111,7 +112,7 @@ const createCity = async (req, res) => {
 
     // Check if city already exists (case-insensitive)
     const existingCity = await City.findOne({ 
-      name: { $regex: new RegExp(`^${name.trim()}$`, 'i') } 
+      name: { $regex: new RegExp(`^${escapeRegex(name.trim())}$`, 'i') } 
     });
 
     if (existingCity) {
@@ -175,7 +176,7 @@ const updateCity = async (req, res) => {
       }
       const duplicate = await City.findOne({
         _id: { $ne: id },
-        name: { $regex: new RegExp(`^${name.trim()}$`, 'i') }
+        name: { $regex: new RegExp(`^${escapeRegex(name.trim())}$`, 'i') }
       });
       if (duplicate) {
         return res.status(400).json({ success: false, message: 'Another city with this name already exists' });

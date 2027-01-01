@@ -208,3 +208,97 @@ exports.createNotificationHelper = async ({ recipient = 'admin', type = 'system'
     return null;
   }
 };
+
+// Vendor-scoped notification endpoints
+exports.getVendorNotifications = async (req, res) => {
+  try {
+    const vendorId = req.vendor._id;
+    const recipient = `vendor:${vendorId}`;
+    let notifications = await Notification.find({ recipient })
+      .sort({ createdAt: -1 })
+      .limit(50);
+
+    // Seed from existing vendor orders if no notifications exist yet
+    if (notifications.length === 0) {
+      const recentOrders = await Order.find({ vendor: vendorId })
+        .sort({ createdAt: -1 })
+        .limit(5);
+
+      const generated = recentOrders.map((ord) => ({
+        recipient,
+        type: 'orders',
+        title: 'New Order Received',
+        message: `Order ${ord.orderId || ord._id.toString().slice(-6)} received for ₹${ord.totalAmount}.`,
+        link: '/vendor/orders',
+        unread: ord.status === 'New',
+        data: { orderId: ord.orderId, orderDbId: ord._id },
+        createdAt: ord.createdAt || new Date()
+      }));
+
+      if (generated.length > 0) {
+        notifications = await Notification.insertMany(generated);
+      }
+    }
+
+    const unreadCount = await Notification.countDocuments({ recipient, unread: true });
+
+    return res.status(200).json({
+      success: true,
+      notifications,
+      unreadCount
+    });
+  } catch (error) {
+    console.error('Error fetching vendor notifications:', error);
+    return res.status(500).json({
+      success: false,
+      message: 'Failed to fetch notifications'
+    });
+  }
+};
+
+exports.markVendorNotificationAsRead = async (req, res) => {
+  try {
+    const recipient = `vendor:${req.vendor._id}`;
+    const notification = await Notification.findOneAndUpdate(
+      { _id: req.params.id, recipient },
+      { unread: false },
+      { new: true }
+    );
+    if (!notification) {
+      return res.status(404).json({ success: false, message: 'Notification not found' });
+    }
+    return res.status(200).json({ success: true, notification });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: 'Failed to mark notification as read' });
+  }
+};
+
+exports.markAllVendorNotificationsAsRead = async (req, res) => {
+  try {
+    const recipient = `vendor:${req.vendor._id}`;
+    await Notification.updateMany({ recipient, unread: true }, { unread: false });
+    return res.status(200).json({ success: true, message: 'All notifications marked as read' });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: 'Failed to mark all as read' });
+  }
+};
+
+exports.deleteVendorNotification = async (req, res) => {
+  try {
+    const recipient = `vendor:${req.vendor._id}`;
+    await Notification.findOneAndDelete({ _id: req.params.id, recipient });
+    return res.status(200).json({ success: true, message: 'Notification deleted' });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: 'Failed to delete notification' });
+  }
+};
+
+exports.clearAllVendorNotifications = async (req, res) => {
+  try {
+    const recipient = `vendor:${req.vendor._id}`;
+    await Notification.deleteMany({ recipient });
+    return res.status(200).json({ success: true, message: 'All notifications cleared' });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: 'Failed to clear notifications' });
+  }
+};

@@ -1,11 +1,19 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { sendOtp, registerUser } from '../services/userService';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { View, StyleSheet, TextInput, TouchableOpacity, Text, Dimensions, SafeAreaView, KeyboardAvoidingView, Platform, ScrollView, Image, Alert, Animated } from 'react-native';
-
-const { width, height } = Dimensions.get('window');
+import AsyncStorage from '../utils/safeStorage';
+import {
+  sanitizePlainText,
+  validatePersonNameField,
+  validateEmailField,
+  validatePhoneField,
+  validatePasswordField,
+  validateOtpField,
+} from '../utils/validation';
+import { View, StyleSheet, TextInput, TouchableOpacity, Text, useWindowDimensions, KeyboardAvoidingView, Platform, ScrollView, Image, Alert, Animated } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const RegisterScreen = ({ onNavigateToLogin, onNavigateToHome }: { onNavigateToLogin: () => void, onNavigateToHome: () => void }) => {
+  const { width, height } = useWindowDimensions();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -43,14 +51,19 @@ const RegisterScreen = ({ onNavigateToLogin, onNavigateToHome }: { onNavigateToL
   const [errorMsg, setErrorMsg] = useState('');
 
   const handleRegister = async () => {
-    if (!name || !email || !phone || !password) {
-      setErrorMsg('Please fill all fields');
+    const err =
+      validatePersonNameField(name, 'Full name') ||
+      validateEmailField(email) ||
+      validatePhoneField(phone) ||
+      validatePasswordField(password);
+    if (err) {
+      setErrorMsg(err);
       return;
     }
     setErrorMsg('');
     setLoading(true);
     try {
-      const res = await sendOtp(email);
+      const res = await sendOtp(email.trim().toLowerCase());
       if (res.success) {
         setIsOtpSent(true);
       } else {
@@ -64,14 +77,22 @@ const RegisterScreen = ({ onNavigateToLogin, onNavigateToHome }: { onNavigateToL
   };
 
   const handleVerifyOtp = async () => {
-    if (otp.length !== 6) {
-      setErrorMsg('Please enter a valid 6-digit OTP.');
+    const otpErr = validateOtpField(otp);
+    if (otpErr) {
+      setErrorMsg(otpErr);
       return;
     }
     setErrorMsg('');
     setLoading(true);
     try {
-      const res = await registerUser({ name, email, phone, password, otp, platform: 'mobile' });
+      const res = await registerUser({
+        name: sanitizePlainText(name),
+        email: email.trim().toLowerCase(),
+        phone: phone.replace(/[\s()-]/g, '').trim(),
+        password,
+        otp: otp.trim(),
+        platform: 'mobile',
+      });
       if (res.success && res.token) {
         await AsyncStorage.setItem('userToken', res.token);
         onNavigateToHome();
@@ -93,6 +114,8 @@ const RegisterScreen = ({ onNavigateToLogin, onNavigateToHome }: { onNavigateToL
         style={[
           styles.backgroundImage,
           { 
+            width,
+            height,
             opacity: fadeAnim, 
             transform: [{ scale: scaleAnim }] 
           }
@@ -106,7 +129,7 @@ const RegisterScreen = ({ onNavigateToLogin, onNavigateToHome }: { onNavigateToL
       >
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
           
-          <View style={styles.spacer} />
+          <View style={{ height: Math.max(height * 0.37, 250) }} />
 
           <Animated.View style={[
             styles.formContainer,
@@ -227,8 +250,6 @@ const styles = StyleSheet.create({
   },
   backgroundImage: {
     position: 'absolute',
-    width: width,
-    height: height,
     opacity: 1,
   },
   keyboardView: {
@@ -237,13 +258,13 @@ const styles = StyleSheet.create({
   scrollContent: {
     flexGrow: 1,
   },
-  spacer: {
-    height: height * 0.40, // Matched with LoginScreen to push form below the background image's logo and text
-  },
   formContainer: {
     paddingHorizontal: 25,
     paddingBottom: 40,
     paddingTop: 10,
+    width: '100%',
+    maxWidth: 480,
+    alignSelf: 'center',
   },
   inputContainer: {
     flexDirection: 'row',

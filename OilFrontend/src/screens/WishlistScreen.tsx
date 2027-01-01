@@ -1,10 +1,10 @@
+import ProductActions, { type BuyNow } from '../components/ProductActions';
 import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Image, ActivityIndicator, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getWishlistAPI, removeFromWishlistAPI } from '../services/wishlistService';
-import { addToCartAPI } from '../services/cartService';
 
-const WishlistScreen = ({ onBack, onNavigateToCart }: { onBack?: () => void, onNavigateToCart?: () => void }) => {
+const WishlistScreen = ({ onBuyNow, onBack, onNavigateToCart }: { onBuyNow: BuyNow, onBack?: () => void, onNavigateToCart?: () => void }) => {
   const [wishlistItems, setWishlistItems] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -26,23 +26,7 @@ const WishlistScreen = ({ onBack, onNavigateToCart }: { onBack?: () => void, onN
     await removeFromWishlistAPI(item.id);
   };
 
-  const handleAddToCart = async (item: any) => {
-    const res = await addToCartAPI({
-      id: item.id,
-      name: item.name,
-      brand: item.brand,
-      variant: item.variant || '1L',
-      price: item.price,
-      qty: 1,
-      image: item.image
-    });
-    
-    if (res.success) {
-      Alert.alert('Success', 'Item added to cart!');
-    } else {
-      Alert.alert('Error', res.message || 'Could not add item to cart.');
-    }
-  };
+
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -82,9 +66,7 @@ const WishlistScreen = ({ onBack, onNavigateToCart }: { onBack?: () => void, onN
                     <Text style={styles.removeIcon}>🗑</Text>
                     <Text style={styles.removeButtonText}>Remove</Text>
                   </TouchableOpacity>
-                  <TouchableOpacity style={styles.addToCartButton} onPress={() => handleAddToCart(item)}>
-                    <Text style={styles.addToCartText}>Add to Cart</Text>
-                  </TouchableOpacity>
+                  <ProductActions product={item} onBuyNow={onBuyNow} />
                 </View>
               </View>
             ))

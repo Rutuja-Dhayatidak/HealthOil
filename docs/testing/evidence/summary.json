@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-31",
+  "timezone": "Asia/Kolkata",
+  "structural_feature_entries": 214,
+  "api_endpoints": 150,
+  "frontend_route_entries": 64,
+  "concrete_frontend_paths": 60,
+  "database_models": 19,
+  "source_control_sites": 901,
+  "planned_cases": 2267,
+  "executed_cases": 484,
+  "status_counts": {
+    "PASS": 447,
+    "FAIL": 37,
+    "BLOCKED": 40,
+    "NOT APPLICABLE": 53,
+    "NOT TESTED": 1690
+  },
+  "coverage_percent": 21.86,
+  "pass_rate_percent": 92.36,
+  "defects": 37,
+  "defect_severity_counts": {
+    "Critical": 7,
+    "High": 24,
+    "Medium": 6
+  },
+  "raw_runtime_checks": 403,
+  "raw_fixture_failures": 23,
+  "verdict": "NOT READY FOR PRODUCTION"
+}

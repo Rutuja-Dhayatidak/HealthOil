@@ -1,0 +1,5 @@
+{
+    "ProcessId":  22584,
+    "Name":  "mongod-x64-win32-7.0.14.exe",
+    "CommandLine":  "C:\\Users\\cheta\\.cache\\mongodb-binaries\\mongod-x64-win32-7.0.14.exe --port 63039 --dbpath C:\\Users\\cheta\\AppData\\Local\\Temp\\mongo-mem-ykxwtM --replSet testset --storageEngine wiredTiger --bind_ip 127.0.0.1 --noauth"
+}

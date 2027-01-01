@@ -1,0 +1,922 @@
+[
+  {
+    "path": "docs/testing/phase15a/apply_auth.py",
+    "sha256": "5954f019fba6e15693fcb766ddbc3435678a595c67dd551d0360d846ca2b6cc9"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/artifact-verification.json",
+    "sha256": "fec12aeedec38092f7effb8622e56bb554cadb8f14ff049a8e5653e15bc94bcd"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/baseline-hashes.json",
+    "sha256": "2ba1fb257a7fab55b730ed425e5d1d5190357c634b8603eefe895c28e674b288"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/bug-status.json",
+    "sha256": "11d76d00a7ecef8eadea3957be1b885aaacc5e1dea88a7d4a72b474f8ad97e3b"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/build-admin.log",
+    "sha256": "b4c1e9e93f90247aa6f29f6e2032256a9495aadf65c16647ef5144855a83dba0"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/build-frontend.log",
+    "sha256": "dc2b105a7f25770bf74293f913804d923bfb27d534bc2c7120a5f649c0455616"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/build-vendor.log",
+    "sha256": "061fafe0ea10e7bd70f1c5fdd5be6f7fbd7f2915886fe0d9fbcdc852129a91bb"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/builds/admin/assets/index-D4oH5jTB.css",
+    "sha256": "dc580a60df2cecc4888709f2d42cb119400bcbedf82d254140136a9fb1d65298"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/builds/admin/assets/index-DcGr9uDu.js",
+    "sha256": "c80ade2dd53b308289d195da35b9b4252505956dfa3498959932a6407bbd39af"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/builds/admin/favicon.svg",
+    "sha256": "77268345ad28f3d28578a3b0d409dfeb0db6157af1ac529d7953a1033ec2d3a9"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/builds/admin/icons.svg",
+    "sha256": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/builds/admin/index.html",
+    "sha256": "96a7bca507bf46763f69d26eae5b54abbaa2cf3148f6653c31a03844247331aa"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/builds/frontend/assets/cartService-CXCzS74c.js",
+    "sha256": "af0f41e9ded721d107836b1529fd2023e1cf9eebdb412571d3a9fa141e207b50"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/builds/frontend/assets/CoconutOil-CqOoNUQP.png",
+    "sha256": "1365d5674402aae0db54ab5253a5eef1ba8ab346edb32cd11269aa2ee329fdee"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/builds/frontend/assets/download-DiX5gXpY.png",
+    "sha256": "c28e5ca81d97ae174325e6ba09d3e788557dfe2388969213c05cfe70f5f54953"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/builds/frontend/assets/GroundnutOil-V8b7xcn5.png",
+    "sha256": "b8b8550285fa3a5f3f0f7b7a08b31a6c678ce13a3b52981b14409dff01589847"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/builds/frontend/assets/how_it_works_basket-CgkFUL1n.png",
+    "sha256": "bbc529b2b81b1916b2fe57592f08b404a9b0d93bbdee1bf649c391d53d8a8fe9"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/builds/frontend/assets/how_it_works_delivery-tCfm7_7z.png",
+    "sha256": "af2304b412e0f65b792ac63d4d31097c5f7a30eef9ca6bb59a5ed3f1fd34eda7"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/builds/frontend/assets/how_it_works_map-CqhakTat.png",
+    "sha256": "1fad299e8e4581f4108f1f6547593db3ac21509ee6ac92646be0cb2f7e23b322"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/builds/frontend/assets/how_it_works_payment-06U6Atbh.png",
+    "sha256": "ca74681ad9dd0285b213c0b60d98989baaf5bdf3bf34711ba045b64246dcf692"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/builds/frontend/assets/image copy 2-D_SG364D.png",
+    "sha256": "7e9bdf62ecb59acd25f906d4c2a53b86f9885e845cb248f41e4c873fcaa19081"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/builds/frontend/assets/image copy-Cx2R851D.png",
+    "sha256": "8258072c55a2870f32fa0df030d64ea5a6ec96a116e3a99e14a541b2e4b3a867"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/builds/frontend/assets/index-BXlzfL87.css",
+    "sha256": "0acbdf290b543a97a649f20141592e94d594f6b5c35400c2a37748768a429744"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/builds/frontend/assets/index-CAHBypAs.js",
+    "sha256": "36ed7a3457d5850631c8c6183bd3bd6317891a49d89505638be6d2364cba4910"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/builds/frontend/assets/MustardOil-Dl4fX4ye.png",
+    "sha256": "74df65c2f28cd130f12d5f81e2f3b18c49c6ccdb6b3899050dc4c30680825a5d"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/builds/frontend/assets/oils_podium-BdNZT8ij.png",
+    "sha256": "e8f6fd571181a97b223de8a06f5fe35dfecc519a535f92af4cb1429b4e9517c7"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/builds/frontend/assets/OliveOil-Bc6ua_De.png",
+    "sha256": "c121072607417209af1ea353a369a8a5014fe9e1df9fb74f96fe9bd10e6d6d64"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/builds/frontend/assets/RiceBrainOil-D6eCHWy8.png",
+    "sha256": "ceceb498b3b7544fa52bbb6df00bbcf28fd06604d7035d9e58548b5aa013a707"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/builds/frontend/assets/scooter_podium-gPPhbcdy.png",
+    "sha256": "8ad70ac9a9e0e11d9a81d8a0cd996049428f77fe1d18799f1843286aa8dd9866"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/builds/frontend/assets/sunflowerOil-BB63BCOM.png",
+    "sha256": "88b07e6c7f8942a93a9a9967e4cfff3939aeb9385d870952807e6c5de216fd43"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/builds/frontend/favicon.svg",
+    "sha256": "77268345ad28f3d28578a3b0d409dfeb0db6157af1ac529d7953a1033ec2d3a9"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/builds/frontend/icons.svg",
+    "sha256": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/builds/frontend/index.html",
+    "sha256": "59d1394c37585eb2c3fbd7964db527ae04835c4fec10e50dcf8a1f79be40f6a4"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/builds/vendor/assets/index-Bt3J3UGj.css",
+    "sha256": "284ac06d24d3dff678ea7e98982f3f2e3300eefe8a9fe457ef05fdd8596915c3"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/builds/vendor/assets/index-DbFNR0Jl.js",
+    "sha256": "2b4507fca1d5a3ad72f0c902aff61e6f7f1bc51e28c4c9feeb01dfca95283230"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/builds/vendor/favicon.svg",
+    "sha256": "77268345ad28f3d28578a3b0d409dfeb0db6157af1ac529d7953a1033ec2d3a9"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/builds/vendor/icons.svg",
+    "sha256": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/builds/vendor/index.html",
+    "sha256": "9c2840eaaa0485c59c6f694fe64a6fb1b32523a532acc2d09bf04d74d1faec85"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/changed-files.json",
+    "sha256": "3dcce33b080071ea1d9fa44e437e53b158df9beab433f7f8cc583bda955b6139"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/commands.json",
+    "sha256": "b7ce1ff2b2e5b6bfe39fa7f1770b37c25e1387f24e75a3ed9624a0224765a1fc"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/external-changes.json",
+    "sha256": "af3c8bd7c903316f2bf3ce69cf4adfe2b95a7fd642500cf477fc81f9c496900e"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/history/run02/commands.json",
+    "sha256": "500ddead7a15dd9dbd6f03a58238eed07ed136ffec74be63220239c55eeccc67"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/history/run02/http-evidence.json",
+    "sha256": "a64fac27f48579cb73f720297998aa593258130f4f3ed431a0d87dd9eb421d63"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/history/run02/regressions.json",
+    "sha256": "d8b1acb7da30fb5d080d45404b6b1308cb224f1c1e0d4fddf4cca44ddedcc219"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/history/run02/security-regression.log",
+    "sha256": "88c5e656409b3d52a11dd1e3371090a5b5d833a88c17e6a40234869635359e50"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/history/run03/commands.json",
+    "sha256": "0dc1d5ef9f8f6b4814906c2aa5236470202ac4e4e8a8a709c505f970e2444e56"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/history/run03/http-evidence.json",
+    "sha256": "cec68d7d884490148d1f46d381a1ad524952fcff9c3a9f95c0c84e267896f440"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/history/run03/regressions.json",
+    "sha256": "13c2a0492819e5371bf7f0e8d88cddc666014b4ecda85801dc82eaf47a141d92"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/history/run03/security-regression.log",
+    "sha256": "efeea7edda08bca11cb1b9ef258cb40eb4a55bfdf2373813fc457c55cdc051ec"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/http-evidence.json",
+    "sha256": "5f918b985c4070bfda5aabb29fafbe298966d89f02ae92d67cd99f06f4fda442"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/implementation.diff",
+    "sha256": "331f4c1cb0e42802a54cccad6c5a0bedbfe19e2c1854795f7fbaab61c6f6246e"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/preservation.json",
+    "sha256": "841ecb60da565e695189f8a4d5f14e2e1beea2678a0cb9e649ca7a1359c7fba4"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/regressions.json",
+    "sha256": "fa6c853e0f277dcd5fb11cd10008d08d0b6759662553e59e8f296d4b606539e8"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/security-regression.log",
+    "sha256": "813c71e3983ad04237d1a5b22f6e122a2c44bbc0aa5d9a1d20fc8937d73b5f9b"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/summary.json",
+    "sha256": "c72985a5ca3c9e6f546471468cb580fdfcff16ff2297255e60594bf49d7478f8"
+  },
+  {
+    "path": "docs/testing/phase15a/evidence/syntax.json",
+    "sha256": "ca6edc7180a05ea8ef837efaf47b1f075d7d9e413bfa8c2f1eb8231ca500f406"
+  },
+  {
+    "path": "docs/testing/phase15a/PHASE_15A_BUG_STATUS.md",
+    "sha256": "a0c9b728e7ec5b2ca52b0c6fd5966821dc99531aa03605f41bccd68eb26cb96b"
+  },
+  {
+    "path": "docs/testing/phase15a/PHASE_15A_CHANGED_FILES.md",
+    "sha256": "9f512654182d99811b79425588aa5808cf5c22ced7af97354c905e771ff04602"
+  },
+  {
+    "path": "docs/testing/phase15a/PHASE_15A_CONFIGURATION_REQUIREMENTS.md",
+    "sha256": "ad68e98c85df68fbb2e29b8819caa011d9cf81451f9f5b89914ea2612067d2ea"
+  },
+  {
+    "path": "docs/testing/phase15a/PHASE_15A_IMPLEMENTATION_REPORT.md",
+    "sha256": "7274ea8d8c1a21717116b6e6d56d090239ccb023247b7ae5ae6bfc63e691d636"
+  },
+  {
+    "path": "docs/testing/phase15a/PHASE_15A_SECURITY_REGRESSION_REPORT.md",
+    "sha256": "a5f074e3e8467d8a958aec0126303d885f829a6fa6eced7c21e996c350e8ec7b"
+  },
+  {
+    "path": "docs/testing/phase15a/run_checks.py",
+    "sha256": "471a0f12ee2fe722bcf8fc53782ba39506e75c241287d9aef3ed13ef4a1b1e78"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/admin/src/admin/AdminPanel.jsx",
+    "sha256": "cf84cda1d274b7beead908fd8338cd3e24be22ace02c4a1f0abacd0fdf411246"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/admin/src/admin/AreaManagementModal.jsx",
+    "sha256": "1164b0273d6d3af11ee3ad65f898fc032351a8714daafba6a7d17978b245f18b"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/admin/src/admin/CityManagement.jsx",
+    "sha256": "3f69a9db3719765fadb5edb49a0bd71c89d8cfee46187f58257d6218d604e164"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/admin/src/admin/CityModal.jsx",
+    "sha256": "b03015eb8ccb3261b8a5aefde792c166312ddb48e887b75a11c87a998cd24510"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/admin/src/admin/ConfirmDeleteModal.jsx",
+    "sha256": "6a7551632061c5da7b94aba38e742dead69f70c38d414b01189f6e72c817af8c"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/admin/src/admin/Dashboard.jsx",
+    "sha256": "266443b4655f3bafd684c3a447a83ab38165ba4a396fdf789f011843d027d6ff"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/admin/src/admin/NewsModalPreview.jsx",
+    "sha256": "fbd11dc99bfff6afe526e8290bd13115abf0340f269a8c8e9774deb81cadd9bb"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/admin/src/admin/NotificationsPanel.jsx",
+    "sha256": "67ed419b23ff2ef38849b254517673e6ecb4a311d1df2bd60b612b506529d6f0"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/admin/src/admin/Orders.jsx",
+    "sha256": "d5b67a906a9931472817c6252d04edd36d0852c59804c68c842018e55b15d4e6"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/admin/src/admin/Payments.jsx",
+    "sha256": "3e51cb95681e23e3f72b02f93bd846ad34a44bb8b9a09094431eda1cf6f0e86e"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/admin/src/admin/ProductApproval.jsx",
+    "sha256": "209001060dac2d18b6b7ef79e1882f3a3509dcb7e6d1c0fcb03499990390400e"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/admin/src/admin/ProductDetailsDrawer.jsx",
+    "sha256": "fbb6a405e72871a54c8fb9ce22b04424aab2e08065e21171594cb1e9cf93317c"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/admin/src/admin/ProductEditDrawer.jsx",
+    "sha256": "de6d37d287ae0860ae08e0ac15c0fda4772520482f3fab03394e02c42f405c5c"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/admin/src/admin/Products.jsx",
+    "sha256": "7b124915026404626e34771ae37e6bacbd8ed837aa67c1cb8f6ffd92faccbf4a"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/admin/src/admin/RightSidebarNews.jsx",
+    "sha256": "13c71705d1ef78f0cfdfe7fc14e55a8c0150e709077a500a1d8a8a40618c5944"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/admin/src/admin/SendVendorLinkModal.jsx",
+    "sha256": "3c14c8d548389c55eae4c9842a638ac142a15d9847ca1470ad8735205f7c854b"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/admin/src/admin/Settings.jsx",
+    "sha256": "8e86e3e48c200e608c8c6e5a930e81cd7891379cfd3554545475af04d0d10946"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/admin/src/admin/Shops.jsx",
+    "sha256": "1092967804f240dd824a10e1aaccfda64aa7f0aac71af7b2f8b9f2428a83d5ec"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/admin/src/admin/StateModal.jsx",
+    "sha256": "337d2e19ea917d5fcfa7c862e623cecb86e2aef8ad1fdf20a34e16995f6a2b4d"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/admin/src/admin/Support.jsx",
+    "sha256": "82c95bba8cd34620be2afaad882c74663f23bf4f2619bbe9e4a908dabef4ec2a"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/admin/src/admin/Users.jsx",
+    "sha256": "05e22c519bc59847b952090f49745718c51ff0c9de4394e7ab52de7cd5c382db"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/admin/src/admin/VendorEditDrawer.jsx",
+    "sha256": "bc4052f6fe4ab83d4d1971963029f686367fd694a253d07c8c7bd4d25051a332"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/admin/src/admin/VendorVerification.jsx",
+    "sha256": "281c0be6079647d2b40e01d13d1d52d26d30455fedb7aedf9bed3ab1d60e2064"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/admin/src/ApiServices/adminService.js",
+    "sha256": "f3f9d90ee138e658c7996d6b9233d0f06c314ac1f8febf30721daa74f24ea979"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/admin/src/ApiServices/axiosConfig.js",
+    "sha256": "a94dbc97167a78a79f7da25ecc80fee52c06571c4a792bd68154848f0a39fd2d"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/admin/src/ApiServices/cityService.js",
+    "sha256": "def6372025368ce4e2c8f60c6a4381a13e8ae0746857ebebab493bdf7ec6be84"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/admin/src/ApiServices/newsService.js",
+    "sha256": "cbe1047284ec2577675cb0a2233b1536d218dd43338c96f0c99714de1683506a"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/admin/src/App.jsx",
+    "sha256": "c1f0a5722b098698a10193ca4129b2b883a9f3d3ce7efd094b2eecce932d75dd"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/admin/src/main.jsx",
+    "sha256": "5e7aff51c18b9e1a6f047668a0c3e3fe362bc2c7ad990149e51f030593b7c476"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/admin/src/pages/Login.jsx",
+    "sha256": "8a0f9fb19866362cd0af11e017dece751747832cc0caf88e7ce753194332af8a"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/app.js",
+    "sha256": "581b049161567f725d5fac97762cfc016920f6452155d8b97d53c76193d55c67"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/config/db.js",
+    "sha256": "d246727fd7b16036a892eedff0cbdeb1c1c7ba4f77074658805dd93116a111ab"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/controllers/adminController.js",
+    "sha256": "b5cf86e6eb1caa9cdde3a810b393790260d0e9f73182799f1486927b681fa0e6"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/controllers/authController.js",
+    "sha256": "4a837320fa95b4117d8d0df16e2cd9a227b5d7f4746a80864a2114d9b6850117"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/controllers/cartController.js",
+    "sha256": "5a4410f91b5474a5dbca980da368ac2b95043e67bebc4a6508239144de20caa1"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/controllers/cityController.js",
+    "sha256": "2828a8cf81c97234aa23b1451b7f7d223feee5b82a5b47471ce23bb138263f7d"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/controllers/contactController.js",
+    "sha256": "154fa12112efc1536dfa57d30daebd37e74c795dd5c381848c52828fb816cd19"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/controllers/notificationController.js",
+    "sha256": "789c47ae2e5de7ec298e6da078197d6592a75b9252cceadc8520ea9ee2fc3c41"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/controllers/orderController.js",
+    "sha256": "48fda3a4f6b8bd813f2b1432420d54af5a8b5259463c35c85d579dd55ef9c1c2"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/controllers/publicShopController.js",
+    "sha256": "36d4dc86bd72782c02f5c4c21a0419732592b6f1bb6613aaecf9a110e563fc29"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/controllers/rightSidebarNewsController.js",
+    "sha256": "b414283ff0e9f5d25808659d6fdc66362e0e85b1e7221a5151a987c3860c451d"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/controllers/vendorAnalyticsController.js",
+    "sha256": "db5ab6611d9d67c754cc7495a19d6d90faae78c98738416fcb9cf52768d2823a"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/controllers/vendorAuthController.js",
+    "sha256": "c44cb29ea53dd290ec562ddb86eaf5b431f788092d93c505cd772a4dcee84c62"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/controllers/vendorOfferController.js",
+    "sha256": "8c440db78ee85c06019e77a3f174298ac91c1471d7f1d20dc49215f7d489aa97"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/controllers/vendorOnboardingController.js",
+    "sha256": "235e7c73cb4b5ba6ec692be5ba40c5101fb34bc05bac24de8a83e4c0801bb6bf"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/controllers/vendorOrderController.js",
+    "sha256": "cf5e1ceef9e51dd27fcee28bd12ec81c01bb26c977a9439cdbf3a438507b65b2"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/controllers/vendorProductController.js",
+    "sha256": "4894ca64479ec2bdbaac99f426d728bd3db582d56712a445591f98f70d86310d"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/controllers/vendorShopController.js",
+    "sha256": "be7292f04cd9b74a51c0f8b7646b9de3b74c615b6b2c605fc4123387191b27f3"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/controllers/wishlistController.js",
+    "sha256": "44243ad0d2f8fa5a448713bb8039bcfaaf066e9c4c669b4fb47487ae405db879"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/fix.js",
+    "sha256": "c101d8783d27639e8fabf82eaf591a6f4badf99ca982647d23d1837547501203"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/middleware/adminAuth.js",
+    "sha256": "68e523418ea47954c189408e7a81f057706ba2f8e10a5bedd6a503feb8eb44d0"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/middleware/authMiddleware.js",
+    "sha256": "9f8b2b737ecdba7248639c4984330f20d31551d91640bd9133e377e5120e3172"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/middleware/newsUpload.js",
+    "sha256": "950864746bd1da7ecdd3a14ffa289796d8d800158c00f072da17227850bbda62"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/middleware/vendorAuth.js",
+    "sha256": "d82526e5c5581b30c1840d5586a6ebbd119ca36023eceee9e00ba406b87d25c7"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/models/Admin.js",
+    "sha256": "acf3e44d56b9490cf3c4f57c06ba1bb29a14d1899b78cea645b638ef249f813a"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/models/Cart.js",
+    "sha256": "1b21505d4897bd99fd0271d9a2b6988835db9ab65f697b27195e3fccecc7e82f"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/models/City.js",
+    "sha256": "c7d6e30bd883a976e5177484ea8782672e0d5954cf22d145c883fbeb0f7ca68d"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/models/ContactMessage.js",
+    "sha256": "b8effda3bdd1be87f30204903dd00e9c1a9900bf00c2cff15c01b0b9f288d4f7"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/models/InventoryLedger.js",
+    "sha256": "78288ee98ffaebcb0e1236fcfde8121739e599e77cd15f939ff3f10bf48b5788"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/models/MobileUser.js",
+    "sha256": "f8c5d59a208ff7172012f7fe0ca04c5bd5080ad91875f387be8641edf694913a"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/models/NewsletterSubscriber.js",
+    "sha256": "4c3313cccdef5c51725a9a22ec921ff86b617ba4d1f64533c39b625a75691e2f"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/models/Notification.js",
+    "sha256": "f9f6e1e82772716f7865b5bd63f74b974da448733088f1be80819c4b80a24819"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/models/Offer.js",
+    "sha256": "31e1cb2b637c3917c6f8ab951ca7b2f7f0a9b9368268a7753ccdb5c63e95c128"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/models/Order.js",
+    "sha256": "a4c6711dd89a2f0008e5571412359f4951cb36b1b1ac0df015f6eb3a4fefa94c"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/models/Otp.js",
+    "sha256": "2414b67d1fac896288e6c3733867a4f2c2dc4429016397530132ed86b303faee"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/models/PaymentReconciliation.js",
+    "sha256": "beafd9e992c84eb076e8528528c872be12a93125af5dd1c19d329690145b5ee9"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/models/Review.js",
+    "sha256": "db5ad45f4463e31c46002cc87565aee62e341becc0f631d95e44288a6a55e11e"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/models/RightSidebarNews.js",
+    "sha256": "832ec6f9a81dabc4bfae32878fb8eb52c26a7bba6a876a75b9026d513c9bcc85"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/models/SiteSetting.js",
+    "sha256": "38dd9dfc07e32ca6625928b72ff7e65fc4567b7fe9d48775176520310e737f61"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/models/Vendor.js",
+    "sha256": "481324272855e0439184f5360c21d7ed8aae036e39efb1494330806d4e3c9f07"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/models/VendorProduct.js",
+    "sha256": "b7839986bec112a66244800228a4016bf38f931f57c7f4f9c87a4d933ca5c4a6"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/models/WebsiteUser.js",
+    "sha256": "f2190906539cffb3ea932a1144782ca2097fc8541d1751b9df6f7cd57a9d8aa0"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/models/Wishlist.js",
+    "sha256": "1f81c2108d151384a702e80007400507e7ed03b08697524a46698877f91c3c7c"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/package.json",
+    "sha256": "91dc8ca1d91236012db579d042335f6c249244bf13abb67878254f32e089a27d"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/routes/adminRoutes.js",
+    "sha256": "cd30f81716d3623dde5729b9526ed80adc97ba1966ced60b8f8a132d1d15dded"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/routes/authRoutes.js",
+    "sha256": "561b2194b2e4b0365b7419c5355a58923cc6df8c98771c7329b43860f7835014"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/routes/cartRoutes.js",
+    "sha256": "4606dd1b3b49ab3ee1261d311b151b12286ff88e399ac459db29f6df2acdd739"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/routes/cityRoutes.js",
+    "sha256": "95cd83a51c534bce4781a65ef2055780bf415ffe7cc2934ef9a67f5ad010c398"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/routes/orderRoutes.js",
+    "sha256": "fc249901ad6d643bd1f79ab577188a22e9a0eeb594d9ed1de32fb1bebcb89ec1"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/routes/publicShopRoutes.js",
+    "sha256": "82ace4f0876aedd3df957df8dcbee760ab00d636a27d8731baa27a13509e74d2"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/routes/reviewRoutes.js",
+    "sha256": "e56bd99147b5ca70a24d761358e998a1739f4f898ab5b91a103f3eeea495f266"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/routes/rightSidebarNewsRoutes.js",
+    "sha256": "5e0acdfe4ffa7e7109ab130d25c96ac86876ad8e205b4d808984765a6dc68384"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/routes/vendorProductRoutes.js",
+    "sha256": "163dccb203529f6a1f05bf8677318a4dbe40a6cd267a2c147d7ef1625df92fcc"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/routes/vendorRoutes.js",
+    "sha256": "6bb4f676e577a041ad37ffe7bcce15a5f0a701b34b4b4470483c1164499f68ca"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/routes/wishlistRoutes.js",
+    "sha256": "15cc1ad9e01facd88d00173367264a24c68fcd1e22c073159e1bb74ddf54b1a9"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/server.js",
+    "sha256": "282a4d0e982bb2e31fb2e376dfe902586a2d392d33bbb412aaa908b81d1e8bdd"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/test-registration.js",
+    "sha256": "da13ddf15fba7ae7c5f03375830c358979e05b5a5f72af66aab16bd33d7eecc5"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/utils/email.js",
+    "sha256": "3738baf8785cfbfc66fe452f5d1c98885eb5ef742d7794d9bfb001d1df53d2b9"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/utils/logger.js",
+    "sha256": "26bb1bf2ab40690e5b374f17a920f25502fd4e8c5ea75cdf5ffbb63612907f7a"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/utils/sanitize.js",
+    "sha256": "5b7d87198f3f4ec363f46269d511a93ab709b908fc6b875ad84709b54c19bd2d"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/backend/utils/seedAdmin.js",
+    "sha256": "a5a7cd817179cfae44387fb466be3f5243f2de3667d7408379c1f6b653b3083a"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/frontend/src/ApiServices/axiosConfig.js",
+    "sha256": "27bc5bcbb68032a86a2ebd3bd43d33b2f02b04888c3e01288285b5f953795673"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/frontend/src/ApiServices/cartService.js",
+    "sha256": "254f22be1f8afc5499d4a7168f4792375516d137361900643909ccd8594b7bf2"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/frontend/src/ApiServices/newsService.js",
+    "sha256": "4e458e434554cd99e90bad5ddc83a4a0614208e951f33fb00bc2648127fb2f73"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/frontend/src/ApiServices/orderService.js",
+    "sha256": "ac5e4eaf6934bb4fba8f52f66c3c239b4d0ec19d75fd797b6448a78daca0ad35"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/frontend/src/ApiServices/publicShopService.js",
+    "sha256": "52a7f1168277832e54b6d30665036196d2c307854f7ff12b493f5469425ab742"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/frontend/src/ApiServices/reviewService.js",
+    "sha256": "e07332b41b39166cb494473c5970ce87d76c2f6a44a3657c2e980e5900be3ba4"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/frontend/src/ApiServices/userService.js",
+    "sha256": "e10085479676d51ac69420e7444679ca03671899930f2b9dc328765adc526b07"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/frontend/src/App.jsx",
+    "sha256": "f439324862477fe6cad29b10fd89ecc5c2c5d771207827898911769836af2091"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/frontend/src/components/AddressMapPicker.jsx",
+    "sha256": "e60ce892fb0a5b0b895e1324c4b4dc7d3fc89cdf2ede34c2ee2ce7e7080a53d7"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/frontend/src/components/Footer.jsx",
+    "sha256": "eea227fbef2dd04e5c44f98f9e69e1eea42c3b02e560675d272434931a8a0427"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/frontend/src/components/Homepage.jsx",
+    "sha256": "67a2f966c55bc75d0129b4a7d1b93f3e431ef2c13c0494c364f1a2536b1fae33"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/frontend/src/components/Navbar.jsx",
+    "sha256": "0c6e57a592b38803072e6fd1a053f4cc5c2208b91850006a727d0f3e523f9ded"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/frontend/src/components/NewsDetailModal.jsx",
+    "sha256": "82eb1f0d58d35cc5cb5024ad92780f8ca640338390d8d0cb5bfad5f4e016a94b"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/frontend/src/components/ProductDetailsDrawer.jsx",
+    "sha256": "8937024fa82b434964c593ae82c8812f3bb876374f92b992caac14b9a00290f1"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/frontend/src/components/ProductSearchInput.jsx",
+    "sha256": "d605fca335ca96865b156290ea0a3c58372f67c67e4370c8d72575f7ad58a4ad"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/frontend/src/components/RightSidebarNewsWidget.jsx",
+    "sha256": "e59b1d8db8b450ea49d656557940555e321dfba290b0da7fb125492376fd789e"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/frontend/src/main.jsx",
+    "sha256": "f36e67a8f206f19a89fffe418f0a0a7c4defa59283c27ce288fc10576d7fcdd4"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/frontend/src/pages/Cart.jsx",
+    "sha256": "b377bb5d4c9a79e61aee80da5aa316e0714ddfb7cf1a186e4d06210b157f578f"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/frontend/src/pages/ForgotPassword.jsx",
+    "sha256": "a3b7a59d555a70ed0c1621d5704f0ceff0b70984b48c368a3867af335383cfc4"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/frontend/src/pages/InfoPage.jsx",
+    "sha256": "b90b4e00cab264e8a729524479bd2a704f474cdf384068a55d85120e5f03d7b6"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/frontend/src/pages/Login.jsx",
+    "sha256": "9530e6396c72d3f463828bdaf4bfee1835dddab658fcade955633918b5960032"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/frontend/src/pages/NearbyShops.jsx",
+    "sha256": "55e6dbf89fac4f092b3453767e8132c996136c2f6699d07acbb8b59d015eca41"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/frontend/src/pages/Offers.jsx",
+    "sha256": "b40e0ff4d315072606bc06dd8fb69dfa65326deed760e08e28a1f0a1a2495e6f"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/frontend/src/pages/Products.jsx",
+    "sha256": "3128f6150b2da510cbd41aa9d4883012a3cd83f30cdc3a7f6eda128ee619a81e"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/frontend/src/pages/Profile.jsx",
+    "sha256": "e33b3f6e315fe0b0c378e93e710683d9e12f27f74d18c747d7347b4a3d3a8619"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/frontend/src/pages/Register.jsx",
+    "sha256": "839001a76cc9023dbe6159b15d59eab90a200081ea9b1a010a42dba13a4485f8"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/frontend/src/pages/ShopDetailsPage.jsx",
+    "sha256": "8379bbc657753006cae9d8ddd2dc6c1f1d88c4e7a5fc597adea740fd6d746db9"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/api/client.js",
+    "sha256": "29909f700dd892a6d542584b85b4508162344843d9b374587c94d9eebf09309b"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/api/hooks/useCsvJob.js",
+    "sha256": "4c30fc016ab11eee46fa9428d49a308e7fe31245eee56d02757af2b708b53f3b"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/api/hooks/useInventory.js",
+    "sha256": "a881ed953f2b5065f304c3921dc7bf5dfb7480a66261a95ea65186789dcdd5e9"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/api/hooks/useLedger.js",
+    "sha256": "a3f0b39068bb3399b24e5eec70187ab02be8973f7ab4db3f42661fafaa4cfb7e"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/api/hooks/useOilConfig.js",
+    "sha256": "026d1faaaa4c2d937240010a74a9bb67a470a7935e00596872e9fc0016eec817"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/api/hooks/useProducts.js",
+    "sha256": "0612377f600b69e01d916655a56e3e78fb8522a5f9482db6a052c64715959a0b"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/ApiServices/vendorAuthService.js",
+    "sha256": "8851cc9178fa14ef7fa0706753f18a304844d82771ede1806d785d73dbb73fb4"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/App.jsx",
+    "sha256": "fdf08573a1cbabaa939dcd482920fdcb28df2b6b110aa971debe14b5b2059bab"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/components/ui/Drawer.jsx",
+    "sha256": "951d0178001cf523a1ad5fcb8b9bee189e4dd8fdb19eab121c36840a7e1f1036"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/components/ui/Primitives.jsx",
+    "sha256": "945a6fafbe34e16af9a371796400b6476010f2c4ca12ccb83862fe83e170c678"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/features/vendor/inventory/components/AdjustStockDrawer.jsx",
+    "sha256": "850fe0867e57f997f285192b3b7f450dc5bf628cc8a6d259166e8db89d22155b"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/features/vendor/inventory/components/AdjustStockPopover.jsx",
+    "sha256": "2b130d37d325b987809fa5ef4c72e7a57a455b2145d710dff8d8ef38872ddf06"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/features/vendor/inventory/components/CsvUploadModal.jsx",
+    "sha256": "24b50f3777b87c90061f50ce6f531087a14f66adb4a841d56d67e96196013aeb"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/features/vendor/inventory/components/FilterChips.jsx",
+    "sha256": "23b494f180f884396d1fb0b48fc2cda41f8336825aad83f60ffbf54bced77c51"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/features/vendor/inventory/components/InventoryTable.jsx",
+    "sha256": "b3f2f870a5874ff2be9660429e659551ec1c3cb9088b304ed40c862f002dea2f"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/features/vendor/inventory/components/LedgerDrawer.jsx",
+    "sha256": "1520ff3bf33c7b9d32d0465d4ba0ab403072939ad90bbee310b01d989b1439eb"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/features/vendor/inventory/components/LedgerPanel.jsx",
+    "sha256": "1d914eb52c711d2de8e6900aa05256747aa76e821a9ad67d6badb5863e850ad0"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/features/vendor/inventory/components/LedgerTable.jsx",
+    "sha256": "3da671e667da7dbfbfb62a423fa8cbc1623a8a9f58e1d384b24eac4b9a7efbfb"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/features/vendor/inventory/components/StatusPill.jsx",
+    "sha256": "ce1413b07db581108d3cbe9c9d39933c5ec9c5f29231c77449ee8c3ee3f2b69e"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/features/vendor/inventory/InventoryPage.jsx",
+    "sha256": "d712f6a03f633df684ec77bd1bed9cfede5083d7151bc71e8089e2bc4d0e9497"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/features/vendor/products/AddProductWizard.jsx",
+    "sha256": "809f9d64c2316f8a2f2051853e71a3908977d9dcf2f57ef3b62bd3793b219810"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/features/vendor/products/steps/Step1Basic.jsx",
+    "sha256": "0b77616efe06d9a7afa9ffd31046d9e6b68e76edfec6f42aea5ecc5156702fed"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/features/vendor/products/steps/Step2OilDetails.jsx",
+    "sha256": "7253b71b40f3af387706c2a2daceb55e55acab56bacc1c34275c4bfa954d8b23"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/features/vendor/products/steps/Step3Variants.jsx",
+    "sha256": "fd169f5fbe9eee1c1842b1efd46afc28bb328f501aaf97e61b20a8c7da9813c1"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/features/vendor/products/steps/Step4Images.jsx",
+    "sha256": "608f6f0bc780830850dbb291e012d9a4c7dc7cefff0dab112e42e2b8a3afc521"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/lib/idempotency.js",
+    "sha256": "f8498e6c5a54fa7f17239df71db2178e56e644ab6dee2a8490a912f46de084d1"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/lib/schemas/productSchemas.js",
+    "sha256": "271acf009f33c097329dfe9a414b60abaa5fc22f3fafba1aad99193b1226609d"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/main.jsx",
+    "sha256": "0a0e8786bfa253ff5dadd1db80980393f4ccc365aeca6a8be649ce4168f370f4"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/vendor/components/MobileSidebar.jsx",
+    "sha256": "c131fabf11e14a77d41ac5c2f839a9f2c7603c01366080691083255a1fb31b8c"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/vendor/components/VendorComponents.jsx",
+    "sha256": "0484a28946a4bd6019c1827098a744f39a605034fa300764802c4617ca0cffed"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/vendor/components/VendorNavbar.jsx",
+    "sha256": "288eca040822910acf1f54807718b146bdfa93ae218f0ae921214fc32b5ea706"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/vendor/components/VendorSidebar.jsx",
+    "sha256": "6103987aa6dbc51f7965ff619d5b8107d497b9020c9e7d8fba31022c896ef2c7"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/vendor/Dashboard.jsx",
+    "sha256": "9f81c5acda5fd8ab7004fc53bb0815450199daed014b5fd614d311118a3c48fe"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/vendor/layouts/VendorLayout.jsx",
+    "sha256": "11e9d435545e6c960b4d87f5b3c0adbe1da49b2039a741238363c05b45c93522"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/vendor/pages/AdditionalPages.jsx",
+    "sha256": "99d74b2fd3b7c354a78dd3418ec26d9e546fe5e86fb9fc4f39e344f3e405f230"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/vendor/pages/Dashboard.jsx",
+    "sha256": "dc37e9eb0cde8cf60b4e451aa792d56cf71ac288d7b9ef1efd8b31552bc11b20"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/vendor/pages/ForgotPassword.jsx",
+    "sha256": "d05815a4281e33f81e89fad3206a30014e1bd27d3e983a82f1a7127033da1b88"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/vendor/pages/Inventory.jsx",
+    "sha256": "b54266a3cb8b4b67ed87e099f98676f6b367b2b86abe045902125f51de63412d"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/vendor/pages/KYC.jsx",
+    "sha256": "96eb2c4ff167d987fb60f731c95faba1ba83098e668eab034dd2b2812d59c04c"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/vendor/pages/Login.jsx",
+    "sha256": "e59059f352c0e06c80c9ada6810df7be11eb63a3e403ca30e11350b769a6677b"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/vendor/pages/OffersPage.jsx",
+    "sha256": "b5d71b18a11d5da9e35adb16ffe3202576fd2f254a664f44d0099de2208ddf25"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/vendor/pages/Orders.jsx",
+    "sha256": "73f7c70136c0468b106933f02bbca99e142c383c9566334857aa82d30f9ca61f"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/vendor/pages/Products.jsx",
+    "sha256": "2ef07e8b880222b21fddb767e91e7bdae4860b235d0a1b6c3b531a75c93aa7f0"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/vendor/pages/Register.jsx",
+    "sha256": "f8862388f09c6f9e3a614df4ce2354fdc7ec7aebccfb47bd1c13d3e801403c27"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/vendor/pages/ResetPassword.jsx",
+    "sha256": "fa7bfc3725179cce1d05b9243d775564a5fb1f5c884c4172842d752d75b4668a"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/vendor/pages/ReviewsPage.jsx",
+    "sha256": "deee8f33538e3dbc4e8bf58fd21027e7d9a6d4be36e119c9ed2b4ab73d622490"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/vendor/pages/Shop.jsx",
+    "sha256": "f7481cbf0a39e8642b31027c0bfc3b06f2b0f8c35b6ba633628c05544e12d05a"
+  },
+  {
+    "path": "docs/testing/phase15a/source-before/vendor/src/vendor/pages/VendorRegistrationDetails.jsx",
+    "sha256": "dc91b28eaf7162eadd496af54bc4032ecb04b75c12422daa6e1ccb66ae1d8da2"
+  },
+  {
+    "path": "docs/testing/phase15a/verify_reports.py",
+    "sha256": "d18eb5ab9d257577ab51b69ee4f2ea2d809fe6c74e0de1b2bf761172cb4731d9"
+  },
+  {
+    "path": "docs/testing/phase15a/write_reports.py",
+    "sha256": "263a108a2f5ec8ba5b52a87d52ad364cc1c0ef1f92bc19e458d4e21555c7e062"
+  }
+]

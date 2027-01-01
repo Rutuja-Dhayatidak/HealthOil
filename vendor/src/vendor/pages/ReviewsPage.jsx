@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from 'react'
+import { API_URL, getAssetUrl } from '../../ApiServices/vendorAuthService'
 import { 
   Star, 
   MessageSquare, 
@@ -35,11 +36,7 @@ const getProductImageUrl = (img) => {
   }
 
   if (!rawUrl) return null
-  if (rawUrl.startsWith('http') || rawUrl.startsWith('data:') || rawUrl.startsWith('blob:')) {
-    return rawUrl
-  }
-  const cleanPath = rawUrl.startsWith('/') ? rawUrl : `/${rawUrl.replace(/\\/g, '/')}`
-  return `http://localhost:5006${cleanPath}`
+  return getAssetUrl(rawUrl)
 }
 
 export default function ReviewsPage() {
@@ -60,7 +57,7 @@ export default function ReviewsPage() {
       const vendorData = JSON.parse(vendorDataStr)
       const vendorId = vendorData.id || vendorData._id
 
-      const res = await fetch(`http://localhost:5006/api/reviews/vendor/${vendorId}`)
+      const res = await fetch(`${API_URL}/reviews/vendor/${vendorId}`)
       const data = await res.json()
       if (data.success) {
         setReviews(data.reviews || [])
@@ -81,9 +78,13 @@ export default function ReviewsPage() {
   const handleToggleFeature = async (reviewId, currentStatus) => {
     try {
       setTogglingId(reviewId)
-      const res = await fetch(`http://localhost:5006/api/reviews/${reviewId}/feature`, {
+      const token = localStorage.getItem('vendorToken')
+      const res = await fetch(`${API_URL}/reviews/${reviewId}/feature`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {})
+        },
         body: JSON.stringify({ isFeatured: !currentStatus })
       })
       const data = await res.json()
@@ -100,12 +101,18 @@ export default function ReviewsPage() {
 
   // Handle vendor reply submission
   const handleSubmitReply = async (reviewId) => {
-    if (!replyText.trim()) return toast.error('Please enter reply message')
+    const cleanReply = replyText.trim()
+    if (!cleanReply) return toast.error('Please enter reply message')
+    if (cleanReply.length > 1000) return toast.error('Reply cannot exceed 1000 characters')
     try {
       setIsSubmittingReply(true)
-      const res = await fetch(`http://localhost:5006/api/reviews/${reviewId}/reply`, {
+      const token = localStorage.getItem('vendorToken')
+      const res = await fetch(`${API_URL}/reviews/${reviewId}/reply`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {})
+        },
         body: JSON.stringify({ message: replyText.trim() })
       })
       const data = await res.json()

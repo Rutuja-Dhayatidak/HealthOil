@@ -26,7 +26,8 @@ import {
   toggleNewsStatus,
   reorderNews,
   deleteNews,
-  fetchNewsResources
+  fetchNewsResources,
+  updateSidebarSettings
 } from '../ApiServices/newsService';
 import NewsModalPreview from './NewsModalPreview';
 
@@ -35,6 +36,8 @@ export default function RightSidebarNews() {
   const [newsList, setNewsList] = useState([]);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+  const [sidebarEnabled, setSidebarEnabled] = useState(true);
+  const [togglingSidebar, setTogglingSidebar] = useState(false);
   const [resources, setResources] = useState({ products: [], blogs: [], offers: [] });
 
   // Filters & Pagination
@@ -103,6 +106,9 @@ export default function RightSidebarNews() {
       if (res.success) {
         setNewsList(res.data || []);
         setPagination(res.pagination || { page: 1, limit: 10, total: res.data.length, totalPages: 1 });
+        if (typeof res.sidebarEnabled === 'boolean') {
+          setSidebarEnabled(res.sidebarEnabled);
+        }
       }
     } catch (err) {
       toast.error('Failed to load news items');
@@ -115,6 +121,23 @@ export default function RightSidebarNews() {
   useEffect(() => {
     loadNews(1);
   }, [search, statusFilter]);
+
+  const handleToggleSidebar = async () => {
+    if (togglingSidebar) return;
+    const nextState = !sidebarEnabled;
+    try {
+      setTogglingSidebar(true);
+      const res = await updateSidebarSettings(nextState);
+      if (res?.success) {
+        setSidebarEnabled(res.sidebarEnabled);
+        toast.success(res.message || `Right sidebar turned ${nextState ? 'ON' : 'OFF'}`);
+      }
+    } catch (err) {
+      toast.error(err?.response?.data?.message || 'Failed to update sidebar visibility');
+    } finally {
+      setTogglingSidebar(false);
+    }
+  };
 
   // Close form modal on Escape key
   useEffect(() => {
@@ -265,6 +288,16 @@ export default function RightSidebarNews() {
       return;
     }
 
+    const cleanCustomUrl = (formData.customUrl || '').trim();
+    if ((formData.linkType === 'Custom URL' || formData.linkType === 'Offer') && cleanCustomUrl && !/^(\/|https?:\/\/)/i.test(cleanCustomUrl)) {
+      toast.error('Custom URL must start with /, http://, or https://');
+      return;
+    }
+    if (formData.startDate && formData.endDate && new Date(formData.endDate) < new Date(formData.startDate)) {
+      toast.error('End date must be on or after start date');
+      return;
+    }
+
     setSubmitting(true);
     const formPayload = new FormData();
     formPayload.append('title', formData.title.trim());
@@ -272,8 +305,8 @@ export default function RightSidebarNews() {
     formPayload.append('badgeText', formData.badgeText.trim());
     formPayload.append('linkType', formData.linkType);
     formPayload.append('productId', formData.productId);
-    formPayload.append('blogId', formData.blogId);
-    formPayload.append('customUrl', formData.customUrl);
+    formPayload.append('blogId', (formData.blogId || '').trim());
+    formPayload.append('customUrl', cleanCustomUrl);
     formPayload.append('isActive', formData.isActive);
 
     if (formData.startDate) formPayload.append('startDate', formData.startDate);
@@ -338,8 +371,12 @@ export default function RightSidebarNews() {
             <h1 className="text-2xl font-black text-[#06231a] tracking-tight">
               Right Sidebar News
             </h1>
-            <span className="px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-amber-400 text-amber-950 rounded-full shadow-xs">
-              Live Widget
+            <span className={`px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-full shadow-xs ${
+              sidebarEnabled
+                ? 'bg-emerald-100 text-emerald-800'
+                : 'bg-gray-200 text-gray-600'
+            }`}>
+              {sidebarEnabled ? 'Widget ON' : 'Widget OFF'}
             </span>
           </div>
           <p className="text-xs sm:text-sm text-gray-500 mt-1">
@@ -347,15 +384,46 @@ export default function RightSidebarNews() {
           </p>
         </div>
 
-        {/* Clicking this button opens the Add News Modal */}
-        <button
-          onClick={handleAddNew}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#064e3b] hover:bg-[#063f30] text-white text-sm font-semibold shadow-md shadow-emerald-900/10 transition-all active:scale-98 cursor-pointer shrink-0"
-        >
-          <Plus className="w-4 h-4" />
-          <span>+ Add New News</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-3 shrink-0">
+          {/* Global On/Off Switch for Website Sidebar */}
+          <button
+            type="button"
+            onClick={handleToggleSidebar}
+            disabled={togglingSidebar}
+            className={`inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer disabled:opacity-60 ${
+              sidebarEnabled
+                ? 'bg-emerald-50 border-emerald-200 text-emerald-800 hover:bg-emerald-100'
+                : 'bg-gray-100 border-gray-200 text-gray-600 hover:bg-gray-200'
+            }`}
+            title="Turn the Right Sidebar News widget ON or OFF on the customer website"
+          >
+            <span className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${
+              sidebarEnabled ? 'bg-emerald-600' : 'bg-gray-400'
+            }`}>
+              <span className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform ${
+                sidebarEnabled ? 'translate-x-4.5' : 'translate-x-1'
+              }`} />
+            </span>
+            <span>{togglingSidebar ? 'Saving...' : (sidebarEnabled ? 'Sidebar: ON' : 'Sidebar: OFF')}</span>
+          </button>
+
+          {/* Clicking this button opens the Add News Modal */}
+          <button
+            onClick={handleAddNew}
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#064e3b] hover:bg-[#063f30] text-white text-sm font-semibold shadow-md shadow-emerald-900/10 transition-all active:scale-98 cursor-pointer"
+          >
+            <Plus className="w-4 h-4" />
+            <span>+ Add New News</span>
+          </button>
+        </div>
       </div>
+
+      {!sidebarEnabled && (
+        <div className="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">
+          <AlertCircle className="w-4 h-4 shrink-0 text-amber-600" />
+          <span>Right Sidebar News is currently turned OFF and hidden from the customer storefront. Toggle &ldquo;Sidebar: ON&rdquo; above to display it again.</span>
+        </div>
+      )}
 
       {/* Main Page Layout: Table on Left + Live Preview on Right */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

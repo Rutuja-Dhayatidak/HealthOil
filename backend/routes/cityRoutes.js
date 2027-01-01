@@ -3,6 +3,7 @@ const router = express.Router();
 const multer = require('multer');
 const { CloudinaryStorage } = require('multer-storage-cloudinary');
 const cloudinary = require('cloudinary').v2;
+const { protectAdmin } = require('../middleware/adminAuth');
 
 const {
   getAllCities,
@@ -39,7 +40,11 @@ const upload = multer({
   limits: { fileSize: 5 * 1024 * 1024 }
 });
 
-// Admin City Routes
+// Public route for active cities (must be declared before protectAdmin)
+router.get('/active', getActiveCities);
+
+// Admin City Routes (Protected)
+router.use(protectAdmin);
 router.get('/', getAllCities);
 router.get('/vendor-distribution', getCityVendorDistribution);
 router.post('/', upload.single('image'), createCity);
@@ -52,8 +57,5 @@ router.post('/:cityId/areas', addArea);
 router.put('/:cityId/areas/:areaId', updateArea);
 router.delete('/:cityId/areas/:areaId', deleteArea);
 router.patch('/:cityId/areas/:areaId/toggle', toggleAreaStatus);
-
-// Public route for active cities
-router.get('/active', getActiveCities);
 
 module.exports = router;

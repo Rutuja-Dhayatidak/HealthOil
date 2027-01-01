@@ -14,10 +14,19 @@ function Login() {
   const handleLogin = async (e) => {
     e.preventDefault();
     setError('');
+    const cleanEmail = email.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setError('Please enter a valid email address');
+      return;
+    }
+    if (!password) {
+      setError('Please enter your password');
+      return;
+    }
     setLoading(true);
 
     try {
-      const response = await loginAdmin(email, password);
+      const response = await loginAdmin(cleanEmail, password);
       if (response.success) {
         const origin = location.state?.from?.pathname || '/admin/dashboard';
         navigate(origin, { replace: true });

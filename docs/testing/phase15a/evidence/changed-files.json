@@ -1,0 +1,218 @@
+[
+  {
+    "path": "admin/src/ApiServices/privateDocumentService.js",
+    "change": "new",
+    "before_sha256": null,
+    "after_sha256": "6664774be6d96beabcdd73f9dcf696ca5bd61cd8a3a1cfee1d6db060cd246aa0"
+  },
+  {
+    "path": "admin/src/admin/Shops.jsx",
+    "change": "modified",
+    "before_sha256": "1092967804f240dd824a10e1aaccfda64aa7f0aac71af7b2f8b9f2428a83d5ec",
+    "after_sha256": "4e4e888b4f96e159c36d39bf65de7e79eb6df441f6f3d19779b2bb4a5a3808b1"
+  },
+  {
+    "path": "admin/src/admin/VendorVerification.jsx",
+    "change": "modified",
+    "before_sha256": "281c0be6079647d2b40e01d13d1d52d26d30455fedb7aedf9bed3ab1d60e2064",
+    "after_sha256": "d0c91d1ccebc8f9a4ee3e636d1268d799b6d5e24fba577fa9156ca7fb7bb0f8e"
+  },
+  {
+    "path": "backend/app.js",
+    "change": "modified",
+    "before_sha256": "581b049161567f725d5fac97762cfc016920f6452155d8b97d53c76193d55c67",
+    "after_sha256": "af58fe0c02ee32a1a6231bbdf435a31803b53c874488a0387968b9b69bc0c846"
+  },
+  {
+    "path": "backend/config/security.js",
+    "change": "new",
+    "before_sha256": null,
+    "after_sha256": "3cf0cc7653df968c73fcba639abf09b20e1431ca4f3a4ecae5e3f5810f790fee"
+  },
+  {
+    "path": "backend/controllers/adminController.js",
+    "change": "modified",
+    "before_sha256": "b5cf86e6eb1caa9cdde3a810b393790260d0e9f73182799f1486927b681fa0e6",
+    "after_sha256": "fbeb613fec6c4785b8404a86c8a3238dbd7118c8e24f896a2632175318328b0c"
+  },
+  {
+    "path": "backend/controllers/authController.js",
+    "change": "modified",
+    "before_sha256": "4a837320fa95b4117d8d0df16e2cd9a227b5d7f4746a80864a2114d9b6850117",
+    "after_sha256": "aa5b83b34a50c02c3fa635e9856e7794d14808b1ac29bf947271836ea2326152"
+  },
+  {
+    "path": "backend/controllers/contactController.js",
+    "change": "modified",
+    "before_sha256": "154fa12112efc1536dfa57d30daebd37e74c795dd5c381848c52828fb816cd19",
+    "after_sha256": "cca0c37a626e66d64474f0598f227649b07b99530b8b82d790d1e39b3d6f94e3"
+  },
+  {
+    "path": "backend/controllers/privateDocumentController.js",
+    "change": "new",
+    "before_sha256": null,
+    "after_sha256": "f3651e00ffa2fa456a201e24f6b7ed9391ad20bb66c0b3d7ac50919449d55a29"
+  },
+  {
+    "path": "backend/controllers/publicShopController.js",
+    "change": "modified",
+    "before_sha256": "36d4dc86bd72782c02f5c4c21a0419732592b6f1bb6613aaecf9a110e563fc29",
+    "after_sha256": "adca3d52a95228f2585a6c8155559338b3b6c35e096be293921a7f3c7b598827"
+  },
+  {
+    "path": "backend/controllers/rightSidebarNewsController.js",
+    "change": "modified",
+    "before_sha256": "b414283ff0e9f5d25808659d6fdc66362e0e85b1e7221a5151a987c3860c451d",
+    "after_sha256": "4699c55a69acff369f32737f177b7bc5315221eaad2c83bb345c862dbb4931ad"
+  },
+  {
+    "path": "backend/controllers/vendorAuthController.js",
+    "change": "modified",
+    "before_sha256": "c44cb29ea53dd290ec562ddb86eaf5b431f788092d93c505cd772a4dcee84c62",
+    "after_sha256": "a6cf0dfc104efd54e87acbb0d7cd7b0052a64d71b2c8f30521dfa3a7ba6cf48e"
+  },
+  {
+    "path": "backend/controllers/vendorOnboardingController.js",
+    "change": "modified",
+    "before_sha256": "235e7c73cb4b5ba6ec692be5ba40c5101fb34bc05bac24de8a83e4c0801bb6bf",
+    "after_sha256": "dc1d2d77c039da7a624ab3176555a73ce7b22c256c12f22e303a878ee7e13a4c"
+  },
+  {
+    "path": "backend/middleware/adminAuth.js",
+    "change": "modified",
+    "before_sha256": "68e523418ea47954c189408e7a81f057706ba2f8e10a5bedd6a503feb8eb44d0",
+    "after_sha256": "26189182a03a7db4d2c5016de5233291d71b2d3151bee64a1c9c0e87d6f79df1"
+  },
+  {
+    "path": "backend/middleware/authMiddleware.js",
+    "change": "modified",
+    "before_sha256": "9f8b2b737ecdba7248639c4984330f20d31551d91640bd9133e377e5120e3172",
+    "after_sha256": "2bd25b2f5d365bdae2b7cddb889aac6df9c332d584d81cb6232f4246406482bb"
+  },
+  {
+    "path": "backend/middleware/authRateLimit.js",
+    "change": "new",
+    "before_sha256": null,
+    "after_sha256": "f6b6ad9fbf42a09ad8d0e2a31d916a8a0da8f0eeb8fbd8f66f38f1876c5edea5"
+  },
+  {
+    "path": "backend/middleware/secureUpload.js",
+    "change": "new",
+    "before_sha256": null,
+    "after_sha256": "c720016b95c71de5a1c754a09416630dd62cbfbe26e6e3d38646b610f80fbb23"
+  },
+  {
+    "path": "backend/middleware/vendorAuth.js",
+    "change": "modified",
+    "before_sha256": "d82526e5c5581b30c1840d5586a6ebbd119ca36023eceee9e00ba406b87d25c7",
+    "after_sha256": "07aa2b97c9602bc6d86c81fa5f913bfa23528b45e15f3ca6b6ae5e53a1eafb7f"
+  },
+  {
+    "path": "backend/models/AuthRateLimit.js",
+    "change": "new",
+    "before_sha256": null,
+    "after_sha256": "48f330161cd8c64f9cc2b701b5c21525e36bc7de03e32f7c12f99cae347bab94"
+  },
+  {
+    "path": "backend/models/Otp.js",
+    "change": "modified",
+    "before_sha256": "2414b67d1fac896288e6c3733867a4f2c2dc4429016397530132ed86b303faee",
+    "after_sha256": "9ff5b3ea2850e9d497c263c567c301d3c1c0f6a30ebe2cd48bd6830251926920"
+  },
+  {
+    "path": "backend/models/Vendor.js",
+    "change": "modified",
+    "before_sha256": "481324272855e0439184f5360c21d7ed8aae036e39efb1494330806d4e3c9f07",
+    "after_sha256": "eb2654f2784dab230ce62eb84f348041bb6375bf007e4b260dfa100789ef1284"
+  },
+  {
+    "path": "backend/package.json",
+    "change": "modified",
+    "before_sha256": "91dc8ca1d91236012db579d042335f6c249244bf13abb67878254f32e089a27d",
+    "after_sha256": "e0f68c6546e0e218d82d3989226aecf983c4332320a2b59dbc3fb1feada3bfc7"
+  },
+  {
+    "path": "backend/routes/adminRoutes.js",
+    "change": "modified",
+    "before_sha256": "cd30f81716d3623dde5729b9526ed80adc97ba1966ced60b8f8a132d1d15dded",
+    "after_sha256": "583bdd24a8a0e54f26b93bd1eff7d9d0e6061a135ecd6fd329336b995cf80d62"
+  },
+  {
+    "path": "backend/routes/authRoutes.js",
+    "change": "modified",
+    "before_sha256": "561b2194b2e4b0365b7419c5355a58923cc6df8c98771c7329b43860f7835014",
+    "after_sha256": "2ddf9609fe645c5f3cf1ace3a9a7932647884226ad60f1fd8d40046b69650111"
+  },
+  {
+    "path": "backend/routes/reviewRoutes.js",
+    "change": "modified",
+    "before_sha256": "e56bd99147b5ca70a24d761358e998a1739f4f898ab5b91a103f3eeea495f266",
+    "after_sha256": "451b65213810990edc6e2c39520f642aaae8588f5f04b4847fc5294794a3b249"
+  },
+  {
+    "path": "backend/routes/vendorProductRoutes.js",
+    "change": "modified",
+    "before_sha256": "163dccb203529f6a1f05bf8677318a4dbe40a6cd267a2c147d7ef1625df92fcc",
+    "after_sha256": "da6acea72bfbf7eeb9ff503bac0d9ab37c58dd460206fb0a6f29437d42fd823c"
+  },
+  {
+    "path": "backend/routes/vendorRoutes.js",
+    "change": "modified",
+    "before_sha256": "6bb4f676e577a041ad37ffe7bcce15a5f0a701b34b4b4470483c1164499f68ca",
+    "after_sha256": "3d4de07ce3ca35fd2fd3f70bcc5e781205aa6ecabd91b357714ff921e380a621"
+  },
+  {
+    "path": "backend/security.env.example",
+    "change": "new",
+    "before_sha256": null,
+    "after_sha256": "310b53aa52331278e984287f017a8294d340c1e6ab706e2244d160a371d8273e"
+  },
+  {
+    "path": "backend/server.js",
+    "change": "modified",
+    "before_sha256": "282a4d0e982bb2e31fb2e376dfe902586a2d392d33bbb412aaa908b81d1e8bdd",
+    "after_sha256": "721358ad193bc291800935463f841942d91da49eb5492d647c1c9e63a51e640c"
+  },
+  {
+    "path": "backend/services/otpService.js",
+    "change": "new",
+    "before_sha256": null,
+    "after_sha256": "aca7a354f48bf4f4ca247600c03956bb670b080e9230447cf71e8cc9b7dcdea8"
+  },
+  {
+    "path": "backend/services/sessionIdentity.js",
+    "change": "new",
+    "before_sha256": null,
+    "after_sha256": "3f67279eb061d0a1de5cd00493fd33271608774017ea92285127303c2417142a"
+  },
+  {
+    "path": "backend/services/socketServer.js",
+    "change": "new",
+    "before_sha256": null,
+    "after_sha256": "3b9b84cc94386b2363e3f01400076990a5aa559a8cae6c028c9862b6a94c8977"
+  },
+  {
+    "path": "backend/tests/security-phase15a.cjs",
+    "change": "new",
+    "before_sha256": null,
+    "after_sha256": "f9e612615ac174d125456a3ec19637849ab1c5a8a6012ba7dee96d8f3cccc793"
+  },
+  {
+    "path": "backend/utils/email.js",
+    "change": "modified",
+    "before_sha256": "3738baf8785cfbfc66fe452f5d1c98885eb5ef742d7794d9bfb001d1df53d2b9",
+    "after_sha256": "3bd67e6ae1ed4aca356265de6e230e27dff864425e9d9745419979a118d7a8fd"
+  },
+  {
+    "path": "vendor/src/vendor/components/VendorNavbar.jsx",
+    "change": "modified",
+    "before_sha256": "288eca040822910acf1f54807718b146bdfa93ae218f0ae921214fc32b5ea706",
+    "after_sha256": "5df4af6f7921a5098afbf69e9de1069311dc144e918f9446d5865357c1f98937"
+  },
+  {
+    "path": "vendor/src/vendor/pages/Orders.jsx",
+    "change": "modified",
+    "before_sha256": "73f7c70136c0468b106933f02bbca99e142c383c9566334857aa82d30f9ca61f",
+    "after_sha256": "f890e13b93d83e6566222a76aa563af12bfc1ea26ed0050db0bd0aa1bfac12cd"
+  }
+]

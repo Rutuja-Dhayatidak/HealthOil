@@ -1,4 +1,6 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
+import { getContactMessagesApi, updateContactStatusApi, deleteContactMessageApi } from '../ApiServices/adminService'
+import ConfirmDeleteModal from './ConfirmDeleteModal'
 import { 
   HelpCircle, 
   Search, 
@@ -16,7 +18,8 @@ import {
   MapPin, 
   CreditCard,
   MessageSquare,
-  Server
+  Server,
+  Trash2
 } from 'lucide-react'
 import toast from 'react-hot-toast'
 
@@ -25,6 +28,62 @@ export default function Support() {
   const [openFaq, setOpenFaq] = useState(0)
   const [ticketForm, setTicketForm] = useState({ subject: '', category: 'General Inquiry', message: '' })
   const [submitting, setSubmitting] = useState(false)
+  const [contactMessages, setContactMessages] = useState([])
+  const [loadingContacts, setLoadingContacts] = useState(true)
+  const [contactError, setContactError] = useState('')
+  const [deleteTarget, setDeleteTarget] = useState(null)
+  const [deleteLoading, setDeleteLoading] = useState(false)
+
+  const fetchContacts = async () => {
+    try {
+      setLoadingContacts(true)
+      setContactError('')
+      const res = await getContactMessagesApi()
+      if (res?.success && Array.isArray(res.messages)) {
+        setContactMessages(res.messages)
+      } else {
+        setContactError(res?.message || 'Unable to load customer inquiries.')
+      }
+    } catch (err) {
+      const msg = typeof err === 'string' ? err : (err?.message || 'Failed to load customer inquiries. Please refresh or re-login.')
+      setContactError(msg)
+    } finally {
+      setLoadingContacts(false)
+    }
+  }
+
+  useEffect(() => {
+    fetchContacts()
+  }, [])
+
+  const handleContactStatusChange = async (id, newStatus) => {
+    try {
+      const res = await updateContactStatusApi(id, newStatus)
+      if (res?.success) {
+        setContactMessages(prev => prev.map(m => m._id === id ? { ...m, status: newStatus } : m))
+        toast.success(`Inquiry marked as ${newStatus}`)
+      }
+    } catch (err) {
+      toast.error(err?.message || 'Failed to update inquiry status')
+    }
+  }
+
+  const handleConfirmDeleteContact = async () => {
+    if (!deleteTarget) return
+    setDeleteLoading(true)
+    try {
+      const res = await deleteContactMessageApi(deleteTarget._id)
+      if (res?.success) {
+        setContactMessages(prev => prev.filter(m => m._id !== deleteTarget._id))
+        toast.success('Inquiry deleted successfully')
+        setDeleteTarget(null)
+      }
+    } catch (err) {
+      toast.error(err?.message || 'Failed to delete inquiry')
+    } finally {
+      setDeleteLoading(false)
+    }
+  }
 
   const faqs = [
     {
@@ -60,8 +119,16 @@ export default function Support() {
 
   const handleTicketSubmit = (e) => {
     e.preventDefault()
-    if (!ticketForm.subject.trim() || !ticketForm.message.trim()) {
+    const cleanSubject = ticketForm.subject.trim()
+    const cleanMessage = ticketForm.message.trim()
+    if (!cleanSubject || !cleanMessage) {
       return toast.error('Please enter a subject and message.')
+    }
+    if (cleanSubject.length > 150) {
+      return toast.error('Subject cannot exceed 150 characters.')
+    }
+    if (cleanMessage.length > 2000) {
+      return toast.error('Message cannot exceed 2000 characters.')
     }
     setSubmitting(true)
     setTimeout(() => {
@@ -112,6 +179,80 @@ export default function Support() {
             )}
           </div>
         </div>
+      </div>
+
+      {/* Customer Contact Inquiries Inbox (from Website Contact Us page) */}
+      <div className="bg-white border border-gray-200 rounded-3xl p-6 shadow-sm">
+        <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-100">
+          <div className="flex items-center gap-2">
+            <Mail className="w-5 h-5 text-blue-600" />
+            <h2 className="text-lg font-extrabold text-gray-800">
+              Customer Contact Inquiries ({contactMessages.length})
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={fetchContacts}
+            className="px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl text-xs font-bold cursor-pointer"
+          >
+            Refresh
+          </button>
+        </div>
+
+        {loadingContacts ? (
+          <p className="text-xs text-gray-500 py-4">Loading customer inquiries...</p>
+        ) : contactError ? (
+          <div className="p-4 text-xs font-bold text-rose-700 bg-rose-50 rounded-2xl border border-rose-200">
+            {contactError}
+          </div>
+        ) : contactMessages.length === 0 ? (
+          <div className="p-6 text-center text-xs text-gray-500 bg-gray-50 rounded-2xl border border-dashed border-gray-200">
+            No customer contact messages yet. Messages sent from the website Contact Us page will appear here.
+          </div>
+        ) : (
+          <div className="space-y-3 max-h-[420px] overflow-y-auto pr-1">
+            {contactMessages.map((msg) => (
+              <div key={msg._id} className="p-4 rounded-2xl border border-gray-200 bg-gray-50/50 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                <div className="space-y-1 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-bold text-sm text-gray-900">{msg.name}</span>
+                    <span className="text-xs text-blue-600 font-medium">{msg.email}</span>
+                    <span className="text-[10px] text-gray-400">
+                      • {new Date(msg.createdAt).toLocaleString('en-IN')}
+                    </span>
+                  </div>
+                  <p className="text-xs font-bold text-gray-700">Subject: {msg.subject || 'General Inquiry'}</p>
+                  <p className="text-xs text-gray-600 leading-relaxed">{msg.message}</p>
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0 self-start">
+                  <select
+                    value={msg.status}
+                    onChange={(e) => handleContactStatusChange(msg._id, e.target.value)}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold border outline-none cursor-pointer ${
+                      msg.status === 'RESOLVED'
+                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                        : msg.status === 'IN_PROGRESS'
+                        ? 'bg-amber-50 text-amber-700 border-amber-200'
+                        : 'bg-blue-50 text-blue-700 border-blue-200'
+                    }`}
+                  >
+                    <option value="NEW">NEW</option>
+                    <option value="IN_PROGRESS">IN_PROGRESS</option>
+                    <option value="RESOLVED">RESOLVED</option>
+                  </select>
+                  <button
+                    onClick={() => setDeleteTarget(msg)}
+                    title="Delete Inquiry"
+                    className="p-1.5 rounded-xl border border-red-200 bg-white text-red-500 hover:bg-red-50 transition-colors cursor-pointer"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Category Cards */}
@@ -276,6 +417,16 @@ export default function Support() {
         </div>
 
       </div>
+
+      <ConfirmDeleteModal
+        isOpen={Boolean(deleteTarget)}
+        title="Delete Customer Inquiry"
+        itemName={deleteTarget?.subject || deleteTarget?.name}
+        message="Are you sure you want to permanently delete this customer inquiry? This action cannot be undone."
+        loading={deleteLoading}
+        onCancel={() => setDeleteTarget(null)}
+        onConfirm={handleConfirmDeleteContact}
+      />
     </div>
   )
 }

@@ -1,0 +1,3199 @@
+[
+  {
+    "id": "BUG-008",
+    "test_id": "ORDER-CANCEL-RACE",
+    "description": "Concurrent duplicate cancellations",
+    "reproduction_steps": [
+      {
+        "method": "POST",
+        "url": "/api/orders/6b35dbbe5f6c41429380ccab/cancel",
+        "body": {},
+        "authenticated": true
+      },
+      {
+        "method": "POST",
+        "url": "/api/orders/6b35dbbe5f6c41429380ccab/cancel",
+        "body": {},
+        "authenticated": true
+      },
+      {
+        "method": "POST",
+        "url": "/api/orders/6b35dbbe5f6c41429380ccab/cancel",
+        "body": {},
+        "authenticated": true
+      },
+      {
+        "method": "POST",
+        "url": "/api/orders/6b35dbbe5f6c41429380ccab/cancel",
+        "body": {},
+        "authenticated": true
+      },
+      {
+        "method": "POST",
+        "url": "/api/orders/6b35dbbe5f6c41429380ccab/cancel",
+        "body": {},
+        "authenticated": true
+      }
+    ],
+    "expected": "Exactly one refund, one stock restoration and one ledger entry",
+    "actual": {
+      "ok": false,
+      "statuses": [
+        200,
+        500,
+        200,
+        500,
+        500
+      ],
+      "walletDelta": 400,
+      "restockLedgerEntries": 5
+    },
+    "root_cause": "Cancellation checks status, restores stock, credits wallet and saves order in separate non-atomic operations.",
+    "affected_files": "backend/controllers/orderController.js:950",
+    "severity": "Critical",
+    "business_impact": "Concurrent requests produced duplicate refunds and five restock ledger entries for one order.",
+    "recommended_fix": "Claim cancellation atomically and transact order, wallet and inventory writes; enforce one refund/ledger operation per order and test failure recovery.",
+    "evidence": [
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/orders/6b35dbbe5f6c41429380ccab/cancel",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 500,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": false,
+          "message": "Failed to cancel order"
+        },
+        "ms": 77.27
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/orders/6b35dbbe5f6c41429380ccab/cancel",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 200,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": true,
+          "message": "Order cancelled. ₹200 refunded to your HealthOil Wallet.",
+          "refundedAmount": 200,
+          "order": {
+            "returnRequest": {
+              "status": "NONE",
+              "reason": "",
+              "details": "",
+              "resolvedBy": "",
+              "adminNote": "",
+              "refundAmount": 0,
+              "refundMethod": "WALLET"
+            },
+            "_id": "6b35dbbe5f6c41429380ccab",
+            "orderId": "AUDIT-1798691774728-217",
+            "user": "6b35dbae5f6c41429380cc92",
+            "vendor": "6b35dbae5f6c41429380cc94",
+            "items": [
+              {
+                "productName": "Audit Mustard Oil",
+                "productId": "6b35dbae5f6c41429380cc96",
+                "vendorId": "6b35dbae5f6c41429380cc94",
+                "price": 200,
+                "variant": "1 Litre",
+                "qty": 1,
+                "_id": "6b35dbbe5f6c41429380ccac"
+              }
+            ],
+            "totalAmount": 200,
+            "paymentMethod": "Online",
+            "paymentStatus": "Success",
+            "status": "Cancelled",
+            "couponCode": "",
+            "discountAmount": 0,
+            "walletUsed": 0,
+            "coinsUsed": 0,
+            "coinsEarned": 0,
+            "deliveryCharge": 0,
+            "platformFee": 0,
+            "createdAt": "2026-12-31T04:36:14.730Z",
+            "updatedAt": "2026-12-31T04:36:14.810Z",
+            "__v": 0
+          }
+        },
+        "ms": 86.62
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/orders/6b35dbbe5f6c41429380ccab/cancel",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 500,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": false,
+          "message": "Failed to cancel order"
+        },
+        "ms": 87.39
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/orders/6b35dbbe5f6c41429380ccab/cancel",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 500,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": false,
+          "message": "Failed to cancel order"
+        },
+        "ms": 87.87
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/orders/6b35dbbe5f6c41429380ccab/cancel",
+          "body": {},
+          "authenticated": true
+        },
+        "status": 200,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": true,
+          "message": "Order cancelled. ₹200 refunded to your HealthOil Wallet.",
+          "refundedAmount": 200,
+          "order": {
+            "returnRequest": {
+              "status": "NONE",
+              "reason": "",
+              "details": "",
+              "resolvedBy": "",
+              "adminNote": "",
+              "refundAmount": 0,
+              "refundMethod": "WALLET"
+            },
+            "_id": "6b35dbbe5f6c41429380ccab",
+            "orderId": "AUDIT-1798691774728-217",
+            "user": "6b35dbae5f6c41429380cc92",
+            "vendor": "6b35dbae5f6c41429380cc94",
+            "items": [
+              {
+                "productName": "Audit Mustard Oil",
+                "productId": "6b35dbae5f6c41429380cc96",
+                "vendorId": "6b35dbae5f6c41429380cc94",
+                "price": 200,
+                "variant": "1 Litre",
+                "qty": 1,
+                "_id": "6b35dbbe5f6c41429380ccac"
+              }
+            ],
+            "totalAmount": 200,
+            "paymentMethod": "Online",
+            "paymentStatus": "Success",
+            "status": "Cancelled",
+            "couponCode": "",
+            "discountAmount": 0,
+            "walletUsed": 0,
+            "coinsUsed": 0,
+            "coinsEarned": 0,
+            "deliveryCharge": 0,
+            "platformFee": 0,
+            "createdAt": "2026-12-31T04:36:14.730Z",
+            "updatedAt": "2026-12-31T04:36:14.822Z",
+            "__v": 0
+          }
+        },
+        "ms": 92.19
+      }
+    ]
+  },
+  {
+    "id": "BUG-020",
+    "test_id": "CHECK-backend-audit",
+    "description": "audit",
+    "reproduction_steps": [
+      "npm audit --json"
+    ],
+    "expected": "Command exits 0",
+    "actual": {
+      "application": "backend",
+      "action": "audit",
+      "exit_code": 1,
+      "seconds": 7.857,
+      "evidence": "evidence/backend-audit.log"
+    },
+    "root_cause": "npm audit reported critical/high advisories in the installed dependency tree; exploitability was not assessed.",
+    "affected_files": "backend/package.json:15",
+    "severity": "Critical",
+    "business_impact": "Backend dependency vulnerabilities remain unresolved.",
+    "recommended_fix": "Review advisory paths in backend-audit.log, upgrade supported direct dependencies and verify compatibility, builds and behavioral regressions.",
+    "evidence": "evidence/backend-audit.log"
+  },
+  {
+    "id": "BUG-021",
+    "test_id": "CHECK-frontend-audit",
+    "description": "audit",
+    "reproduction_steps": [
+      "npm audit --json"
+    ],
+    "expected": "Command exits 0",
+    "actual": {
+      "application": "frontend",
+      "action": "audit",
+      "exit_code": 1,
+      "seconds": 6.111,
+      "evidence": "evidence/frontend-audit.log"
+    },
+    "root_cause": "npm audit reported critical/high advisories in the installed dependency tree; exploitability was not assessed.",
+    "affected_files": "frontend/package.json:12",
+    "severity": "Critical",
+    "business_impact": "Storefront dependency vulnerabilities remain unresolved.",
+    "recommended_fix": "Review advisory paths in frontend-audit.log and upgrade affected dependencies with compatibility and regression checks.",
+    "evidence": "evidence/frontend-audit.log"
+  },
+  {
+    "id": "BUG-022",
+    "test_id": "CHECK-admin-audit",
+    "description": "audit",
+    "reproduction_steps": [
+      "npm audit --json"
+    ],
+    "expected": "Command exits 0",
+    "actual": {
+      "application": "admin",
+      "action": "audit",
+      "exit_code": 1,
+      "seconds": 5.325,
+      "evidence": "evidence/admin-audit.log"
+    },
+    "root_cause": "npm audit reported critical/high advisories in the installed dependency tree; exploitability was not assessed.",
+    "affected_files": "admin/package.json:12",
+    "severity": "Critical",
+    "business_impact": "Admin dependency vulnerabilities remain unresolved.",
+    "recommended_fix": "Review advisory paths in admin-audit.log and upgrade affected dependencies with compatibility and regression checks.",
+    "evidence": "evidence/admin-audit.log"
+  },
+  {
+    "id": "BUG-023",
+    "test_id": "CHECK-vendor-audit",
+    "description": "audit",
+    "reproduction_steps": [
+      "npm audit --json"
+    ],
+    "expected": "Command exits 0",
+    "actual": {
+      "application": "vendor",
+      "action": "audit",
+      "exit_code": 1,
+      "seconds": 8.032,
+      "evidence": "evidence/vendor-audit.log"
+    },
+    "root_cause": "npm audit reported critical/high advisories in the installed dependency tree; exploitability was not assessed.",
+    "affected_files": "vendor/package.json:12",
+    "severity": "Critical",
+    "business_impact": "Vendor dependency vulnerabilities remain unresolved.",
+    "recommended_fix": "Review advisory paths in vendor-audit.log and upgrade affected dependencies with compatibility and regression checks.",
+    "evidence": "evidence/vendor-audit.log"
+  },
+  {
+    "id": "BUG-026",
+    "test_id": "STATIC-OAUTH",
+    "description": "Google verification failure falls back to decoded claims",
+    "reproduction_steps": [
+      "Inspect backend/controllers/authController.js:345"
+    ],
+    "expected": "Only successfully verified identity tokens may authenticate",
+    "actual": "Verification catch path accepts decoded claims after an audience comparison",
+    "root_cause": "Verified source behavior: Verification catch path accepts decoded claims after an audience comparison",
+    "affected_files": "backend/controllers/authController.js:345",
+    "severity": "Critical",
+    "business_impact": "Identity authenticity is not guaranteed in the fallback path; exploit not executed",
+    "recommended_fix": "Remove decode-only fallback; fail closed and use the official verifier with bounded clock handling",
+    "evidence": {
+      "source": "backend/controllers/authController.js",
+      "line": 345,
+      "method": "static implementation review"
+    }
+  },
+  {
+    "id": "BUG-027",
+    "test_id": "STATIC-VENDOR-OTP",
+    "description": "Vendor OTP has a fixed code and no persisted challenge",
+    "reproduction_steps": [
+      "Inspect backend/controllers/vendorAuthController.js:60"
+    ],
+    "expected": "Unique expiring challenge tied to recipient, purpose, attempts and session",
+    "actual": "Source compares against a fixed literal; sender returns a mock success",
+    "root_cause": "Verified source behavior: Source compares against a fixed literal; sender returns a mock success",
+    "affected_files": "backend/controllers/vendorAuthController.js:60",
+    "severity": "Critical",
+    "business_impact": "Vendor contact verification cannot establish ownership",
+    "recommended_fix": "Replace mock implementation with a verified challenge lifecycle and approved test delivery",
+    "evidence": {
+      "source": "backend/controllers/vendorAuthController.js",
+      "line": 60,
+      "method": "static implementation review"
+    }
+  },
+  {
+    "id": "BUG-001",
+    "test_id": "AUTH-SUSPENDED-VENDOR",
+    "description": "Suspended vendor login and existing session restriction",
+    "reproduction_steps": [
+      {
+        "method": "POST",
+        "url": "/api/vendors/login",
+        "body": {
+          "email": "vendor2@audit.invalid",
+          "password": "[REDACTED]"
+        },
+        "authenticated": false
+      },
+      {
+        "method": "GET",
+        "url": "/api/v1/vendor/products",
+        "authenticated": true
+      }
+    ],
+    "expected": "Login and protected reads denied with 403",
+    "actual": {
+      "ok": false,
+      "login": 200,
+      "existingSession": 200
+    },
+    "root_cause": "Login issues a session without checking vendorStatus; protectVendor verifies the role without loading current vendor account status.",
+    "affected_files": "backend/controllers/vendorAuthController.js:85",
+    "severity": "High",
+    "business_impact": "Suspended sellers retain access to products, orders and onboarding.",
+    "recommended_fix": "Reject suspended/inactive accounts according to policy at login and on each protected request; invalidate existing sessions as needed.",
+    "evidence": [
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/vendors/login",
+          "body": {
+            "email": "vendor2@audit.invalid",
+            "password": "[REDACTED]"
+          },
+          "authenticated": false
+        },
+        "status": 200,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": true,
+          "token": "[REDACTED]",
+          "data": {
+            "id": "6b35dbae5f6c41429380cc95",
+            "fullName": "Other Vendor",
+            "email": "vendor2@audit.invalid",
+            "onboardingStatus": "APPROVED",
+            "vendorStatus": "SUSPENDED"
+          }
+        },
+        "ms": 152.1
+      },
+      {
+        "request": {
+          "method": "GET",
+          "url": "/api/v1/vendor/products",
+          "authenticated": true
+        },
+        "status": 200,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": true,
+          "data": [],
+          "pagination": {
+            "currentPage": 1,
+            "totalPages": 1,
+            "totalProducts": 0,
+            "limit": 0,
+            "hasNextPage": false,
+            "hasPrevPage": false
+          }
+        },
+        "ms": 7.12
+      }
+    ]
+  },
+  {
+    "id": "BUG-002",
+    "test_id": "AUTH-VENDOR-OTP-SEND",
+    "description": "Vendor OTP delivery contract",
+    "reproduction_steps": [
+      {
+        "method": "POST",
+        "url": "/api/vendors/otp/send",
+        "body": {},
+        "authenticated": false
+      }
+    ],
+    "expected": "Generation persists a challenge; no false delivery confirmation",
+    "actual": {
+      "ok": false,
+      "actualStatus": 200,
+      "otpRecordsBefore": 0,
+      "otpRecordsAfter": 0
+    },
+    "root_cause": "OTP sender unconditionally returns a success response and does not persist a challenge.",
+    "affected_files": "backend/controllers/vendorAuthController.js:51",
+    "severity": "High",
+    "business_impact": "Contact verification success is misleading.",
+    "recommended_fix": "Implement a real challenge lifecycle and approved delivery channel; propagate delivery failures.",
+    "evidence": [
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/vendors/otp/send",
+          "body": {},
+          "authenticated": false
+        },
+        "status": 200,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": true,
+          "message": "OTP sent to mobile and email"
+        },
+        "ms": 3.21
+      }
+    ]
+  },
+  {
+    "id": "BUG-003",
+    "test_id": "AUTH-EXPIRED-OTP",
+    "description": "Customer registration rejects aged OTP before TTL cleanup",
+    "reproduction_steps": [
+      {
+        "method": "POST",
+        "url": "/api/auth/register",
+        "body": {
+          "name": "Expired Audit",
+          "email": "expired@audit.invalid",
+          "phone": "9000000006",
+          "password": "[REDACTED]",
+          "otp": "[REDACTED]"
+        },
+        "authenticated": false
+      }
+    ],
+    "expected": "400 for six minute old OTP",
+    "actual": {
+      "ok": false,
+      "status": 201
+    },
+    "root_cause": "Registration queries email and OTP without a createdAt expiry condition; TTL cleanup is asynchronous.",
+    "affected_files": "backend/controllers/authController.js:84",
+    "severity": "High",
+    "business_impact": "Expired verification challenges can still create accounts before TTL cleanup.",
+    "recommended_fix": "Apply explicit expiry and purpose checks during registration and password reset; add boundary and reuse tests.",
+    "evidence": [
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/auth/register",
+          "body": {
+            "name": "Expired Audit",
+            "email": "expired@audit.invalid",
+            "phone": "9000000006",
+            "password": "[REDACTED]",
+            "otp": "[REDACTED]"
+          },
+          "authenticated": false
+        },
+        "status": 201,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": true,
+          "message": "User registered successfully",
+          "token": "[REDACTED]",
+          "user": {
+            "id": "6b35dbbd6ffe8747c29152d2",
+            "name": "Expired Audit",
+            "email": "expired@audit.invalid",
+            "phone": "9000000006"
+          }
+        },
+        "ms": 167.38
+      }
+    ]
+  },
+  {
+    "id": "BUG-004",
+    "test_id": "CART-NEGATIVE",
+    "description": "Cart rejects negative quantities",
+    "reproduction_steps": [
+      {
+        "method": "POST",
+        "url": "/api/cart/add",
+        "body": {
+          "id": "audit-negative",
+          "name": "Audit Invalid",
+          "brand": "Audit",
+          "variant": "1 Litre",
+          "price": 200,
+          "qty": -2
+        },
+        "authenticated": true
+      }
+    ],
+    "expected": "400 for negative quantity",
+    "actual": {
+      "ok": false,
+      "status": 200,
+      "persistedQuantity": -2
+    },
+    "root_cause": "Cart writes trust client item quantity and the schema has no positive quantity constraint.",
+    "affected_files": "backend/controllers/cartController.js:24",
+    "severity": "High",
+    "business_impact": "Persisted carts can contain invalid quantities and prices.",
+    "recommended_fix": "Validate whole positive quantities and server product identity; add schema validation and safe quantity limits.",
+    "evidence": [
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/cart/add",
+          "body": {
+            "id": "audit-negative",
+            "name": "Audit Invalid",
+            "brand": "Audit",
+            "variant": "1 Litre",
+            "price": 200,
+            "qty": -2
+          },
+          "authenticated": true
+        },
+        "status": 200,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": true,
+          "items": [
+            {
+              "id": "6b35dbae5f6c41429380cc96",
+              "name": "Audit Mustard Oil",
+              "brand": "Audit",
+              "variant": "1 Litre",
+              "price": 200,
+              "qty": 3,
+              "_id": "6b35dbbd6ffe8747c29152d3"
+            },
+            {
+              "id": "audit-negative",
+              "name": "Audit Invalid",
+              "brand": "Audit",
+              "variant": "1 Litre",
+              "price": 200,
+              "qty": -2,
+              "_id": "6b35dbbe6ffe8747c29152d8"
+            }
+          ]
+        },
+        "ms": 18.05
+      }
+    ]
+  },
+  {
+    "id": "BUG-005",
+    "test_id": "VENDOR-CONCURRENT-STOCK",
+    "description": "Concurrent additive stock adjustments",
+    "reproduction_steps": [
+      {
+        "method": "PATCH",
+        "url": "/api/v1/vendor/inventory/6b35dbae5f6c41429380cc97/adjust",
+        "body": {
+          "mode": "ADD",
+          "quantity": 1,
+          "reason": "Audit concurrency"
+        },
+        "authenticated": true
+      },
+      {
+        "method": "PATCH",
+        "url": "/api/v1/vendor/inventory/6b35dbae5f6c41429380cc97/adjust",
+        "body": {
+          "mode": "ADD",
+          "quantity": 1,
+          "reason": "Audit concurrency"
+        },
+        "authenticated": true
+      },
+      {
+        "method": "PATCH",
+        "url": "/api/v1/vendor/inventory/6b35dbae5f6c41429380cc97/adjust",
+        "body": {
+          "mode": "ADD",
+          "quantity": 1,
+          "reason": "Audit concurrency"
+        },
+        "authenticated": true
+      },
+      {
+        "method": "PATCH",
+        "url": "/api/v1/vendor/inventory/6b35dbae5f6c41429380cc97/adjust",
+        "body": {
+          "mode": "ADD",
+          "quantity": 1,
+          "reason": "Audit concurrency"
+        },
+        "authenticated": true
+      },
+      {
+        "method": "PATCH",
+        "url": "/api/v1/vendor/inventory/6b35dbae5f6c41429380cc97/adjust",
+        "body": {
+          "mode": "ADD",
+          "quantity": 1,
+          "reason": "Audit concurrency"
+        },
+        "authenticated": true
+      },
+      {
+        "method": "PATCH",
+        "url": "/api/v1/vendor/inventory/6b35dbae5f6c41429380cc97/adjust",
+        "body": {
+          "mode": "ADD",
+          "quantity": 1,
+          "reason": "Audit concurrency"
+        },
+        "authenticated": true
+      },
+      {
+        "method": "PATCH",
+        "url": "/api/v1/vendor/inventory/6b35dbae5f6c41429380cc97/adjust",
+        "body": {
+          "mode": "ADD",
+          "quantity": 1,
+          "reason": "Audit concurrency"
+        },
+        "authenticated": true
+      },
+      {
+        "method": "PATCH",
+        "url": "/api/v1/vendor/inventory/6b35dbae5f6c41429380cc97/adjust",
+        "body": {
+          "mode": "ADD",
+          "quantity": 1,
+          "reason": "Audit concurrency"
+        },
+        "authenticated": true
+      },
+      {
+        "method": "PATCH",
+        "url": "/api/v1/vendor/inventory/6b35dbae5f6c41429380cc97/adjust",
+        "body": {
+          "mode": "ADD",
+          "quantity": 1,
+          "reason": "Audit concurrency"
+        },
+        "authenticated": true
+      },
+      {
+        "method": "PATCH",
+        "url": "/api/v1/vendor/inventory/6b35dbae5f6c41429380cc97/adjust",
+        "body": {
+          "mode": "ADD",
+          "quantity": 1,
+          "reason": "Audit concurrency"
+        },
+        "authenticated": true
+      }
+    ],
+    "expected": "10 successful +1 requests add exactly 10 units with consistent ledger",
+    "actual": {
+      "ok": false,
+      "before": 12,
+      "after": 15,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "expected": 22
+    },
+    "root_cause": "Stock adjustment loads a document, modifies a number and saves; concurrent requests overwrite each other's snapshots.",
+    "affected_files": "backend/controllers/vendorProductController.js:445",
+    "severity": "High",
+    "business_impact": "Stock and ledger diverge under normal concurrent operator actions.",
+    "recommended_fix": "Apply conditional atomic increments and write the matching ledger in one transaction; reconcile before/after values from the committed operation.",
+    "evidence": [
+      {
+        "request": {
+          "method": "PATCH",
+          "url": "/api/v1/vendor/inventory/6b35dbae5f6c41429380cc97/adjust",
+          "body": {
+            "mode": "ADD",
+            "quantity": 1,
+            "reason": "Audit concurrency"
+          },
+          "authenticated": true
+        },
+        "status": 200,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": true,
+          "data": {
+            "variantId": "6b35dbae5f6c41429380cc97",
+            "physicalStock": 13,
+            "available": 13,
+            "stockStatus": "IN_STOCK"
+          }
+        },
+        "ms": 99.13
+      },
+      {
+        "request": {
+          "method": "PATCH",
+          "url": "/api/v1/vendor/inventory/6b35dbae5f6c41429380cc97/adjust",
+          "body": {
+            "mode": "ADD",
+            "quantity": 1,
+            "reason": "Audit concurrency"
+          },
+          "authenticated": true
+        },
+        "status": 200,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": true,
+          "data": {
+            "variantId": "6b35dbae5f6c41429380cc97",
+            "physicalStock": 13,
+            "available": 13,
+            "stockStatus": "IN_STOCK"
+          }
+        },
+        "ms": 99.72
+      },
+      {
+        "request": {
+          "method": "PATCH",
+          "url": "/api/v1/vendor/inventory/6b35dbae5f6c41429380cc97/adjust",
+          "body": {
+            "mode": "ADD",
+            "quantity": 1,
+            "reason": "Audit concurrency"
+          },
+          "authenticated": true
+        },
+        "status": 200,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": true,
+          "data": {
+            "variantId": "6b35dbae5f6c41429380cc97",
+            "physicalStock": 13,
+            "available": 13,
+            "stockStatus": "IN_STOCK"
+          }
+        },
+        "ms": 103.19
+      },
+      {
+        "request": {
+          "method": "PATCH",
+          "url": "/api/v1/vendor/inventory/6b35dbae5f6c41429380cc97/adjust",
+          "body": {
+            "mode": "ADD",
+            "quantity": 1,
+            "reason": "Audit concurrency"
+          },
+          "authenticated": true
+        },
+        "status": 200,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": true,
+          "data": {
+            "variantId": "6b35dbae5f6c41429380cc97",
+            "physicalStock": 13,
+            "available": 13,
+            "stockStatus": "IN_STOCK"
+          }
+        },
+        "ms": 103.96
+      },
+      {
+        "request": {
+          "method": "PATCH",
+          "url": "/api/v1/vendor/inventory/6b35dbae5f6c41429380cc97/adjust",
+          "body": {
+            "mode": "ADD",
+            "quantity": 1,
+            "reason": "Audit concurrency"
+          },
+          "authenticated": true
+        },
+        "status": 200,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": true,
+          "data": {
+            "variantId": "6b35dbae5f6c41429380cc97",
+            "physicalStock": 13,
+            "available": 13,
+            "stockStatus": "IN_STOCK"
+          }
+        },
+        "ms": 105.93
+      },
+      {
+        "request": {
+          "method": "PATCH",
+          "url": "/api/v1/vendor/inventory/6b35dbae5f6c41429380cc97/adjust",
+          "body": {
+            "mode": "ADD",
+            "quantity": 1,
+            "reason": "Audit concurrency"
+          },
+          "authenticated": true
+        },
+        "status": 200,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": true,
+          "data": {
+            "variantId": "6b35dbae5f6c41429380cc97",
+            "physicalStock": 13,
+            "available": 13,
+            "stockStatus": "IN_STOCK"
+          }
+        },
+        "ms": 106.25
+      },
+      {
+        "request": {
+          "method": "PATCH",
+          "url": "/api/v1/vendor/inventory/6b35dbae5f6c41429380cc97/adjust",
+          "body": {
+            "mode": "ADD",
+            "quantity": 1,
+            "reason": "Audit concurrency"
+          },
+          "authenticated": true
+        },
+        "status": 200,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": true,
+          "data": {
+            "variantId": "6b35dbae5f6c41429380cc97",
+            "physicalStock": 13,
+            "available": 13,
+            "stockStatus": "IN_STOCK"
+          }
+        },
+        "ms": 106.87
+      },
+      {
+        "request": {
+          "method": "PATCH",
+          "url": "/api/v1/vendor/inventory/6b35dbae5f6c41429380cc97/adjust",
+          "body": {
+            "mode": "ADD",
+            "quantity": 1,
+            "reason": "Audit concurrency"
+          },
+          "authenticated": true
+        },
+        "status": 200,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": true,
+          "data": {
+            "variantId": "6b35dbae5f6c41429380cc97",
+            "physicalStock": 13,
+            "available": 13,
+            "stockStatus": "IN_STOCK"
+          }
+        },
+        "ms": 108.35
+      },
+      {
+        "request": {
+          "method": "PATCH",
+          "url": "/api/v1/vendor/inventory/6b35dbae5f6c41429380cc97/adjust",
+          "body": {
+            "mode": "ADD",
+            "quantity": 1,
+            "reason": "Audit concurrency"
+          },
+          "authenticated": true
+        },
+        "status": 200,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": true,
+          "data": {
+            "variantId": "6b35dbae5f6c41429380cc97",
+            "physicalStock": 14,
+            "available": 14,
+            "stockStatus": "IN_STOCK"
+          }
+        },
+        "ms": 122.55
+      },
+      {
+        "request": {
+          "method": "PATCH",
+          "url": "/api/v1/vendor/inventory/6b35dbae5f6c41429380cc97/adjust",
+          "body": {
+            "mode": "ADD",
+            "quantity": 1,
+            "reason": "Audit concurrency"
+          },
+          "authenticated": true
+        },
+        "status": 200,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": true,
+          "data": {
+            "variantId": "6b35dbae5f6c41429380cc97",
+            "physicalStock": 15,
+            "available": 15,
+            "stockStatus": "IN_STOCK"
+          }
+        },
+        "ms": 126.5
+      }
+    ]
+  },
+  {
+    "id": "BUG-006",
+    "test_id": "VENDOR-EMPTY-VARIANTS",
+    "description": "Empty product variants validation",
+    "reproduction_steps": [
+      {
+        "method": "POST",
+        "url": "/api/v1/vendor/products",
+        "body": {
+          "name": "Audit Empty Variants",
+          "variants": []
+        },
+        "authenticated": true
+      }
+    ],
+    "expected": "400; sellable products require a priced variant",
+    "actual": {
+      "ok": false,
+      "status": 201,
+      "variant": {
+        "size": "1",
+        "unit": "Litre",
+        "sku": "SKU-1798691774383-1",
+        "price": 0,
+        "mrp": 0,
+        "initialStock": 0,
+        "currentStock": 0,
+        "lowStockThreshold": 0,
+        "_id": "6b35dbbe6ffe8747c29152f6"
+      }
+    },
+    "root_cause": "Empty variants fall back to a zero-price, zero-stock variant instead of validation failure.",
+    "affected_files": "backend/controllers/vendorProductController.js:88",
+    "severity": "High",
+    "business_impact": "Unusable products enter the moderation pipeline.",
+    "recommended_fix": "Require at least one validated priced variant before creating a submitted product; explicitly define draft exceptions.",
+    "evidence": [
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/v1/vendor/products",
+          "body": {
+            "name": "Audit Empty Variants",
+            "variants": []
+          },
+          "authenticated": true
+        },
+        "status": 201,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": true,
+          "message": "Product created and pending approval",
+          "data": {
+            "vendor": "6b35dbae5f6c41429380cc94",
+            "basicDetails": {
+              "name": "Audit Empty Variants",
+              "brandName": "",
+              "description": "",
+              "highlights": []
+            },
+            "compliance": {
+              "oilType": "",
+              "refiningType": "",
+              "extractionMethod": "",
+              "packagingType": "",
+              "hexCode": "",
+              "isOrganic": false,
+              "fssaiLicenseNo": "",
+              "hsnCode": "",
+              "shelfLifeDays": 180
+            },
+            "nutrition": {
+              "energy": 0,
+              "totalFat": 0,
+              "saturatedFat": 0,
+              "transFat": 0,
+              "mufa": 0,
+              "pufa": 0,
+              "cholesterol": 0
+            },
+            "variants": [
+              {
+                "size": "1",
+                "unit": "Litre",
+                "sku": "SKU-1798691774383-1",
+                "price": 0,
+                "mrp": 0,
+                "initialStock": 0,
+                "currentStock": 0,
+                "lowStockThreshold": 0,
+                "_id": "6b35dbbe6ffe8747c29152f6"
+              }
+            ],
+            "images": {
+              "mainImage": null,
+              "gallery": []
+            },
+            "status": "PENDING_APPROVAL",
+            "rejectionReason": "",
+            "_id": "6b35dbbe6ffe8747c29152f5",
+            "createdAt": "2026-12-31T04:36:14.386Z",
+            "updatedAt": "2026-12-31T04:36:14.386Z",
+            "__v": 0
+          }
+        },
+        "ms": 16.02
+      }
+    ]
+  },
+  {
+    "id": "BUG-007",
+    "test_id": "ORDER-VENDOR-REJECT",
+    "description": "Vendor rejection restores stock and wallet",
+    "reproduction_steps": [
+      {
+        "method": "PUT",
+        "url": "/api/vendors/orders/AUDIT-1798691774584-215/status",
+        "body": {
+          "status": "Cancelled"
+        },
+        "authenticated": true
+      }
+    ],
+    "expected": "Cancelled order; +1 stock and 200 wallet credit",
+    "actual": {
+      "ok": false,
+      "status": 200,
+      "stockDelta": 0,
+      "walletDelta": 0
+    },
+    "root_cause": "Vendor rejection saves Cancelled status and a notification without refund or inventory restoration.",
+    "affected_files": "backend/controllers/vendorOrderController.js:149",
+    "severity": "High",
+    "business_impact": "Customers can lose paid value while seller inventory remains reserved.",
+    "recommended_fix": "Use a shared transactional cancellation/refund operation with an atomic order-state claim and idempotent ledger writes.",
+    "evidence": [
+      {
+        "request": {
+          "method": "PUT",
+          "url": "/api/vendors/orders/AUDIT-1798691774584-215/status",
+          "body": {
+            "status": "Cancelled"
+          },
+          "authenticated": true
+        },
+        "status": 200,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": true,
+          "message": "Order cancelled",
+          "order": {
+            "returnRequest": {
+              "status": "NONE",
+              "reason": "",
+              "details": "",
+              "resolvedBy": "",
+              "adminNote": "",
+              "refundAmount": 0,
+              "refundMethod": "WALLET"
+            },
+            "_id": "6b35dbbe5f6c41429380cca3",
+            "orderId": "AUDIT-1798691774584-215",
+            "user": "6b35dbae5f6c41429380cc92",
+            "vendor": "6b35dbae5f6c41429380cc94",
+            "items": [
+              {
+                "productName": "Audit Mustard Oil",
+                "productId": "6b35dbae5f6c41429380cc96",
+                "vendorId": "6b35dbae5f6c41429380cc94",
+                "price": 200,
+                "variant": "1 Litre",
+                "qty": 1,
+                "_id": "6b35dbbe5f6c41429380cca4"
+              }
+            ],
+            "totalAmount": 200,
+            "paymentMethod": "Online",
+            "paymentStatus": "Success",
+            "status": "Cancelled",
+            "couponCode": "",
+            "discountAmount": 0,
+            "walletUsed": 0,
+            "coinsUsed": 0,
+            "coinsEarned": 0,
+            "deliveryCharge": 0,
+            "platformFee": 0,
+            "createdAt": "2026-12-31T04:36:14.585Z",
+            "updatedAt": "2026-12-31T04:36:14.605Z",
+            "__v": 0
+          }
+        },
+        "ms": 22.13
+      }
+    ]
+  },
+  {
+    "id": "BUG-009",
+    "test_id": "ORDER-TERMINAL",
+    "description": "Admin cannot reopen cancelled order",
+    "reproduction_steps": [
+      {
+        "method": "PUT",
+        "url": "/api/admin/orders/6b35dbbf5f6c41429380ccb4/status",
+        "body": {
+          "status": "Accepted"
+        },
+        "authenticated": true
+      }
+    ],
+    "expected": "4xx; remains Cancelled",
+    "actual": {
+      "ok": false,
+      "status": 200,
+      "dbStatus": "Accepted"
+    },
+    "root_cause": "The cancelled-state guard only blocks fulfillment statuses; Accepted is not in that guard.",
+    "affected_files": "backend/controllers/adminController.js:1111",
+    "severity": "High",
+    "business_impact": "A refunded/cancelled order can be reopened for fulfillment.",
+    "recommended_fix": "Enforce an explicit allowed transition graph including immutable terminal states and refunded orders.",
+    "evidence": [
+      {
+        "request": {
+          "method": "PUT",
+          "url": "/api/admin/orders/6b35dbbf5f6c41429380ccb4/status",
+          "body": {
+            "status": "Accepted"
+          },
+          "authenticated": true
+        },
+        "status": 200,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": true,
+          "message": "Order status updated successfully",
+          "order": {
+            "returnRequest": {
+              "status": "NONE",
+              "reason": "",
+              "details": "",
+              "resolvedBy": "",
+              "adminNote": "",
+              "refundAmount": 0,
+              "refundMethod": "WALLET"
+            },
+            "_id": "6b35dbbf5f6c41429380ccb4",
+            "orderId": "AUDIT-1798691775032-220",
+            "user": "6b35dbae5f6c41429380cc92",
+            "vendor": "6b35dbae5f6c41429380cc94",
+            "items": [
+              {
+                "productName": "Audit Mustard Oil",
+                "productId": "6b35dbae5f6c41429380cc96",
+                "vendorId": "6b35dbae5f6c41429380cc94",
+                "price": 200,
+                "variant": "1 Litre",
+                "qty": 1,
+                "_id": "6b35dbbf5f6c41429380ccb5"
+              }
+            ],
+            "totalAmount": 200,
+            "paymentMethod": "Online",
+            "paymentStatus": "Success",
+            "status": "Accepted",
+            "couponCode": "",
+            "discountAmount": 0,
+            "walletUsed": 0,
+            "coinsUsed": 0,
+            "coinsEarned": 0,
+            "deliveryCharge": 0,
+            "platformFee": 0,
+            "createdAt": "2026-12-31T04:36:15.033Z",
+            "updatedAt": "2026-12-31T04:36:15.049Z",
+            "__v": 0
+          }
+        },
+        "ms": 15.62
+      }
+    ]
+  },
+  {
+    "id": "BUG-010",
+    "test_id": "PUBLIC-REVIEW-PRIVACY",
+    "description": "Public reviews do not expose customer email and phone",
+    "reproduction_steps": [
+      {
+        "method": "GET",
+        "url": "/api/reviews/vendor/6b35dbae5f6c41429380cc94",
+        "authenticated": false
+      }
+    ],
+    "expected": "Public review output excludes private contact details",
+    "actual": {
+      "ok": false,
+      "status": 200,
+      "customerEmailExposed": true
+    },
+    "root_cause": "The unprotected vendor-review route populates name, email and phone.",
+    "affected_files": "backend/routes/reviewRoutes.js:61",
+    "severity": "High",
+    "business_impact": "Anonymous visitors can retrieve buyer contact information.",
+    "recommended_fix": "Protect the vendor-management endpoint and return a separate public review DTO with only approved public fields.",
+    "evidence": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "/api/reviews/vendor/6b35dbae5f6c41429380cc94",
+          "authenticated": false
+        },
+        "status": 200,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": true,
+          "reviews": [
+            {
+              "_id": "6b35dbbe6ffe8747c29152fe",
+              "user": {
+                "_id": "6b35dbae5f6c41429380cc92",
+                "name": "Audit Customer",
+                "email": "customer@audit.invalid",
+                "phone": "9000000001"
+              },
+              "vendor": "6b35dbae5f6c41429380cc94",
+              "order": "6b35dbbe5f6c41429380cca1",
+              "productName": "Audit Mustard Oil",
+              "rating": 5,
+              "comment": "Synthetic audit review",
+              "isFeatured": false,
+              "createdAt": "2026-12-31T04:36:14.553Z",
+              "updatedAt": "2026-12-31T04:36:14.553Z",
+              "__v": 0,
+              "productImage": "/favicon.svg",
+              "oilType": "Mustard",
+              "brandName": "Audit",
+              "productId": "6b35dbae5f6c41429380cc96"
+            }
+          ]
+        },
+        "ms": 12.38
+      }
+    ]
+  },
+  {
+    "id": "BUG-011",
+    "test_id": "PUBLIC-SUSPENDED-SHOP",
+    "description": "Suspended approved vendor hidden from storefront",
+    "reproduction_steps": [
+      {
+        "method": "GET",
+        "url": "/api/public/shops",
+        "authenticated": false
+      }
+    ],
+    "expected": "Suspended vendor absent",
+    "actual": {
+      "ok": false,
+      "listed": true
+    },
+    "root_cause": "Public shop filter accepts onboarding APPROVED OR vendor ACTIVE, allowing an approved but suspended seller.",
+    "affected_files": "backend/controllers/publicShopController.js:23",
+    "severity": "High",
+    "business_impact": "Suspended shops remain discoverable and can appear open.",
+    "recommended_fix": "Define and enforce current vendor eligibility consistently in public shops, products and checkout.",
+    "evidence": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "/api/public/shops",
+          "authenticated": false
+        },
+        "status": 200,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": true,
+          "total": 2,
+          "page": 1,
+          "limit": 15,
+          "totalPages": 1,
+          "hasMore": false,
+          "count": 2,
+          "shops": [
+            {
+              "id": "6b35dbae5f6c41429380cc95",
+              "name": "Other Vendor",
+              "owner": "Other Vendor",
+              "distance": "2.5",
+              "rating": 4.8,
+              "reviews": 0,
+              "fssai": "",
+              "status": "Open Now",
+              "timing": "9:00 AM - 9:00 PM",
+              "phone": "9000000004",
+              "email": "vendor2@audit.invalid",
+              "address": "",
+              "specialty": "",
+              "description": "",
+              "image": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&auto=format&fit=crop&q=80",
+              "logo": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&auto=format&fit=crop&q=80",
+              "banner": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&auto=format&fit=crop&q=80",
+              "socialLinks": {},
+              "storeProfile": {
+                "logo": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&auto=format&fit=crop&q=80",
+                "banner": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&auto=format&fit=crop&q=80",
+                "operatingDays": [],
+                "socialLinks": {}
+              },
+              "lat": 35,
+              "lng": 40,
+              "oilType": ""
+            },
+            {
+              "id": "6b35dbae5f6c41429380cc94",
+              "name": "Audit Oil Store",
+              "owner": "Audit Vendor",
+              "distance": "2.5",
+              "rating": 4.8,
+              "reviews": 0,
+              "fssai": "",
+              "status": "Open Now",
+              "timing": "9:00 AM - 9:00 PM",
+              "phone": "9000000003",
+              "email": "vendor@audit.invalid",
+              "address": "Pune, MH, 411001",
+              "specialty": "",
+              "description": "",
+              "image": "/favicon.svg",
+              "logo": "/favicon.svg",
+              "banner": "/favicon.svg",
+              "socialLinks": {},
+              "storeProfile": {
+                "logo": "/favicon.svg",
+                "banner": "/favicon.svg",
+                "operatingDays": [],
+                "socialLinks": {}
+              },
+              "lat": 35,
+              "lng": 40,
+              "oilType": ""
+            }
+          ]
+        },
+        "ms": 11.59
+      }
+    ]
+  },
+  {
+    "id": "BUG-012",
+    "test_id": "DB-NEGATIVE-STOCK",
+    "description": "Model rejects negative inventory",
+    "reproduction_steps": [],
+    "expected": "Validation fails for currentStock -1",
+    "actual": {
+      "ok": false,
+      "validationRejected": false
+    },
+    "root_cause": "Variant currentStock has no minimum validator.",
+    "affected_files": "backend/models/VendorProduct.js:10",
+    "severity": "High",
+    "business_impact": "Invalid write paths can persist negative inventory.",
+    "recommended_fix": "Enforce nonnegative finite inventory at schema and database write boundaries; retain conditional atomic updates.",
+    "evidence": []
+  },
+  {
+    "id": "BUG-013",
+    "test_id": "SOCKET-AUTH",
+    "description": "Socket connection requires authentication",
+    "reproduction_steps": [],
+    "expected": "Anonymous socket rejected",
+    "actual": {
+      "ok": false,
+      "anonymousConnectionAccepted": true
+    },
+    "root_cause": "No Socket.io authentication middleware is installed; joinVendorRoom trusts the provided vendor ID.",
+    "affected_files": "backend/server.js:26",
+    "severity": "High",
+    "business_impact": "Anonymous clients can connect and room isolation lacks authorization.",
+    "recommended_fix": "Authenticate connections and derive room membership from the authorized server-side identity; test expiry, suspension and reconnect.",
+    "evidence": []
+  },
+  {
+    "id": "BUG-014",
+    "test_id": "SECURITY-RATE-LIMIT",
+    "description": "Invalid credential requests are throttled",
+    "reproduction_steps": [
+      {
+        "method": "POST",
+        "url": "/api/auth/login",
+        "body": {
+          "email": "customer@audit.invalid",
+          "password": "[REDACTED]"
+        },
+        "authenticated": false
+      },
+      {
+        "method": "POST",
+        "url": "/api/auth/login",
+        "body": {
+          "email": "customer@audit.invalid",
+          "password": "[REDACTED]"
+        },
+        "authenticated": false
+      },
+      {
+        "method": "POST",
+        "url": "/api/auth/login",
+        "body": {
+          "email": "customer@audit.invalid",
+          "password": "[REDACTED]"
+        },
+        "authenticated": false
+      },
+      {
+        "method": "POST",
+        "url": "/api/auth/login",
+        "body": {
+          "email": "customer@audit.invalid",
+          "password": "[REDACTED]"
+        },
+        "authenticated": false
+      },
+      {
+        "method": "POST",
+        "url": "/api/auth/login",
+        "body": {
+          "email": "customer@audit.invalid",
+          "password": "[REDACTED]"
+        },
+        "authenticated": false
+      },
+      {
+        "method": "POST",
+        "url": "/api/auth/login",
+        "body": {
+          "email": "customer@audit.invalid",
+          "password": "[REDACTED]"
+        },
+        "authenticated": false
+      },
+      {
+        "method": "POST",
+        "url": "/api/auth/login",
+        "body": {
+          "email": "customer@audit.invalid",
+          "password": "[REDACTED]"
+        },
+        "authenticated": false
+      },
+      {
+        "method": "POST",
+        "url": "/api/auth/login",
+        "body": {
+          "email": "customer@audit.invalid",
+          "password": "[REDACTED]"
+        },
+        "authenticated": false
+      },
+      {
+        "method": "POST",
+        "url": "/api/auth/login",
+        "body": {
+          "email": "customer@audit.invalid",
+          "password": "[REDACTED]"
+        },
+        "authenticated": false
+      },
+      {
+        "method": "POST",
+        "url": "/api/auth/login",
+        "body": {
+          "email": "customer@audit.invalid",
+          "password": "[REDACTED]"
+        },
+        "authenticated": false
+      },
+      {
+        "method": "POST",
+        "url": "/api/auth/login",
+        "body": {
+          "email": "customer@audit.invalid",
+          "password": "[REDACTED]"
+        },
+        "authenticated": false
+      },
+      {
+        "method": "POST",
+        "url": "/api/auth/login",
+        "body": {
+          "email": "customer@audit.invalid",
+          "password": "[REDACTED]"
+        },
+        "authenticated": false
+      },
+      {
+        "method": "POST",
+        "url": "/api/auth/login",
+        "body": {
+          "email": "customer@audit.invalid",
+          "password": "[REDACTED]"
+        },
+        "authenticated": false
+      },
+      {
+        "method": "POST",
+        "url": "/api/auth/login",
+        "body": {
+          "email": "customer@audit.invalid",
+          "password": "[REDACTED]"
+        },
+        "authenticated": false
+      },
+      {
+        "method": "POST",
+        "url": "/api/auth/login",
+        "body": {
+          "email": "customer@audit.invalid",
+          "password": "[REDACTED]"
+        },
+        "authenticated": false
+      },
+      {
+        "method": "POST",
+        "url": "/api/auth/login",
+        "body": {
+          "email": "customer@audit.invalid",
+          "password": "[REDACTED]"
+        },
+        "authenticated": false
+      },
+      {
+        "method": "POST",
+        "url": "/api/auth/login",
+        "body": {
+          "email": "customer@audit.invalid",
+          "password": "[REDACTED]"
+        },
+        "authenticated": false
+      },
+      {
+        "method": "POST",
+        "url": "/api/auth/login",
+        "body": {
+          "email": "customer@audit.invalid",
+          "password": "[REDACTED]"
+        },
+        "authenticated": false
+      },
+      {
+        "method": "POST",
+        "url": "/api/auth/login",
+        "body": {
+          "email": "customer@audit.invalid",
+          "password": "[REDACTED]"
+        },
+        "authenticated": false
+      },
+      {
+        "method": "POST",
+        "url": "/api/auth/login",
+        "body": {
+          "email": "customer@audit.invalid",
+          "password": "[REDACTED]"
+        },
+        "authenticated": false
+      },
+      {
+        "method": "POST",
+        "url": "/api/auth/login",
+        "body": {
+          "email": "customer@audit.invalid",
+          "password": "[REDACTED]"
+        },
+        "authenticated": false
+      },
+      {
+        "method": "POST",
+        "url": "/api/auth/login",
+        "body": {
+          "email": "customer@audit.invalid",
+          "password": "[REDACTED]"
+        },
+        "authenticated": false
+      },
+      {
+        "method": "POST",
+        "url": "/api/auth/login",
+        "body": {
+          "email": "customer@audit.invalid",
+          "password": "[REDACTED]"
+        },
+        "authenticated": false
+      },
+      {
+        "method": "POST",
+        "url": "/api/auth/login",
+        "body": {
+          "email": "customer@audit.invalid",
+          "password": "[REDACTED]"
+        },
+        "authenticated": false
+      },
+      {
+        "method": "POST",
+        "url": "/api/auth/login",
+        "body": {
+          "email": "customer@audit.invalid",
+          "password": "[REDACTED]"
+        },
+        "authenticated": false
+      },
+      {
+        "method": "POST",
+        "url": "/api/auth/login",
+        "body": {
+          "email": "customer@audit.invalid",
+          "password": "[REDACTED]"
+        },
+        "authenticated": false
+      },
+      {
+        "method": "POST",
+        "url": "/api/auth/login",
+        "body": {
+          "email": "customer@audit.invalid",
+          "password": "[REDACTED]"
+        },
+        "authenticated": false
+      },
+      {
+        "method": "POST",
+        "url": "/api/auth/login",
+        "body": {
+          "email": "customer@audit.invalid",
+          "password": "[REDACTED]"
+        },
+        "authenticated": false
+      },
+      {
+        "method": "POST",
+        "url": "/api/auth/login",
+        "body": {
+          "email": "customer@audit.invalid",
+          "password": "[REDACTED]"
+        },
+        "authenticated": false
+      },
+      {
+        "method": "POST",
+        "url": "/api/auth/login",
+        "body": {
+          "email": "customer@audit.invalid",
+          "password": "[REDACTED]"
+        },
+        "authenticated": false
+      }
+    ],
+    "expected": "Rate limit returns 429 during finite 30-request burst",
+    "actual": {
+      "ok": false,
+      "requests": 30,
+      "statuses": [
+        401,
+        401,
+        401,
+        401,
+        401,
+        401,
+        401,
+        401,
+        401,
+        401,
+        401,
+        401,
+        401,
+        401,
+        401,
+        401,
+        401,
+        401,
+        401,
+        401,
+        401,
+        401,
+        401,
+        401,
+        401,
+        401,
+        401,
+        401,
+        401,
+        401
+      ]
+    },
+    "root_cause": "No authentication throttling middleware was found; all 30 invalid login attempts returned 401 without throttling.",
+    "affected_files": "backend/app.js:19",
+    "severity": "High",
+    "business_impact": "Credential and OTP guessing lacks an observed request limit.",
+    "recommended_fix": "Add bounded per-account/IP authentication and challenge-attempt limits with safe lockout/recovery behavior.",
+    "evidence": [
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "body": {
+            "email": "customer@audit.invalid",
+            "password": "[REDACTED]"
+          },
+          "authenticated": false
+        },
+        "status": 401,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": false,
+          "message": "Invalid email or password"
+        },
+        "ms": 151.32
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "body": {
+            "email": "customer@audit.invalid",
+            "password": "[REDACTED]"
+          },
+          "authenticated": false
+        },
+        "status": 401,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": false,
+          "message": "Invalid email or password"
+        },
+        "ms": 146.75
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "body": {
+            "email": "customer@audit.invalid",
+            "password": "[REDACTED]"
+          },
+          "authenticated": false
+        },
+        "status": 401,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": false,
+          "message": "Invalid email or password"
+        },
+        "ms": 146.31
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "body": {
+            "email": "customer@audit.invalid",
+            "password": "[REDACTED]"
+          },
+          "authenticated": false
+        },
+        "status": 401,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": false,
+          "message": "Invalid email or password"
+        },
+        "ms": 144.83
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "body": {
+            "email": "customer@audit.invalid",
+            "password": "[REDACTED]"
+          },
+          "authenticated": false
+        },
+        "status": 401,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": false,
+          "message": "Invalid email or password"
+        },
+        "ms": 149.06
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "body": {
+            "email": "customer@audit.invalid",
+            "password": "[REDACTED]"
+          },
+          "authenticated": false
+        },
+        "status": 401,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": false,
+          "message": "Invalid email or password"
+        },
+        "ms": 144.1
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "body": {
+            "email": "customer@audit.invalid",
+            "password": "[REDACTED]"
+          },
+          "authenticated": false
+        },
+        "status": 401,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": false,
+          "message": "Invalid email or password"
+        },
+        "ms": 146.65
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "body": {
+            "email": "customer@audit.invalid",
+            "password": "[REDACTED]"
+          },
+          "authenticated": false
+        },
+        "status": 401,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": false,
+          "message": "Invalid email or password"
+        },
+        "ms": 144.9
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "body": {
+            "email": "customer@audit.invalid",
+            "password": "[REDACTED]"
+          },
+          "authenticated": false
+        },
+        "status": 401,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": false,
+          "message": "Invalid email or password"
+        },
+        "ms": 149.84
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "body": {
+            "email": "customer@audit.invalid",
+            "password": "[REDACTED]"
+          },
+          "authenticated": false
+        },
+        "status": 401,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": false,
+          "message": "Invalid email or password"
+        },
+        "ms": 143.69
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "body": {
+            "email": "customer@audit.invalid",
+            "password": "[REDACTED]"
+          },
+          "authenticated": false
+        },
+        "status": 401,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": false,
+          "message": "Invalid email or password"
+        },
+        "ms": 142.5
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "body": {
+            "email": "customer@audit.invalid",
+            "password": "[REDACTED]"
+          },
+          "authenticated": false
+        },
+        "status": 401,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": false,
+          "message": "Invalid email or password"
+        },
+        "ms": 150.52
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "body": {
+            "email": "customer@audit.invalid",
+            "password": "[REDACTED]"
+          },
+          "authenticated": false
+        },
+        "status": 401,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": false,
+          "message": "Invalid email or password"
+        },
+        "ms": 141.84
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "body": {
+            "email": "customer@audit.invalid",
+            "password": "[REDACTED]"
+          },
+          "authenticated": false
+        },
+        "status": 401,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": false,
+          "message": "Invalid email or password"
+        },
+        "ms": 145.71
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "body": {
+            "email": "customer@audit.invalid",
+            "password": "[REDACTED]"
+          },
+          "authenticated": false
+        },
+        "status": 401,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": false,
+          "message": "Invalid email or password"
+        },
+        "ms": 152.67
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "body": {
+            "email": "customer@audit.invalid",
+            "password": "[REDACTED]"
+          },
+          "authenticated": false
+        },
+        "status": 401,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": false,
+          "message": "Invalid email or password"
+        },
+        "ms": 153.58
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "body": {
+            "email": "customer@audit.invalid",
+            "password": "[REDACTED]"
+          },
+          "authenticated": false
+        },
+        "status": 401,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": false,
+          "message": "Invalid email or password"
+        },
+        "ms": 148.4
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "body": {
+            "email": "customer@audit.invalid",
+            "password": "[REDACTED]"
+          },
+          "authenticated": false
+        },
+        "status": 401,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": false,
+          "message": "Invalid email or password"
+        },
+        "ms": 146.86
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "body": {
+            "email": "customer@audit.invalid",
+            "password": "[REDACTED]"
+          },
+          "authenticated": false
+        },
+        "status": 401,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": false,
+          "message": "Invalid email or password"
+        },
+        "ms": 150.09
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "body": {
+            "email": "customer@audit.invalid",
+            "password": "[REDACTED]"
+          },
+          "authenticated": false
+        },
+        "status": 401,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": false,
+          "message": "Invalid email or password"
+        },
+        "ms": 149.38
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "body": {
+            "email": "customer@audit.invalid",
+            "password": "[REDACTED]"
+          },
+          "authenticated": false
+        },
+        "status": 401,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": false,
+          "message": "Invalid email or password"
+        },
+        "ms": 148.43
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "body": {
+            "email": "customer@audit.invalid",
+            "password": "[REDACTED]"
+          },
+          "authenticated": false
+        },
+        "status": 401,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": false,
+          "message": "Invalid email or password"
+        },
+        "ms": 148.19
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "body": {
+            "email": "customer@audit.invalid",
+            "password": "[REDACTED]"
+          },
+          "authenticated": false
+        },
+        "status": 401,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": false,
+          "message": "Invalid email or password"
+        },
+        "ms": 157.62
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "body": {
+            "email": "customer@audit.invalid",
+            "password": "[REDACTED]"
+          },
+          "authenticated": false
+        },
+        "status": 401,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": false,
+          "message": "Invalid email or password"
+        },
+        "ms": 159.3
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "body": {
+            "email": "customer@audit.invalid",
+            "password": "[REDACTED]"
+          },
+          "authenticated": false
+        },
+        "status": 401,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": false,
+          "message": "Invalid email or password"
+        },
+        "ms": 156.54
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "body": {
+            "email": "customer@audit.invalid",
+            "password": "[REDACTED]"
+          },
+          "authenticated": false
+        },
+        "status": 401,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": false,
+          "message": "Invalid email or password"
+        },
+        "ms": 145.98
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "body": {
+            "email": "customer@audit.invalid",
+            "password": "[REDACTED]"
+          },
+          "authenticated": false
+        },
+        "status": 401,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": false,
+          "message": "Invalid email or password"
+        },
+        "ms": 161.07
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "body": {
+            "email": "customer@audit.invalid",
+            "password": "[REDACTED]"
+          },
+          "authenticated": false
+        },
+        "status": 401,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": false,
+          "message": "Invalid email or password"
+        },
+        "ms": 141.31
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "body": {
+            "email": "customer@audit.invalid",
+            "password": "[REDACTED]"
+          },
+          "authenticated": false
+        },
+        "status": 401,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": false,
+          "message": "Invalid email or password"
+        },
+        "ms": 144.78
+      },
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "body": {
+            "email": "customer@audit.invalid",
+            "password": "[REDACTED]"
+          },
+          "authenticated": false
+        },
+        "status": 401,
+        "headers": {
+          "cors": "*",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "response": {
+          "success": false,
+          "message": "Invalid email or password"
+        },
+        "ms": 141.66
+      }
+    ]
+  },
+  {
+    "id": "BUG-016",
+    "test_id": "SUP-NEGATIVE-PRODUCT-EDIT",
+    "description": "Product editing rejects negative prices and stock",
+    "reproduction_steps": [
+      {
+        "method": "PATCH",
+        "url": "/api/v1/vendor/products/6b35dbae5f6c41429380cc96",
+        "body": {
+          "variants": [
+            {
+              "size": "1",
+              "unit": "Litre",
+              "sku": "AUDIT-INVALID",
+              "price": -5,
+              "mrp": 10,
+              "initialStock": 0,
+              "currentStock": -3,
+              "lowStockThreshold": 0
+            }
+          ]
+        },
+        "authenticated": true
+      }
+    ],
+    "expected": "400; existing values unchanged",
+    "actual": {
+      "ok": false,
+      "status": 200,
+      "persisted": {
+        "size": "1",
+        "unit": "Litre",
+        "sku": "AUDIT-INVALID",
+        "price": -5,
+        "mrp": 10,
+        "initialStock": 0,
+        "currentStock": -3,
+        "lowStockThreshold": 0,
+        "_id": {
+          "buffer": {
+            "0": 107,
+            "1": 53,
+            "2": 220,
+            "3": 99,
+            "4": 111,
+            "5": 254,
+            "6": 135,
+            "7": 71,
+            "8": 194,
+            "9": 145,
+            "10": 84,
+            "11": 78
+          }
+        }
+      }
+    },
+    "root_cause": "Vendor update validates stock-alert relation but does not reject negative price/currentStock; schema accepts them.",
+    "affected_files": "backend/controllers/vendorProductController.js:249",
+    "severity": "High",
+    "business_impact": "Sellers can persist negative prices and stock through editing.",
+    "recommended_fix": "Reuse complete server validation for create/edit, reject invalid values, and validate updates before persistence.",
+    "evidence": [
+      {
+        "request": {
+          "method": "PATCH",
+          "url": "/api/v1/vendor/products/6b35dbae5f6c41429380cc96",
+          "body": {
+            "variants": [
+              {
+                "size": "1",
+                "unit": "Litre",
+                "sku": "AUDIT-INVALID",
+                "price": -5,
+                "mrp": 10,
+                "initialStock": 0,
+                "currentStock": -3,
+                "lowStockThreshold": 0
+              }
+            ]
+          },
+          "authenticated": true
+        },
+        "status": 200,
+        "response": {
+          "success": true,
+          "message": "Product updated successfully",
+          "data": {
+            "basicDetails": {
+              "name": "Audit Mustard Oil",
+              "brandName": "Audit",
+              "description": "",
+              "highlights": []
+            },
+            "compliance": {
+              "oilType": "Mustard",
+              "refiningType": "",
+              "extractionMethod": "",
+              "packagingType": "",
+              "hexCode": "",
+              "isOrganic": false,
+              "fssaiLicenseNo": "",
+              "hsnCode": "",
+              "shelfLifeDays": 180
+            },
+            "nutrition": {
+              "energy": 0,
+              "totalFat": 0,
+              "saturatedFat": 0,
+              "transFat": 0,
+              "mufa": 0,
+              "pufa": 0,
+              "cholesterol": 0
+            },
+            "images": {
+              "mainImage": "http://127.0.0.1:5173/favicon.svg",
+              "gallery": []
+            },
+            "_id": "6b35dbae5f6c41429380cc96",
+            "vendor": "6b35dbae5f6c41429380cc94",
+            "variants": [
+              {
+                "size": "1",
+                "unit": "Litre",
+                "sku": "AUDIT-INVALID",
+                "price": -5,
+                "mrp": 10,
+                "initialStock": 0,
+                "currentStock": -3,
+                "lowStockThreshold": 0,
+                "_id": "6b35dc636ffe8747c291544e"
+              }
+            ],
+            "status": "ACTIVE",
+            "rejectionReason": "",
+            "createdAt": "2026-12-31T04:35:58.882Z",
+            "updatedAt": "2026-12-31T04:38:59.387Z",
+            "__v": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "BUG-017",
+    "test_id": "SUP-INVENTORY-CSV",
+    "description": "CSV export uses persisted product name and SKU",
+    "reproduction_steps": [
+      {
+        "method": "GET",
+        "url": "/api/v1/vendor/inventory/export",
+        "authenticated": true
+      }
+    ],
+    "expected": "CSV contains Audit Mustard Oil and AUDIT-001",
+    "actual": {
+      "ok": false,
+      "status": 200,
+      "csv": "Product Name,Category,SKU,Size/Variant,Physical Stock,Reserved,Available,Status\n\"undefined\",\"undefined\",\"undefined\",\"1\",\"18\",\"0\",\"18\",\"IN_STOCK\"\n\"undefined\",\"undefined\",\"undefined\",\"1\",\"5\",\"0\",\"5\",\"IN_STOCK\"\n\"undefined\",\"undefined\",\"undefined\",\"1\",\"0\",\"0\",\"0\",\"OUT_OF_STOCK\"\n"
+    },
+    "root_cause": "CSV reads p.name, p.category and v.skuCode while stored schema uses basicDetails.name, compliance.oilType and sku.",
+    "affected_files": "backend/controllers/vendorProductController.js:620",
+    "severity": "High",
+    "business_impact": "Inventory exports cannot reliably identify products or SKUs.",
+    "recommended_fix": "Map CSV columns from actual schema fields, escape CSV values and verify a round trip with import.",
+    "evidence": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "/api/v1/vendor/inventory/export",
+          "authenticated": true
+        },
+        "status": 200,
+        "response": {},
+        "text": "Product Name,Category,SKU,Size/Variant,Physical Stock,Reserved,Available,Status\n\"undefined\",\"undefined\",\"undefined\",\"1\",\"18\",\"0\",\"18\",\"IN_STOCK\"\n\"undefined\",\"undefined\",\"undefined\",\"1\",\"5\",\"0\",\"5\",\"IN_STOCK\"\n\"undefined\",\"undefined\",\"undefined\",\"1\",\"0\",\"0\",\"0\",\"OUT_OF_STOCK\"\n"
+      }
+    ]
+  },
+  {
+    "id": "BUG-018",
+    "test_id": "SUP-COUPON-LIMIT",
+    "description": "Offer usage limit enforced",
+    "reproduction_steps": [
+      {
+        "method": "POST",
+        "url": "/api/public/validate-coupon",
+        "body": {
+          "code": "AUDIT10",
+          "items": [
+            {
+              "id": "6b35dbae5f6c41429380cc96",
+              "vendorId": "6b35dbae5f6c41429380cc94",
+              "price": 200,
+              "qty": 1
+            }
+          ],
+          "subtotal": 200
+        },
+        "authenticated": false
+      }
+    ],
+    "expected": "400 when usedCount equals usageLimit",
+    "actual": {
+      "ok": false,
+      "status": 200,
+      "response": {
+        "success": true,
+        "valid": true,
+        "code": "AUDIT10",
+        "discount": 20,
+        "message": "Coupon AUDIT10 applied!"
+      }
+    },
+    "root_cause": "Validation reads usageCount, but Offer stores usedCount.",
+    "affected_files": "backend/controllers/publicShopController.js:432",
+    "severity": "High",
+    "business_impact": "Coupons already at their usage limit remain accepted.",
+    "recommended_fix": "Use one canonical usage counter and atomically claim coupon usage during authoritative checkout.",
+    "evidence": [
+      {
+        "request": {
+          "method": "POST",
+          "url": "/api/public/validate-coupon",
+          "body": {
+            "code": "AUDIT10",
+            "items": [
+              {
+                "id": "6b35dbae5f6c41429380cc96",
+                "vendorId": "6b35dbae5f6c41429380cc94",
+                "price": 200,
+                "qty": 1
+              }
+            ],
+            "subtotal": 200
+          },
+          "authenticated": false
+        },
+        "status": 200,
+        "response": {
+          "success": true,
+          "valid": true,
+          "code": "AUDIT10",
+          "discount": 20,
+          "message": "Coupon AUDIT10 applied!"
+        }
+      }
+    ]
+  },
+  {
+    "id": "BUG-019",
+    "test_id": "SUP-PAYMENT-STATUS",
+    "description": "Payment view reflects successful paid orders",
+    "reproduction_steps": [
+      {
+        "method": "GET",
+        "url": "/api/admin/payments",
+        "authenticated": true
+      }
+    ],
+    "expected": "New order with paymentStatus Success displayed PAID",
+    "actual": {
+      "ok": false,
+      "displayed": "PENDING",
+      "storedPaymentStatus": "Success"
+    },
+    "root_cause": "Admin reporting tests paymentStatus PAID while Order stores Success; it also infers payment status from fulfillment state.",
+    "affected_files": "backend/controllers/adminController.js:1171",
+    "severity": "High",
+    "business_impact": "Paid orders appear pending and financial summaries can be incorrect.",
+    "recommended_fix": "Derive payment reporting from the persisted payment/reconciliation model and actual transaction ID; separate fulfillment from payment state.",
+    "evidence": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "/api/admin/payments",
+          "authenticated": true
+        },
+        "status": 200,
+        "response": {
+          "success": true,
+          "summary": {
+            "totalRevenue": 400,
+            "paidCount": 2,
+            "pendingAmount": 600,
+            "refundedAmount": 800,
+            "totalTransactions": 9
+          },
+          "payments": [
+            {
+              "id": "PAY-9169CE4D",
+              "orderId": "AUDIT-PAYMENT-STATUS",
+              "rawOrderId": "6b35dc63f19c73739169ce4d",
+              "date": "31 Dec 2026, 10:08 am",
+              "createdAt": "2026-12-31T04:38:59.589Z",
+              "customer": "Audit Customer",
+              "customerEmail": "customer@audit.invalid",
+              "store": "Audit Oil Store",
+              "method": "Online",
+              "amount": 200,
+              "platformFee": 10,
+              "netPayout": 190,
+              "status": "PENDING",
+              "orderStatus": "New",
+              "itemsCount": 0
+            },
+            {
+              "id": "PAY-9380CCB4",
+              "orderId": "AUDIT-1798691775032-220",
+              "rawOrderId": "6b35dbbf5f6c41429380ccb4",
+              "date": "31 Dec 2026, 10:06 am",
+              "createdAt": "2026-12-31T04:36:15.033Z",
+              "customer": "Audit Customer",
+              "customerEmail": "customer@audit.invalid",
+              "store": "Audit Oil Store",
+              "method": "Online",
+              "amount": 200,
+              "platformFee": 10,
+              "netPayout": 190,
+              "status": "PENDING",
+              "orderStatus": "Accepted",
+              "itemsCount": 1
+            },
+            {
+              "id": "PAY-9380CCB1",
+              "orderId": "AUDIT-1798691774999-219",
+              "rawOrderId": "6b35dbbe5f6c41429380ccb1",
+              "date": "31 Dec 2026, 10:06 am",
+              "createdAt": "2026-12-31T04:36:15.000Z",
+              "customer": "Audit Customer",
+              "customerEmail": "customer@audit.invalid",
+              "store": "Audit Oil Store",
+              "method": "Online",
+              "amount": 200,
+              "platformFee": 10,
+              "netPayout": 190,
+              "status": "PAID",
+              "orderStatus": "Delivered",
+              "itemsCount": 1
+            },
+            {
+              "id": "PAY-9380CCAD",
+              "orderId": "AUDIT-1798691774854-218",
+              "rawOrderId": "6b35dbbe5f6c41429380ccad",
+              "date": "31 Dec 2026, 10:06 am",
+              "createdAt": "2026-12-31T04:36:14.857Z",
+              "customer": "Audit Customer",
+              "customerEmail": "customer@audit.invalid",
+              "store": "Audit Oil Store",
+              "method": "Online",
+              "amount": 200,
+              "platformFee": 10,
+              "netPayout": 190,
+              "status": "REFUNDED",
+              "orderStatus": "Returned",
+              "itemsCount": 1
+            },
+            {
+              "id": "PAY-9380CCAB",
+              "orderId": "AUDIT-1798691774728-217",
+              "rawOrderId": "6b35dbbe5f6c41429380ccab",
+              "date": "31 Dec 2026, 10:06 am",
+              "createdAt": "2026-12-31T04:36:14.730Z",
+              "customer": "Audit Customer",
+              "customerEmail": "customer@audit.invalid",
+              "store": "Audit Oil Store",
+              "method": "Online",
+              "amount": 200,
+              "platformFee": 10,
+              "netPayout": 190,
+              "status": "REFUNDED",
+              "orderStatus": "Cancelled",
+              "itemsCount": 1
+            },
+            {
+              "id": "PAY-9380CCA7",
+              "orderId": "AUDIT-1798691774638-216",
+              "rawOrderId": "6b35dbbe5f6c41429380cca7",
+              "date": "31 Dec 2026, 10:06 am",
+              "createdAt": "2026-12-31T04:36:14.640Z",
+              "customer": "Audit Customer",
+              "customerEmail": "customer@audit.invalid",
+              "store": "Audit Oil Store",
+              "method": "Online",
+              "amount": 200,
+              "platformFee": 10,
+              "netPayout": 190,
+              "status": "REFUNDED",
+              "orderStatus": "Cancelled",
+              "itemsCount": 1
+            },
+            {
+              "id": "PAY-9380CCA3",
+              "orderId": "AUDIT-1798691774584-215",
+              "rawOrderId": "6b35dbbe5f6c41429380cca3",
+              "date": "31 Dec 2026, 10:06 am",
+              "createdAt": "2026-12-31T04:36:14.585Z",
+              "customer": "Audit Customer",
+              "customerEmail": "customer@audit.invalid",
+              "store": "Audit Oil Store",
+              "method": "Online",
+              "amount": 200,
+              "platformFee": 10,
+              "netPayout": 190,
+              "status": "REFUNDED",
+              "orderStatus": "Cancelled",
+              "itemsCount": 1
+            },
+            {
+              "id": "PAY-9380CCA1",
+              "orderId": "AUDIT-1798691774455-214",
+              "rawOrderId": "6b35dbbe5f6c41429380cca1",
+              "date": "31 Dec 2026, 10:06 am",
+              "createdAt": "2026-12-31T04:36:14.457Z",
+              "customer": "Audit Customer",
+              "customerEmail": "customer@audit.invalid",
+              "store": "Audit Oil Store",
+              "method": "Online",
+              "amount": 200,
+              "platformFee": 10,
+              "netPayout": 190,
+              "status": "PAID",
+              "orderStatus": "Delivered",
+              "itemsCount": 1
+            },
+            {
+              "id": "PAY-9380CC9F",
+              "orderId": "AUDIT-1798691774410-213",
+              "rawOrderId": "6b35dbbe5f6c41429380cc9f",
+              "date": "31 Dec 2026, 10:06 am",
+              "createdAt": "2026-12-31T04:36:14.416Z",
+              "customer": "Audit Customer",
+              "customerEmail": "customer@audit.invalid",
+              "store": "Audit Oil Store",
+              "method": "Online",
+              "amount": 200,
+              "platformFee": 10,
+              "netPayout": 190,
+              "status": "PENDING",
+              "orderStatus": "New",
+              "itemsCount": 1
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "BUG-028",
+    "test_id": "STATIC-SECRET",
+    "description": "Authentication configuration silently falls back to a fixed signing secret",
+    "reproduction_steps": [
+      "Inspect backend/middleware/authMiddleware.js:10"
+    ],
+    "expected": "Startup rejects absent signing configuration",
+    "actual": "Missing configuration selects a source-defined value",
+    "root_cause": "Verified source behavior: Missing configuration selects a source-defined value",
+    "affected_files": "backend/middleware/authMiddleware.js:10",
+    "severity": "High",
+    "business_impact": "Misconfigured deployments lose the intended credential boundary; no manipulation test performed",
+    "recommended_fix": "Validate required configuration at startup; remove fallback consistently across issuers and middleware",
+    "evidence": {
+      "source": "backend/middleware/authMiddleware.js",
+      "line": 10,
+      "method": "static implementation review"
+    }
+  },
+  {
+    "id": "BUG-029",
+    "test_id": "STATIC-UPLOAD",
+    "description": "Vendor and product cloud uploads lack request file-size limits",
+    "reproduction_steps": [
+      "Inspect backend/routes/vendorRoutes.js:35"
+    ],
+    "expected": "All upload routes enforce type, size and ownership before storage",
+    "actual": "Vendor upload has no limits; product Cloudinary upload also has no limits; news and CSV uploads do have limits",
+    "root_cause": "Verified source behavior: Vendor upload has no limits; product Cloudinary upload also has no limits; news and CSV uploads do have limits",
+    "affected_files": "backend/routes/vendorRoutes.js:35",
+    "severity": "High",
+    "business_impact": "Resource exhaustion and unwanted remote storage writes; remote upload tests blocked",
+    "recommended_fix": "Add strict request limits, verified content types and early ownership checks",
+    "evidence": {
+      "source": "backend/routes/vendorRoutes.js",
+      "line": 35,
+      "method": "static implementation review"
+    }
+  },
+  {
+    "id": "BUG-030",
+    "test_id": "STATIC-CSV-LEDGER",
+    "description": "CSV inventory imports bypass InventoryLedger",
+    "reproduction_steps": [
+      "Inspect backend/controllers/vendorProductController.js:754"
+    ],
+    "expected": "Every persisted stock change has a matching ledger entry",
+    "actual": "CSV path saves product stock and increments a counter without writing a ledger entry",
+    "root_cause": "Verified source behavior: CSV path saves product stock and increments a counter without writing a ledger entry",
+    "affected_files": "backend/controllers/vendorProductController.js:754",
+    "severity": "High",
+    "business_impact": "Audit trail cannot reconcile imported stock changes",
+    "recommended_fix": "Use one shared atomic adjustment operation for imports and manual edits",
+    "evidence": {
+      "source": "backend/controllers/vendorProductController.js",
+      "line": 754,
+      "method": "static implementation review"
+    }
+  },
+  {
+    "id": "BUG-031",
+    "test_id": "STATIC-PAYMENT-IDEMPOTENCY",
+    "description": "Payment creation lacks a database-enforced payment claim",
+    "reproduction_steps": [
+      "Inspect backend/controllers/orderController.js:631"
+    ],
+    "expected": "Concurrent callbacks claim payment once at database level",
+    "actual": "Order payment ID is indexed but not unique; handler performs check then write; multi-vendor orders legitimately share payment IDs",
+    "root_cause": "Verified source behavior: Order payment ID is indexed but not unique; handler performs check then write; multi-vendor orders legitimately share payment IDs",
+    "affected_files": "backend/controllers/orderController.js:631",
+    "severity": "High",
+    "business_impact": "Concurrent callback duplication remains unverified and requires sandbox regression tests",
+    "recommended_fix": "Introduce a unique payment claim/reconciliation record and atomic allocation; do not simply make Order payment ID unique",
+    "evidence": {
+      "source": "backend/controllers/orderController.js",
+      "line": 631,
+      "method": "static implementation review"
+    }
+  },
+  {
+    "id": "BUG-032",
+    "test_id": "STATIC-COUPON-PRICING",
+    "description": "Checkout pricing ignores dynamic vendor offers",
+    "reproduction_steps": [
+      "Inspect backend/controllers/orderController.js:218"
+    ],
+    "expected": "Coupon preview and checkout share authoritative vendor-offer rules",
+    "actual": "Public coupon validation queries Offer; checkout only uses two fixed codes",
+    "root_cause": "Verified source behavior: Public coupon validation queries Offer; checkout only uses two fixed codes",
+    "affected_files": "backend/controllers/orderController.js:218",
+    "severity": "High",
+    "business_impact": "Checkout may charge a different amount from coupon preview; paid flow not exercised",
+    "recommended_fix": "Share server-side Offer validation across preview/payment and atomically reserve usage",
+    "evidence": {
+      "source": "backend/controllers/orderController.js",
+      "line": 218,
+      "method": "static implementation review"
+    }
+  },
+  {
+    "id": "BUG-033",
+    "test_id": "STATIC-MOBILE-WALLET",
+    "description": "Mobile accounts have no wallet or coin persistence fields",
+    "reproduction_steps": [
+      "Inspect backend/models/MobileUser.js:3"
+    ],
+    "expected": "Mobile wallet behavior persists safely or is explicitly unsupported",
+    "actual": "MobileUser schema lacks walletBalance, coins and walletTransactions; cancellation uses WebsiteUser",
+    "root_cause": "Verified source behavior: MobileUser schema lacks walletBalance, coins and walletTransactions; cancellation uses WebsiteUser",
+    "affected_files": "backend/models/MobileUser.js:3",
+    "severity": "High",
+    "business_impact": "Mobile order refunds may fail to persist; mobile runtime not tested",
+    "recommended_fix": "Define supported mobile financial model and resolve correct user model consistently",
+    "evidence": {
+      "source": "backend/models/MobileUser.js",
+      "line": 3,
+      "method": "static implementation review"
+    }
+  },
+  {
+    "id": "BUG-034",
+    "test_id": "STATIC-SETTLEMENTS",
+    "description": "Vendor settlements display fixed sample financial figures",
+    "reproduction_steps": [
+      "Inspect vendor/src/vendor/pages/AdditionalPages.jsx:68"
+    ],
+    "expected": "Financial figures come from persisted settlement records",
+    "actual": "Settlement IDs, periods and totals are literal sample data in the rendered component",
+    "root_cause": "Verified source behavior: Settlement IDs, periods and totals are literal sample data in the rendered component",
+    "affected_files": "vendor/src/vendor/pages/AdditionalPages.jsx:68",
+    "severity": "High",
+    "business_impact": "Sellers may interpret sample payouts as actual earnings",
+    "recommended_fix": "Implement backed settlement data or explicitly remove unsupported claims after approval",
+    "evidence": {
+      "source": "vendor/src/vendor/pages/AdditionalPages.jsx",
+      "line": 68,
+      "method": "static implementation review"
+    }
+  },
+  {
+    "id": "BUG-015",
+    "test_id": "UI-ROUTE-chromium-admin-_admin",
+    "description": "Route render and local resources /admin",
+    "reproduction_steps": [],
+    "expected": "Nonempty page; no uncaught JS errors; local resources below 400",
+    "actual": {
+      "ok": false,
+      "browser": "chromium",
+      "app": "admin",
+      "path": "/admin",
+      "finalURL": "http://127.0.0.1:5174/admin",
+      "width": 1440,
+      "bodyCharacters": 99,
+      "uncaughtErrors": [],
+      "localHTTPErrors": [
+        {
+          "url": "http://127.0.0.1:5174/admin",
+          "status": 404
+        }
+      ],
+      "navigationMs": 701.3593999999866,
+      "screenshot": "evidence/screenshots/chromium-admin-_admin-1440.png",
+      "externalRequestsBlocked": 0
+    },
+    "root_cause": "Vite serves the configured /admin/ base while a direct request to /admin returns 404 before React can redirect.",
+    "affected_files": "admin/vite.config.js:7",
+    "severity": "Medium",
+    "business_impact": "A documented admin root entry URL fails in local development.",
+    "recommended_fix": "Add the appropriate base-path redirect in development/hosting configuration and verify deep links after deployment configuration review.",
+    "evidence": []
+  },
+  {
+    "id": "BUG-024",
+    "test_id": "CHECK-frontend-lint",
+    "description": "lint",
+    "reproduction_steps": [
+      "npm run lint"
+    ],
+    "expected": "Command exits 0",
+    "actual": {
+      "application": "frontend",
+      "action": "lint",
+      "exit_code": 2,
+      "seconds": 8.013,
+      "evidence": "evidence/frontend-lint.log"
+    },
+    "root_cause": "ESLint 10 is invoked without a discoverable flat configuration.",
+    "affected_files": "frontend/package.json:9",
+    "severity": "Medium",
+    "business_impact": "The configured quality check cannot run.",
+    "recommended_fix": "Provide a compatible eslint.config file and run lint against project sources.",
+    "evidence": "evidence/frontend-lint.log"
+  },
+  {
+    "id": "BUG-025",
+    "test_id": "CHECK-admin-lint",
+    "description": "lint",
+    "reproduction_steps": [
+      "npm run lint"
+    ],
+    "expected": "Command exits 0",
+    "actual": {
+      "application": "admin",
+      "action": "lint",
+      "exit_code": 1,
+      "seconds": 3.337,
+      "evidence": "evidence/admin-lint.log"
+    },
+    "root_cause": "An early conditional return precedes useState calls; oxlint reports Rules of Hooks errors.",
+    "affected_files": "admin/src/admin/SendVendorLinkModal.jsx:19",
+    "severity": "Medium",
+    "business_impact": "Communication modal hook order is invalid across prop changes.",
+    "recommended_fix": "Call hooks unconditionally or render a separate mounted modal component after the visibility guard; verify opening/closing and changing vendors.",
+    "evidence": "evidence/admin-lint.log"
+  },
+  {
+    "id": "BUG-035",
+    "test_id": "STATIC-NEWS-SEED",
+    "description": "Importing news controller creates promotional records automatically",
+    "reproduction_steps": [
+      "Inspect backend/controllers/rightSidebarNewsController.js:108"
+    ],
+    "expected": "Content seeding is explicit and environment controlled",
+    "actual": "Import starts a count-and-insert operation with default promotional content",
+    "root_cause": "Verified source behavior: Import starts a count-and-insert operation with default promotional content",
+    "affected_files": "backend/controllers/rightSidebarNewsController.js:108",
+    "severity": "Medium",
+    "business_impact": "Unexpected records and multi-process duplicate seed risk",
+    "recommended_fix": "Move seeding to an explicit opt-in maintenance command",
+    "evidence": {
+      "source": "backend/controllers/rightSidebarNewsController.js",
+      "line": 108,
+      "method": "static implementation review"
+    }
+  },
+  {
+    "id": "BUG-036",
+    "test_id": "STATIC-SMTP",
+    "description": "Email delivery errors are swallowed",
+    "reproduction_steps": [
+      "Inspect backend/utils/email.js:139"
+    ],
+    "expected": "Calling code can distinguish delivery failure from success",
+    "actual": "sendEmail catches delivery error without rethrowing or returning failure",
+    "root_cause": "Verified source behavior: sendEmail catches delivery error without rethrowing or returning failure",
+    "affected_files": "backend/utils/email.js:139",
+    "severity": "Medium",
+    "business_impact": "OTP and communication actions may report success after delivery failure",
+    "recommended_fix": "Return a delivery result or propagate a safe failure; log queued versus delivered status accurately",
+    "evidence": {
+      "source": "backend/utils/email.js",
+      "line": 139,
+      "method": "static implementation review"
+    }
+  },
+  {
+    "id": "BUG-037",
+    "test_id": "STATIC-CORS",
+    "description": "HTTP and socket origins allow every site",
+    "reproduction_steps": [
+      "Inspect backend/app.js:19"
+    ],
+    "expected": "Origins match approved application hosts where credentialed access is needed",
+    "actual": "HTTP cors() and server socket origin * are unrestricted; vendor client enables credentials",
+    "root_cause": "Verified source behavior: HTTP cors() and server socket origin * are unrestricted; vendor client enables credentials",
+    "affected_files": "backend/app.js:19",
+    "severity": "Medium",
+    "business_impact": "Unnecessary cross-origin access; not itself proof of authenticated data theft",
+    "recommended_fix": "Configure explicit environments/origins and align credentials behavior",
+    "evidence": {
+      "source": "backend/app.js",
+      "line": 19,
+      "method": "static implementation review"
+    }
+  }
+]

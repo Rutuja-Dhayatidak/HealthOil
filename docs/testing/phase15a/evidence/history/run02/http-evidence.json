@@ -1,0 +1,6361 @@
+[
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "customer@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "token": "[REDACTED]",
+      "user": {
+        "id": "6b35e534dbdc3b8f61a7d0d5",
+        "name": "Phase Customer",
+        "email": "customer@phase15a.invalid",
+        "phone": "9000000001",
+        "status": "active"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/login",
+      "body": {
+        "email": "vendor@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "token": "[REDACTED]",
+      "data": {
+        "id": "6b35e534dbdc3b8f61a7d0d7",
+        "fullName": "Phase Vendor",
+        "email": "vendor@phase15a.invalid",
+        "onboardingStatus": "APPROVED",
+        "vendorStatus": "ACTIVE"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/login",
+      "body": {
+        "email": "vendor2@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "token": "[REDACTED]",
+      "data": {
+        "id": "6b35e534dbdc3b8f61a7d0d8",
+        "fullName": "Other Vendor",
+        "email": "vendor2@phase15a.invalid",
+        "onboardingStatus": "APPROVED",
+        "vendorStatus": "ACTIVE"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/login",
+      "body": {
+        "email": "admin@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "token": "[REDACTED]",
+      "admin": {
+        "id": "6b35e534dbdc3b8f61a7d0d9",
+        "name": "Phase Admin",
+        "email": "admin@phase15a.invalid",
+        "role": "ADMIN"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "other@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "token": "[REDACTED]",
+      "user": {
+        "id": "6b35e534dbdc3b8f61a7d0d6",
+        "name": "Other Customer",
+        "email": "other@phase15a.invalid",
+        "status": "active"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/send-otp",
+      "body": {
+        "email": "registration@phase15a.invalid"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "message": "Verification code sent to email"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/register",
+      "body": {
+        "name": "Registered Phase",
+        "email": "registration@phase15a.invalid",
+        "phone": "9000000004",
+        "password": "[REDACTED]",
+        "otp": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 201,
+    "response": {
+      "success": true,
+      "message": "User registered successfully",
+      "token": "[REDACTED]",
+      "user": {
+        "id": "6b35e537dbdc3b8f61a7d0e2",
+        "name": "Registered Phase",
+        "email": "registration@phase15a.invalid",
+        "phone": "9000000004"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/otp/send",
+      "body": {
+        "vendorId": "6b35e534dbdc3b8f61a7d0d8"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "message": "Verification code sent to the registered email"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/otp/verify",
+      "body": {
+        "vendorId": "6b35e534dbdc3b8f61a7d0d8",
+        "otp": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "message": "OTP verified",
+      "token": "[REDACTED]"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/otp/verify",
+      "body": {
+        "vendorId": "6b35e534dbdc3b8f61a7d0d8",
+        "otp": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Invalid or expired verification code"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/register",
+      "body": {
+        "name": "Expired Phase",
+        "email": "expired@phase15a.invalid",
+        "phone": "9000000005",
+        "password": "[REDACTED]",
+        "otp": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Invalid or expired verification code"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/send-otp",
+      "body": {
+        "email": "cooldown@phase15a.invalid"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "message": "Verification code sent to email"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/send-otp",
+      "body": {
+        "email": "cooldown@phase15a.invalid"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 429,
+    "response": {
+      "success": false,
+      "message": "Please wait before requesting another code"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/send-otp",
+      "body": {
+        "email": "reject@phase15a.invalid"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 502,
+    "response": {
+      "success": false,
+      "message": "Verification code could not be delivered. Please try again later."
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/forgot-password-otp",
+      "body": {
+        "email": "other@phase15a.invalid"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "message": "Password reset code sent to email"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/reset-password",
+      "body": {
+        "email": "other@phase15a.invalid",
+        "otp": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "message": "Password reset successfully"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/login",
+      "body": {
+        "email": "vendor2@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 403,
+    "response": {
+      "success": false,
+      "message": "Vendor account is suspended"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/v1/vendor/products",
+      "authenticated": true,
+      "headers": {}
+    },
+    "status": 403,
+    "response": {
+      "success": false,
+      "message": "Vendor account is suspended"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/public/shops",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "total": 1,
+      "page": 1,
+      "limit": 15,
+      "totalPages": 1,
+      "hasMore": false,
+      "count": 1,
+      "shops": [
+        {
+          "id": "6b35e534dbdc3b8f61a7d0d7",
+          "name": "Phase Store",
+          "owner": "Phase Vendor",
+          "distance": "2.5",
+          "rating": 4.8,
+          "reviews": 0,
+          "fssai": "",
+          "status": "Open Now",
+          "timing": "9:00 AM - 9:00 PM",
+          "phone": "9000000002",
+          "email": "vendor@phase15a.invalid",
+          "address": "411001",
+          "specialty": "",
+          "description": "",
+          "image": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&auto=format&fit=crop&q=80",
+          "logo": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&auto=format&fit=crop&q=80",
+          "banner": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&auto=format&fit=crop&q=80",
+          "socialLinks": {},
+          "storeProfile": {
+            "logo": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&auto=format&fit=crop&q=80",
+            "banner": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&auto=format&fit=crop&q=80",
+            "operatingDays": [],
+            "socialLinks": {}
+          },
+          "lat": 35,
+          "lng": 40,
+          "oilType": ""
+        }
+      ]
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/public/shops/6b35e534dbdc3b8f61a7d0d8",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 404,
+    "response": {
+      "success": false,
+      "message": "Shop not found"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/public/shops/6b35e534dbdc3b8f61a7d0d7",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "shop": {
+        "id": "6b35e534dbdc3b8f61a7d0d7",
+        "name": "Phase Store",
+        "owner": "Phase Vendor",
+        "distance": "2.5",
+        "rating": 4.8,
+        "reviews": 0,
+        "fssai": "",
+        "status": "Open Now",
+        "timing": "9:00 AM - 9:00 PM",
+        "phone": "9000000002",
+        "email": "vendor@phase15a.invalid",
+        "address": "411001",
+        "specialty": "",
+        "description": "",
+        "image": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&auto=format&fit=crop&q=80",
+        "logo": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&auto=format&fit=crop&q=80",
+        "banner": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&auto=format&fit=crop&q=80",
+        "socialLinks": {},
+        "storeProfile": {
+          "logo": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&auto=format&fit=crop&q=80",
+          "banner": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&auto=format&fit=crop&q=80",
+          "operatingDays": [],
+          "socialLinks": {}
+        }
+      },
+      "products": [
+        {
+          "id": "6b35e534dbdc3b8f61a7d0da",
+          "vendorId": "6b35e534dbdc3b8f61a7d0d7",
+          "vendor": "6b35e534dbdc3b8f61a7d0d7",
+          "name": "Phase Oil",
+          "brandName": "",
+          "size": "1 Litre",
+          "description": "",
+          "highlights": [],
+          "nutrition": {
+            "energy": 0,
+            "totalFat": 0,
+            "saturatedFat": 0,
+            "transFat": 0,
+            "mufa": 0,
+            "pufa": 0,
+            "cholesterol": 0
+          },
+          "compliance": {
+            "oilType": "",
+            "refiningType": "",
+            "extractionMethod": "",
+            "packagingType": "",
+            "hexCode": "",
+            "isOrganic": false,
+            "fssaiLicenseNo": "",
+            "hsnCode": "",
+            "shelfLifeDays": 180
+          },
+          "mrp": 200,
+          "price": 200,
+          "pressedType": "",
+          "image": "",
+          "gallery": [],
+          "inStock": true,
+          "currentStock": 5,
+          "popular": true,
+          "variants": [
+            {
+              "id": "6b35e534dbdc3b8f61a7d0db",
+              "size": "1 Litre",
+              "price": 200,
+              "mrp": 200,
+              "inStock": true,
+              "currentStock": 5
+            }
+          ]
+        }
+      ],
+      "reviews": []
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/public/products",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "total": 1,
+      "page": 1,
+      "limit": 40,
+      "totalPages": 1,
+      "hasMore": false,
+      "count": 1,
+      "products": [
+        {
+          "id": "6b35e534dbdc3b8f61a7d0da",
+          "vendorId": "6b35e534dbdc3b8f61a7d0d7",
+          "vendor": "6b35e534dbdc3b8f61a7d0d7",
+          "storeName": "Phase Store",
+          "vendorBanner": "",
+          "vendorLogo": "",
+          "name": "Phase Oil",
+          "brandName": "Phase Store",
+          "size": "1 Litre",
+          "description": "",
+          "highlights": [],
+          "nutrition": {
+            "energy": 0,
+            "totalFat": 0,
+            "saturatedFat": 0,
+            "transFat": 0,
+            "mufa": 0,
+            "pufa": 0,
+            "cholesterol": 0
+          },
+          "compliance": {
+            "oilType": "",
+            "refiningType": "",
+            "extractionMethod": "",
+            "packagingType": "",
+            "hexCode": "",
+            "isOrganic": false,
+            "fssaiLicenseNo": "",
+            "hsnCode": "",
+            "shelfLifeDays": 180
+          },
+          "pressedType": "",
+          "mrp": 260,
+          "price": 200,
+          "image": "",
+          "gallery": [],
+          "oilType": "",
+          "isOrganic": false,
+          "inStock": true,
+          "currentStock": 5,
+          "variants": [
+            {
+              "id": "6b35e534dbdc3b8f61a7d0db",
+              "size": "1 Litre",
+              "price": 200,
+              "mrp": 200,
+              "inStock": true,
+              "currentStock": 5
+            }
+          ],
+          "rating": 4.8,
+          "reviews": "100+"
+        }
+      ]
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/public/check-pincode?pincode=411001&vendorId=6b35e534dbdc3b8f61a7d0d8",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 404,
+    "response": {
+      "success": false,
+      "serviceable": false,
+      "message": "Shop not found"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/reviews/vendor/6b35e534dbdc3b8f61a7d0d8",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 404,
+    "response": {
+      "success": false,
+      "message": "Shop not found"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/reviews/shop/6b35e534dbdc3b8f61a7d0d8",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 404,
+    "response": {
+      "success": false,
+      "message": "Shop not found"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/public/right-sidebar-news",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "enabled": true,
+      "count": 6,
+      "data": [
+        {
+          "_id": "6b35e538dbdc3b8f61a7d0e8",
+          "title": "Suspended linked product",
+          "description": "",
+          "badgeText": "",
+          "image": "/test.png",
+          "cloudinaryId": "",
+          "linkType": "Product",
+          "productId": null,
+          "blogId": "",
+          "customUrl": "",
+          "benefits": [],
+          "order": -1,
+          "isActive": true,
+          "startDate": null,
+          "endDate": null,
+          "createdBy": null,
+          "createdAt": "2026-12-31T05:16:40.837Z",
+          "updatedAt": "2026-12-31T05:16:40.837Z",
+          "__v": 0
+        },
+        {
+          "_id": "6b35e536dbdc3b8f61a7d0dd",
+          "title": "New Launch",
+          "description": "Cold Pressed Mustard Oil",
+          "badgeText": "New Launch",
+          "image": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&auto=format&fit=crop&q=80",
+          "cloudinaryId": "",
+          "linkType": "Product",
+          "productId": null,
+          "blogId": "",
+          "customUrl": "",
+          "benefits": [
+            "100% Pure, Wood-Pressed Kolhu extraction",
+            "Rich in natural Omega-3 and antioxidants",
+            "Zero chemicals or artificial preservatives"
+          ],
+          "order": 1,
+          "isActive": true,
+          "startDate": "2026-12-31T05:16:38.654Z",
+          "endDate": "2027-02-01T05:16:38.654Z",
+          "createdBy": null,
+          "__v": 0,
+          "createdAt": "2026-12-31T05:16:38.658Z",
+          "updatedAt": "2026-12-31T05:16:38.658Z"
+        },
+        {
+          "_id": "6b35e536dbdc3b8f61a7d0de",
+          "title": "Special Offer",
+          "description": "Flat 50% OFF Healthy Combo",
+          "badgeText": "50% OFF",
+          "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&auto=format&fit=crop&q=80",
+          "cloudinaryId": "",
+          "linkType": "Offer",
+          "productId": null,
+          "blogId": "",
+          "customUrl": "/offers/healthy-combo-50",
+          "benefits": [
+            "Bundle of 3 pure cold-pressed oils",
+            "Flat 50% discount on combo pack",
+            "Free doorstep delivery across India"
+          ],
+          "order": 2,
+          "isActive": true,
+          "startDate": "2026-12-31T05:16:38.654Z",
+          "endDate": "2027-01-17T05:16:38.654Z",
+          "createdBy": null,
+          "__v": 0,
+          "createdAt": "2026-12-31T05:16:38.659Z",
+          "updatedAt": "2026-12-31T05:16:38.659Z"
+        },
+        {
+          "_id": "6b35e536dbdc3b8f61a7d0df",
+          "title": "Healthy Tips",
+          "description": "Immunity Boost with Natural Oils",
+          "badgeText": "Healthy Tips",
+          "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&auto=format&fit=crop&q=80",
+          "cloudinaryId": "",
+          "linkType": "Blog",
+          "productId": null,
+          "blogId": "immunity-boost-natural-oils",
+          "customUrl": "",
+          "benefits": [
+            "Ayurvedic healing and daily wellness",
+            "Natural vitamin E for glowing skin and immunity",
+            "Safe for raw salads and light tempering"
+          ],
+          "order": 3,
+          "isActive": true,
+          "startDate": "2026-12-31T05:16:38.654Z",
+          "endDate": "2027-02-02T05:16:38.654Z",
+          "createdBy": null,
+          "__v": 0,
+          "createdAt": "2026-12-31T05:16:38.659Z",
+          "updatedAt": "2026-12-31T05:16:38.659Z"
+        },
+        {
+          "_id": "6b35e536dbdc3b8f61a7d0e0",
+          "title": "Our Process",
+          "description": "Lakdi Ghana Traditional Method",
+          "badgeText": "Our Process",
+          "image": "https://images.unsplash.com/photo-1547496502-affa22d38842?w=600&auto=format&fit=crop&q=80",
+          "cloudinaryId": "",
+          "linkType": "Custom URL",
+          "productId": null,
+          "blogId": "",
+          "customUrl": "/process",
+          "benefits": [
+            "Cold extracted at slow speed (<40°C)",
+            "Natural sedimentation and cloth filtration",
+            "Authentic rustic aroma and golden color"
+          ],
+          "order": 4,
+          "isActive": true,
+          "startDate": "2026-12-31T05:16:38.654Z",
+          "endDate": "2027-03-31T05:16:38.654Z",
+          "createdBy": null,
+          "__v": 0,
+          "createdAt": "2026-12-31T05:16:38.659Z",
+          "updatedAt": "2026-12-31T05:16:38.659Z"
+        },
+        {
+          "_id": "6b35e536dbdc3b8f61a7d0e1",
+          "title": "New Blog",
+          "description": "Why Cold Pressed Oils are Better?",
+          "badgeText": "New Blog",
+          "image": "https://images.unsplash.com/photo-1509358271058-acd22cc93898?w=600&auto=format&fit=crop&q=80",
+          "cloudinaryId": "",
+          "linkType": "Blog",
+          "productId": null,
+          "blogId": "why-cold-pressed-is-better",
+          "customUrl": "",
+          "benefits": [
+            "Retains maximum bio-active antioxidants",
+            "Zero chemical solvents or bleaching agents",
+            "Supports heart wellness and clean lipid profile"
+          ],
+          "order": 5,
+          "isActive": true,
+          "startDate": "2026-12-31T05:16:38.654Z",
+          "endDate": null,
+          "createdBy": null,
+          "__v": 0,
+          "createdAt": "2026-12-31T05:16:38.659Z",
+          "updatedAt": "2026-12-31T05:16:38.659Z"
+        }
+      ]
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/admin/vendors/6b35e534dbdc3b8f61a7d0d8/suspend",
+      "body": {},
+      "authenticated": true,
+      "headers": {}
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "message": "Vendor account reactivated successfully.",
+      "vendorStatus": "ACTIVE",
+      "suspendedAt": null,
+      "vendor": {
+        "storeProfile": {
+          "operatingDays": []
+        },
+        "_id": "6b35e534dbdc3b8f61a7d0d8",
+        "fullName": "Other Vendor",
+        "email": "vendor2@phase15a.invalid",
+        "mobile": "9000000003",
+        "password": "[REDACTED]",
+        "vendorStatus": "ACTIVE",
+        "onboardingStatus": "APPROVED",
+        "documents": [],
+        "communicationHistory": [],
+        "createdAt": "2026-12-31T05:16:36.656Z",
+        "updatedAt": "2026-12-31T05:16:40.890Z",
+        "__v": 0,
+        "suspendedAt": null
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/v1/vendor/products",
+      "authenticated": true,
+      "headers": {}
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "data": [
+        {
+          "basicDetails": {
+            "name": "Suspended Oil",
+            "brandName": "",
+            "description": "",
+            "highlights": []
+          },
+          "compliance": {
+            "oilType": "",
+            "refiningType": "",
+            "extractionMethod": "",
+            "packagingType": "",
+            "hexCode": "",
+            "isOrganic": false,
+            "fssaiLicenseNo": "",
+            "hsnCode": "",
+            "shelfLifeDays": 180
+          },
+          "nutrition": {
+            "energy": 0,
+            "totalFat": 0,
+            "saturatedFat": 0,
+            "transFat": 0,
+            "mufa": 0,
+            "pufa": 0,
+            "cholesterol": 0
+          },
+          "images": {
+            "gallery": []
+          },
+          "_id": "6b35e538dbdc3b8f61a7d0e4",
+          "vendor": "6b35e534dbdc3b8f61a7d0d8",
+          "variants": [
+            {
+              "size": "1",
+              "unit": "Litre",
+              "sku": "",
+              "price": 10,
+              "mrp": 0,
+              "initialStock": 0,
+              "currentStock": 0,
+              "lowStockThreshold": 10,
+              "_id": "6b35e538dbdc3b8f61a7d0e5"
+            }
+          ],
+          "status": "ACTIVE",
+          "rejectionReason": "",
+          "createdAt": "2026-12-31T05:16:40.798Z",
+          "updatedAt": "2026-12-31T05:16:40.798Z",
+          "__v": 0
+        }
+      ],
+      "pagination": {
+        "currentPage": 1,
+        "totalPages": 1,
+        "totalProducts": 1,
+        "limit": 1,
+        "hasNextPage": false,
+        "hasPrevPage": false
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/public/shops",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "total": 2,
+      "page": 1,
+      "limit": 15,
+      "totalPages": 1,
+      "hasMore": false,
+      "count": 2,
+      "shops": [
+        {
+          "id": "6b35e534dbdc3b8f61a7d0d8",
+          "name": "Other Vendor",
+          "owner": "Other Vendor",
+          "distance": "2.5",
+          "rating": 4.8,
+          "reviews": 0,
+          "fssai": "",
+          "status": "Open Now",
+          "timing": "9:00 AM - 9:00 PM",
+          "phone": "9000000003",
+          "email": "vendor2@phase15a.invalid",
+          "address": "",
+          "specialty": "",
+          "description": "",
+          "image": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&auto=format&fit=crop&q=80",
+          "logo": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&auto=format&fit=crop&q=80",
+          "banner": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&auto=format&fit=crop&q=80",
+          "socialLinks": {},
+          "storeProfile": {
+            "logo": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&auto=format&fit=crop&q=80",
+            "banner": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&auto=format&fit=crop&q=80",
+            "operatingDays": [],
+            "socialLinks": {}
+          },
+          "lat": 35,
+          "lng": 40,
+          "oilType": ""
+        },
+        {
+          "id": "6b35e534dbdc3b8f61a7d0d7",
+          "name": "Phase Store",
+          "owner": "Phase Vendor",
+          "distance": "2.5",
+          "rating": 4.8,
+          "reviews": 0,
+          "fssai": "",
+          "status": "Open Now",
+          "timing": "9:00 AM - 9:00 PM",
+          "phone": "9000000002",
+          "email": "vendor@phase15a.invalid",
+          "address": "411001",
+          "specialty": "",
+          "description": "",
+          "image": "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=600&auto=format&fit=crop&q=80",
+          "logo": "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=600&auto=format&fit=crop&q=80",
+          "banner": "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=600&auto=format&fit=crop&q=80",
+          "socialLinks": {},
+          "storeProfile": {
+            "logo": "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=600&auto=format&fit=crop&q=80",
+            "banner": "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=600&auto=format&fit=crop&q=80",
+            "operatingDays": [],
+            "socialLinks": {}
+          },
+          "lat": 35,
+          "lng": 40,
+          "oilType": ""
+        }
+      ]
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/v1/vendor/products/6b35e534dbdc3b8f61a7d0da",
+      "authenticated": true,
+      "headers": {}
+    },
+    "status": 404,
+    "response": {
+      "success": false,
+      "message": "Product not found"
+    }
+  },
+  {
+    "request": {
+      "method": "PATCH",
+      "url": "/api/v1/vendor/inventory/6b35e534dbdc3b8f61a7d0db/adjust",
+      "body": {
+        "mode": "ADD",
+        "quantity": 1,
+        "reason": "isolation test"
+      },
+      "authenticated": true,
+      "headers": {}
+    },
+    "status": 404,
+    "response": {
+      "success": false,
+      "message": "Variant not found"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/orders/6b35e534dbdc3b8f61a7d0dc",
+      "authenticated": true,
+      "headers": {}
+    },
+    "status": 404,
+    "response": {
+      "success": false,
+      "message": "Order not found"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/orders/6b35e534dbdc3b8f61a7d0dc",
+      "authenticated": true,
+      "headers": {}
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "order": {
+        "returnRequest": {
+          "status": "NONE",
+          "reason": "",
+          "details": "",
+          "resolvedBy": "",
+          "adminNote": "",
+          "refundAmount": 0,
+          "refundMethod": "WALLET"
+        },
+        "_id": "6b35e534dbdc3b8f61a7d0dc",
+        "orderId": "PHASE15A-REVIEW",
+        "user": "6b35e534dbdc3b8f61a7d0d5",
+        "vendor": {
+          "business": {
+            "storeName": "Phase Store"
+          },
+          "_id": "6b35e534dbdc3b8f61a7d0d7"
+        },
+        "items": [],
+        "totalAmount": 200,
+        "paymentMethod": "Online",
+        "paymentStatus": "Success",
+        "status": "Delivered",
+        "deliveredAt": "2026-12-31T05:16:36.678Z",
+        "couponCode": "",
+        "discountAmount": 0,
+        "walletUsed": 0,
+        "coinsUsed": 0,
+        "coinsEarned": 0,
+        "deliveryCharge": 0,
+        "platformFee": 0,
+        "createdAt": "2026-12-31T05:16:36.680Z",
+        "updatedAt": "2026-12-31T05:16:36.680Z",
+        "__v": 0
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/reviews",
+      "body": {
+        "vendorId": "6b35e534dbdc3b8f61a7d0d7",
+        "orderId": "6b35e534dbdc3b8f61a7d0dc",
+        "productName": "Phase Oil",
+        "rating": 5,
+        "comment": "Phase15a review"
+      },
+      "authenticated": true,
+      "headers": {}
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "review": {
+        "user": "6b35e534dbdc3b8f61a7d0d5",
+        "vendor": "6b35e534dbdc3b8f61a7d0d7",
+        "order": "6b35e534dbdc3b8f61a7d0dc",
+        "productName": "Phase Oil",
+        "rating": 5,
+        "comment": "Phase15a review",
+        "isFeatured": false,
+        "_id": "6b35e538dbdc3b8f61a7d0eb",
+        "createdAt": "2026-12-31T05:16:40.993Z",
+        "updatedAt": "2026-12-31T05:16:40.993Z",
+        "__v": 0
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/reviews/6b35e538dbdc3b8f61a7d0eb/feature",
+      "body": {
+        "isFeatured": true
+      },
+      "authenticated": true,
+      "headers": {}
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "review": {
+        "_id": "6b35e538dbdc3b8f61a7d0eb",
+        "user": {
+          "_id": "6b35e534dbdc3b8f61a7d0d5",
+          "name": "Phase Customer"
+        },
+        "vendor": "6b35e534dbdc3b8f61a7d0d7",
+        "order": "6b35e534dbdc3b8f61a7d0dc",
+        "productName": "Phase Oil",
+        "rating": 5,
+        "comment": "Phase15a review",
+        "isFeatured": true,
+        "createdAt": "2026-12-31T05:16:40.993Z",
+        "updatedAt": "2026-12-31T05:16:41.007Z",
+        "__v": 0
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/reviews/6b35e538dbdc3b8f61a7d0eb/reply",
+      "body": {
+        "message": "Thank you"
+      },
+      "authenticated": true,
+      "headers": {}
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "message": "Reply sent successfully",
+      "review": {
+        "vendorReply": {
+          "message": "Thank you",
+          "repliedAt": "2026-12-31T05:16:41.027Z"
+        },
+        "_id": "6b35e538dbdc3b8f61a7d0eb",
+        "user": {
+          "_id": "6b35e534dbdc3b8f61a7d0d5",
+          "name": "Phase Customer"
+        },
+        "vendor": "6b35e534dbdc3b8f61a7d0d7",
+        "order": "6b35e534dbdc3b8f61a7d0dc",
+        "productName": "Phase Oil",
+        "rating": 5,
+        "comment": "Phase15a review",
+        "isFeatured": true,
+        "createdAt": "2026-12-31T05:16:40.993Z",
+        "updatedAt": "2026-12-31T05:16:41.027Z",
+        "__v": 0
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/reviews/vendor/6b35e534dbdc3b8f61a7d0d7",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "reviews": [
+        {
+          "vendorReply": {
+            "message": "Thank you",
+            "repliedAt": "2026-12-31T05:16:41.027Z"
+          },
+          "_id": "6b35e538dbdc3b8f61a7d0eb",
+          "user": {
+            "name": "Phase Customer"
+          },
+          "productName": "Phase Oil",
+          "rating": 5,
+          "comment": "Phase15a review",
+          "isFeatured": true,
+          "createdAt": "2026-12-31T05:16:40.993Z",
+          "productImage": null,
+          "oilType": "",
+          "brandName": "",
+          "productId": "6b35e534dbdc3b8f61a7d0da"
+        }
+      ]
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/reviews/shop/6b35e534dbdc3b8f61a7d0d7",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "reviews": [
+        {
+          "vendorReply": {
+            "message": "Thank you",
+            "repliedAt": "2026-12-31T05:16:41.027Z"
+          },
+          "_id": "6b35e538dbdc3b8f61a7d0eb",
+          "user": {
+            "name": "Phase Customer"
+          },
+          "productName": "Phase Oil",
+          "rating": 5,
+          "comment": "Phase15a review",
+          "isFeatured": true,
+          "createdAt": "2026-12-31T05:16:40.993Z"
+        }
+      ]
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/public/shops/6b35e534dbdc3b8f61a7d0d7",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "shop": {
+        "id": "6b35e534dbdc3b8f61a7d0d7",
+        "name": "Phase Store",
+        "owner": "Phase Vendor",
+        "distance": "2.5",
+        "rating": 4.8,
+        "reviews": 0,
+        "fssai": "",
+        "status": "Open Now",
+        "timing": "9:00 AM - 9:00 PM",
+        "phone": "9000000002",
+        "email": "vendor@phase15a.invalid",
+        "address": "411001",
+        "specialty": "",
+        "description": "",
+        "image": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&auto=format&fit=crop&q=80",
+        "logo": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&auto=format&fit=crop&q=80",
+        "banner": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&auto=format&fit=crop&q=80",
+        "socialLinks": {},
+        "storeProfile": {
+          "logo": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&auto=format&fit=crop&q=80",
+          "banner": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&auto=format&fit=crop&q=80",
+          "operatingDays": [],
+          "socialLinks": {}
+        }
+      },
+      "products": [
+        {
+          "id": "6b35e534dbdc3b8f61a7d0da",
+          "vendorId": "6b35e534dbdc3b8f61a7d0d7",
+          "vendor": "6b35e534dbdc3b8f61a7d0d7",
+          "name": "Phase Oil",
+          "brandName": "",
+          "size": "1 Litre",
+          "description": "",
+          "highlights": [],
+          "nutrition": {
+            "energy": 0,
+            "totalFat": 0,
+            "saturatedFat": 0,
+            "transFat": 0,
+            "mufa": 0,
+            "pufa": 0,
+            "cholesterol": 0
+          },
+          "compliance": {
+            "oilType": "",
+            "refiningType": "",
+            "extractionMethod": "",
+            "packagingType": "",
+            "hexCode": "",
+            "isOrganic": false,
+            "fssaiLicenseNo": "",
+            "hsnCode": "",
+            "shelfLifeDays": 180
+          },
+          "mrp": 200,
+          "price": 200,
+          "pressedType": "",
+          "image": "",
+          "gallery": [],
+          "inStock": true,
+          "currentStock": 5,
+          "popular": true,
+          "variants": [
+            {
+              "id": "6b35e534dbdc3b8f61a7d0db",
+              "size": "1 Litre",
+              "price": 200,
+              "mrp": 200,
+              "inStock": true,
+              "currentStock": 5
+            }
+          ]
+        }
+      ],
+      "reviews": [
+        {
+          "vendorReply": {
+            "message": "Thank you",
+            "repliedAt": "2026-12-31T05:16:41.027Z"
+          },
+          "_id": "6b35e538dbdc3b8f61a7d0eb",
+          "user": {
+            "name": "Phase Customer"
+          },
+          "productName": "Phase Oil",
+          "rating": 5,
+          "comment": "Phase15a review",
+          "isFeatured": true,
+          "createdAt": "2026-12-31T05:16:40.993Z"
+        }
+      ]
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/users",
+      "authenticated": true,
+      "headers": {}
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "websiteUsers": [
+        {
+          "id": "6b35e534dbdc3b8f61a7d0d5",
+          "name": "Phase Customer",
+          "email": "customer@phase15a.invalid",
+          "phone": "9000000001",
+          "status": "active",
+          "orders": 0,
+          "spent": "₹0",
+          "date": "31 Dec 2026, 10:46 am"
+        },
+        {
+          "id": "6b35e534dbdc3b8f61a7d0d6",
+          "name": "Other Customer",
+          "email": "other@phase15a.invalid",
+          "status": "active",
+          "orders": 0,
+          "spent": "₹0",
+          "date": "31 Dec 2026, 10:46 am"
+        },
+        {
+          "id": "6b35e537dbdc3b8f61a7d0e2",
+          "name": "Registered Phase",
+          "email": "registration@phase15a.invalid",
+          "phone": "9000000004",
+          "status": "active",
+          "orders": 0,
+          "spent": "₹0",
+          "date": "31 Dec 2026, 10:46 am"
+        }
+      ],
+      "mobileUsers": []
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/admin/vendors/6b35e534dbdc3b8f61a7d0d7/suspend",
+      "body": {},
+      "authenticated": true,
+      "headers": {}
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "message": "Vendor account suspended successfully.",
+      "vendorStatus": "SUSPENDED",
+      "suspendedAt": "2026-12-31T05:16:41.807Z",
+      "vendor": {
+        "business": {
+          "address": {
+            "pincode": "411001"
+          },
+          "storeName": "Phase Store"
+        },
+        "storeProfile": {
+          "operatingDays": []
+        },
+        "_id": "6b35e534dbdc3b8f61a7d0d7",
+        "fullName": "Phase Vendor",
+        "email": "vendor@phase15a.invalid",
+        "mobile": "9000000002",
+        "password": "[REDACTED]",
+        "vendorStatus": "SUSPENDED",
+        "onboardingStatus": "APPROVED",
+        "documents": [],
+        "communicationHistory": [],
+        "createdAt": "2026-12-31T05:16:36.649Z",
+        "updatedAt": "2026-12-31T05:16:41.807Z",
+        "__v": 0,
+        "suspendedAt": "2026-12-31T05:16:41.807Z"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/admin/vendors/6b35e534dbdc3b8f61a7d0d7/suspend",
+      "body": {},
+      "authenticated": true,
+      "headers": {}
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "message": "Vendor account reactivated successfully.",
+      "vendorStatus": "ACTIVE",
+      "suspendedAt": null,
+      "vendor": {
+        "business": {
+          "address": {
+            "pincode": "411001"
+          },
+          "storeName": "Phase Store"
+        },
+        "storeProfile": {
+          "operatingDays": []
+        },
+        "_id": "6b35e534dbdc3b8f61a7d0d7",
+        "fullName": "Phase Vendor",
+        "email": "vendor@phase15a.invalid",
+        "mobile": "9000000002",
+        "password": "[REDACTED]",
+        "vendorStatus": "ACTIVE",
+        "onboardingStatus": "APPROVED",
+        "documents": [],
+        "communicationHistory": [],
+        "createdAt": "2026-12-31T05:16:36.649Z",
+        "updatedAt": "2026-12-31T05:16:41.833Z",
+        "__v": 0,
+        "suspendedAt": null
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/",
+      "authenticated": false,
+      "headers": {
+        "Origin": "http://localhost:5173"
+      }
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "message": "API is running..."
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/",
+      "authenticated": false,
+      "headers": {
+        "Origin": "https://unapproved.invalid"
+      }
+    },
+    "status": 403,
+    "response": {
+      "success": false,
+      "message": "Origin is not allowed"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "message": "API is running..."
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/google-login",
+      "body": {
+        "idToken": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Google identity verification failed"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/google-login",
+      "body": {
+        "idToken": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "token": "[REDACTED]",
+      "user": {
+        "id": "6b35e53adbdc3b8f61a7d0ee",
+        "name": "Google Contract",
+        "email": "google-contract@phase15a.invalid",
+        "phone": "",
+        "avatar": "",
+        "status": "active"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/google-login",
+      "body": {
+        "idToken": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Google identity verification failed"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/google-login",
+      "body": {
+        "idToken": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Google identity verification failed"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/google-login",
+      "body": {
+        "idToken": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Google identity verification failed"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/google-login",
+      "body": {
+        "idToken": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Google identity verification failed"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/google-login",
+      "body": {
+        "idToken": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Google identity verification failed"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/vendors/documents/6b35e534dbdc3b8f61a7d0d7/6b35e53adbdc3b8f61a7d0ef",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Authentication required"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/vendors/documents/6b35e534dbdc3b8f61a7d0d7/6b35e53adbdc3b8f61a7d0ef",
+      "authenticated": true,
+      "headers": {}
+    },
+    "status": 403,
+    "response": {
+      "success": false,
+      "message": "Document access denied"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/vendors/documents/6b35e534dbdc3b8f61a7d0d7/6b35e53adbdc3b8f61a7d0ef",
+      "authenticated": true,
+      "headers": {}
+    },
+    "status": 403,
+    "response": {
+      "success": false,
+      "message": "Document access denied"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/uploads/kyc/test.pdf",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 404,
+    "response": {
+      "success": false,
+      "message": "Asset not found"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/vendors/documents/6b35e534dbdc3b8f61a7d0d7/6b35e53adbdc3b8f61a7d0f6",
+      "authenticated": true,
+      "headers": {}
+    },
+    "status": 409,
+    "response": {
+      "success": false,
+      "message": "Legacy document requires private-storage migration"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/register",
+      "body": {
+        "name": "Legacy Test",
+        "email": "legacy@phase15a.invalid",
+        "phone": "9000000008",
+        "password": "[REDACTED]",
+        "otp": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Invalid or expired verification code"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/reset-password",
+      "body": {
+        "email": "customer@phase15a.invalid",
+        "otp": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Invalid or expired verification code"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/v1/vendor/products/6b35e534dbdc3b8f61a7d0da/images",
+      "body": {},
+      "authenticated": true,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "At least one file is required"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/shop/profile/images",
+      "body": {},
+      "authenticated": true,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "At least one file is required"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/google-login",
+      "body": {
+        "idToken": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Google identity verification failed"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/send-otp",
+      "body": {
+        "email": "sendlimit@phase15a.invalid"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "message": "Verification code sent to email"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/send-otp",
+      "body": {
+        "email": "sendlimit@phase15a.invalid"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 429,
+    "response": {
+      "success": false,
+      "message": "Please wait before requesting another code"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/send-otp",
+      "body": {
+        "email": "sendlimit@phase15a.invalid"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 429,
+    "response": {
+      "success": false,
+      "message": "Please wait before requesting another code"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/send-otp",
+      "body": {
+        "email": "sendlimit@phase15a.invalid"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 429,
+    "response": {
+      "success": false,
+      "message": "Please wait before requesting another code"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/send-otp",
+      "body": {
+        "email": "sendlimit@phase15a.invalid"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 429,
+    "response": {
+      "success": false,
+      "message": "Please wait before requesting another code"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/send-otp",
+      "body": {
+        "email": "sendlimit@phase15a.invalid"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 429,
+    "response": {
+      "success": false,
+      "message": "Too many authentication attempts. Please try again later."
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/otp/verify",
+      "body": {
+        "vendorId": "000000000000000000000001",
+        "otp": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Vendor is not eligible for verification"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/otp/verify",
+      "body": {
+        "vendorId": "000000000000000000000001",
+        "otp": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Vendor is not eligible for verification"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/otp/verify",
+      "body": {
+        "vendorId": "000000000000000000000001",
+        "otp": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Vendor is not eligible for verification"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/otp/verify",
+      "body": {
+        "vendorId": "000000000000000000000001",
+        "otp": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Vendor is not eligible for verification"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/otp/verify",
+      "body": {
+        "vendorId": "000000000000000000000001",
+        "otp": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Vendor is not eligible for verification"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/otp/verify",
+      "body": {
+        "vendorId": "000000000000000000000001",
+        "otp": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Vendor is not eligible for verification"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/otp/verify",
+      "body": {
+        "vendorId": "000000000000000000000001",
+        "otp": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Vendor is not eligible for verification"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/otp/verify",
+      "body": {
+        "vendorId": "000000000000000000000001",
+        "otp": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Vendor is not eligible for verification"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/otp/verify",
+      "body": {
+        "vendorId": "000000000000000000000001",
+        "otp": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Vendor is not eligible for verification"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/otp/verify",
+      "body": {
+        "vendorId": "000000000000000000000001",
+        "otp": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Vendor is not eligible for verification"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/otp/verify",
+      "body": {
+        "vendorId": "000000000000000000000001",
+        "otp": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Vendor is not eligible for verification"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/otp/verify",
+      "body": {
+        "vendorId": "000000000000000000000001",
+        "otp": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Vendor is not eligible for verification"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/otp/verify",
+      "body": {
+        "vendorId": "000000000000000000000001",
+        "otp": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Vendor is not eligible for verification"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/otp/verify",
+      "body": {
+        "vendorId": "000000000000000000000001",
+        "otp": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Vendor is not eligible for verification"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/otp/verify",
+      "body": {
+        "vendorId": "000000000000000000000001",
+        "otp": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Vendor is not eligible for verification"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/otp/verify",
+      "body": {
+        "vendorId": "000000000000000000000001",
+        "otp": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Vendor is not eligible for verification"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/otp/verify",
+      "body": {
+        "vendorId": "000000000000000000000001",
+        "otp": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Vendor is not eligible for verification"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/otp/verify",
+      "body": {
+        "vendorId": "000000000000000000000001",
+        "otp": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Vendor is not eligible for verification"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/otp/verify",
+      "body": {
+        "vendorId": "000000000000000000000001",
+        "otp": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Vendor is not eligible for verification"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/otp/verify",
+      "body": {
+        "vendorId": "000000000000000000000001",
+        "otp": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Vendor is not eligible for verification"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/otp/verify",
+      "body": {
+        "vendorId": "000000000000000000000001",
+        "otp": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 429,
+    "response": {
+      "success": false,
+      "message": "Too many authentication attempts. Please try again later."
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/forgot-password-otp",
+      "body": {
+        "email": "recovery-limit@phase15a.invalid"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 404,
+    "response": {
+      "success": false,
+      "message": "User not found"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/forgot-password-otp",
+      "body": {
+        "email": "recovery-limit@phase15a.invalid"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 404,
+    "response": {
+      "success": false,
+      "message": "User not found"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/forgot-password-otp",
+      "body": {
+        "email": "recovery-limit@phase15a.invalid"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 404,
+    "response": {
+      "success": false,
+      "message": "User not found"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/forgot-password-otp",
+      "body": {
+        "email": "recovery-limit@phase15a.invalid"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 404,
+    "response": {
+      "success": false,
+      "message": "User not found"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/forgot-password-otp",
+      "body": {
+        "email": "recovery-limit@phase15a.invalid"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 404,
+    "response": {
+      "success": false,
+      "message": "User not found"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/forgot-password-otp",
+      "body": {
+        "email": "recovery-limit@phase15a.invalid"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 429,
+    "response": {
+      "success": false,
+      "message": "Too many authentication attempts. Please try again later."
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/forgot-password",
+      "body": {
+        "email": "recovery-limit@phase15a.invalid"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 404,
+    "response": {
+      "success": false,
+      "message": "No vendor found with this email"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/forgot-password",
+      "body": {
+        "email": "recovery-limit@phase15a.invalid"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 404,
+    "response": {
+      "success": false,
+      "message": "No vendor found with this email"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/forgot-password",
+      "body": {
+        "email": "recovery-limit@phase15a.invalid"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 404,
+    "response": {
+      "success": false,
+      "message": "No vendor found with this email"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/forgot-password",
+      "body": {
+        "email": "recovery-limit@phase15a.invalid"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 404,
+    "response": {
+      "success": false,
+      "message": "No vendor found with this email"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/forgot-password",
+      "body": {
+        "email": "recovery-limit@phase15a.invalid"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 404,
+    "response": {
+      "success": false,
+      "message": "No vendor found with this email"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/forgot-password",
+      "body": {
+        "email": "recovery-limit@phase15a.invalid"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 429,
+    "response": {
+      "success": false,
+      "message": "Too many authentication attempts. Please try again later."
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/reset-password",
+      "body": {
+        "email": "reset-limit@phase15a.invalid",
+        "otp": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Invalid or expired verification code"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/reset-password",
+      "body": {
+        "email": "reset-limit@phase15a.invalid",
+        "otp": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Invalid or expired verification code"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/reset-password",
+      "body": {
+        "email": "reset-limit@phase15a.invalid",
+        "otp": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Invalid or expired verification code"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/reset-password",
+      "body": {
+        "email": "reset-limit@phase15a.invalid",
+        "otp": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Invalid or expired verification code"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/reset-password",
+      "body": {
+        "email": "reset-limit@phase15a.invalid",
+        "otp": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Invalid or expired verification code"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/reset-password",
+      "body": {
+        "email": "reset-limit@phase15a.invalid",
+        "otp": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Invalid or expired verification code"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/reset-password",
+      "body": {
+        "email": "reset-limit@phase15a.invalid",
+        "otp": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Invalid or expired verification code"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/reset-password",
+      "body": {
+        "email": "reset-limit@phase15a.invalid",
+        "otp": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Invalid or expired verification code"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/reset-password",
+      "body": {
+        "email": "reset-limit@phase15a.invalid",
+        "otp": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Invalid or expired verification code"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/reset-password",
+      "body": {
+        "email": "reset-limit@phase15a.invalid",
+        "otp": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Invalid or expired verification code"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/reset-password",
+      "body": {
+        "email": "reset-limit@phase15a.invalid",
+        "otp": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Invalid or expired verification code"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/reset-password",
+      "body": {
+        "email": "reset-limit@phase15a.invalid",
+        "otp": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Invalid or expired verification code"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/reset-password",
+      "body": {
+        "email": "reset-limit@phase15a.invalid",
+        "otp": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Invalid or expired verification code"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/reset-password",
+      "body": {
+        "email": "reset-limit@phase15a.invalid",
+        "otp": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Invalid or expired verification code"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/reset-password",
+      "body": {
+        "email": "reset-limit@phase15a.invalid",
+        "otp": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Invalid or expired verification code"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/reset-password",
+      "body": {
+        "email": "reset-limit@phase15a.invalid",
+        "otp": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Invalid or expired verification code"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/reset-password",
+      "body": {
+        "email": "reset-limit@phase15a.invalid",
+        "otp": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Invalid or expired verification code"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/reset-password",
+      "body": {
+        "email": "reset-limit@phase15a.invalid",
+        "otp": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Invalid or expired verification code"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/reset-password",
+      "body": {
+        "email": "reset-limit@phase15a.invalid",
+        "otp": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Invalid or expired verification code"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/reset-password",
+      "body": {
+        "email": "reset-limit@phase15a.invalid",
+        "otp": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Invalid or expired verification code"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/reset-password",
+      "body": {
+        "email": "reset-limit@phase15a.invalid",
+        "otp": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 429,
+    "response": {
+      "success": false,
+      "message": "Too many authentication attempts. Please try again later."
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/reset-password",
+      "body": {
+        "token": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Reset link is invalid or has expired"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/reset-password",
+      "body": {
+        "token": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Reset link is invalid or has expired"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/reset-password",
+      "body": {
+        "token": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Reset link is invalid or has expired"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/reset-password",
+      "body": {
+        "token": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Reset link is invalid or has expired"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/reset-password",
+      "body": {
+        "token": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Reset link is invalid or has expired"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/reset-password",
+      "body": {
+        "token": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Reset link is invalid or has expired"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/reset-password",
+      "body": {
+        "token": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Reset link is invalid or has expired"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/reset-password",
+      "body": {
+        "token": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Reset link is invalid or has expired"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/reset-password",
+      "body": {
+        "token": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Reset link is invalid or has expired"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/reset-password",
+      "body": {
+        "token": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Reset link is invalid or has expired"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/reset-password",
+      "body": {
+        "token": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Reset link is invalid or has expired"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/reset-password",
+      "body": {
+        "token": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Reset link is invalid or has expired"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/reset-password",
+      "body": {
+        "token": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Reset link is invalid or has expired"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/reset-password",
+      "body": {
+        "token": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Reset link is invalid or has expired"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/reset-password",
+      "body": {
+        "token": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Reset link is invalid or has expired"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/reset-password",
+      "body": {
+        "token": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Reset link is invalid or has expired"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/reset-password",
+      "body": {
+        "token": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Reset link is invalid or has expired"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/reset-password",
+      "body": {
+        "token": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Reset link is invalid or has expired"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/reset-password",
+      "body": {
+        "token": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Reset link is invalid or has expired"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/reset-password",
+      "body": {
+        "token": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "Reset link is invalid or has expired"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/reset-password",
+      "body": {
+        "token": "[REDACTED]",
+        "newPassword": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 429,
+    "response": {
+      "success": false,
+      "message": "Too many authentication attempts. Please try again later."
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "concurrent-limit@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "concurrent-limit@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "concurrent-limit@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "concurrent-limit@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "concurrent-limit@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "concurrent-limit@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "concurrent-limit@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "concurrent-limit@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "concurrent-limit@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "concurrent-limit@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "concurrent-limit@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "concurrent-limit@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "concurrent-limit@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 429,
+    "response": {
+      "success": false,
+      "message": "Too many authentication attempts. Please try again later."
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "concurrent-limit@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 429,
+    "response": {
+      "success": false,
+      "message": "Too many authentication attempts. Please try again later."
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "concurrent-limit@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "concurrent-limit@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "concurrent-limit@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "concurrent-limit@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "concurrent-limit@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "concurrent-limit@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "concurrent-limit@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "concurrent-limit@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 429,
+    "response": {
+      "success": false,
+      "message": "Too many authentication attempts. Please try again later."
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "concurrent-limit@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 429,
+    "response": {
+      "success": false,
+      "message": "Too many authentication attempts. Please try again later."
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "concurrent-limit@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "concurrent-limit@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 429,
+    "response": {
+      "success": false,
+      "message": "Too many authentication attempts. Please try again later."
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/auth/me",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/auth/me",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/addresses",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "DELETE",
+      "url": "/api/auth/addresses/000000000000000000000001",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "DELETE",
+      "url": "/api/auth/delete-account",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "DELETE",
+      "url": "/api/auth/me",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/stats",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/users",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/users",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/admin/users/000000000000000000000001",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "DELETE",
+      "url": "/api/admin/users/000000000000000000000001",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/admin/users/000000000000000000000001/suspend",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/vendors",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/vendors/export-excel",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/vendors/pending",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/vendors/approved",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "PATCH",
+      "url": "/api/admin/vendors/000000000000000000000001/approve",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "PATCH",
+      "url": "/api/admin/vendors/000000000000000000000001/reject",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/admin/vendors/000000000000000000000001/suspend",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/vendors/000000000000000000000001/communication",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/admin/vendors/000000000000000000000001",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "DELETE",
+      "url": "/api/admin/vendors/000000000000000000000001",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/products",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "PATCH",
+      "url": "/api/admin/products/000000000000000000000001/approve",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "PATCH",
+      "url": "/api/admin/products/000000000000000000000001/reject",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/admin/products/000000000000000000000001",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "DELETE",
+      "url": "/api/admin/products/000000000000000000000001",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/orders",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/admin/orders/000000000000000000000001/status",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/admin/orders/000000000000000000000001/return",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "DELETE",
+      "url": "/api/admin/orders/000000000000000000000001",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/payments",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/notifications",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "PATCH",
+      "url": "/api/admin/notifications/mark-all-read",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "PATCH",
+      "url": "/api/admin/notifications/000000000000000000000001/read",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "DELETE",
+      "url": "/api/admin/notifications/000000000000000000000001",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "DELETE",
+      "url": "/api/admin/notifications",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/contacts",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "PATCH",
+      "url": "/api/admin/contacts/000000000000000000000001",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "DELETE",
+      "url": "/api/admin/contacts/000000000000000000000001",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/cities/active",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/cities",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/cities/vendor-distribution",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/cities",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/admin/cities/000000000000000000000001",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "DELETE",
+      "url": "/api/admin/cities/000000000000000000000001",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "PATCH",
+      "url": "/api/admin/cities/000000000000000000000001/toggle",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/cities/000000000000000000000001/areas",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/admin/cities/000000000000000000000001/areas/000000000000000000000001",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "DELETE",
+      "url": "/api/admin/cities/000000000000000000000001/areas/000000000000000000000001",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "PATCH",
+      "url": "/api/admin/cities/000000000000000000000001/areas/000000000000000000000001/toggle",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/right-sidebar-news/resources",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/admin/right-sidebar-news/settings",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/admin/right-sidebar-news/reorder",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/right-sidebar-news",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/right-sidebar-news",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/admin/right-sidebar-news/000000000000000000000001",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/admin/right-sidebar-news/000000000000000000000001",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "PATCH",
+      "url": "/api/admin/right-sidebar-news/000000000000000000000001/status",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "DELETE",
+      "url": "/api/admin/right-sidebar-news/000000000000000000000001",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/cities",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/cities/vendor-distribution",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/cities",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/cities/000000000000000000000001",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "DELETE",
+      "url": "/api/cities/000000000000000000000001",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "PATCH",
+      "url": "/api/cities/000000000000000000000001/toggle",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/cities/000000000000000000000001/areas",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/cities/000000000000000000000001/areas/000000000000000000000001",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "DELETE",
+      "url": "/api/cities/000000000000000000000001/areas/000000000000000000000001",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "PATCH",
+      "url": "/api/cities/000000000000000000000001/areas/000000000000000000000001/toggle",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized as Super Admin, no token provided"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/onboarding/business",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/onboarding/documents",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/onboarding/pickup",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/onboarding/bank",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/onboarding/submit",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/vendors/registration-details",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/vendors/registration-details",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/vendors/shop/profile",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/vendors/shop/profile",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/shop/profile/images",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/vendors/dashboard/stats",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/vendors/orders",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/vendors/orders/000000000000000000000001/status",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/vendors/analytics/reports",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/vendors/offers",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/offers",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/vendors/offers/000000000000000000000001",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "PATCH",
+      "url": "/api/vendors/offers/000000000000000000000001/status",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "DELETE",
+      "url": "/api/vendors/offers/000000000000000000000001",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/v1/vendor/products",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/v1/vendor/products",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/v1/vendor/products/000000000000000000000001",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "PATCH",
+      "url": "/api/v1/vendor/products/000000000000000000000001",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/v1/vendor/products/000000000000000000000001/publish",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/v1/vendor/products/000000000000000000000001/images",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/v1/vendor/variants/check-sku",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/v1/vendor/inventory",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "PATCH",
+      "url": "/api/v1/vendor/inventory/000000000000000000000001/adjust",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "PATCH",
+      "url": "/api/v1/vendor/inventory/000000000000000000000001/threshold",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/v1/vendor/inventory/ledger",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/v1/vendor/inventory/export",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/v1/vendor/inventory/import",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/v1/vendor/inventory/import/000000000000000000000001",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/cart",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/cart/add",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/cart/update",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "DELETE",
+      "url": "/api/cart/remove",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/cart/merge",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/wishlist",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/wishlist/add",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/wishlist/remove",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "DELETE",
+      "url": "/api/wishlist/remove",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "DELETE",
+      "url": "/api/wishlist/000000000000000000000001",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/orders/create-razorpay-order",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/orders/verify-payment",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/orders/000000000000000000000001/return",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/orders/000000000000000000000001/cancel",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/orders/my-orders",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/orders/track/000000000000000000000001",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/orders",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/orders/000000000000000000000001",
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/reviews",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/reviews/000000000000000000000001/feature",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "PUT",
+      "url": "/api/reviews/000000000000000000000001/reply",
+      "body": {},
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Not authorized, no token"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "rate-customer@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "rate-customer@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "rate-customer@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "rate-customer@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "rate-customer@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "rate-customer@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "rate-customer@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "rate-customer@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "rate-customer@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "rate-customer@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "rate-customer@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "rate-customer@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "rate-customer@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "rate-customer@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "rate-customer@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "rate-customer@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "rate-customer@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "rate-customer@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "rate-customer@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "rate-customer@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "rate-customer@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 429,
+    "response": {
+      "success": false,
+      "message": "Too many authentication attempts. Please try again later."
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/login",
+      "body": {
+        "email": "rate-vendors@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid vendor credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/login",
+      "body": {
+        "email": "rate-vendors@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid vendor credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/login",
+      "body": {
+        "email": "rate-vendors@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid vendor credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/login",
+      "body": {
+        "email": "rate-vendors@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid vendor credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/login",
+      "body": {
+        "email": "rate-vendors@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid vendor credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/login",
+      "body": {
+        "email": "rate-vendors@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid vendor credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/login",
+      "body": {
+        "email": "rate-vendors@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid vendor credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/login",
+      "body": {
+        "email": "rate-vendors@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid vendor credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/login",
+      "body": {
+        "email": "rate-vendors@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid vendor credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/login",
+      "body": {
+        "email": "rate-vendors@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid vendor credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/login",
+      "body": {
+        "email": "rate-vendors@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid vendor credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/login",
+      "body": {
+        "email": "rate-vendors@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid vendor credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/login",
+      "body": {
+        "email": "rate-vendors@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid vendor credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/login",
+      "body": {
+        "email": "rate-vendors@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid vendor credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/login",
+      "body": {
+        "email": "rate-vendors@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid vendor credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/login",
+      "body": {
+        "email": "rate-vendors@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid vendor credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/login",
+      "body": {
+        "email": "rate-vendors@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid vendor credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/login",
+      "body": {
+        "email": "rate-vendors@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid vendor credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/login",
+      "body": {
+        "email": "rate-vendors@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid vendor credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/login",
+      "body": {
+        "email": "rate-vendors@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid vendor credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/vendors/login",
+      "body": {
+        "email": "rate-vendors@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 429,
+    "response": {
+      "success": false,
+      "message": "Too many authentication attempts. Please try again later."
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/login",
+      "body": {
+        "email": "rate-admin@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid admin credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/login",
+      "body": {
+        "email": "rate-admin@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid admin credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/login",
+      "body": {
+        "email": "rate-admin@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid admin credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/login",
+      "body": {
+        "email": "rate-admin@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid admin credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/login",
+      "body": {
+        "email": "rate-admin@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid admin credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/login",
+      "body": {
+        "email": "rate-admin@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid admin credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/login",
+      "body": {
+        "email": "rate-admin@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid admin credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/login",
+      "body": {
+        "email": "rate-admin@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid admin credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/login",
+      "body": {
+        "email": "rate-admin@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid admin credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/login",
+      "body": {
+        "email": "rate-admin@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid admin credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/login",
+      "body": {
+        "email": "rate-admin@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid admin credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/login",
+      "body": {
+        "email": "rate-admin@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid admin credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/login",
+      "body": {
+        "email": "rate-admin@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid admin credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/login",
+      "body": {
+        "email": "rate-admin@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid admin credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/login",
+      "body": {
+        "email": "rate-admin@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid admin credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/login",
+      "body": {
+        "email": "rate-admin@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid admin credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/login",
+      "body": {
+        "email": "rate-admin@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid admin credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/login",
+      "body": {
+        "email": "rate-admin@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid admin credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/login",
+      "body": {
+        "email": "rate-admin@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid admin credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/login",
+      "body": {
+        "email": "rate-admin@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid admin credentials"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/admin/login",
+      "body": {
+        "email": "rate-admin@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {}
+    },
+    "status": 429,
+    "response": {
+      "success": false,
+      "message": "Too many authentication attempts. Please try again later."
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "rate-customer@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {
+        "X-Forwarded-For": "198.51.100.123"
+      }
+    },
+    "status": 429,
+    "response": {
+      "success": false,
+      "message": "Too many authentication attempts. Please try again later."
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "body": {
+        "email": "rate-customer@phase15a.invalid",
+        "password": "[REDACTED]"
+      },
+      "authenticated": false,
+      "headers": {
+        "X-Forwarded-For": "198.51.100.124"
+      }
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  }
+]

@@ -1,3 +1,4 @@
+import ProductActions, { type BuyNow } from '../components/ProductActions';
 import React, { useState, useEffect } from 'react';
 import {
   View,
@@ -7,6 +8,7 @@ import {
   TouchableOpacity,
   Image,
   Dimensions,
+  useWindowDimensions,
   ActivityIndicator,
   ScrollView,
   Alert,
@@ -26,11 +28,7 @@ import Svg, {
   Stop,
 } from 'react-native-svg';
 import { getPublicShops, getPublicProducts } from '../services/shopService';
-import { addToCartAPI } from '../services/cartService';
 import { addToWishlistAPI, removeFromWishlistAPI } from '../services/wishlistService';
-
-const { width } = Dimensions.get('window');
-const cardWidth = (width - 44) / 2;
 
 // ── SVG Icons ─────────────────────────────────────────────────────────────
 
@@ -124,21 +122,30 @@ const CATEGORIES = [
 ];
 
 interface SearchResultsScreenProps {
+  onBuyNow: BuyNow;
   onNavigateToStore?: (id: string) => void;
   onNavigateToProduct?: (id: string) => void;
   onBack?: () => void;
   onNavigateToCart?: () => void;
+  initialQuery?: string;
+  initialTab?: 'All' | 'Products' | 'Stores';
 }
 
 const SearchResultsScreen: React.FC<SearchResultsScreenProps> = ({
   onNavigateToStore,
   onNavigateToProduct,
   onBack,
+  onBuyNow,
   onNavigateToCart,
+  initialQuery = '',
+  initialTab = 'Products',
 }) => {
-  const [activeTab, setActiveTab] = useState<'All' | 'Products' | 'Stores'>('Products');
+  const { width } = useWindowDimensions();
+  const numColumns = width >= 720 ? 3 : 2;
+  const cardWidth = Math.floor((width - 32 - (numColumns - 1) * 12) / numColumns);
+  const [activeTab, setActiveTab] = useState<'All' | 'Products' | 'Stores'>(initialTab);
   const [selectedCategory, setSelectedCategory] = useState('all');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [products, setProducts] = useState<any[]>([]);
   const [stores, setStores] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -147,6 +154,14 @@ const SearchResultsScreen: React.FC<SearchResultsScreenProps> = ({
   const [shopPage, setShopPage] = useState(1);
   const [hasMoreShops, setHasMoreShops] = useState(true);
   const [loadingMoreShops, setLoadingMoreShops] = useState(false);
+
+  useEffect(() => {
+    setSearchQuery(initialQuery || '');
+  }, [initialQuery]);
+
+  useEffect(() => {
+    if (initialTab) setActiveTab(initialTab);
+  }, [initialTab]);
 
   useEffect(() => {
     fetchData();
@@ -218,23 +233,7 @@ const SearchResultsScreen: React.FC<SearchResultsScreenProps> = ({
     }
   };
 
-  const handleAddToCart = async (item: any) => {
-    const res = await addToCartAPI({
-      id: item.id || item._id,
-      name: item.name,
-      brand: item.brandName || item.brand || 'HealthOil',
-      variant: item.size || item.volume || '1 Litre',
-      price: item.price,
-      qty: 1,
-      image: item.image,
-    });
 
-    if (res.success) {
-      Alert.alert('Added to Cart 🛒', `${item.name} has been added to your cart.`);
-    } else {
-      Alert.alert('Notice', res.message || 'Item added to cart.');
-    }
-  };
 
   const handleScroll = (event: any) => {
     const { layoutMeasurement, contentOffset, contentSize } = event.nativeEvent;
@@ -249,14 +248,63 @@ const SearchResultsScreen: React.FC<SearchResultsScreenProps> = ({
   };
 
   const filteredProducts = products.filter((p) => {
-    const q = searchQuery.toLowerCase();
-    const matchesSearch =
-      !q ||
-      p.name?.toLowerCase().includes(q) ||
-      p.brandName?.toLowerCase().includes(q) ||
-      p.brand?.toLowerCase().includes(q) ||
-      p.storeName?.toLowerCase().includes(q);
-    return matchesSearch;
+    const q = searchQuery.trim().toLowerCase();
+    const searchable = [
+      p.name,
+      p.brandName,
+      p.brand,
+      p.storeName,
+      p.oilType,
+      p.pressedType,
+      p.description,
+    ]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase();
+
+    const matchesSearch = !q || searchable.includes(q);
+    if (!matchesSearch) return false;
+
+    if (selectedCategory === 'all') return true;
+    if (selectedCategory === 'organic') {
+      return Boolean(p.isOrganic || p.compliance?.isOrganic || searchable.includes('organic'));
+    }
+    if (selectedCategory === 'wood') {
+      return (
+        searchable.includes('wood') ||
+        searchable.includes('cold') ||
+        searchable.includes('lakdi') ||
+        searchable.includes('ghana') ||
+        searchable.includes('kachi')
+      );
+    }
+    if (selectedCategory === 'ghee') {
+      return searchable.includes('ghee');
+    }
+    if (selectedCategory === 'cooking') {
+      return (
+        searchable.includes('cooking') ||
+        searchable.includes('sunflower') ||
+        searchable.includes('groundnut') ||
+        searchable.includes('mustard') ||
+        searchable.includes('soybean') ||
+        searchable.includes('rice') ||
+        searchable.includes('oil')
+      );
+    }
+    if (selectedCategory === 'edible') {
+      return (
+        searchable.includes('edible') ||
+        searchable.includes('coconut') ||
+        searchable.includes('sesame') ||
+        searchable.includes('groundnut') ||
+        searchable.includes('mustard') ||
+        searchable.includes('olive') ||
+        searchable.includes('sunflower') ||
+        searchable.includes('oil')
+      );
+    }
+    return searchable.includes(selectedCategory.toLowerCase());
   });
 
   const filteredStores = stores.filter((s) => {
@@ -357,16 +405,8 @@ const SearchResultsScreen: React.FC<SearchResultsScreenProps> = ({
               )}
             </View>
 
-            {/* Add to Cart Button */}
-            <TouchableOpacity
-              style={styles.addToCartBtn}
-              activeOpacity={0.85}
-              onPress={() => handleAddToCart(item)}
-            >
-              <ShoppingCartAddIcon />
-              <Text style={styles.addToCartBtnText}>Add</Text>
-            </TouchableOpacity>
           </View>
+          <ProductActions product={item} onBuyNow={onBuyNow} />
         </View>
       </TouchableOpacity>
     );

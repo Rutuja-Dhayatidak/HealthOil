@@ -1,24 +1,39 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { loginUser, googleLoginUser } from '../services/userService';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { View, StyleSheet, TextInput, TouchableOpacity, Text, Dimensions, SafeAreaView, KeyboardAvoidingView, Platform, ScrollView, Image, Animated } from 'react-native';
-import { GoogleSignin, statusCodes } from '@react-native-google-signin/google-signin';
+import AsyncStorage from '../utils/safeStorage';
+import { validateEmailField } from '../utils/validation';
+import { View, StyleSheet, TextInput, TouchableOpacity, Text, useWindowDimensions, KeyboardAvoidingView, Platform, ScrollView, Image, Animated, NativeModules, TurboModuleRegistry } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { config } from '../config';
 
+const getGoogleSigninModule = () => {
+  const hasNative =
+    Boolean(NativeModules?.RNGoogleSignin) ||
+    Boolean((TurboModuleRegistry as any)?.get?.('RNGoogleSignin'));
+  if (!hasNative) return null;
+  try {
+    return require('@react-native-google-signin/google-signin');
+  } catch {
+    return null;
+  }
+};
 
 
-const { width, height } = Dimensions.get('window');
 
 const LoginScreen = ({ onBack, onNavigateToRegister, onNavigateToForgotPassword, onNavigateToHome }: { onBack: () => void, onNavigateToRegister: () => void, onNavigateToForgotPassword: () => void, onNavigateToHome: () => void }) => {
+  const { width, height } = useWindowDimensions();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
   useEffect(() => {
+    const googleModule = getGoogleSigninModule();
+    if (!googleModule?.GoogleSignin) return;
     try {
-      GoogleSignin.configure({
+      googleModule.GoogleSignin.configure({
         webClientId: config.GOOGLE_WEB_CLIENT_ID,
         offlineAccess: false,
       });
@@ -28,14 +43,19 @@ const LoginScreen = ({ onBack, onNavigateToRegister, onNavigateToForgotPassword,
   }, []);
 
   const handleLogin = async () => {
-    if (!email || !password) {
-      setErrorMsg('Please enter both email and password');
+    const emailErr = validateEmailField(email);
+    if (emailErr) {
+      setErrorMsg(emailErr);
+      return;
+    }
+    if (!password || !password.trim()) {
+      setErrorMsg('Please enter your password');
       return;
     }
     setErrorMsg('');
     setLoading(true);
     try {
-      const res = await loginUser({ email, password, platform: 'mobile' });
+      const res = await loginUser({ email: email.trim().toLowerCase(), password, platform: 'mobile' });
       if (res.success && res.token) {
         await AsyncStorage.setItem('userToken', res.token);
         onNavigateToHome();
@@ -50,6 +70,13 @@ const LoginScreen = ({ onBack, onNavigateToRegister, onNavigateToForgotPassword,
   };
 
   const handleGoogleLogin = async () => {
+    const googleModule = getGoogleSigninModule();
+    if (!googleModule?.GoogleSignin) {
+      setErrorMsg('Google Sign-In requires a native build. Please use email and password in Expo Go.');
+      return;
+    }
+    const { GoogleSignin, statusCodes } = googleModule;
+
     setErrorMsg('');
     setLoading(true);
     try {
@@ -77,11 +104,11 @@ const LoginScreen = ({ onBack, onNavigateToRegister, onNavigateToForgotPassword,
       }
     } catch (error: any) {
       console.error('Google Sign-In Error:', error);
-      if (error.code === statusCodes.SIGN_IN_CANCELLED) {
+      if (statusCodes && error.code === statusCodes.SIGN_IN_CANCELLED) {
         setErrorMsg('Google Sign-In was cancelled');
-      } else if (error.code === statusCodes.IN_PROGRESS) {
+      } else if (statusCodes && error.code === statusCodes.IN_PROGRESS) {
         setErrorMsg('Sign in is already in progress');
-      } else if (error.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
+      } else if (statusCodes && error.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
         setErrorMsg('Play services not available or outdated');
       } else if (error.message?.includes('DEVELOPER_ERROR') || error.code === '10') {
         setErrorMsg('Google Developer Error: Verify SHA-1 fingerprint and Package Name in Google Console.');
@@ -127,6 +154,8 @@ const LoginScreen = ({ onBack, onNavigateToRegister, onNavigateToForgotPassword,
         style={[
           styles.backgroundImage,
           { 
+            width,
+            height,
             opacity: fadeAnim, 
             transform: [{ scale: scaleAnim }] 
           }
@@ -141,7 +170,7 @@ const LoginScreen = ({ onBack, onNavigateToRegister, onNavigateToForgotPassword,
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
 
           {/* Top spacer to push content down where it should be */}
-          <View style={styles.spacer} />
+          <View style={{ height: Math.max(height * 0.37, 250) }} />
 
           {/* Form Container */}
           <Animated.View style={[
@@ -160,6 +189,9 @@ const LoginScreen = ({ onBack, onNavigateToRegister, onNavigateToForgotPassword,
                 placeholderTextColor="#888"
                 value={email}
                 onChangeText={setEmail}
+                autoCapitalize="none"
+                autoCorrect={false}
+                keyboardType="email-address"
               />
             </View>
 
@@ -169,12 +201,13 @@ const LoginScreen = ({ onBack, onNavigateToRegister, onNavigateToForgotPassword,
                 style={styles.input}
                 placeholder="Password"
                 placeholderTextColor="#888"
-                secureTextEntry={true}
+                secureTextEntry={!showPassword}
                 value={password}
                 onChangeText={setPassword}
+                autoCapitalize="none"
               />
-              <TouchableOpacity>
-                <Text style={styles.iconPlaceholder}>👁️</Text>
+              <TouchableOpacity onPress={() => setShowPassword(prev => !prev)} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+                <Text style={styles.eyeIcon}>{showPassword ? '🙈' : '👁️'}</Text>
               </TouchableOpacity>
             </View>
 
@@ -238,8 +271,6 @@ const styles = StyleSheet.create({
   },
   backgroundImage: {
     position: 'absolute',
-    width: width,
-    height: height,
     opacity: 1, // Full opacity as per design
   },
   keyboardView: {
@@ -248,40 +279,46 @@ const styles = StyleSheet.create({
   scrollContent: {
     flexGrow: 1,
   },
-  spacer: {
-    height: height * 0.32, // Increased to push form below the background image's logo and text
-  },
   formContainer: {
-    paddingHorizontal: 25,
-    paddingBottom: 40,
-    paddingTop: 10,
+    paddingHorizontal: 24,
+    paddingBottom: 28,
+    paddingTop: 6,
+    width: '100%',
+    maxWidth: 480,
+    alignSelf: 'center',
   },
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
     borderColor: '#9EAF7D', // Olive green border
-    borderRadius: 20, // More rounded
-    marginBottom: 15,
-    paddingHorizontal: 15,
-    height: 60,
-    backgroundColor: '#FBFAEE', // Very light yellowish tint
+    borderRadius: 18,
+    marginBottom: 14,
+    paddingHorizontal: 14,
+    height: 54,
+    backgroundColor: '#FBFAEE',
   },
   iconPlaceholder: {
     fontSize: 18,
     marginRight: 10,
     color: '#4A5B36',
   },
+  eyeIcon: {
+    fontSize: 18,
+    marginLeft: 8,
+    color: '#4A5B36',
+  },
   input: {
     flex: 1,
-    fontSize: 16,
+    fontSize: 15,
     color: '#333',
+    paddingVertical: 8,
   },
   row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 30,
+    marginBottom: 18,
   },
   checkboxRow: {
     flexDirection: 'row',
@@ -315,32 +352,32 @@ const styles = StyleSheet.create({
   },
   loginBtn: {
     backgroundColor: '#37680D',
-    borderRadius: 30, // More rounded pill shape
-    height: 60,
+    borderRadius: 28,
+    height: 54,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 25,
+    marginBottom: 18,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.2,
-    shadowRadius: 10,
-    elevation: 5,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.18,
+    shadowRadius: 8,
+    elevation: 4,
   },
   loginBtnText: {
     color: '#FFF',
-    fontSize: 20,
+    fontSize: 18,
     fontWeight: 'bold',
     marginRight: 10,
   },
   arrowIcon: {
     color: '#FFF',
-    fontSize: 22,
+    fontSize: 20,
   },
   dividerRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 25,
+    marginBottom: 18,
   },
   divider: {
     flex: 1,
@@ -359,13 +396,13 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#DDD',
     borderRadius: 25,
-    height: 55,
+    height: 50,
     backgroundColor: '#FFF',
-    marginBottom: 30,
+    marginBottom: 20,
   },
   googleIcon: {
-    fontSize: 22,
-    marginRight: 15,
+    fontSize: 20,
+    marginRight: 12,
     fontWeight: 'bold',
     color: '#DB4437',
   },
@@ -388,7 +425,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   backBtn: {
-    marginTop: 20,
+    marginTop: 14,
     alignItems: 'center',
   },
   backBtnText: {

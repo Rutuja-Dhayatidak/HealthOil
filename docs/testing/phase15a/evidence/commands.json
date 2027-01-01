@@ -1,0 +1,30 @@
+[
+  {
+    "id": "build-frontend",
+    "app": "frontend",
+    "exit_code": 0,
+    "seconds": 7.64,
+    "evidence": "build-frontend.log"
+  },
+  {
+    "id": "build-admin",
+    "app": "admin",
+    "exit_code": 0,
+    "seconds": 7.83,
+    "evidence": "build-admin.log"
+  },
+  {
+    "id": "build-vendor",
+    "app": "vendor",
+    "exit_code": 0,
+    "seconds": 7.86,
+    "evidence": "build-vendor.log"
+  },
+  {
+    "id": "security-regression",
+    "app": "backend",
+    "exit_code": 0,
+    "seconds": 20.29,
+    "evidence": "security-regression.log"
+  }
+]

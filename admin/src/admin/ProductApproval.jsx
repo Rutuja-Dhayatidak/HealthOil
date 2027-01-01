@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Package, Search, CheckCircle, XCircle, Mail, X, Loader2 } from 'lucide-react'
 import { getAllProducts, approveProduct, rejectProduct } from '../ApiServices/adminService'
+import { getAssetUrl } from '../ApiServices/axiosConfig'
 import toast from 'react-hot-toast'
 import ProductDetailsDrawer from './ProductDetailsDrawer'
 
@@ -21,11 +22,7 @@ const getProductImageUrl = (product) => {
   }
 
   if (!rawUrl) return null
-  if (rawUrl.startsWith('http') || rawUrl.startsWith('data:') || rawUrl.startsWith('blob:')) {
-    return rawUrl
-  }
-  const cleanPath = rawUrl.startsWith('/') ? rawUrl : `/${rawUrl.replace(/\\/g, '/')}`
-  return `http://localhost:5006${cleanPath}`
+  return getAssetUrl(rawUrl)
 }
 
 function ProductApproval({ refreshStats }) {

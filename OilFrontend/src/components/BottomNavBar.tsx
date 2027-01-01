@@ -76,13 +76,11 @@ const BottomNavBar: React.FC<BottomNavBarProps> = ({ currentTab, onTabPress }) =
   );
 };
 
-const { width } = Dimensions.get('window');
-
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     backgroundColor: '#fff',
-    width: width,
+    right: 0,
     borderTopWidth: 1,
     borderTopColor: '#eee',
     paddingVertical: 10,

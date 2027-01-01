@@ -8,7 +8,8 @@ const {
   toggleNewsStatus,
   reorderNews,
   deleteNews,
-  getNewsResources
+  getNewsResources,
+  updateSidebarSettings
 } = require('../controllers/rightSidebarNewsController');
 const { protectAdmin } = require('../middleware/adminAuth');
 const { uploadNewsImage } = require('../middleware/newsUpload');
@@ -18,6 +19,9 @@ router.use(protectAdmin);
 
 // Resources for selector dropdowns (products, offers, blogs)
 router.get('/resources', getNewsResources);
+
+// Global On/Off toggle for the right sidebar widget
+router.put('/settings', updateSidebarSettings);
 
 // Reorder endpoint (MUST be declared before /:id)
 router.put('/reorder', reorderNews);

@@ -119,18 +119,49 @@ export default function Shop() {
 
   const handleSave = async (e) => {
     e.preventDefault()
+    const cleanStoreName = (formData.storeName || '').trim()
+    const cleanDescription = (formData.description || '').trim()
+    if (cleanStoreName.length < 2) {
+      return toast.error('Store name must be at least 2 characters.')
+    }
+    if (cleanDescription.length > 2000) {
+      return toast.error('Store description cannot exceed 2000 characters.')
+    }
+    const bizPin = (formData.address?.pincode || '').trim()
+    if (bizPin && !/^\d{6}$/.test(bizPin)) {
+      return toast.error('Business address pincode must be 6 digits.')
+    }
+    const pickupPin = (formData.pickupAddress?.pincode || '').trim()
+    if (pickupPin && !/^\d{6}$/.test(pickupPin)) {
+      return toast.error('Pickup address pincode must be 6 digits.')
+    }
+    const pickupMob = (formData.pickupAddress?.mobile || '').trim()
+    if (pickupMob && !/^\d{10}$/.test(pickupMob)) {
+      return toast.error('Pickup mobile number must be 10 digits.')
+    }
+    for (const [platform, url] of Object.entries(formData.socialLinks || {})) {
+      const cleanUrl = (url || '').trim()
+      if (cleanUrl && !/^https?:\/\/.+/i.test(cleanUrl)) {
+        return toast.error(`Invalid URL for ${platform}. Must start with http:// or https://.`)
+      }
+    }
+
+    const trimObj = (obj = {}) => Object.fromEntries(
+      Object.entries(obj).map(([k, v]) => [k, typeof v === 'string' ? v.trim() : v])
+    )
+
     try {
       setSaving(true)
       const res = await updateStoreProfile({
-        storeName: formData.storeName,
-        description: formData.description,
-        businessCategory: formData.businessCategory,
-        openTime: formData.openTime,
-        closeTime: formData.closeTime,
+        storeName: cleanStoreName,
+        description: cleanDescription,
+        businessCategory: (formData.businessCategory || '').trim(),
+        openTime: (formData.openTime || '').trim(),
+        closeTime: (formData.closeTime || '').trim(),
         operatingDays: formData.operatingDays,
-        address: formData.address,
-        pickupAddress: formData.pickupAddress,
-        socialLinks: formData.socialLinks,
+        address: trimObj(formData.address),
+        pickupAddress: trimObj(formData.pickupAddress),
+        socialLinks: trimObj(formData.socialLinks),
         logo: formData.logo,
         banner: formData.banner
       })

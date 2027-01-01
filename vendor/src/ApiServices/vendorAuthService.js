@@ -1,7 +1,21 @@
 import axios from 'axios';
 
+export const API_URL = import.meta.env.VITE_API_URL || '/api';
+export const API_ORIGIN = API_URL.startsWith('http')
+  ? API_URL.replace(/\/api\/?$/, '')
+  : '';
+
+export const getAssetUrl = (rawUrl) => {
+  if (!rawUrl || typeof rawUrl !== 'string') return '';
+  if (rawUrl.startsWith('http') || rawUrl.startsWith('data:') || rawUrl.startsWith('blob:')) {
+    return rawUrl;
+  }
+  const cleanPath = rawUrl.startsWith('/') ? rawUrl : `/${rawUrl.replace(/\\/g, '/')}`;
+  return `${API_ORIGIN}${cleanPath}`;
+};
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5006/api',
+  baseURL: API_URL,
 });
 
 // Add token interceptor
@@ -84,6 +98,15 @@ export const forgotPassword = async (email) => {
   }
 };
 
+export const resetPassword = async (token, newPassword) => {
+  try {
+    const response = await api.post('/vendors/reset-password', { token, newPassword });
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || error.message;
+  }
+};
+
 // --- Product APIs ---
 
 export const getProducts = async (params = {}) => {
@@ -95,6 +118,15 @@ export const getProducts = async (params = {}) => {
     if (params.status) query.append('status', params.status);
     const queryString = query.toString() ? `?${query.toString()}` : '';
     const response = await api.get(`/v1/vendor/products${queryString}`);
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || error.message;
+  }
+};
+
+export const deleteProduct = async (productId) => {
+  try {
+    const response = await api.delete(`/v1/vendor/products/${productId}`);
     return response.data;
   } catch (error) {
     throw error.response?.data || error.message;

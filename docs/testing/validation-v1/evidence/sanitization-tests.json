@@ -1,0 +1,26 @@
+[
+  {
+    "id": "SAN-URL-PROTOCOLS",
+    "category": "url-xss",
+    "status": "PASS",
+    "detail": {}
+  },
+  {
+    "id": "SAN-CSV-FORMULA",
+    "category": "csv-injection",
+    "status": "PASS",
+    "detail": {}
+  },
+  {
+    "id": "SAN-NOSQL-PROTO",
+    "category": "nosql-proto",
+    "status": "PASS",
+    "detail": {}
+  },
+  {
+    "id": "API-CSV-EXPORT-ESCAPE",
+    "category": "csv-export",
+    "status": "PASS",
+    "detail": {}
+  }
+]

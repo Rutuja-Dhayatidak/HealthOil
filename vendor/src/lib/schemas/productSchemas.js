@@ -1,12 +1,12 @@
 import { z } from 'zod'
 
 export const basicDetailsSchema = z.object({
-  name: z.string().min(10, 'Name must be at least 10 characters').max(120, 'Name cannot exceed 120 characters'),
-  brandName: z.string().min(2, 'Brand name is required'),
-  description: z.string().min(100, 'Description must be at least 100 characters').max(3000, 'Description cannot exceed 3000 characters'),
+  name: z.string().trim().min(10, 'Name must be at least 10 characters').max(120, 'Name cannot exceed 120 characters'),
+  brandName: z.string().trim().min(2, 'Brand name is required'),
+  description: z.string().trim().min(100, 'Description must be at least 100 characters').max(3000, 'Description cannot exceed 3000 characters'),
   highlights: z.array(z.object({
     id: z.string().optional(),
-    text: z.string().max(120, 'Highlight cannot exceed 120 characters')
+    text: z.string().trim().max(120, 'Highlight cannot exceed 120 characters')
   })).max(6, 'Maximum 6 highlights allowed')
 })
 
@@ -37,9 +37,9 @@ export const oilDetailsSchema = z.object({
 export const variantsSchema = z.object({
   variants: z.array(z.object({
     id: z.string().optional(),
-    size: z.string().min(1, 'Size is required'),
-    unit: z.string().min(1, 'Unit is required'),
-    sku: z.string().min(3, 'SKU must be at least 3 chars'),
+    size: z.string().trim().min(1, 'Size is required'),
+    unit: z.string().trim().min(1, 'Unit is required'),
+    sku: z.string().trim().min(3, 'SKU must be at least 3 chars'),
     price: z.coerce.number().min(1, 'Price must be > 0'),
     mrp: z.coerce.number().min(1, 'MRP must be > 0'),
     initialStock: z.coerce.number().min(0, 'Initial stock cannot be negative'),

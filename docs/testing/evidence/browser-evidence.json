@@ -1,0 +1,1792 @@
+[
+  {
+    "browser": "chromium",
+    "version": "160.0.8195.19",
+    "executable": "C:\\Users\\cheta\\AppData\\Local\\ms-playwright\\chromium-1259\\chrome-win64\\chrome.exe"
+  },
+  {
+    "browser": "chromium",
+    "app": "frontend",
+    "path": "/",
+    "finalURL": "http://127.0.0.1:5173/",
+    "width": 1440,
+    "bodyCharacters": 2601,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 3310.2082999999984,
+    "screenshot": "evidence/screenshots/chromium-frontend-_-1440.png",
+    "externalRequestsBlocked": 7
+  },
+  {
+    "browser": "chromium",
+    "app": "frontend",
+    "path": "/products",
+    "finalURL": "http://127.0.0.1:5173/products",
+    "width": 1440,
+    "bodyCharacters": 1238,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 1170.0035999999964,
+    "screenshot": "evidence/screenshots/chromium-frontend-_products-1440.png",
+    "externalRequestsBlocked": 8
+  },
+  {
+    "browser": "chromium",
+    "app": "frontend",
+    "path": "/nearby-shops",
+    "finalURL": "http://127.0.0.1:5173/nearby-shops",
+    "width": 1440,
+    "bodyCharacters": 1879,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 1488.3677000000025,
+    "screenshot": "evidence/screenshots/chromium-frontend-_nearby_shops-1440.png",
+    "externalRequestsBlocked": 27
+  },
+  {
+    "browser": "chromium",
+    "app": "frontend",
+    "path": "/shop-details",
+    "finalURL": "http://127.0.0.1:5173/shop-details",
+    "width": 1440,
+    "bodyCharacters": 34,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 914.2724000000162,
+    "screenshot": "evidence/screenshots/chromium-frontend-_shop_details-1440.png",
+    "externalRequestsBlocked": 28
+  },
+  {
+    "browser": "chromium",
+    "app": "frontend",
+    "path": "/profile",
+    "finalURL": "http://127.0.0.1:5173/profile",
+    "width": 1440,
+    "bodyCharacters": 537,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 909.402700000006,
+    "screenshot": "evidence/screenshots/chromium-frontend-_profile-1440.png",
+    "externalRequestsBlocked": 29
+  },
+  {
+    "browser": "chromium",
+    "app": "frontend",
+    "path": "/register",
+    "finalURL": "http://127.0.0.1:5173/register",
+    "width": 1440,
+    "bodyCharacters": 181,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 897.776199999993,
+    "screenshot": "evidence/screenshots/chromium-frontend-_register-1440.png",
+    "externalRequestsBlocked": 30
+  },
+  {
+    "browser": "chromium",
+    "app": "frontend",
+    "path": "/forgot-password",
+    "finalURL": "http://127.0.0.1:5173/forgot-password",
+    "width": 1440,
+    "bodyCharacters": 113,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 857.0188999999955,
+    "screenshot": "evidence/screenshots/chromium-frontend-_forgot_password-1440.png",
+    "externalRequestsBlocked": 31
+  },
+  {
+    "browser": "chromium",
+    "app": "frontend",
+    "path": "/offers",
+    "finalURL": "http://127.0.0.1:5173/offers",
+    "width": 1440,
+    "bodyCharacters": 1185,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 964.1305000000284,
+    "screenshot": "evidence/screenshots/chromium-frontend-_offers-1440.png",
+    "externalRequestsBlocked": 32
+  },
+  {
+    "browser": "chromium",
+    "app": "frontend",
+    "path": "/cart",
+    "finalURL": "http://127.0.0.1:5173/cart",
+    "width": 1440,
+    "bodyCharacters": 1380,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 1373.8742999999959,
+    "screenshot": "evidence/screenshots/chromium-frontend-_cart-1440.png",
+    "externalRequestsBlocked": 33
+  },
+  {
+    "browser": "chromium",
+    "app": "frontend",
+    "path": "/checkout",
+    "finalURL": "http://127.0.0.1:5173/nearby-shops",
+    "width": 1440,
+    "bodyCharacters": 1879,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 1329.2253999999957,
+    "screenshot": "evidence/screenshots/chromium-frontend-_checkout-1440.png",
+    "externalRequestsBlocked": 52
+  },
+  {
+    "browser": "chromium",
+    "app": "frontend",
+    "path": "/about",
+    "finalURL": "http://127.0.0.1:5173/about",
+    "width": 1440,
+    "bodyCharacters": 1501,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 1008.6136000000115,
+    "screenshot": "evidence/screenshots/chromium-frontend-_about-1440.png",
+    "externalRequestsBlocked": 53
+  },
+  {
+    "browser": "chromium",
+    "app": "frontend",
+    "path": "/contact",
+    "finalURL": "http://127.0.0.1:5173/contact",
+    "width": 1440,
+    "bodyCharacters": 1103,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 899.9137000000046,
+    "screenshot": "evidence/screenshots/chromium-frontend-_contact-1440.png",
+    "externalRequestsBlocked": 54
+  },
+  {
+    "browser": "chromium",
+    "app": "frontend",
+    "path": "/delivery-info",
+    "finalURL": "http://127.0.0.1:5173/delivery-info",
+    "width": 1440,
+    "bodyCharacters": 1410,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 935.0097999999998,
+    "screenshot": "evidence/screenshots/chromium-frontend-_delivery_info-1440.png",
+    "externalRequestsBlocked": 55
+  },
+  {
+    "browser": "chromium",
+    "app": "frontend",
+    "path": "/returns",
+    "finalURL": "http://127.0.0.1:5173/returns",
+    "width": 1440,
+    "bodyCharacters": 1395,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 957.9336000000185,
+    "screenshot": "evidence/screenshots/chromium-frontend-_returns-1440.png",
+    "externalRequestsBlocked": 56
+  },
+  {
+    "browser": "chromium",
+    "app": "frontend",
+    "path": "/faqs",
+    "finalURL": "http://127.0.0.1:5173/faqs",
+    "width": 1440,
+    "bodyCharacters": 1247,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 918.8554000000004,
+    "screenshot": "evidence/screenshots/chromium-frontend-_faqs-1440.png",
+    "externalRequestsBlocked": 57
+  },
+  {
+    "browser": "chromium",
+    "app": "frontend",
+    "path": "/terms",
+    "finalURL": "http://127.0.0.1:5173/terms",
+    "width": 1440,
+    "bodyCharacters": 1445,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 902.3268000000098,
+    "screenshot": "evidence/screenshots/chromium-frontend-_terms-1440.png",
+    "externalRequestsBlocked": 58
+  },
+  {
+    "browser": "chromium",
+    "app": "frontend",
+    "path": "/privacy",
+    "finalURL": "http://127.0.0.1:5173/privacy",
+    "width": 1440,
+    "bodyCharacters": 1423,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 918.2139000000025,
+    "screenshot": "evidence/screenshots/chromium-frontend-_privacy-1440.png",
+    "externalRequestsBlocked": 59
+  },
+  {
+    "browser": "chromium",
+    "app": "frontend",
+    "width": 360,
+    "viewport": 360,
+    "documentWidth": 360,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 2,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/chromium-frontend-360.png"
+  },
+  {
+    "browser": "chromium",
+    "app": "frontend",
+    "width": 390,
+    "viewport": 390,
+    "documentWidth": 390,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 2,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/chromium-frontend-390.png"
+  },
+  {
+    "browser": "chromium",
+    "app": "frontend",
+    "width": 768,
+    "viewport": 768,
+    "documentWidth": 768,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 2,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/chromium-frontend-768.png"
+  },
+  {
+    "browser": "chromium",
+    "app": "frontend",
+    "width": 1024,
+    "viewport": 1024,
+    "documentWidth": 1024,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 2,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/chromium-frontend-1024.png"
+  },
+  {
+    "browser": "chromium",
+    "app": "frontend",
+    "width": 1440,
+    "viewport": 1440,
+    "documentWidth": 1440,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 2,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/chromium-frontend-1440.png"
+  },
+  {
+    "browser": "chromium",
+    "app": "frontend",
+    "width": 1920,
+    "viewport": 1920,
+    "documentWidth": 1920,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 2,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/chromium-frontend-1920.png"
+  },
+  {
+    "browser": "chromium",
+    "app": "admin",
+    "path": "/admin",
+    "finalURL": "http://127.0.0.1:5174/admin",
+    "width": 1440,
+    "bodyCharacters": 99,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [
+      {
+        "url": "http://127.0.0.1:5174/admin",
+        "status": 404
+      }
+    ],
+    "navigationMs": 701.3593999999866,
+    "screenshot": "evidence/screenshots/chromium-admin-_admin-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "chromium",
+    "app": "admin",
+    "path": "/",
+    "finalURL": "http://127.0.0.1:5174/admin/dashboard",
+    "width": 1440,
+    "bodyCharacters": 2212,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 968.4494000000122,
+    "screenshot": "evidence/screenshots/chromium-admin-_-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "chromium",
+    "app": "admin",
+    "path": "/admin/dashboard",
+    "finalURL": "http://127.0.0.1:5174/admin/dashboard",
+    "width": 1440,
+    "bodyCharacters": 2212,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 1009.6820000000007,
+    "screenshot": "evidence/screenshots/chromium-admin-_admin_dashboard-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "chromium",
+    "app": "admin",
+    "path": "/admin/products",
+    "finalURL": "http://127.0.0.1:5174/admin/products",
+    "width": 1440,
+    "bodyCharacters": 843,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [
+      {
+        "url": "http://127.0.0.1:5174/favicon.svg",
+        "status": 404
+      },
+      {
+        "url": "http://127.0.0.1:5174/favicon.svg",
+        "status": 404
+      }
+    ],
+    "navigationMs": 957.3741999999911,
+    "screenshot": "evidence/screenshots/chromium-admin-_admin_products-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "chromium",
+    "app": "admin",
+    "path": "/admin/orders",
+    "finalURL": "http://127.0.0.1:5174/admin/orders",
+    "width": 1440,
+    "bodyCharacters": 1223,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 950.5638000000035,
+    "screenshot": "evidence/screenshots/chromium-admin-_admin_orders-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "chromium",
+    "app": "admin",
+    "path": "/admin/users",
+    "finalURL": "http://127.0.0.1:5174/admin/users",
+    "width": 1440,
+    "bodyCharacters": 513,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 971.5758999999962,
+    "screenshot": "evidence/screenshots/chromium-admin-_admin_users-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "chromium",
+    "app": "admin",
+    "path": "/admin/shops",
+    "finalURL": "http://127.0.0.1:5174/admin/shops",
+    "width": 1440,
+    "bodyCharacters": 1032,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 1023.1352999999945,
+    "screenshot": "evidence/screenshots/chromium-admin-_admin_shops-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "chromium",
+    "app": "admin",
+    "path": "/admin/right-sidebar-news",
+    "finalURL": "http://127.0.0.1:5174/admin/right-sidebar-news",
+    "width": 1440,
+    "bodyCharacters": 1413,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [
+      {
+        "url": "http://127.0.0.1:5174/favicon.svg",
+        "status": 404
+      }
+    ],
+    "navigationMs": 1023.8485999999975,
+    "screenshot": "evidence/screenshots/chromium-admin-_admin_right_sidebar_news-1440.png",
+    "externalRequestsBlocked": 6
+  },
+  {
+    "browser": "chromium",
+    "app": "admin",
+    "path": "/admin/cities",
+    "finalURL": "http://127.0.0.1:5174/admin/cities",
+    "width": 1440,
+    "bodyCharacters": 615,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 939.3856000000087,
+    "screenshot": "evidence/screenshots/chromium-admin-_admin_cities-1440.png",
+    "externalRequestsBlocked": 6
+  },
+  {
+    "browser": "chromium",
+    "app": "admin",
+    "path": "/admin/verification",
+    "finalURL": "http://127.0.0.1:5174/admin/verification",
+    "width": 1440,
+    "bodyCharacters": 574,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 955.065499999997,
+    "screenshot": "evidence/screenshots/chromium-admin-_admin_verification-1440.png",
+    "externalRequestsBlocked": 6
+  },
+  {
+    "browser": "chromium",
+    "app": "admin",
+    "path": "/admin/approval",
+    "finalURL": "http://127.0.0.1:5174/admin/approval",
+    "width": 1440,
+    "bodyCharacters": 573,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 986.2865999999922,
+    "screenshot": "evidence/screenshots/chromium-admin-_admin_approval-1440.png",
+    "externalRequestsBlocked": 6
+  },
+  {
+    "browser": "chromium",
+    "app": "admin",
+    "path": "/admin/returns",
+    "finalURL": "http://127.0.0.1:5174/admin/returns",
+    "width": 1440,
+    "bodyCharacters": 480,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 1016.5129000000015,
+    "screenshot": "evidence/screenshots/chromium-admin-_admin_returns-1440.png",
+    "externalRequestsBlocked": 6
+  },
+  {
+    "browser": "chromium",
+    "app": "admin",
+    "path": "/admin/payments",
+    "finalURL": "http://127.0.0.1:5174/admin/payments",
+    "width": 1440,
+    "bodyCharacters": 1713,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 1131.6352999999945,
+    "screenshot": "evidence/screenshots/chromium-admin-_admin_payments-1440.png",
+    "externalRequestsBlocked": 6
+  },
+  {
+    "browser": "chromium",
+    "app": "admin",
+    "path": "/admin/support",
+    "finalURL": "http://127.0.0.1:5174/admin/support",
+    "width": 1440,
+    "bodyCharacters": 1601,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 1002.9127000000153,
+    "screenshot": "evidence/screenshots/chromium-admin-_admin_support-1440.png",
+    "externalRequestsBlocked": 6
+  },
+  {
+    "browser": "chromium",
+    "app": "admin",
+    "path": "/admin/settings",
+    "finalURL": "http://127.0.0.1:5174/admin/settings",
+    "width": 1440,
+    "bodyCharacters": 474,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 953.6086000000068,
+    "screenshot": "evidence/screenshots/chromium-admin-_admin_settings-1440.png",
+    "externalRequestsBlocked": 6
+  },
+  {
+    "browser": "chromium",
+    "app": "admin",
+    "width": 360,
+    "viewport": 360,
+    "documentWidth": 360,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/chromium-admin-360.png"
+  },
+  {
+    "browser": "chromium",
+    "app": "admin",
+    "width": 390,
+    "viewport": 390,
+    "documentWidth": 390,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/chromium-admin-390.png"
+  },
+  {
+    "browser": "chromium",
+    "app": "admin",
+    "width": 768,
+    "viewport": 768,
+    "documentWidth": 768,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/chromium-admin-768.png"
+  },
+  {
+    "browser": "chromium",
+    "app": "admin",
+    "width": 1024,
+    "viewport": 1024,
+    "documentWidth": 1024,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/chromium-admin-1024.png"
+  },
+  {
+    "browser": "chromium",
+    "app": "admin",
+    "width": 1440,
+    "viewport": 1440,
+    "documentWidth": 1440,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/chromium-admin-1440.png"
+  },
+  {
+    "browser": "chromium",
+    "app": "admin",
+    "width": 1920,
+    "viewport": 1920,
+    "documentWidth": 1920,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/chromium-admin-1920.png"
+  },
+  {
+    "browser": "chromium",
+    "app": "vendor",
+    "path": "/vendor/forgot-password",
+    "finalURL": "http://127.0.0.1:5175/vendor/dashboard",
+    "width": 1440,
+    "bodyCharacters": 1684,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [
+      {
+        "url": "http://127.0.0.1:5175/favicon.svg",
+        "status": 404
+      }
+    ],
+    "navigationMs": 1055.6793999999936,
+    "screenshot": "evidence/screenshots/chromium-vendor-_vendor_forgot_password-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "chromium",
+    "app": "vendor",
+    "path": "/vendor/reset-password",
+    "finalURL": "http://127.0.0.1:5175/vendor/dashboard",
+    "width": 1440,
+    "bodyCharacters": 1684,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [
+      {
+        "url": "http://127.0.0.1:5175/favicon.svg",
+        "status": 404
+      }
+    ],
+    "navigationMs": 1012.0483999999997,
+    "screenshot": "evidence/screenshots/chromium-vendor-_vendor_reset_password-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "chromium",
+    "app": "vendor",
+    "path": "/vendor/register",
+    "finalURL": "http://127.0.0.1:5175/vendor/dashboard",
+    "width": 1440,
+    "bodyCharacters": 1684,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [
+      {
+        "url": "http://127.0.0.1:5175/favicon.svg",
+        "status": 404
+      }
+    ],
+    "navigationMs": 1055.303500000009,
+    "screenshot": "evidence/screenshots/chromium-vendor-_vendor_register-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "chromium",
+    "app": "vendor",
+    "path": "/vendor/kyc",
+    "finalURL": "http://127.0.0.1:5175/vendor/kyc",
+    "width": 1440,
+    "bodyCharacters": 307,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 964.6338999999862,
+    "screenshot": "evidence/screenshots/chromium-vendor-_vendor_kyc-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "chromium",
+    "app": "vendor",
+    "path": "/",
+    "finalURL": "http://127.0.0.1:5175/vendor/dashboard",
+    "width": 1440,
+    "bodyCharacters": 1684,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [
+      {
+        "url": "http://127.0.0.1:5175/favicon.svg",
+        "status": 404
+      }
+    ],
+    "navigationMs": 963.3564999999944,
+    "screenshot": "evidence/screenshots/chromium-vendor-_-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "chromium",
+    "app": "vendor",
+    "path": "/vendor/dashboard",
+    "finalURL": "http://127.0.0.1:5175/vendor/dashboard",
+    "width": 1440,
+    "bodyCharacters": 1684,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [
+      {
+        "url": "http://127.0.0.1:5175/favicon.svg",
+        "status": 404
+      }
+    ],
+    "navigationMs": 1011.0780000000086,
+    "screenshot": "evidence/screenshots/chromium-vendor-_vendor_dashboard-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "chromium",
+    "app": "vendor",
+    "path": "/vendor/orders",
+    "finalURL": "http://127.0.0.1:5175/vendor/orders",
+    "width": 1440,
+    "bodyCharacters": 538,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 975.5767000000051,
+    "screenshot": "evidence/screenshots/chromium-vendor-_vendor_orders-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "chromium",
+    "app": "vendor",
+    "path": "/vendor/products",
+    "finalURL": "http://127.0.0.1:5175/vendor/products",
+    "width": 1440,
+    "bodyCharacters": 474,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [
+      {
+        "url": "http://127.0.0.1:5175/favicon.svg",
+        "status": 404
+      },
+      {
+        "url": "http://127.0.0.1:5175/favicon.svg",
+        "status": 404
+      }
+    ],
+    "navigationMs": 988.9241999999795,
+    "screenshot": "evidence/screenshots/chromium-vendor-_vendor_products-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "chromium",
+    "app": "vendor",
+    "path": "/vendor/products/add",
+    "finalURL": "http://127.0.0.1:5175/vendor/products/add",
+    "width": 1440,
+    "bodyCharacters": 622,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 940.0064999999886,
+    "screenshot": "evidence/screenshots/chromium-vendor-_vendor_products_add-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "chromium",
+    "app": "vendor",
+    "path": "/vendor/inventory",
+    "finalURL": "http://127.0.0.1:5175/vendor/inventory",
+    "width": 1440,
+    "bodyCharacters": 884,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [
+      {
+        "url": "http://127.0.0.1:5175/favicon.svg",
+        "status": 404
+      }
+    ],
+    "navigationMs": 970.4890000000014,
+    "screenshot": "evidence/screenshots/chromium-vendor-_vendor_inventory-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "chromium",
+    "app": "vendor",
+    "path": "/vendor/shop",
+    "finalURL": "http://127.0.0.1:5175/vendor/shop",
+    "width": 1440,
+    "bodyCharacters": 657,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 971.4151000000129,
+    "screenshot": "evidence/screenshots/chromium-vendor-_vendor_shop-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "chromium",
+    "app": "vendor",
+    "path": "/vendor/offers",
+    "finalURL": "http://127.0.0.1:5175/vendor/offers",
+    "width": 1440,
+    "bodyCharacters": 707,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 1002.8029999999853,
+    "screenshot": "evidence/screenshots/chromium-vendor-_vendor_offers-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "chromium",
+    "app": "vendor",
+    "path": "/vendor/promotions",
+    "finalURL": "http://127.0.0.1:5175/vendor/offers",
+    "width": 1440,
+    "bodyCharacters": 707,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 935.9468000000052,
+    "screenshot": "evidence/screenshots/chromium-vendor-_vendor_promotions-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "chromium",
+    "app": "vendor",
+    "path": "/vendor/settlements",
+    "finalURL": "http://127.0.0.1:5175/vendor/settlements",
+    "width": 1440,
+    "bodyCharacters": 694,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 981.3765999999887,
+    "screenshot": "evidence/screenshots/chromium-vendor-_vendor_settlements-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "chromium",
+    "app": "vendor",
+    "path": "/vendor/returns",
+    "finalURL": "http://127.0.0.1:5175/vendor/returns",
+    "width": 1440,
+    "bodyCharacters": 566,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 1331.60070000001,
+    "screenshot": "evidence/screenshots/chromium-vendor-_vendor_returns-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "chromium",
+    "app": "vendor",
+    "path": "/vendor/reviews",
+    "finalURL": "http://127.0.0.1:5175/vendor/reviews",
+    "width": 1440,
+    "bodyCharacters": 988,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [
+      {
+        "url": "http://127.0.0.1:5175/favicon.svg",
+        "status": 404
+      }
+    ],
+    "navigationMs": 1161.844299999997,
+    "screenshot": "evidence/screenshots/chromium-vendor-_vendor_reviews-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "chromium",
+    "app": "vendor",
+    "path": "/vendor/reports",
+    "finalURL": "http://127.0.0.1:5175/vendor/reports",
+    "width": 1440,
+    "bodyCharacters": 1743,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 1081.1076000000176,
+    "screenshot": "evidence/screenshots/chromium-vendor-_vendor_reports-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "chromium",
+    "app": "vendor",
+    "path": "/vendor/analytics",
+    "finalURL": "http://127.0.0.1:5175/vendor/analytics",
+    "width": 1440,
+    "bodyCharacters": 1743,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 988.0233000000007,
+    "screenshot": "evidence/screenshots/chromium-vendor-_vendor_analytics-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "chromium",
+    "app": "vendor",
+    "path": "/vendor/notifications",
+    "finalURL": "http://127.0.0.1:5175/vendor/notifications",
+    "width": 1440,
+    "bodyCharacters": 1194,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 999.7418999999936,
+    "screenshot": "evidence/screenshots/chromium-vendor-_vendor_notifications-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "chromium",
+    "app": "vendor",
+    "path": "/vendor/staff",
+    "finalURL": "http://127.0.0.1:5175/vendor/staff",
+    "width": 1440,
+    "bodyCharacters": 552,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 992.5344000000041,
+    "screenshot": "evidence/screenshots/chromium-vendor-_vendor_staff-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "chromium",
+    "app": "vendor",
+    "path": "/vendor/support",
+    "finalURL": "http://127.0.0.1:5175/vendor/support",
+    "width": 1440,
+    "bodyCharacters": 1087,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 1007.5423999999766,
+    "screenshot": "evidence/screenshots/chromium-vendor-_vendor_support-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "chromium",
+    "app": "vendor",
+    "path": "/vendor/help",
+    "finalURL": "http://127.0.0.1:5175/vendor/help",
+    "width": 1440,
+    "bodyCharacters": 1087,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 950.2571999999927,
+    "screenshot": "evidence/screenshots/chromium-vendor-_vendor_help-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "chromium",
+    "app": "vendor",
+    "path": "/vendor/contact-support",
+    "finalURL": "http://127.0.0.1:5175/vendor/contact-support",
+    "width": 1440,
+    "bodyCharacters": 1087,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 961.6350000000093,
+    "screenshot": "evidence/screenshots/chromium-vendor-_vendor_contact_support-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "chromium",
+    "app": "vendor",
+    "path": "/vendor/settings",
+    "finalURL": "http://127.0.0.1:5175/vendor/settings",
+    "width": 1440,
+    "bodyCharacters": 449,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 971.7415000000037,
+    "screenshot": "evidence/screenshots/chromium-vendor-_vendor_settings-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "chromium",
+    "app": "vendor",
+    "path": "/vendor/registration-details",
+    "finalURL": "http://127.0.0.1:5175/vendor/registration-details",
+    "width": 1440,
+    "bodyCharacters": 955,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 986.744800000015,
+    "screenshot": "evidence/screenshots/chromium-vendor-_vendor_registration_details-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "chromium",
+    "app": "vendor",
+    "width": 360,
+    "viewport": 360,
+    "documentWidth": 360,
+    "localBrokenImages": [
+      "/favicon.svg"
+    ],
+    "unnamedButtons": 1,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/chromium-vendor-360.png"
+  },
+  {
+    "browser": "chromium",
+    "app": "vendor",
+    "width": 390,
+    "viewport": 390,
+    "documentWidth": 390,
+    "localBrokenImages": [
+      "/favicon.svg"
+    ],
+    "unnamedButtons": 1,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/chromium-vendor-390.png"
+  },
+  {
+    "browser": "chromium",
+    "app": "vendor",
+    "width": 768,
+    "viewport": 768,
+    "documentWidth": 768,
+    "localBrokenImages": [
+      "/favicon.svg"
+    ],
+    "unnamedButtons": 1,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/chromium-vendor-768.png"
+  },
+  {
+    "browser": "chromium",
+    "app": "vendor",
+    "width": 1024,
+    "viewport": 1024,
+    "documentWidth": 1024,
+    "localBrokenImages": [
+      "/favicon.svg"
+    ],
+    "unnamedButtons": 1,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/chromium-vendor-1024.png"
+  },
+  {
+    "browser": "chromium",
+    "app": "vendor",
+    "width": 1440,
+    "viewport": 1440,
+    "documentWidth": 1440,
+    "localBrokenImages": [
+      "/favicon.svg"
+    ],
+    "unnamedButtons": 1,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/chromium-vendor-1440.png"
+  },
+  {
+    "browser": "chromium",
+    "app": "vendor",
+    "width": 1920,
+    "viewport": 1920,
+    "documentWidth": 1920,
+    "localBrokenImages": [
+      "/favicon.svg"
+    ],
+    "unnamedButtons": 1,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/chromium-vendor-1920.png"
+  },
+  {
+    "browser": "firefox",
+    "version": "162.0.1",
+    "executable": "C:\\Users\\cheta\\AppData\\Local\\ms-playwright\\firefox-1589\\firefox\\firefox.exe"
+  },
+  {
+    "browser": "firefox",
+    "app": "frontend",
+    "path": "/",
+    "finalURL": "http://127.0.0.1:5173/",
+    "width": 1440,
+    "bodyCharacters": 2601,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 1679.978700000036,
+    "screenshot": "evidence/screenshots/firefox-frontend-_-1440.png",
+    "externalRequestsBlocked": 7
+  },
+  {
+    "browser": "firefox",
+    "app": "frontend",
+    "width": 360,
+    "viewport": 360,
+    "documentWidth": 360,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 2,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/firefox-frontend-360.png"
+  },
+  {
+    "browser": "firefox",
+    "app": "frontend",
+    "width": 390,
+    "viewport": 390,
+    "documentWidth": 390,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 2,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/firefox-frontend-390.png"
+  },
+  {
+    "browser": "firefox",
+    "app": "frontend",
+    "width": 768,
+    "viewport": 768,
+    "documentWidth": 768,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 2,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/firefox-frontend-768.png"
+  },
+  {
+    "browser": "firefox",
+    "app": "frontend",
+    "width": 1024,
+    "viewport": 1024,
+    "documentWidth": 1024,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 2,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/firefox-frontend-1024.png"
+  },
+  {
+    "browser": "firefox",
+    "app": "frontend",
+    "width": 1440,
+    "viewport": 1440,
+    "documentWidth": 1440,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 2,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/firefox-frontend-1440.png"
+  },
+  {
+    "browser": "firefox",
+    "app": "frontend",
+    "width": 1920,
+    "viewport": 1920,
+    "documentWidth": 1920,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 2,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/firefox-frontend-1920.png"
+  },
+  {
+    "browser": "firefox",
+    "app": "admin",
+    "path": "/admin/dashboard",
+    "finalURL": "http://127.0.0.1:5174/admin/dashboard",
+    "width": 1440,
+    "bodyCharacters": 2201,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 1729.3299000000115,
+    "screenshot": "evidence/screenshots/firefox-admin-_admin_dashboard-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "firefox",
+    "app": "admin",
+    "width": 360,
+    "viewport": 360,
+    "documentWidth": 360,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/firefox-admin-360.png"
+  },
+  {
+    "browser": "firefox",
+    "app": "admin",
+    "width": 390,
+    "viewport": 390,
+    "documentWidth": 390,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/firefox-admin-390.png"
+  },
+  {
+    "browser": "firefox",
+    "app": "admin",
+    "width": 768,
+    "viewport": 768,
+    "documentWidth": 768,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/firefox-admin-768.png"
+  },
+  {
+    "browser": "firefox",
+    "app": "admin",
+    "width": 1024,
+    "viewport": 1024,
+    "documentWidth": 1024,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/firefox-admin-1024.png"
+  },
+  {
+    "browser": "firefox",
+    "app": "admin",
+    "width": 1440,
+    "viewport": 1440,
+    "documentWidth": 1440,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/firefox-admin-1440.png"
+  },
+  {
+    "browser": "firefox",
+    "app": "admin",
+    "width": 1920,
+    "viewport": 1920,
+    "documentWidth": 1920,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/firefox-admin-1920.png"
+  },
+  {
+    "browser": "firefox",
+    "app": "vendor",
+    "path": "/vendor/dashboard",
+    "finalURL": "http://127.0.0.1:5175/vendor/dashboard",
+    "width": 1440,
+    "bodyCharacters": 1673,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [
+      {
+        "url": "http://127.0.0.1:5175/favicon.svg",
+        "status": 404
+      }
+    ],
+    "navigationMs": 1629.8925999999628,
+    "screenshot": "evidence/screenshots/firefox-vendor-_vendor_dashboard-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "firefox",
+    "app": "vendor",
+    "width": 360,
+    "viewport": 360,
+    "documentWidth": 360,
+    "localBrokenImages": [
+      "/favicon.svg"
+    ],
+    "unnamedButtons": 1,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/firefox-vendor-360.png"
+  },
+  {
+    "browser": "firefox",
+    "app": "vendor",
+    "width": 390,
+    "viewport": 390,
+    "documentWidth": 390,
+    "localBrokenImages": [
+      "/favicon.svg"
+    ],
+    "unnamedButtons": 1,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/firefox-vendor-390.png"
+  },
+  {
+    "browser": "firefox",
+    "app": "vendor",
+    "width": 768,
+    "viewport": 768,
+    "documentWidth": 768,
+    "localBrokenImages": [
+      "/favicon.svg"
+    ],
+    "unnamedButtons": 1,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/firefox-vendor-768.png"
+  },
+  {
+    "browser": "firefox",
+    "app": "vendor",
+    "width": 1024,
+    "viewport": 1024,
+    "documentWidth": 1024,
+    "localBrokenImages": [
+      "/favicon.svg"
+    ],
+    "unnamedButtons": 1,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/firefox-vendor-1024.png"
+  },
+  {
+    "browser": "firefox",
+    "app": "vendor",
+    "width": 1440,
+    "viewport": 1440,
+    "documentWidth": 1440,
+    "localBrokenImages": [
+      "/favicon.svg"
+    ],
+    "unnamedButtons": 1,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/firefox-vendor-1440.png"
+  },
+  {
+    "browser": "firefox",
+    "app": "vendor",
+    "width": 1920,
+    "viewport": 1920,
+    "documentWidth": 1920,
+    "localBrokenImages": [
+      "/favicon.svg"
+    ],
+    "unnamedButtons": 1,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/firefox-vendor-1920.png"
+  },
+  {
+    "browser": "webkit",
+    "version": "27.2",
+    "executable": "C:\\Users\\cheta\\AppData\\Local\\ms-playwright\\webkit-2413\\Playwright.exe"
+  },
+  {
+    "browser": "webkit",
+    "app": "frontend",
+    "path": "/",
+    "finalURL": "http://127.0.0.1:5173/",
+    "width": 1440,
+    "bodyCharacters": 2601,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 1670.670700000017,
+    "screenshot": "evidence/screenshots/webkit-frontend-_-1440.png",
+    "externalRequestsBlocked": 7
+  },
+  {
+    "browser": "webkit",
+    "app": "frontend",
+    "width": 360,
+    "viewport": 360,
+    "documentWidth": 360,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 2,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/webkit-frontend-360.png"
+  },
+  {
+    "browser": "webkit",
+    "app": "frontend",
+    "width": 390,
+    "viewport": 390,
+    "documentWidth": 390,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 2,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/webkit-frontend-390.png"
+  },
+  {
+    "browser": "webkit",
+    "app": "frontend",
+    "width": 768,
+    "viewport": 768,
+    "documentWidth": 768,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 2,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/webkit-frontend-768.png"
+  },
+  {
+    "browser": "webkit",
+    "app": "frontend",
+    "width": 1024,
+    "viewport": 1024,
+    "documentWidth": 1024,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 2,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/webkit-frontend-1024.png"
+  },
+  {
+    "browser": "webkit",
+    "app": "frontend",
+    "width": 1440,
+    "viewport": 1440,
+    "documentWidth": 1440,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 2,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/webkit-frontend-1440.png"
+  },
+  {
+    "browser": "webkit",
+    "app": "frontend",
+    "width": 1920,
+    "viewport": 1920,
+    "documentWidth": 1920,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 2,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/webkit-frontend-1920.png"
+  },
+  {
+    "browser": "webkit",
+    "app": "admin",
+    "path": "/admin/dashboard",
+    "finalURL": "http://127.0.0.1:5174/admin/dashboard",
+    "width": 1440,
+    "bodyCharacters": 1187,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 1782.7876000000397,
+    "screenshot": "evidence/screenshots/webkit-admin-_admin_dashboard-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "webkit",
+    "app": "admin",
+    "width": 360,
+    "viewport": 360,
+    "documentWidth": 360,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/webkit-admin-360.png"
+  },
+  {
+    "browser": "webkit",
+    "app": "admin",
+    "width": 390,
+    "viewport": 390,
+    "documentWidth": 390,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/webkit-admin-390.png"
+  },
+  {
+    "browser": "webkit",
+    "app": "admin",
+    "width": 768,
+    "viewport": 768,
+    "documentWidth": 768,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/webkit-admin-768.png"
+  },
+  {
+    "browser": "webkit",
+    "app": "admin",
+    "width": 1024,
+    "viewport": 1024,
+    "documentWidth": 1024,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/webkit-admin-1024.png"
+  },
+  {
+    "browser": "webkit",
+    "app": "admin",
+    "width": 1440,
+    "viewport": 1440,
+    "documentWidth": 1440,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/webkit-admin-1440.png"
+  },
+  {
+    "browser": "webkit",
+    "app": "admin",
+    "width": 1920,
+    "viewport": 1920,
+    "documentWidth": 1920,
+    "localBrokenImages": [],
+    "unnamedButtons": 0,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/webkit-admin-1920.png"
+  },
+  {
+    "browser": "webkit",
+    "app": "vendor",
+    "path": "/vendor/dashboard",
+    "finalURL": "http://127.0.0.1:5175/vendor/dashboard",
+    "width": 1440,
+    "bodyCharacters": 1655,
+    "uncaughtErrors": [],
+    "localHTTPErrors": [],
+    "navigationMs": 1299.7094999999972,
+    "screenshot": "evidence/screenshots/webkit-vendor-_vendor_dashboard-1440.png",
+    "externalRequestsBlocked": 0
+  },
+  {
+    "browser": "webkit",
+    "app": "vendor",
+    "width": 360,
+    "viewport": 360,
+    "documentWidth": 360,
+    "localBrokenImages": [],
+    "unnamedButtons": 1,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/webkit-vendor-360.png"
+  },
+  {
+    "browser": "webkit",
+    "app": "vendor",
+    "width": 390,
+    "viewport": 390,
+    "documentWidth": 390,
+    "localBrokenImages": [],
+    "unnamedButtons": 1,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/webkit-vendor-390.png"
+  },
+  {
+    "browser": "webkit",
+    "app": "vendor",
+    "width": 768,
+    "viewport": 768,
+    "documentWidth": 768,
+    "localBrokenImages": [],
+    "unnamedButtons": 1,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/webkit-vendor-768.png"
+  },
+  {
+    "browser": "webkit",
+    "app": "vendor",
+    "width": 1024,
+    "viewport": 1024,
+    "documentWidth": 1024,
+    "localBrokenImages": [],
+    "unnamedButtons": 1,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/webkit-vendor-1024.png"
+  },
+  {
+    "browser": "webkit",
+    "app": "vendor",
+    "width": 1440,
+    "viewport": 1440,
+    "documentWidth": 1440,
+    "localBrokenImages": [],
+    "unnamedButtons": 1,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/webkit-vendor-1440.png"
+  },
+  {
+    "browser": "webkit",
+    "app": "vendor",
+    "width": 1920,
+    "viewport": 1920,
+    "documentWidth": 1920,
+    "localBrokenImages": [],
+    "unnamedButtons": 1,
+    "unlabelledInputs": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "outline": "auto"
+    },
+    "uncaughtErrors": [],
+    "screenshot": "evidence/screenshots/webkit-vendor-1920.png"
+  }
+]

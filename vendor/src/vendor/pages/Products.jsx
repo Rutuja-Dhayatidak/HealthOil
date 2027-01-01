@@ -1,9 +1,10 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { Package, Search, Plus, Edit2, LayoutGrid, List, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Loader2, X } from 'lucide-react'
+import { Package, Search, Plus, Edit2, Trash2, LayoutGrid, List, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Loader2, X } from 'lucide-react'
 import { StatusBadge } from '../components/VendorComponents'
 import AddProductWizard from '../../features/vendor/products/AddProductWizard'
-import { getProducts } from '../../ApiServices/vendorAuthService'
+import { getProducts, deleteProduct, getAssetUrl } from '../../ApiServices/vendorAuthService'
+import toast from 'react-hot-toast'
 
 // Helper to safely get product image URL
 const getProductImageUrl = (product) => {
@@ -22,11 +23,7 @@ const getProductImageUrl = (product) => {
   }
 
   if (!rawUrl) return null
-  if (rawUrl.startsWith('http') || rawUrl.startsWith('data:') || rawUrl.startsWith('blob:')) {
-    return rawUrl
-  }
-  const cleanPath = rawUrl.startsWith('/') ? rawUrl : `/${rawUrl.replace(/\\/g, '/')}`
-  return `http://localhost:5006${cleanPath}`
+  return getAssetUrl(rawUrl)
 }
 
 export default function Products() {
@@ -37,6 +34,16 @@ export default function Products() {
   const [productsList, setProductsList] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [searchQuery, setSearchQuery] = useState('')
+  const initialTab = new URLSearchParams(location.search).get('tab') || 'ALL'
+  const [statusFilter, setStatusFilter] = useState(initialTab)
+
+  useEffect(() => {
+    const tabParam = new URLSearchParams(location.search).get('tab')
+    if (tabParam && tabParam !== statusFilter) {
+      setStatusFilter(tabParam)
+      setCurrentPage(1)
+    }
+  }, [location.search])
 
   // Backend Pagination state (15 items per page)
   const [currentPage, setCurrentPage] = useState(1)
@@ -49,13 +56,14 @@ export default function Products() {
     hasPrevPage: false
   })
 
-  const fetchProducts = useCallback(async (page = currentPage, q = searchQuery) => {
+  const fetchProducts = useCallback(async (page = currentPage, q = searchQuery, status = statusFilter) => {
     try {
       setIsLoading(true)
       const res = await getProducts({
         page,
         limit,
-        q: q.trim()
+        q: q.trim(),
+        status
       })
       if (res && res.data && Array.isArray(res.data)) {
         setProductsList(res.data)
@@ -74,24 +82,39 @@ export default function Products() {
     } finally {
       setIsLoading(false)
     }
-  }, [currentPage, limit, searchQuery])
+  }, [currentPage, limit, searchQuery, statusFilter])
 
   useEffect(() => {
     if (!location.pathname.startsWith('/vendor/products/add') && !location.pathname.startsWith('/vendor/products/edit/')) {
-      fetchProducts(currentPage, searchQuery)
+      fetchProducts(currentPage, searchQuery, statusFilter)
     }
-  }, [location.pathname, currentPage])
+  }, [location.pathname, currentPage, statusFilter])
 
   // Live search with debounce
   useEffect(() => {
     const handler = setTimeout(() => {
       setCurrentPage(1)
       if (!location.pathname.startsWith('/vendor/products/add') && !location.pathname.startsWith('/vendor/products/edit/')) {
-        fetchProducts(1, searchQuery)
+        fetchProducts(1, searchQuery, statusFilter)
       }
     }, 400)
     return () => clearTimeout(handler)
-  }, [searchQuery])
+  }, [searchQuery, statusFilter])
+
+  const handleDeleteProduct = async (product) => {
+    const label = product.status === 'DRAFT' ? 'draft' : 'product'
+    try {
+      const res = await deleteProduct(product._id)
+      if (res?.success) {
+        toast.success(`${label === 'draft' ? 'Draft' : 'Product'} deleted successfully`)
+        fetchProducts(currentPage, searchQuery, statusFilter)
+      } else {
+        toast.error(res?.message || `Failed to delete ${label}`)
+      }
+    } catch (err) {
+      toast.error(err?.message || `Failed to delete ${label}`)
+    }
+  }
 
   const handlePageChange = (newPage) => {
     if (newPage < 1 || newPage > pagination.totalPages || newPage === currentPage) return
@@ -163,6 +186,33 @@ export default function Products() {
 
       {/* Filter list options */}
       <div className="bg-white border border-[#D4AF37]/20 rounded-2xl p-6 shadow-sm">
+        {/* Status / Drafts Tabs */}
+        <div className="flex flex-wrap items-center gap-2 mb-5 border-b border-[#D4AF37]/15 pb-4">
+          {[
+            { id: 'ALL', label: 'All Products' },
+            { id: 'ACTIVE', label: 'Active' },
+            { id: 'PENDING_APPROVAL', label: 'Pending Approval' },
+            { id: 'DRAFT', label: 'Drafts' },
+            { id: 'REJECTED', label: 'Rejected' }
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => {
+                setStatusFilter(tab.id)
+                setCurrentPage(1)
+              }}
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                statusFilter === tab.id
+                  ? 'bg-[#002F24] text-[#D4AF37] shadow-xs'
+                  : 'bg-[#FAF4E8]/60 text-gray-600 hover:bg-[#FAF4E8] hover:text-[#002F24]'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
           <div className="flex items-center gap-2 bg-white border border-[#D4AF37]/25 rounded-xl px-3 py-1.5 w-full sm:w-80 shadow-sm focus-within:border-[#002F24] transition-colors">
             <Search className="w-3.5 h-3.5 text-gray-400" />
@@ -267,9 +317,17 @@ export default function Products() {
                       <td className="py-3.5 text-right space-x-2">
                         <button 
                           onClick={() => handleEditClick(product)}
+                          title={product.status === 'DRAFT' ? 'Resume Draft' : 'Edit Product'}
                           className="p-1.5 bg-[#F8F2E7]/60 border border-[#D4AF37]/20 rounded-lg text-gray-500 hover:text-[#002F24] cursor-pointer"
                         >
                           <Edit2 className="w-3.5 h-3.5 inline" />
+                        </button>
+                        <button
+                          onClick={() => handleDeleteProduct(product)}
+                          title={product.status === 'DRAFT' ? 'Delete Draft' : 'Delete Product'}
+                          className="p-1.5 bg-rose-50 border border-rose-200 rounded-lg text-rose-600 hover:bg-rose-100 cursor-pointer"
+                        >
+                          <Trash2 className="w-3.5 h-3.5 inline" />
                         </button>
                       </td>
                     </tr>
@@ -313,7 +371,13 @@ export default function Products() {
                       onClick={() => handleEditClick(product)}
                       className="px-3 py-1.5 bg-white border border-[#D4AF37]/35 rounded-lg text-[10px] font-bold text-[#002F24] hover:bg-[#002F24] hover:text-white transition-colors cursor-pointer"
                     >
-                      Edit Product
+                      {product.status === 'DRAFT' ? 'Resume Draft' : 'Edit Product'}
+                    </button>
+                    <button
+                      onClick={() => handleDeleteProduct(product)}
+                      className="px-3 py-1.5 bg-rose-50 border border-rose-200 rounded-lg text-[10px] font-bold text-rose-600 hover:bg-rose-600 hover:text-white transition-colors cursor-pointer"
+                    >
+                      Delete
                     </button>
                   </div>
                 </div>

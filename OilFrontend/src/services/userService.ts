@@ -1,4 +1,5 @@
 import api from './api';
+import AsyncStorage from '../utils/safeStorage';
 
 export const sendOtp = async (email: string) => {
   const response = await api.post('/auth/send-otp', { email });
@@ -32,6 +33,10 @@ export const resetPassword = async (data: any) => {
 };
 
 export const getUserProfile = async () => {
+  const token = await AsyncStorage.getItem('userToken');
+  if (!token) {
+    return { success: false, message: 'Not logged in' };
+  }
   const response = await api.get('/auth/me');
   return response.data;
 };

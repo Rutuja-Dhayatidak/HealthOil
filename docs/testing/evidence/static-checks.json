@@ -1,0 +1,892 @@
+[
+  {
+    "id": "STATICCHECK-BACKEND-SYNTAX",
+    "application": "backend",
+    "module": "build",
+    "feature": "All discovered backend JS files parse",
+    "preconditions": "Installed Node.js; no app execution",
+    "steps": [
+      "node --check backend/app.js",
+      "node --check backend/fix.js",
+      "node --check backend/server.js",
+      "node --check backend/test-registration.js",
+      "node --check backend/config/db.js",
+      "node --check backend/controllers/adminController.js",
+      "node --check backend/controllers/authController.js",
+      "node --check backend/controllers/cartController.js",
+      "node --check backend/controllers/cityController.js",
+      "node --check backend/controllers/contactController.js",
+      "node --check backend/controllers/notificationController.js",
+      "node --check backend/controllers/orderController.js",
+      "node --check backend/controllers/publicShopController.js",
+      "node --check backend/controllers/rightSidebarNewsController.js",
+      "node --check backend/controllers/vendorAnalyticsController.js",
+      "node --check backend/controllers/vendorAuthController.js",
+      "node --check backend/controllers/vendorOfferController.js",
+      "node --check backend/controllers/vendorOnboardingController.js",
+      "node --check backend/controllers/vendorOrderController.js",
+      "node --check backend/controllers/vendorProductController.js",
+      "node --check backend/controllers/vendorShopController.js",
+      "node --check backend/controllers/wishlistController.js",
+      "node --check backend/middleware/adminAuth.js",
+      "node --check backend/middleware/authMiddleware.js",
+      "node --check backend/middleware/newsUpload.js",
+      "node --check backend/middleware/vendorAuth.js",
+      "node --check backend/models/Admin.js",
+      "node --check backend/models/Cart.js",
+      "node --check backend/models/City.js",
+      "node --check backend/models/ContactMessage.js",
+      "node --check backend/models/InventoryLedger.js",
+      "node --check backend/models/MobileUser.js",
+      "node --check backend/models/NewsletterSubscriber.js",
+      "node --check backend/models/Notification.js",
+      "node --check backend/models/Offer.js",
+      "node --check backend/models/Order.js",
+      "node --check backend/models/Otp.js",
+      "node --check backend/models/PaymentReconciliation.js",
+      "node --check backend/models/Review.js",
+      "node --check backend/models/RightSidebarNews.js",
+      "node --check backend/models/SiteSetting.js",
+      "node --check backend/models/Vendor.js",
+      "node --check backend/models/VendorProduct.js",
+      "node --check backend/models/WebsiteUser.js",
+      "node --check backend/models/Wishlist.js",
+      "node --check backend/routes/adminRoutes.js",
+      "node --check backend/routes/authRoutes.js",
+      "node --check backend/routes/cartRoutes.js",
+      "node --check backend/routes/cityRoutes.js",
+      "node --check backend/routes/orderRoutes.js",
+      "node --check backend/routes/publicShopRoutes.js",
+      "node --check backend/routes/reviewRoutes.js",
+      "node --check backend/routes/rightSidebarNewsRoutes.js",
+      "node --check backend/routes/vendorProductRoutes.js",
+      "node --check backend/routes/vendorRoutes.js",
+      "node --check backend/routes/wishlistRoutes.js",
+      "node --check backend/utils/email.js",
+      "node --check backend/utils/logger.js",
+      "node --check backend/utils/sanitize.js",
+      "node --check backend/utils/seedAdmin.js"
+    ],
+    "expected": "All files parse successfully",
+    "actual": [
+      {
+        "file": "backend/app.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/fix.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/server.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/test-registration.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/config/db.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/controllers/adminController.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/controllers/authController.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/controllers/cartController.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/controllers/cityController.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/controllers/contactController.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/controllers/notificationController.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/controllers/orderController.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/controllers/publicShopController.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/controllers/rightSidebarNewsController.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/controllers/vendorAnalyticsController.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/controllers/vendorAuthController.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/controllers/vendorOfferController.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/controllers/vendorOnboardingController.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/controllers/vendorOrderController.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/controllers/vendorProductController.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/controllers/vendorShopController.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/controllers/wishlistController.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/middleware/adminAuth.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/middleware/authMiddleware.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/middleware/newsUpload.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/middleware/vendorAuth.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/models/Admin.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/models/Cart.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/models/City.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/models/ContactMessage.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/models/InventoryLedger.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/models/MobileUser.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/models/NewsletterSubscriber.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/models/Notification.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/models/Offer.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/models/Order.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/models/Otp.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/models/PaymentReconciliation.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/models/Review.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/models/RightSidebarNews.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/models/SiteSetting.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/models/Vendor.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/models/VendorProduct.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/models/WebsiteUser.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/models/Wishlist.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/routes/adminRoutes.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/routes/authRoutes.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/routes/cartRoutes.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/routes/cityRoutes.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/routes/orderRoutes.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/routes/publicShopRoutes.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/routes/reviewRoutes.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/routes/rightSidebarNewsRoutes.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/routes/vendorProductRoutes.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/routes/vendorRoutes.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/routes/wishlistRoutes.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/utils/email.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/utils/logger.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/utils/sanitize.js",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "backend/utils/seedAdmin.js",
+        "exit": 0,
+        "stderr": ""
+      }
+    ],
+    "status": "PASS",
+    "severity": "High",
+    "evidence": "evidence/static-checks.json",
+    "source": "backend",
+    "recommended_fix": "Correct any parse failures"
+  },
+  {
+    "id": "STATICCHECK-NODE-ENGINES",
+    "application": "cross-panel",
+    "module": "environment",
+    "feature": "Installed direct dependency Node engine compatibility",
+    "preconditions": "Installed package manifests and local Node",
+    "steps": [
+      "Compare local version with direct dependency engines using semver"
+    ],
+    "expected": "All declared direct dependency Node ranges satisfied",
+    "actual": [
+      {
+        "app": "backend",
+        "name": "cloudinary",
+        "installed": "1.41.3",
+        "nodeRequired": ">=0.6",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "backend",
+        "name": "cors",
+        "installed": "2.8.6",
+        "nodeRequired": ">= 0.10",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "backend",
+        "name": "dotenv",
+        "installed": "17.4.2",
+        "nodeRequired": ">=12",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "backend",
+        "name": "express",
+        "installed": "5.2.1",
+        "nodeRequired": ">= 18",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "backend",
+        "name": "google-auth-library",
+        "installed": "11.1.0",
+        "nodeRequired": ">=22",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "backend",
+        "name": "jsonwebtoken",
+        "installed": "9.0.3",
+        "nodeRequired": ">=12",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "backend",
+        "name": "mongoose",
+        "installed": "9.9.1",
+        "nodeRequired": ">=20.19.0",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "backend",
+        "name": "multer",
+        "installed": "2.2.0",
+        "nodeRequired": ">= 10.16.0",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "backend",
+        "name": "nodemailer",
+        "installed": "9.0.5",
+        "nodeRequired": ">=6.0.0",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "backend",
+        "name": "socket.io",
+        "installed": "4.8.3",
+        "nodeRequired": ">=10.2.0",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "backend",
+        "name": "xlsx",
+        "installed": "0.18.5",
+        "nodeRequired": ">=0.8",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "backend",
+        "name": "nodemon",
+        "installed": "3.1.14",
+        "nodeRequired": ">=10",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "frontend",
+        "name": "react",
+        "installed": "19.2.8",
+        "nodeRequired": ">=0.10.0",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "frontend",
+        "name": "react-router-dom",
+        "installed": "7.18.2",
+        "nodeRequired": ">=20.0.0",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "frontend",
+        "name": "socket.io-client",
+        "installed": "4.8.3",
+        "nodeRequired": ">=10.0.0",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "frontend",
+        "name": "@eslint/js",
+        "installed": "10.0.1",
+        "nodeRequired": "^20.19.0 || ^22.13.0 || >=24",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "frontend",
+        "name": "@vitejs/plugin-react",
+        "installed": "6.0.5",
+        "nodeRequired": "^20.19.0 || >=22.12.0",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "frontend",
+        "name": "eslint",
+        "installed": "10.8.0",
+        "nodeRequired": "^20.19.0 || ^22.13.0 || >=24",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "frontend",
+        "name": "eslint-plugin-react-hooks",
+        "installed": "7.1.1",
+        "nodeRequired": ">=18",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "frontend",
+        "name": "globals",
+        "installed": "17.9.0",
+        "nodeRequired": ">=18",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "frontend",
+        "name": "vite",
+        "installed": "8.2.0",
+        "nodeRequired": "^20.19.0 || >=22.12.0",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "admin",
+        "name": "react",
+        "installed": "19.2.8",
+        "nodeRequired": ">=0.10.0",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "admin",
+        "name": "react-hot-toast",
+        "installed": "2.6.0",
+        "nodeRequired": ">=10",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "admin",
+        "name": "react-router-dom",
+        "installed": "7.18.2",
+        "nodeRequired": ">=20.0.0",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "admin",
+        "name": "recharts",
+        "installed": "3.10.1",
+        "nodeRequired": ">=18",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "admin",
+        "name": "xlsx",
+        "installed": "0.18.5",
+        "nodeRequired": ">=0.8",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "admin",
+        "name": "@vitejs/plugin-react",
+        "installed": "6.0.5",
+        "nodeRequired": "^20.19.0 || >=22.12.0",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "admin",
+        "name": "oxlint",
+        "installed": "1.77.0",
+        "nodeRequired": "^20.19.0 || >=22.12.0",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "admin",
+        "name": "vite",
+        "installed": "8.2.0",
+        "nodeRequired": "^20.19.0 || >=22.12.0",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "vendor",
+        "name": "react",
+        "installed": "19.2.8",
+        "nodeRequired": ">=0.10.0",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "vendor",
+        "name": "react-hook-form",
+        "installed": "7.85.0",
+        "nodeRequired": ">=18.0.0",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "vendor",
+        "name": "react-hot-toast",
+        "installed": "2.6.0",
+        "nodeRequired": ">=10",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "vendor",
+        "name": "react-router-dom",
+        "installed": "7.18.2",
+        "nodeRequired": ">=20.0.0",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "vendor",
+        "name": "recharts",
+        "installed": "3.10.1",
+        "nodeRequired": ">=18",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "vendor",
+        "name": "socket.io-client",
+        "installed": "4.8.3",
+        "nodeRequired": ">=10.0.0",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "vendor",
+        "name": "@vitejs/plugin-react",
+        "installed": "6.0.5",
+        "nodeRequired": "^20.19.0 || >=22.12.0",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "vendor",
+        "name": "oxlint",
+        "installed": "1.77.0",
+        "nodeRequired": "^20.19.0 || >=22.12.0",
+        "current": "v22.17.1",
+        "satisfied": true
+      },
+      {
+        "app": "vendor",
+        "name": "vite",
+        "installed": "8.2.0",
+        "nodeRequired": "^20.19.0 || >=22.12.0",
+        "current": "v22.17.1",
+        "satisfied": true
+      }
+    ],
+    "status": "PASS",
+    "severity": "High",
+    "evidence": "evidence/static-checks.json",
+    "source": "All four package manifests",
+    "recommended_fix": "Use a supported Node release or compatible dependency version"
+  },
+  {
+    "id": "STATICCHECK-ROUTE-INVENTORY",
+    "application": "backend",
+    "module": "inventory",
+    "feature": "Express runtime router stack matches endpoint inventory",
+    "preconditions": "App imported without dotenv/database connection; dummy SDK constructor values; no listener",
+    "steps": [
+      "Compare live Express Router declarations with inventoried mounted paths"
+    ],
+    "expected": "No missing or extra explicit HTTP operations",
+    "actual": {
+      "actualCount": 150,
+      "inventoryCount": 150,
+      "missing": [],
+      "unexpected": [],
+      "routes": [
+        "POST /api/auth/send-otp",
+        "POST /api/auth/register",
+        "POST /api/auth/login",
+        "POST /api/auth/google-login",
+        "POST /api/auth/forgot-password-otp",
+        "POST /api/auth/reset-password",
+        "GET /api/auth/me",
+        "PUT /api/auth/me",
+        "POST /api/auth/addresses",
+        "DELETE /api/auth/addresses/:id",
+        "DELETE /api/auth/delete-account",
+        "DELETE /api/auth/me",
+        "POST /api/admin/login",
+        "GET /api/admin/stats",
+        "GET /api/admin/users",
+        "POST /api/admin/users",
+        "PUT /api/admin/users/:id",
+        "DELETE /api/admin/users/:id",
+        "PUT /api/admin/users/:id/suspend",
+        "GET /api/admin/vendors",
+        "GET /api/admin/vendors/export-excel",
+        "GET /api/admin/vendors/pending",
+        "GET /api/admin/vendors/approved",
+        "PATCH /api/admin/vendors/:id/approve",
+        "PATCH /api/admin/vendors/:id/reject",
+        "PUT /api/admin/vendors/:id/suspend",
+        "POST /api/admin/vendors/:id/communication",
+        "PUT /api/admin/vendors/:id",
+        "DELETE /api/admin/vendors/:id",
+        "GET /api/admin/products",
+        "PATCH /api/admin/products/:id/approve",
+        "PATCH /api/admin/products/:id/reject",
+        "PUT /api/admin/products/:id",
+        "DELETE /api/admin/products/:id",
+        "GET /api/admin/orders",
+        "PUT /api/admin/orders/:id/status",
+        "PUT /api/admin/orders/:id/return",
+        "DELETE /api/admin/orders/:id",
+        "GET /api/admin/payments",
+        "GET /api/admin/notifications",
+        "PATCH /api/admin/notifications/mark-all-read",
+        "PATCH /api/admin/notifications/:id/read",
+        "DELETE /api/admin/notifications/:id",
+        "DELETE /api/admin/notifications",
+        "GET /api/admin/contacts",
+        "PATCH /api/admin/contacts/:id",
+        "DELETE /api/admin/contacts/:id",
+        "GET /api/admin/cities/active",
+        "GET /api/admin/cities",
+        "GET /api/admin/cities/vendor-distribution",
+        "POST /api/admin/cities",
+        "PUT /api/admin/cities/:id",
+        "DELETE /api/admin/cities/:id",
+        "PATCH /api/admin/cities/:id/toggle",
+        "POST /api/admin/cities/:cityId/areas",
+        "PUT /api/admin/cities/:cityId/areas/:areaId",
+        "DELETE /api/admin/cities/:cityId/areas/:areaId",
+        "PATCH /api/admin/cities/:cityId/areas/:areaId/toggle",
+        "GET /api/admin/right-sidebar-news/resources",
+        "PUT /api/admin/right-sidebar-news/settings",
+        "PUT /api/admin/right-sidebar-news/reorder",
+        "GET /api/admin/right-sidebar-news",
+        "POST /api/admin/right-sidebar-news",
+        "GET /api/admin/right-sidebar-news/:id",
+        "PUT /api/admin/right-sidebar-news/:id",
+        "PATCH /api/admin/right-sidebar-news/:id/status",
+        "DELETE /api/admin/right-sidebar-news/:id",
+        "GET /api/cities/active",
+        "GET /api/cities",
+        "GET /api/cities/vendor-distribution",
+        "POST /api/cities",
+        "PUT /api/cities/:id",
+        "DELETE /api/cities/:id",
+        "PATCH /api/cities/:id/toggle",
+        "POST /api/cities/:cityId/areas",
+        "PUT /api/cities/:cityId/areas/:areaId",
+        "DELETE /api/cities/:cityId/areas/:areaId",
+        "PATCH /api/cities/:cityId/areas/:areaId/toggle",
+        "POST /api/vendors/register",
+        "POST /api/vendors/otp/send",
+        "POST /api/vendors/otp/verify",
+        "POST /api/vendors/login",
+        "POST /api/vendors/forgot-password",
+        "POST /api/vendors/reset-password",
+        "POST /api/vendors/onboarding/business",
+        "POST /api/vendors/onboarding/documents",
+        "POST /api/vendors/onboarding/pickup",
+        "POST /api/vendors/onboarding/bank",
+        "POST /api/vendors/onboarding/submit",
+        "GET /api/vendors/registration-details",
+        "PUT /api/vendors/registration-details",
+        "GET /api/vendors/shop/profile",
+        "PUT /api/vendors/shop/profile",
+        "POST /api/vendors/shop/profile/images",
+        "GET /api/vendors/dashboard/stats",
+        "GET /api/vendors/orders",
+        "PUT /api/vendors/orders/:orderId/status",
+        "GET /api/vendors/analytics/reports",
+        "GET /api/vendors/offers",
+        "POST /api/vendors/offers",
+        "PUT /api/vendors/offers/:id",
+        "PATCH /api/vendors/offers/:id/status",
+        "DELETE /api/vendors/offers/:id",
+        "GET /api/v1/vendor/config/oil-options",
+        "POST /api/v1/vendor/products",
+        "GET /api/v1/vendor/products",
+        "GET /api/v1/vendor/products/:id",
+        "PATCH /api/v1/vendor/products/:id",
+        "POST /api/v1/vendor/products/:id/publish",
+        "POST /api/v1/vendor/products/:id/images",
+        "GET /api/v1/vendor/variants/check-sku",
+        "GET /api/v1/vendor/inventory",
+        "PATCH /api/v1/vendor/inventory/:variantId/adjust",
+        "PATCH /api/v1/vendor/inventory/:variantId/threshold",
+        "GET /api/v1/vendor/inventory/ledger",
+        "GET /api/v1/vendor/inventory/export",
+        "POST /api/v1/vendor/inventory/import",
+        "GET /api/v1/vendor/inventory/import/:jobId",
+        "GET /api/public/shops",
+        "GET /api/public/shops/:id",
+        "GET /api/public/products",
+        "GET /api/public/check-pincode",
+        "POST /api/public/validate-coupon",
+        "POST /api/public/newsletter/subscribe",
+        "GET /api/public/right-sidebar-news",
+        "POST /api/public/contact",
+        "GET /api/cart",
+        "POST /api/cart/add",
+        "PUT /api/cart/update",
+        "DELETE /api/cart/remove",
+        "POST /api/cart/merge",
+        "GET /api/wishlist",
+        "POST /api/wishlist/add",
+        "POST /api/wishlist/remove",
+        "DELETE /api/wishlist/remove",
+        "DELETE /api/wishlist/:id",
+        "POST /api/orders/create-razorpay-order",
+        "POST /api/orders/verify-payment",
+        "POST /api/orders/:id/return",
+        "POST /api/orders/:id/cancel",
+        "GET /api/orders/my-orders",
+        "GET /api/orders/track/:id",
+        "GET /api/orders",
+        "GET /api/orders/:id",
+        "POST /api/reviews",
+        "GET /api/reviews/vendor/:vendorId",
+        "PUT /api/reviews/:id/feature",
+        "PUT /api/reviews/:id/reply",
+        "GET /api/reviews/shop/:vendorId",
+        "GET /"
+      ]
+    },
+    "status": "PASS",
+    "severity": "High",
+    "evidence": "evidence/static-checks.json",
+    "source": "backend/app.js and backend/routes",
+    "recommended_fix": "Resolve inventory differences before claiming endpoint coverage"
+  },
+  {
+    "id": "CHECK-backend-build",
+    "application": "backend",
+    "module": "build",
+    "feature": "Backend production build command",
+    "preconditions": "Plain CommonJS Node backend",
+    "steps": [
+      "Inspect backend/package.json"
+    ],
+    "expected": "Build is unnecessary for untranspiled JavaScript",
+    "actual": "No build script; backend syntax and actual startup verified separately",
+    "status": "NOT APPLICABLE",
+    "severity": "Informational",
+    "evidence": "backend/package.json",
+    "source": "backend/package.json",
+    "recommended_fix": "None"
+  }
+]

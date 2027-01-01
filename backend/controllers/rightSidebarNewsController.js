@@ -1,5 +1,8 @@
 const RightSidebarNews = require('../models/RightSidebarNews');
+const SiteSetting = require('../models/SiteSetting');
+const { escapeRegex } = require('../utils/sanitize');
 const VendorProduct = require('../models/VendorProduct');
+const Vendor = require('../models/Vendor');
 const { cloudinary } = require('../middleware/newsUpload');
 
 // Seed default news if empty (ensures mockup visuals match immediately out-of-the-box)
@@ -114,8 +117,8 @@ const getAllNewsAdmin = async (req, res) => {
 
     const query = {};
 
-    if (search.trim()) {
-      const regex = new RegExp(search.trim(), 'i');
+    if (typeof search === 'string' && search.trim()) {
+      const regex = new RegExp(escapeRegex(search.trim()), 'i');
       query.$or = [{ title: regex }, { description: regex }, { badgeText: regex }];
     }
 
@@ -130,15 +133,21 @@ const getAllNewsAdmin = async (req, res) => {
     const skip = (pageNum - 1) * limitNum;
 
     const total = await RightSidebarNews.countDocuments(query);
-    const news = await RightSidebarNews.find(query)
-      .populate('productId', 'basicDetails.name basicDetails.brandName images variants')
-      .populate('createdBy', 'name email')
-      .sort({ order: 1, createdAt: -1 })
-      .skip(skip)
-      .limit(limitNum);
+    const [news, settingDoc] = await Promise.all([
+      RightSidebarNews.find(query)
+        .populate('productId', 'basicDetails.name basicDetails.brandName images variants')
+        .populate('createdBy', 'name email')
+        .sort({ order: 1, createdAt: -1 })
+        .skip(skip)
+        .limit(limitNum),
+      SiteSetting.findOne({ key: 'rightSidebarNewsEnabled' }).lean()
+    ]);
+
+    const sidebarEnabled = settingDoc ? Boolean(settingDoc.value) : true;
 
     res.json({
       success: true,
+      sidebarEnabled,
       data: news,
       pagination: {
         page: pageNum,
@@ -195,6 +204,14 @@ const createNews = async (req, res) => {
       return res.status(400).json({ success: false, message: 'Title is required' });
     }
 
+    const cleanCustomUrl = typeof customUrl === 'string' ? customUrl.trim() : '';
+    if ((linkType === 'Custom URL' || linkType === 'Offer') && cleanCustomUrl && !/^(\/|https?:\/\/)/i.test(cleanCustomUrl)) {
+      return res.status(400).json({ success: false, message: 'Custom URL must start with /, http://, or https://' });
+    }
+    if (startDate && endDate && new Date(endDate) < new Date(startDate)) {
+      return res.status(400).json({ success: false, message: 'End date must be on or after start date' });
+    }
+
     // Determine image URL
     let imageUrl = '';
     let cloudinaryId = '';
@@ -244,7 +261,7 @@ const createNews = async (req, res) => {
       linkType: linkType || 'Product',
       productId: (linkType === 'Product' && productId) ? productId : null,
       blogId: (linkType === 'Blog' && blogId) ? blogId : '',
-      customUrl: (linkType === 'Custom URL' || linkType === 'Offer') ? customUrl : '',
+      customUrl: (linkType === 'Custom URL' || linkType === 'Offer') ? cleanCustomUrl : '',
       benefits: parsedBenefits,
       order: finalOrder,
       isActive: isActive !== undefined ? (isActive === 'true' || isActive === true) : true,
@@ -299,9 +316,19 @@ const updateNews = async (req, res) => {
     if (badgeText !== undefined) news.badgeText = badgeText.trim();
     if (linkType) news.linkType = linkType;
     
+    const cleanCustomUrl = typeof customUrl === 'string' ? customUrl.trim() : '';
+    if ((linkType === 'Custom URL' || linkType === 'Offer') && cleanCustomUrl && !/^(\/|https?:\/\/)/i.test(cleanCustomUrl)) {
+      return res.status(400).json({ success: false, message: 'Custom URL must start with /, http://, or https://' });
+    }
+    const effectiveStart = startDate !== undefined ? (startDate ? new Date(startDate) : null) : news.startDate;
+    const effectiveEnd = endDate !== undefined ? (endDate ? new Date(endDate) : null) : news.endDate;
+    if (effectiveStart && effectiveEnd && effectiveEnd < effectiveStart) {
+      return res.status(400).json({ success: false, message: 'End date must be on or after start date' });
+    }
+
     news.productId = (linkType === 'Product' && productId) ? productId : null;
     news.blogId = (linkType === 'Blog' && blogId) ? blogId : '';
-    news.customUrl = (linkType === 'Custom URL' || linkType === 'Offer') ? customUrl : '';
+    news.customUrl = (linkType === 'Custom URL' || linkType === 'Offer') ? cleanCustomUrl : '';
 
     if (benefits !== undefined) {
       if (typeof benefits === 'string') {
@@ -471,6 +498,18 @@ const deleteNews = async (req, res) => {
 // @access  Public
 const getPublicActiveNews = async (req, res) => {
   try {
+    const settingDoc = await SiteSetting.findOne({ key: 'rightSidebarNewsEnabled' }).lean();
+    const sidebarEnabled = settingDoc ? Boolean(settingDoc.value) : true;
+
+    if (!sidebarEnabled) {
+      return res.json({
+        success: true,
+        enabled: false,
+        count: 0,
+        data: []
+      });
+    }
+
     const now = new Date();
 
     const query = {
@@ -491,18 +530,22 @@ const getPublicActiveNews = async (req, res) => {
       ]
     };
 
+    const visibleVendorIds = await Vendor.find({ vendorStatus: { $ne: 'SUSPENDED' } }).distinct('_id');
     const newsList = await RightSidebarNews.find(query)
       .populate({
         path: 'productId',
-        select: 'basicDetails compliance nutrition variants images'
+        select: 'basicDetails compliance nutrition variants images',
+        match: { vendor: { $in: visibleVendorIds }, status: { $in: ['ACTIVE', 'APPROVED'] } }
       })
       .sort({ order: 1, createdAt: -1 })
       .limit(10);
 
+    const visibleNews = newsList.filter(item => !item.populated('productId') || item.productId);
     res.json({
       success: true,
-      count: newsList.length,
-      data: newsList
+      enabled: true,
+      count: visibleNews.length,
+      data: visibleNews
     });
   } catch (error) {
     console.error('Error in getPublicActiveNews:', error);
@@ -549,6 +592,28 @@ const getNewsResources = async (req, res) => {
   }
 };
 
+const updateSidebarSettings = async (req, res) => {
+  try {
+    const { enabled } = req.body;
+    if (typeof enabled !== 'boolean') {
+      return res.status(400).json({ success: false, message: 'enabled must be a boolean' });
+    }
+    const updated = await SiteSetting.findOneAndUpdate(
+      { key: 'rightSidebarNewsEnabled' },
+      { $set: { value: enabled } },
+      { upsert: true, new: true }
+    );
+    res.json({
+      success: true,
+      sidebarEnabled: Boolean(updated.value),
+      message: `Right sidebar news widget turned ${updated.value ? 'ON' : 'OFF'}`
+    });
+  } catch (error) {
+    console.error('Error updating sidebar settings:', error);
+    res.status(500).json({ success: false, message: 'Failed to update sidebar settings' });
+  }
+};
+
 module.exports = {
   getAllNewsAdmin,
   getNewsById,
@@ -558,5 +623,6 @@ module.exports = {
   reorderNews,
   deleteNews,
   getPublicActiveNews,
-  getNewsResources
+  getNewsResources,
+  updateSidebarSettings
 };

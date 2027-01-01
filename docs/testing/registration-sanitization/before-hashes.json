@@ -1,0 +1,13 @@
+{
+  "backend/utils/sanitize.js": "5b7d87198f3f4ec363f46269d511a93ab709b908fc6b875ad84709b54c19bd2d",
+  "backend/controllers/authController.js": "aa5b83b34a50c02c3fa635e9856e7794d14808b1ac29bf947271836ea2326152",
+  "backend/controllers/vendorAuthController.js": "a6cf0dfc104efd54e87acbb0d7cd7b0052a64d71b2c8f30521dfa3a7ba6cf48e",
+  "backend/routes/authRoutes.js": "2ddf9609fe645c5f3cf1ace3a9a7932647884226ad60f1fd8d40046b69650111",
+  "backend/routes/vendorRoutes.js": "3d4de07ce3ca35fd2fd3f70bcc5e781205aa6ecabd91b357714ff921e380a621",
+  "frontend/src/lib/registrationValidation.js": "7da7c397ad6f32e95430e35cc401aa63e601366270b7760c34e601d332842112",
+  "vendor/src/lib/schemas/registrationValidation.js": "7da0ba1c0ac25bf1b86de007883f4dd7091865f2f1ee8aecd1ecf99c7ef3ea5c",
+  "frontend/src/pages/Register.jsx": "fe2e730e8320b7a9d7e08ca0c12846ab921df71e7f81ed09c754ebdebf8bbc6a",
+  "vendor/src/vendor/pages/Register.jsx": "f4a85ca8204a60768906494154f7aa1121adbdb0df21ad638b8c00026152b17a",
+  "backend/middleware/authRateLimit.js": "f6b6ad9fbf42a09ad8d0e2a31d916a8a0da8f0eeb8fbd8f66f38f1876c5edea5",
+  "backend/package.json": "e0f68c6546e0e218d82d3989226aecf983c4332320a2b59dbc3fb1feada3bfc7"
+}
